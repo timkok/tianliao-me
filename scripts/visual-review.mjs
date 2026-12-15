@@ -30,5 +30,6 @@ try{
  await sheet('mobile-zh',['home','work','research','about','southbound'].map(p=>p+'-320-zh'),5,235);
  await sheet('options',['menu-320-en','menu-320-zh','southbound-dark-320','road-large-en-320','road-dark-zh-320','road-light-en-320'],3,286);
  await sheet('modules',['lab-compare-390','life-example-390','pdf-merged-390','photo-export-390','energy-390','summer-list-390','pittsburgh-390','review-touch-390'],4,260);
+ await sheet('additional',['photo-en-390','road-dark-large-en-320','filters-selected-320','filters-selected-390'],4,266);
  await sheet('tools',['benefits-en-320','summer-en-320','time-en-320','live-en-320','sample-size-zh-320','chart-zh-320'],3,270);
 }finally{await browser.close()}

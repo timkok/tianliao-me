@@ -159,5 +159,23 @@ async function onPage(url,name,fn,deny=false){
   toggle();input('#q','No-matching-activity-000');await wait();assert.match(one('#cards').textContent,/No activities match/);
   input('#q','Pottery');await wait();assert.match(one('#cards').textContent,/Jingdezhen/);
  });
+ await onPage('/summer/list/?lang=en','47 translated summaries and scoped Chinese sources',async({d,all,one,toggle})=>{
+  const rows=all('main details');
+  assert.equal(rows.length,47);
+  assert.ok(rows.every(el=>el.querySelector('[data-source-text][lang="zh-CN"]')));
+  assert.doesNotMatch(all('main summary').map(e=>e.textContent).join(' '),/\p{Script=Han}/u);
+  const note=one('[data-source-text]'),original=note.textContent;
+  rows[0].open=true;toggle();await wait();assert.equal(note.textContent,original);assert.equal(rows[0].open,true)
+ });
+ await onPage('/energy/?lang=en','Energy calculation and validation preserve charges',async({input,toggle,one})=>{
+  const sel='.tool label:nth-of-type(3) input';
+  input(sel,900);await wait();assert.match(one('.tool article').textContent,/cannot exceed/);
+  input(sel,125);await wait();assert.match(one('.tool article').textContent,/Daily average/);
+  toggle();await wait();assert.equal(one(sel).value,'125')
+ });
+ await onPage('/pittsburgh/?lang=en','English document title and bilingual river labels',async({d,toggle})=>{
+  assert.match(d.title,/Pittsburgh/);assert.doesNotMatch(d.title,/匹兹堡/);
+  toggle();await wait();assert.match(d.title,/匹兹堡/)
+ });
  csv('interactions.csv',['path','test','result','method / error'],cases);
 })().catch(e=>{console.error(e);process.exitCode=1});

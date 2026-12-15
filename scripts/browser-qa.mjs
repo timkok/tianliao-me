@@ -182,6 +182,41 @@ try{
   await visit('/methods/?lang=en');
   assert.match(await page.locator('table').textContent(),/34 \/ 50.*68%.*34 \/ 40.*85%/s);
  });
+ await run('Keyboard search, bilingual results, direct QR link and focus restoration',async()=>{
+  await visit('/work/?lang=en');
+  await page.locator('[data-search]').click();
+  const q=page.locator('.tl-search input');
+  await q.fill('D07');
+  const hit=page.locator('[data-hits] a').first();
+  await hit.waitFor();
+  assert.equal(await hit.getAttribute('href'),'/read/when-is-ai-good-enough/');
+  assert.doesNotMatch(await hit.innerText(),/\bD07\b/);
+  assert.match(await hit.innerText(),/Public data/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-search]:focus');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('[data-search]:focus').count(),0);
+  await visit('/read/D07/?lang=en');
+  const trigger=page.locator('.ed-code');
+  await trigger.focus();await page.keyboard.press('Enter');
+  const dialog=page.locator('.ed-qr[open]');
+  await dialog.waitFor();
+  assert.equal(await dialog.locator('a').getAttribute('href'),origin+'/read/when-is-ai-good-enough/');
+  assert.ok(await dialog.locator('img').evaluate(async e=>{await e.decode();return e.naturalWidth>100}));
+  await page.keyboard.press('Escape');await page.waitForSelector('.ed-code:focus');
+  await toggle();await trigger.click();
+  assert.match(await dialog.locator('img').getAttribute('alt'),/扫码/);
+  await page.keyboard.press('Escape');
+ });
+ await run('English swim and revenue calculations, form edits and labels',async()=>{
+  for(const [path,amt] of [['/swim/','150'],['/sales/','12345']]){
+   await visit(path+'?lang=en');
+   const field=page.locator('.tool input').first();await field.fill(amt);
+   assert.doesNotMatch(await page.locator('.tool').innerText(),/\p{Script=Han}/u);
+   await toggle();assert.equal(await field.inputValue(),amt);await toggle();
+   assert.doesNotMatch(await page.locator('.tool').innerText(),/\p{Script=Han}/u)
+  }
+ });
  await moduleChecks({page,visit,layout,run,toggle});
  await roadChecks({browser,page,visit,layout,run,toggle,out,origin,screens});
  const pages=JSON.parse(read('rendered/v3/map.json'));

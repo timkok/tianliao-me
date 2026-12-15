@@ -3726,5 +3726,441 @@
  [
   "Open interactive guide",
   "查看互动版"
+ ],
+ [
+  "Choose a city and take a question to a museum. Each stop links to the original program. Check current hours with the venue before visiting.",
+  "从地图选一座城，带着一个问题逛博物馆。每个地点都附有原活动线索，出发前请向场馆核实当期开放时间。"
+ ],
+ [
+  "N",
+  "北"
+ ],
+ [
+  "Foshan",
+  "佛山"
+ ],
+ [
+  "Nanchang",
+  "南昌"
+ ],
+ [
+  "Jingdezhen",
+  "景德镇"
+ ],
+ [
+  "The map shows city centers only and does not use your location. Coordinates from",
+  "仅标城市中心，未获取你的位置。经纬度来自"
+ ],
+ [
+  "are scaled to fit the map",
+  "，按图幅投影。"
+ ],
+ [
+  ". Curved lines are decorative.",
+  "。曲线为装饰。"
+ ],
+ [
+  "All activities on the map",
+  "打开全部活动地图"
+ ],
+ [
+  "Foshan · Past program",
+  "佛山 · 往届参考"
+ ],
+ [
+  "Junior guides at Daguan Museum",
+  "大观博物馆小小讲解员"
+ ],
+ [
+  "A group of 20 plays team games, stages a play and makes crafts. Five days together give children a chance to make friends.",
+  "20 人一起玩团队游戏、排舞台剧、做手工。连续五天见到同伴，适合喜欢边玩边交朋友的孩子。"
+ ],
+ [
+  "Choose one object. How would you describe it to a friend in one sentence?",
+  "挑一件器物，能用一句话向同伴介绍它吗？"
+ ],
+ [
+  "Activity and original source",
+  "活动与原始出处"
+ ],
+ [
+  "City map",
+  "同城活动地图"
+ ],
+ [
+  "Nanchang · Past program",
+  "南昌 · 往届参考"
+ ],
+ [
+  "Nanchang City Museum explorers",
+  "南昌市博物馆探秘小组"
+ ],
+ [
+  "In this half-day activity, ages 8–11 identify artifacts and try making pottery. Ages 12–15 solve puzzles in teams.",
+  "分年龄做小组任务。8–11 岁辨认文物、模拟制陶，12–15 岁合作解谜，适合短住时插入半天。"
+ ],
+ [
+  "Find two objects with a similar purpose. Why are they made from different materials?",
+  "找两件用途相似的东西，材料为什么不同？"
+ ],
+ [
+  "Jingdezhen · Past program",
+  "景德镇 · 往届参考"
+ ],
+ [
+  "Xiao Taoran pottery workshop in Jingdezhen",
+  "景德镇 · 小陶然陶艺体验"
+ ],
+ [
+  "Try throwing, painting or glazing pottery at the ceramics museum. Allow half a day and ask whether visitors can share a table.",
+  "在陶瓷博物馆试一次拉坯、素坯彩绘或上釉。适合作为旅途中半天的手工活动，能否拼桌认识同伴要问。"
+ ],
+ [
+  "Which step turns a lump of clay into the shape of a bowl?",
+  "从一块泥到一只碗，哪一步决定了形状？"
+ ],
+ [
+  "United States · Past trip",
+  "美国 · 往期路线"
+ ],
+ [
+  "How do two rivers become a third?",
+  "两条河怎样汇成第三条？"
+ ],
+ [
+  "Start on a market rooftop, walk through a glass conservatory and explore how Pittsburgh’s rivers shape the city.",
+  "沿匹兹堡的三河漫步，从市集的屋顶看起，走进玻璃温室，最后在河岸读懂城市的地形。"
+ ],
+ [
+  "Three rivers and venue websites",
+  "三河周末和场馆官网"
+ ],
+ [
+  "Based on the summer guide and the 2026 Pittsburgh review. The guide was checked on December 13, 2026. The river diagram is schematic and unsuitable for navigation.",
+  "资料来自本站公开暑期指南与 2026 年匹兹堡回顾。原指南核对日期为 2026-12-13。河流图仅表示汇流关系，不能用于导航。"
+ ],
+ [
+  "Added city maps and questions for families",
+  "新增城市浏览及亲子观察题"
+ ],
+ [
+  "Compare annual revenue under two scenarios by changing population, coverage and revenue per person.",
+  "把规模、覆盖比例和单位收入拆开，比较基准情景与变化后的年收入。"
+ ],
+ [
+  "Personal views based only on public information. These views do not represent any employer. All figures are hypothetical.",
+  "个人观点，仅基于公开资料，不代表雇主。所有数值均为假设。"
+ ],
+ [
+  "Target population",
+  "目标人群"
+ ],
+ [
+  "people",
+  "人"
+ ],
+ [
+  "Baseline coverage",
+  "基准覆盖比例"
+ ],
+ [
+  "Alternative coverage",
+  "比较覆盖比例"
+ ],
+ [
+  "Adoption rate",
+  "采用比例"
+ ],
+ [
+  "Annual revenue per person",
+  "年度单位收入"
+ ],
+ [
+  "Extra discount in the alternative",
+  "比较方案额外折让"
+ ],
+ [
+  "Annual revenue difference",
+  "年度收入相差"
+ ],
+ [
+  "Revenue equals population × coverage × adoption × net revenue per person. The alternative applies an extra discount. Both use the same population. All inputs are illustrative.",
+  "收入等于目标人数、覆盖比例、采用比例和单位净收入之积。比较方案另扣一项折让。所有数据均为演示值，两个比例采用相同人群口径。"
+ ],
+ [
+  "Illustrative parameters for a personal demonstration. No employer is represented.",
+  "个人演示，使用虚构参数，不代表雇主。"
+ ],
+ [
+  "These are sample values. Set a distance, pool length and target time to plan each length. Use either yards or meters for both distances.",
+  "预填数字为示例数据。用三个数字把目标成绩拆成每一趟的计划。距离和池长可同用码或米。 下方为示例数据。"
+ ],
+ [
+  "Target distance",
+  "目标距离"
+ ],
+ [
+  "yards or meters",
+  "码或米"
+ ],
+ [
+  "Pool length",
+  "泳池长度"
+ ],
+ [
+  "same unit",
+  "同一单位"
+ ],
+ [
+  "Target time",
+  "目标用时"
+ ],
+ [
+  "seconds",
+  "秒"
+ ],
+ [
+  "Share of time in the first half",
+  "前半程用时占比"
+ ],
+ [
+  "Average per length",
+  "平均每趟"
+ ],
+ [
+  "Distance",
+  "距离"
+ ],
+ [
+  "Length time",
+  "本趟"
+ ],
+ [
+  "Elapsed time",
+  "累计"
+ ],
+ [
+  "Split the distance into two halves. Allocate time to each half using the chosen percentage, then divide it evenly within each half. Starts, turns and pacing can affect actual times.",
+  "按距离将比赛分成两半，先把总时间按设定比例分给前后半程，再在每段内均分。实际成绩受起跳、转身和体力分配影响。"
+ ],
+ [
+  "Added splits and pace comparison",
+  "增加分段成绩和配速对照"
+ ],
+ [
+  "Catalog",
+  "目录"
+ ],
+ [
+  "Browse by category. Dates indicate when a link, page or public repository was checked. Ongoing studies list only the research question.",
+  "按分类浏览。核对日期指入口、页面或公开仓库信息的检查日期。进行中的课题只列研究问题。"
+ ],
+ [
+  "Personal views based only on public information. They do not represent an employer. Examples use fictional data.",
+  "个人观点，仅基于公开资料，不代表雇主。示例使用虚构数据。"
+ ],
+ [
+  "25 websites",
+  "网站 25"
+ ],
+ [
+  "79 studies",
+  "研究 79"
+ ],
+ [
+  "8 documents",
+  "文档 8"
+ ],
+ [
+  "7 code projects",
+  "代码 7"
+ ],
+ [
+  "Static preview",
+  "静态预览"
+ ],
+ [
+  "Roadbook",
+  "自驾路书"
+ ],
+ [
+  "Research outlines in progress",
+  "进行中的研究提纲"
+ ],
+ [
+  "Not listed",
+  "这页暂未收录"
+ ],
+ [
+  "This project is not available to the public",
+  "这个项目暂未公开展示"
+ ],
+ [
+  "This link may come from an earlier catalog. Some material is under review. Only public versions are shown.",
+  "这条链接可能来自早期目录。部分资料正在复核，当前只展示公开版本。"
+ ],
+ [
+  "Browse the catalog",
+  "浏览全部目录"
+ ],
+ [
+  "Chinese characters",
+  "汉字"
+ ],
+ [
+  "English words",
+  "英文单词"
+ ],
+ [
+  "Total characters",
+  "总字符"
+ ],
+ [
+  "Separate line endings from PDF line breaks",
+  "分开处理行尾和 PDF 断行"
+ ],
+ [
+  "Content and feature changes by New York date.",
+  "按纽约日期记录网站的内容与功能变化。"
+ ],
+ [
+  "Aligned navigation and contact links across languages, featured three cases, labeled research data sources and added English URLs with redirects. Travel guides now use examples.",
+  "统一中英文导航与联系入口，首页选取三个案例，研究卡片注明数据类型。阅读页使用英文地址，保留旧链接跳转。旅行指南改为通用示例。"
+ ],
+ [
+  "The Southbound roadbook moved here. It is available through Family, the catalog and existing shared links.",
+  "《一路向南 · 南行手记》迁入本站。家庭页、目录和旧分享链接现在都能直达路书。"
+ ],
+ [
+  "Added Southbound to family travel and the public catalog.",
+  "在家庭页的亲子旅行和公开目录中加入《一路向南 · 南行手记》。"
+ ],
+ [
+  "Consolidated duplicate family links. Added primary sources and figures to check to research notes. Reduced layout shifts in the weather and exchange rate tools.",
+  "家庭页合并中国足球、匹兹堡和中国数据地图的重复入口。阶段简报和研究笔记补列原始来源与待核数字，天气和汇率页减少加载时的布局跳动。"
+ ],
+ [
+  "Added security headers and a search shortcut on the error page. Added large text to family pages and tools, plus share posters for the summer guide and toolbox.",
+  "补充安全响应头和找不到页面时的搜索入口。家庭与工具页增加大字开关，暑期指南和工具箱提供微信海报。"
+ ],
+ [
+  "Show existing studies first and let visitors expand work in progress. Revised reading times and added link checks.",
+  "研究中心默认展示已有内容，进行中课题可展开查看。调整阅读时间并加入外链检查。"
+ ],
+ [
+  "Aligned bilingual branding, reorganized Research, About and the catalog, and added sharing for summer filters.",
+  "统一中英文标识，整理研究中心、个人介绍和目录，支持分享暑期筛选条件。"
+ ],
+ [
+  "Clarified exchange rate sources, updated photo references and preserved intentional line breaks in the text tool.",
+  "标明汇率折算来源，更新签证照依据，保留文字整理中的正常换行。"
+ ],
+ [
+  "Changed the weather refresh and storage process to avoid duplicate updates.",
+  "调整天气抓取与保存流程，避免重复更新。"
+ ],
+ [
+  "Combined weather requests and validated each city separately.",
+  "合并两地天气请求，逐城校验返回数据。"
+ ],
+ [
+  "Added weather diagnostics and checked redirects at the source.",
+  "完善天气更新诊断，检查数据源跳转。"
+ ],
+ [
+  "Recorded scheduled update outcomes to help identify failed refreshes.",
+  "补充定时更新结果记录，便于识别刷新失败。"
+ ],
+ [
+  "Distinguished response errors from formatting errors. Retained the last available data after a failed update.",
+  "区分数据源响应异常和数据格式错误，读取失败时保留可用数据。"
+ ],
+ [
+  "Added weather for New York and Guangzhou, reference exchange rates and trend charts.",
+  "上线纽约与广州天气、参考汇率及走势图。"
+ ],
+ [
+  "Added photo, world time, lunar calendar, text and sample size tools.",
+  "工具箱收录证件照、时间与农历、文字整理和样本量计算。"
+ ],
+ [
+  "Added PDF creation, merging and text printing in the browser.",
+  "加入本地 PDF 工具，支持图片、文档合并和文字打印。"
+ ],
+ [
+  "Added a Pittsburgh weekend review and travel links.",
+  "加入匹兹堡周末回顾及相关旅行入口。"
+ ],
+ [
+  "Revised activity listings and updated the text list and downloadable guide.",
+  "校订暑期活动条目，同步文字版和可下载指南。"
+ ],
+ [
+  "Organized work, methods and source notes. Added the summer guide.",
+  "整理作品、方法和来源笔记，加入暑期活动指南。"
+ ],
+ [
+  "Fixed redirects and return paths for restricted projects.",
+  "修正受限项目的跳转和返回路径。"
+ ],
+ [
+  "Added server-side access checks for restricted projects.",
+  "为受限项目启用服务器端访问校验。"
+ ],
+ [
+  "Organized the home page around Work and Family. Retained the text catalog.",
+  "首页分为工作与研究、家庭与生活两个入口，保留文字版目录。"
+ ],
+ [
+  "Added swim pacing, energy and benefits comparisons and interactive models.",
+  "接入游泳配速、家庭用电、福利方案比较和互动模型。"
+ ],
+ [
+  "Organized projects by category and added keyword search and bookmarks.",
+  "整理项目目录，加入分类、关键词搜索和收藏。"
+ ],
+ [
+  "Use a whole number of pool lengths, up to 100.",
+  "请用泳池长度的整数倍作为目标距离，最多 100 趟。"
+ ],
+ [
+  "Foshan, Nanchang and Jingdezhen, with approximate locations",
+  "佛山、南昌和景德镇三城位置示意图"
+ ],
+ [
+  "The Allegheny and Monongahela form the Ohio River. Not to scale.",
+  "Allegheny 与 Monongahela 汇入 Ohio 的示意图，不按比例"
+ ],
+ [
+  "Text cleanup options",
+  "整理方式"
+ ],
+ [
+  "Text editor",
+  "文字编辑"
+ ],
+ [
+  "Type here or paste text copied from a PDF",
+  "在这里输入文字，或粘贴从 PDF 复制的内容"
+ ],
+ [
+  "Cleaned text will appear here. You can also edit it directly.",
+  "整理后的文字会出现在这里，也可以直接编辑"
+ ],
+ [
+  "Activities in Foshan",
+  "看佛山的活动"
+ ],
+ [
+  "Activities in Nanchang",
+  "看南昌的活动"
+ ],
+ [
+  "Activities in Jingdezhen",
+  "看景德镇的活动"
+ ],
+ [
+  "Enable JavaScript to process files on your device.",
+  "请启用 JavaScript，在本机处理文件。"
  ]
 ]

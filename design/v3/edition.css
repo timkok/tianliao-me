@@ -442,3 +442,5 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
  html[data-theme=dark] #roadbook .find input{background:transparent}
  html[data-theme=dark] #roadbook .modalbar{background:#162d29}
 }
+
+.ed-qr>a{display:block;overflow-wrap:anywhere;padding:10px 0 14px;min-height:44px;text-decoration:underline}

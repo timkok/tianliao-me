@@ -38,6 +38,10 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();
   assert.ok(files>=1);await toggle();assert.equal(await $('#images .files > *').count(),files);await toggle();
+  const custom=$('#images .filename');
+  assert.match(await custom.inputValue(),/^photos-/);
+  await custom.fill('demo-proof.pdf');await toggle();await toggle();
+  assert.equal(await custom.inputValue(),'demo-proof.pdf');
   await $('#images .generate').click();
   const pdf=await download('#images .result a');assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
   await $('#merge-tab').click();await $('#merge input[type=file]').setInputFiles(['A','B'].map(name=>({name:name+'.pdf',mimeType:'application/pdf',buffer:pdf})));
@@ -59,7 +63,7 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await $('#single:enabled').waitFor();await $('#zoom').press('ArrowRight');
   const zoom=await $('#zoom').inputValue();await toggle();assert.equal(await $('#zoom').inputValue(),zoom);
   await $('#single').click();const jpg=await download('#save');assert.equal(jpg.readUInt16BE(0),0xffd8);
-  await layout('photo-export-390');await $('#clear').click();assert.ok(await $('#single').isDisabled())
+  await layout('photo-export-390');await toggle();await layout('photo-en-390');await $('#clear').click();assert.ok(await $('#single').isDisabled())
  });
  await run('English energy calculation and invalid charge amount',async()=>{
   await visit('/energy/?lang=en');

@@ -13,10 +13,10 @@
   e.preventDefault();
   const dialog=document.createElement('dialog');
   dialog.className='ed-qr';dialog.setAttribute('aria-label',code.textContent);
-  const img=document.createElement('img'),label=document.createElement('p'),close=document.createElement('button');
+  const img=document.createElement('img'),label=document.createElement('a'),close=document.createElement('button');
   img.width=280;img.height=280;img.src=code.href;img.alt=en()?'Scan to open this page':'扫码打开本页';
   close.textContent=en()?'Close':'关闭';close.addEventListener('click',()=>dialog.close());
-  label.textContent=page;
+  label.href=page;label.textContent=page;
   dialog.append(img,label,close);document.body.append(dialog);
   dialog.onclose=()=>{dialog.remove();code.focus()};dialog.showModal();close.focus()
  });

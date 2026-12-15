@@ -21,8 +21,13 @@
  window.tlToolText=(k,lang)=>{
   if(lang!=='en')return;
   if(Object.hasOwn(words,k))return words[k];
+  const cities={'里士满':'Richmond','威尔逊':'Wilson','查尔斯顿':'Charleston','博福特':'Beaufort','萨凡纳':'Savannah','达勒姆':'Durham','杜克大学':'Duke University','弗雷德里克斯堡':'Fredericksburg','威尔明顿':'Wilmington','回到新泽西':'New Jersey','弗州出发':'Virginia'};
+  const card=k.match(/^第\s*(\d+)\s*天，([^，]+)，/);
+  if(card&&cities[card[2]])return 'Day '+card[1]+' in '+cities[card[2]]+' — open daily plan';
+  const day=k.match(/^第(\d+)天\s+(.+)$/);
+  if(day&&cities[day[2]])return 'Day '+day[1]+' · '+cities[day[2]];
   const match=k.match(/^(收藏|取消收藏)(.+)$/);
-  if(match)return (match[1]==='收藏'?'Save ':'Unsave ')+match[2];
+  if(match)return (match[1]==='收藏'?'Save ':'Unsave ')+(cities[match[2]]||match[2]);
   if(/^换到这顿/.test(k))return 'Choose for '+(words[k.slice(4)]||'this meal').toLowerCase();
   return k.match(/^\d+ 家酒店 · \d+ 晚$/)?k.replace('家酒店','hotels').replace('晚','nights'):
     k.match(/^\d+ 桩 · 最高 \d+ kW$/)?k.replace('桩','stalls').replace('最高','up to'):

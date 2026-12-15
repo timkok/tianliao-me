@@ -45,11 +45,30 @@ def viz(i):
  <h2>{q}</h2><p>{story}</p><div role="group" aria-label="切换比较口径">{options}</div><output aria-live="polite"></output>
  <svg viewBox="0 0 500 28" preserveAspectRatio="none" aria-hidden="true"><rect width="500" height="28" rx="3"/><rect width="0" height="28" rx="3"/><path d="M250 0V28" opacity="{int(min(l,r)<0)}"/></svg>
  <p>{warning}</p><small>数据来源为{src}。原方法与限制见下文。</small></section>'''
+# Short English abstracts of the original method notes. Keep the underlying evidence intact.
+METHOD_ABSTRACTS={
+ 'D01':'Fix the observation window and identify the controlling group before aggregating. Compare the result with the earlier ownership structure.',
+ 'D02':'Record revenue per unit, variable costs and one-time adjustments separately. Convert revenue and cost to the same unit before testing sensitivity.',
+ 'D03':'Distinguish regulatory clearance, first availability and first reported sale. Trace each date to a record and leave unknown months blank.',
+ 'D04':'Keep separate dates for announcement, entry into force and first application. They can fall in different years.',
+ 'D05':'Compare the same tasks and time reading, execution, review and rework separately. Report the number of tasks that passed final review alongside median completion time.',
+ 'D13':'Use separate identifiers for organizations, locations and people. Keep effective dates so a move or an additional office does not duplicate a service record.',
+ 'D14':'Start from a common baseline and compare cumulative spending and milestones for the same projects. Identify projects still under observation separately.',
+ 'D15':'Separate up-front payments, contingent amounts and the contract ceiling. Count contingent cash flows only when actual payments are documented.',
+ 'D16':'Keep effective dates for each code, description and unit. Use the version in effect at the event date and flag ambiguous matches.',
+ 'comparisons':'Hide model names and compare source records, units, years and missing values before attributing errors to a model.'
+}
+ORIGINAL_NOTES={'s0','s6','s12','s15','s17','s18','s19','s29','atlas','guide','aP08','p0','p1','p2','p3'}
 def add(s,p,R,x,en,origin,quick):
  def html(v):return Soup(v,'html.parser')
  def css(k):s.head.append(html(f'<link rel="stylesheet" href="/v3/{k}.css">'))
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
+ if p=='/':
+  # Match the actual first illustration at each breakpoint. The ridge is hidden on phones.
+  for href,media in [('/v3/ridge.svg','(min-width:761px)'),('/work.svg','(max-width:760px)')]:
+   s.head.insert(2,s.new_tag('link',attrs={'rel':'preload','as':'image','href':href,'media':media,'fetchpriority':'high'}))
+
  if contact.settings.get('email'):js('contact')
  if p=='/southbound/':js('locale-roadbook')
  if p=='/summer/list/':
@@ -78,7 +97,10 @@ def add(s,p,R,x,en,origin,quick):
    if t.string:t.string=re.sub(r'^(?:[DHRP]\d{2}|aP\d{2})\s*(?:[·/]\s*|\s+)','',str(t.string))
   s.h1.string=x['title_zh']
   lead=s.select_one('.lede')
-  if lead and x['access']=='阶段简报':
+  if x['id'] in METHOD_ABSTRACTS or x['id'] in ORIGINAL_NOTES:
+   abstract=METHOD_ABSTRACTS.get(x['id'],x['description_en'])
+   (lead or s.h1).insert_after(html('<p class="tl-summary" lang="en">'+h(abstract)+' <span>Some notes and source material are in Chinese.</span></p>'))
+  elif lead and x['access']=='阶段简报':
    lead.insert_after(html('<p class="tl-summary" lang="en">'+h(x['description_en'])+' <span>Full source text follows in Chinese.</span></p>'))
   s.title.string=x['title_zh']+' · 廖天 | Tian Liao'
   if s.select_one('meta[property="og:title"]'):s.select_one('meta[property="og:title"]')['content']=s.title.get_text()

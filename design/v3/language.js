@@ -24,6 +24,12 @@
   function translate(text){
     const k=clean(text),v=vocab[lang];
     if(lang==='en'){
+      if(location.pathname==='/swim/'){
+        if(/^[\d,.]+ 秒$/.test(k))return k.replace(' 秒',' s');
+        if(/^前半程 [\d:.]+，后半程 [\d:.]+$/.test(k))return k.replace('前半程','First half').replace('，后半程',' · Second half');
+      }
+      const people=k.match(/^两个情景下的预计使用人数分别为 ([\d,.]+) 和 ([\d,.]+)。$/);
+      if(people)return 'Estimated users in the two scenarios are '+people[1]+' and '+people[2]+'.';
       const energy=k.match(/^日均用电 (.+?) kWh。按 A 费率计，充电对应电费为 (.+?)。$/);
       if(energy)return 'Daily average '+energy[1]+' kWh. Charging costs '+energy[2]+' at plan A rates.';
       if(location.pathname==='/pdf/'){
@@ -75,7 +81,15 @@
     return result===k?text:text.replace(text.trim(),result);
   }
   function textNode(n){
-    if(!n.data.trim()||!n.parentElement||n.parentElement.closest(skip))return;
+    if(!n.data.trim()||!n.parentElement)return;
+    // The demos own their record text. Only correct two UI labels left by their internal translator.
+    if(lang==='en'&&n.parentElement.closest('#tianv11lab label')&&n.data.trim()==='如何解决分歧'){
+      n.data=n.data.replace('如何解决分歧','How to resolve disagreements');return
+    }
+    if(lang==='en'&&n.parentElement.closest('#tianv11life small')&&n.data.startsWith('出行limit · ')){
+      n.data=n.data.replace('出行limit','Travel credit');return
+    }
+    if(n.parentElement.closest(skip))return;
     const old=originals.get(n);
     const native=(old&&n.data===old.output)?old.native:n.data;
     let output=translate(native);

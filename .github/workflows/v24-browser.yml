@@ -91,9 +91,11 @@ jobs:
           export PATH="$PWD/node_modules/.bin:$PATH"
           export TL_QA="$GITHUB_WORKSPACE/measurements"
           curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
-          node scripts/lighthouse-qa.mjs preview || { cat "$TL_QA/lighthouse/preview/summary.json"; exit 1; }
+          result=0
+          node scripts/lighthouse-qa.mjs preview || result=1
           cat "$TL_QA/lighthouse/preview/summary.json"
           python3 scripts/review-files.py preview
+          exit "$result"
       - name: Preserve local Lighthouse JSON
         if: always()
         uses: actions/upload-artifact@v4

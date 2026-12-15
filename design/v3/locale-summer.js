@@ -366,6 +366,7 @@
     if(/^(\S+) \d+$/.test(k)&&label(k.split(' ')[0]))return label(k.split(' ')[0])+' '+k.split(' ')[1];
     if(/^参考往届（.+年）$/.test(k))return 'Past edition · '+k.slice(5,-2).replaceAll('、',', ');
     if(/^\d+ 岁$/.test(k))return 'Age '+k.split(' ')[0];
+    if(k==='复制链接')return 'Copy link';
     if(/^复制./.test(k))return 'Copy '+k.slice(2);
     const action=k.match(/^(收藏|取消收藏|加入对比|移除对比)\s*(.+)$/);
     if(action&&label(action[2]))return ({收藏:'Save',取消收藏:'Unsave',加入对比:'Compare',移除对比:'Remove from comparison'})[action[1]]+' '+label(action[2]);
