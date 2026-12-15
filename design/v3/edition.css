@@ -39,9 +39,12 @@ body .sharebar>div:last-child{gap:8px}
 .ed-history small,.ed-when{font-size:.92rem;color:var(--shade);display:block;padding:2px 0 10px}
 .ed-history time{font-variant-numeric:tabular-nums;margin-right:8px}
 .v3-hero,.ed-research{display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);position:relative;align-items:center;gap:0;padding:clamp(40px,4vw,66px) 0 clamp(32px,3.6vw,58px)}
-.v3-hero>picture{display:contents}
+.v3-hero>picture{display:block;min-width:0;grid-area:1/2;align-self:center}
+.v3-hero>picture>source{display:none}
+.v3-hero>div{grid-area:1/1}
 .v3-hero>div{position:relative;z-index:1}
-.v3-hero picture>img,.ed-research img{width:108%;height:auto;margin-left:-3%;display:block}
+.v3-hero picture>img{display:block;width:100%;height:auto}
+.ed-research img{width:108%;height:auto;margin-left:-3%;display:block}
 .v3-hero h1{font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;line-height:1.1;letter-spacing:-.05em;font-size:clamp(3.4rem,5.5vw,5.25rem);margin-bottom:1.2rem}
 .v3-hero h1 span,.ed-about h1 span{display:inline-block;color:transparent;font-size:.86em;letter-spacing:0;line-height:1.2;background:url(/v3/brand/liao-tian.svg) center left/contain no-repeat;width:2.08em;white-space:nowrap}
 html[data-theme=dark] .v3-hero h1 span,html[data-theme=dark] .ed-about h1 span{background-image:url(/v3/brand/liao-tian-inverse.svg)}
@@ -174,7 +177,7 @@ html[data-theme=dark] .v3-hero picture>img{filter:brightness(1.36)}
 }
 @media(max-width:760px){
  .v3-hero,.ed-research{grid-template-columns:1fr;padding:32px 0 28px}
- .v3-hero picture>img,.ed-research img{display:none}
+ .v3-hero>picture,.v3-hero picture>img,.ed-research img{display:none}
  .v3-hero h1{margin-bottom:14px}
  .v3-hero p[lang]{font-size:1.08rem;letter-spacing:.006em}
  .v3-hero .v3-intro{margin-top:.75rem;font-size:1rem;line-height:1.52}
@@ -445,3 +448,13 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
 }
 
 .ed-qr>a{display:block;overflow-wrap:anywhere;padding:10px 0 14px;min-height:44px;text-decoration:underline}
+
+/* Let complete words and balanced lines determine the small-screen action layout. */
+@media screen and (max-width:540px){
+ html:lang(en) .act-options :is(.act-do,.act-views){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ html:lang(en) .act-options :is(.act-do,.act-views) button{padding-inline:5px;min-width:0;white-space:normal;word-break:normal;overflow-wrap:normal;line-height:1.35;text-wrap:balance}
+ html:lang(zh) .kit .kit-title h1{text-wrap:balance}
+}
+@media screen and (max-width:370px){
+ html[data-tl-big]:lang(en) .act-options :is(.act-do,.act-views){grid-template-columns:1fr}
+}

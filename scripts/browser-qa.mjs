@@ -53,6 +53,19 @@ async function layout(name,shot=true){
  assert.ok(data.sw<=data.max,JSON.stringify(data));
  if(/^(home|work|research|about|southbound)-[0-9]+(-zh)?$/.test(name))assert.deepEqual(data.blocked,[],name+' blocked header or hero '+JSON.stringify(data.blocked))
 }
+async function homeGrid(width,lang){
+ const rects=await page.evaluate(()=>{
+  const measure=s=>{const {left,right,top,bottom,width,height}=document.querySelector(s).getBoundingClientRect();return {left,right,top,bottom,width,height}};
+  return [measure('.v3-hero>div'),measure('.v3-hero picture img')];
+ });
+ const [copy,art]=rects;
+ console.log('HOMECHECK',JSON.stringify([width,lang,...rects]));
+ if(width<=760)assert.equal(art.width,0);
+ else{
+  assert.ok(art.left>=copy.right-1&&art.width>width*.25&&art.right<=width+1,'Desktop image must occupy the right column');
+  assert.ok(Math.min(art.bottom,copy.bottom)-Math.max(art.top,copy.top)>.65*Math.min(copy.height,art.height),'Hero image must align with intro');
+ }
+}
 const toggle=()=>page.locator('[data-lang-toggle]').first().click();
 try{
  for(const width of [320,375,390,430,768,1024,1440,1920]){
@@ -65,8 +78,10 @@ try{
      const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
      assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
      assert.ok(loaded.includes('/work.svg'));
+     await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');
+    if(p==='/')await homeGrid(width,'zh');
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){
@@ -145,6 +160,22 @@ try{
      await cleanEnglish('#cards,#filters,.act-options');
      await page.locator('.act-options').scrollIntoViewIfNeeded();
      await layout('filters-selected-'+width);
+     const q=page.locator('#q');
+     assert.equal(await q.getAttribute('placeholder'),'Search activities');
+     assert.match(await q.getAttribute('aria-label'),/WeChat/);
+     const broken=await page.locator('.act-options .act-do button').evaluateAll(nodes=>{
+      const errors=[];
+      for(const button of nodes){
+       if(button.getBoundingClientRect().height<44||button.scrollWidth>button.clientWidth+1)errors.push('target');
+       const tree=document.createTreeWalker(button,NodeFilter.SHOW_TEXT);
+       for(let t=tree.nextNode();t;t=tree.nextNode())for(const m of t.data.matchAll(/[A-Za-z]{2,}/g)){
+        const r=document.createRange();r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);
+        if(new Set([...r.getClientRects()].map(x=>Math.round(x.y))).size>1)errors.push(m[0]);
+       }
+      }
+      return [nodes.length,errors]
+     });
+     assert.equal(broken[0],4);assert.deepEqual(broken[1],[]);
     }else if(key==='live'){
      await cleanEnglish('#cnySource,#ratesBody,#weatherBody');
      await page.locator('#fromAmount').fill('123.45');
@@ -166,6 +197,16 @@ try{
      assert.ok(await page.locator('#fold').isVisible());
      await cleanEnglish('#hours,#moment,#overlap,#fold');
     }else{
+     const lines=await page.locator('.kit-title h1').evaluate(el=>{
+      const tree=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),counts=new Map();
+      for(let t=tree.nextNode();t;t=tree.nextNode())for(let i=0;i<t.length;i++){
+       if(!t.data[i].trim())continue;
+       const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+1);
+       const y=Math.round(r.getBoundingClientRect().top);counts.set(y,(counts.get(y)||0)+1);
+      }
+      return [...counts.values()];
+     });
+     assert.ok(lines.length&&Math.min(...lines)>1,'Sample title orphan '+lines);
      assert.match(await page.locator('#point').textContent(),/5 个百分点.*2,184/);
      await page.locator('#scale').selectOption('rel');
      assert.match(await page.locator('#point').textContent(),/相对变化/);

@@ -120,7 +120,9 @@
         if(!target.hasAttribute(key))continue;
         const now=target.getAttribute(key),last=map[key];
         const native=last&&last.output===now?last.native:now;
-        const output=translate(native);
+        // Keep the full list of searchable fields in the accessible name.
+        const output=key==='placeholder'&&target.id==='q'&&native==='搜索全部项目、机构或微信'&&lang==='en'
+          ?'Search activities':translate(native);
         if(now!==output)target.setAttribute(key,output);
         map[key]={native,output};
       }
