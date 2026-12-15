@@ -1,0 +1,132 @@
+/* All translations ship with the public site. Never send page text or form values anywhere. */
+(() => {
+  'use strict';
+  const button=document.querySelector('[data-lang-toggle]');
+  if(!button)return;
+  const {pairs,readers}=window.tlLanguages;
+  const vocab={en:new Map(),zh:new Map()};
+  const clean=s=>s.trim().replace(/\s+/g,' ');
+  for(const [en,zh] of pairs){
+    if(!en||!zh||en===zh)continue;
+    vocab.en.set(clean(zh),en);vocab.zh.set(clean(en),zh);
+  }
+  const html=document.documentElement;
+  const navNames={en:['Work','Research','Family','About','Private'],zh:['工作','研究','家庭','关于','私人专区']};
+  for(let i=0;i<5;i++){vocab.zh.set(navNames.en[i],navNames.zh[i]);vocab.en.set(navNames.zh[i],navNames.en[i])}
+  const originals=new WeakMap(),attrs=new WeakMap();
+  const params=new URLSearchParams(location.search);
+  let saved=null;
+  try{saved=localStorage.getItem('tl-lang')}catch{}
+  const valid=s=>s==='en'||s==='zh';
+  const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
+  let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
+  const skip='#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  function translate(text){
+    const k=clean(text),v=vocab[lang];
+    let result=v.get(k);
+    if(!result&&lang==='en'&&/^(?:取消收藏|收藏|加入对比|移除对比)\s+/.test(k)){
+      const [,action,name]=k.match(/^(\S+)\s+(.+)$/);
+      result=({'取消收藏':'Unsave','收藏':'Save','加入对比':'Compare','移除对比':'Remove from comparison'})[action]+' '+(v.get(name)||name)
+    }
+    if(!result && /^(?:Search the library · 全部目录|Research · 研究中心)$/.test(k))result=lang==='en'?k.split(' · ')[0]:k.split(' · ')[1];
+    if(!result&&k.includes(' · '))result=k.split(' · ').map(t=>translate(t)).join(' · ');
+    if(!result)result=k;
+    if(k==='Research Note')return text.replace(k,lang==='zh'?'研究笔记':'Research Note');
+    if(lang==='zh'){
+      result=result.replace(/^(\d+) available$/,'已发布 $1 项').replace(/(\d+) min$/,'约 $1 分钟')
+      .replace(/^(\d+)% more sales required$/,'销量需增加 $1%').replace(/^(\d+)% fewer sales required$/,'销量可减少 $1%')
+      .replace(/^Each sale contributes \$(\d+)\. You need (\d+) (more|fewer) sales to cover the same fixed cost\.$/,(_,m,n,d)=>'每件边际贡献为 '+m+' 美元。要覆盖相同的固定成本，需'+(d==='more'?'多':'少')+'卖 '+n+' 件。')
+      .replace(/^Each sale contributes \$(\d+)\. The break-even volume stays the same\.$/,'每件边际贡献为 $1 美元，盈亏平衡销量不变。')
+      .replace(/^No break-even\. Each sale adds \$(\d+) to the loss\.$/,'每卖一件多亏 $1 美元，无法达到盈亏平衡。')
+      .replace(/^Break even at (\d+) whole units\.$/,'售出 $1 件时，收入覆盖总成本。')
+      .replace(/^(\d+) projects$/,'共 $1 项')
+      .replace(/^(\d+) more projects in progress$/,'另有 $1 个课题进行中')
+      .replace(/^Each sale contributes \$(-?\d+) toward \$(\d+) in fixed costs\. At (\d+) units, operating profit is \$(-?\d+)\.$/,'每件贡献 $1 美元用于覆盖 $2 美元固定成本。售出 $3 件时，营业利润为 $4 美元。');
+    }else{
+      result=result.replace(/^(\d+) 项可读$/,'$1 available').replace(/^第(\d+)天$/,'Day $1').replace(/^(\d+) 天 (\d+) 晚$/,'$1 days, $2 nights')
+      .replace(/^核对 (\d{4}-)/,'Checked $1').replace(/^内容更新 (\d{4}-)/,'Updated $1')
+      .replace(/^复核者([一二]) ([\d.]+) 个百分点$/,(_,i,v)=>'Reviewer '+(i==='一'?1:2)+' improved agreement by '+v+' percentage points')
+      .replace(/^湿度 /,'Humidity ').replace(/^体感 /,'Feels like ').replace(/^降水概率 /,'Chance of rain ').replace(/^风速 /,'Wind ').replace(/^报价日 /,'Rate date ').replace(/^当地 /,'Local time ')
+      .replace(/^最近 (\d+) 天$/,'Past $1 days').replace(/^未来 (\d+) 天$/,'Next $1 days')
+      .replace(/^更新于 (.+)（纽约时间）$/,'Updated $1 (New York time)').replace(/^上次检查 (.+)（纽约）$/,'Last checked $1 (New York)')
+      .replace(/^另有 (\d+) 个课题进行中$/,'$1 more projects in progress').replace(/^共 (\d+) 项$/,'$1 projects').replace(/^最近核对日期 /,'Last checked ').replace(/约 (\d+) 分钟$/,'$1 min');
+    }
+    return result===k?text:text.replace(text.trim(),result);
+  }
+  function textNode(n){
+    if(!n.data.trim()||!n.parentElement||n.parentElement.closest(skip))return;
+    const old=originals.get(n);
+    const native=(old&&n.data===old.output)?old.native:n.data;
+    let output=translate(native);
+    if(n.parentElement.matches('[data-tl-large] span'))output=lang==='en'?'A+':'大字';
+    if(output!==n.data){
+      if(n.parentElement.tagName==='OPTION'&&!n.parentElement.hasAttribute('value'))n.parentElement.value=n.parentElement.value;
+      n.data=output;
+    }
+    originals.set(n,{native,output});
+  }
+  function localize(el){
+    if(el.nodeType===3){textNode(el);return}
+    if(el.nodeType!==1||el.closest('[data-user-content],textarea,[contenteditable],script,style'))return;
+    const tree=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    for(let n=tree.nextNode();n;n=tree.nextNode())textNode(n);
+    const nodes=[el,...el.querySelectorAll('[placeholder],[aria-label],[title],img[alt]')];
+    for(const target of nodes){
+      if(target.closest('[data-lang-toggle],#tianv11lab,#tianv11life,[data-user-content]'))continue;
+      let map=attrs.get(target)||{};
+      for(const key of ['placeholder','aria-label','title','alt']){
+        if(!target.hasAttribute(key))continue;
+        const now=target.getAttribute(key),last=map[key];
+        const native=last&&last.output===now?last.native:now;
+        const output=translate(native);
+        if(now!==output)target.setAttribute(key,output);
+        map[key]={native,output};
+      }
+      attrs.set(target,map)
+    }
+  }
+  function syncDemo(){
+    let el=document.querySelector('#tianv11lab [data-do=lang],#tianv11life [data-do=lang]');
+    if(el&&(el.textContent.trim()==='中文')!==(lang==='en'))el.click();
+  }
+  const observer=new MutationObserver(list=>{
+    for(const record of list){
+      if(record.type==='characterData')textNode(record.target);
+      else if(record.type==='attributes')localize(record.target);
+      else for(const node of record.addedNodes)localize(node)
+    }
+  });
+  const title=document.title;
+  function apply(save){
+    observer.disconnect();
+    if(save){
+      try{localStorage.setItem('tl-lang',lang)}catch{}
+      const u=new URL(location.href);
+      if(u.searchParams.has('lang')){u.search=u.search.replace(/([?&]lang=)[^&]*/g,(_,key)=>key+lang);history.replaceState(history.state,'',u)}
+    }
+    syncDemo();
+    html.lang=lang==='en'?'en':'zh-CN';
+    html.dataset.language=lang;
+    button.textContent=lang==='en'?'中文':'EN';
+    button.lang=lang==='en'?'zh-CN':'en';
+    button.setAttribute('aria-label',lang==='en'?'切换到中文':'Switch to English');
+    document.dispatchEvent(new Event('tl:language'));
+    localize(document.body);
+    const row=readers[document.body.dataset.record];
+    if(row&&location.pathname.startsWith('/read/')){
+      const h=document.querySelector('main h1');
+      if(h)h.textContent=row[lang];
+      document.title=row[lang]+' · 廖天 | Tian Liao';
+    }else document.title=title.split(' · ').map(translate).join(' · ');
+    for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
+      const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
+    }
+    document.querySelectorAll('.v-family,.v-gate.green').forEach(n=>n.lang=html.lang);
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','alt','placeholder','title']});
+  }
+  button.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';apply(true)});
+  window.addEventListener('pageshow',e=>{if(e.persisted)try{const explicit=new URL(location.href).searchParams.get('lang');const v=valid(explicit)?explicit:localStorage.getItem('tl-lang');if(valid(v)&&lang!==v){lang=v;apply(false)}}catch{}});
+  if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',()=>apply(false),{once:true});
+  else apply(false);
+  window.addEventListener('load',syncDemo,{once:true});
+})();
