@@ -49,7 +49,7 @@ test('Research search index and catalog retain data provenance without visible p
   for(const k of ['name','title_en','title_zh','description_en','description_zh','desc','fulltext','brief'])assert.doesNotMatch(x[k]||'',/\b(?:D|[am]?P|H|R)\d{2}\b/,x.id+' '+k)
  }
 });
-test('Skyline logo: header art keeps its drawn ratio, icon sources stay renderable and both themes match',()=>{
+test('Header logo: art keeps its drawn ratio, icon sources stay renderable and both themes match',()=>{
  const brand=f=>read('rendered/v3/brand/'+f,'utf8');
  const size=s=>s.match(/<svg[^>]*width="(\d+)" height="(\d+)" viewBox="([^"]+)"/).slice(1);
  const [w,h,view]=size(brand('bilingual.svg'));
