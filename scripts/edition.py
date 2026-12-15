@@ -65,10 +65,10 @@ def add(s,p,R,x,en,origin,quick):
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
  if p=='/':
-  # Match the actual first illustration at each breakpoint. The ridge is hidden on phones.
-  for href,media in [('/v3/ridge.svg','(min-width:761px)'),('/work.svg','(max-width:760px)')]:
-   s.head.insert(2,s.new_tag('link',attrs={'rel':'preload','as':'image','href':href,'media':media,'fetchpriority':'high'}))
-
+  # Media queries on speculative preloads must be evaluated after the viewport declaration.
+  s.select_one('meta[http-equiv="Content-Security-Policy"]').insert_after(
+   s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/work.svg','media':'(max-width:760px)','fetchpriority':'high'}))
+  s.select_one('.v-gate img')['fetchpriority']='high'
  if contact.settings.get('email'):js('contact')
  if p=='/southbound/':js('locale-roadbook')
  if p=='/summer/list/':

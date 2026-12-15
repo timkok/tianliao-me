@@ -118,37 +118,10 @@ jobs:
           name: public-chromium
           path: evidence
       - run: |
-          python3 -m pip install --user --break-system-packages Pillow
+          python3 -m venv "$RUNNER_TEMP/review"
+          source "$RUNNER_TEMP/review/bin/activate"
+          python3 -m pip install Pillow
           TL_QA="$GITHUB_WORKSPACE/evidence" python3 scripts/review-files.py screens
-  prior-evidence:
-    if: contains(github.event.head_commit.message, '[diagnose 49609620754]')
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-    timeout-minutes: 5
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 49609620754
-          github-token: ${{ github.token }}
-          path: evidence
-      - run: |
-          python3 - <<'PY'
-          import json,pathlib
-          d=pathlib.Path('evidence')
-          r=json.loads((d/'public-chromium/browser.json').read_text())
-          print('PASSED',sum(x[1]=='PASS' for x in r['checks']))
-          for e in r['issues']:print('ISSUE',json.dumps(e,ensure_ascii=False)[:520])
-          for p in (d/'public-lighthouse').rglob('summary.json'):
-           print('MEASURES',p.read_text().replace('\n',''))
-           for file in p.parent.glob('home-*.json'):
-            r=json.loads(file.read_text())['audits']
-            for k in ['largest-contentful-paint','lcp-breakdown-insight','network-requests','robots-txt']:
-             x=r.get(k,{})
-             if k=='network-requests':
-              print(k,[(a.get('url','').split('/')[-1][:40],a.get('transferSize'),a.get('priority')) for a in x['details']['items'][:25]])
-             else:print(k,str(x.get('details',x.get('explanation',x.get('displayValue',''))))[:1000])
-          PY
   baseline:
     if: contains(github.event.head_commit.message, '[public baseline]')
     runs-on: ubuntu-24.04

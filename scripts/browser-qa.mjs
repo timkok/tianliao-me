@@ -61,6 +61,11 @@ try{
    const name=(p.split('/')[1]||'home')+'-'+width;
    await run(name,async()=>{
     await visit(p+'?lang=en');await layout(name);
+    if(p==='/'){
+     const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
+     assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
+     assert.ok(loaded.includes('/work.svg'));
+    }
     await toggle();await layout(name+'-zh');
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());

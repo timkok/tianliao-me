@@ -45,8 +45,21 @@ function tlReviewText(t,lang) {
    if(!hits.children.length)hits.textContent=en()?'No matching projects. Try a shorter phrase.':'没有匹配的项目，请换个关键词。';
   }
   document.addEventListener('tl:language',()=>{if(search.open)refresh()});
-  const open=()=>{
+  let returnTo;
+  // A nonempty search input can consume Escape before the native dialog does.
+  search.addEventListener('keydown',e=>{
+   if(e.key!=='Escape'||e.isComposing||!search.open)return;
+   e.preventDefault();e.stopPropagation();search.close();
+  });
+  search.addEventListener('close',()=>{
    if(search.open)return;
+   (returnTo?.isConnected&&returnTo.getClientRects().length?returnTo:$('[data-search]'))?.focus({preventScroll:true});
+   returnTo=null;
+  });
+  const open=e=>{
+   if(search.open)return;
+   returnTo=e?.currentTarget||document.activeElement;
+   if(returnTo===document.body||returnTo===document.documentElement)returnTo=$('[data-search]');
    fold(false);search.showModal();box.focus();
    if(!window.tlIndex&&!$('#tl-index')){
     const sc=document.createElement('script');sc.src='/v2/index.js';sc.id='tl-index';sc.onload=refresh;
