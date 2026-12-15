@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>两地天气与汇率 · Tian Liao</title><meta name="description" content="对照两地天气和未来 7 天预报，换算美元、人民币等货币，查看 90 天汇率走势。"><link rel="canonical" href="https://tianliao.me/live/">
+<meta property="og:title" content="两地天气与汇率 · Tian Liao"><meta property="og:description" content="对照两地天气和未来 7 天预报，换算美元、人民币等货币，查看 90 天汇率走势。"><meta property="og:image" content="https://tianliao.me/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/live/">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css?v=6"><script src="/portal.js?v=6" defer></script><link rel="stylesheet" href="/utility.css"><link rel="stylesheet" href="/live/page.css"><script defer src="/utility.js"></script><script defer src="/live/page.js"></script></head>
+<body><div class="wrap"><a class="sr skip" href="#main">跳至内容</a><header class="head"><a class="logo" href="/"><img width="37" height="37" alt="" src="/logo.svg">Tian Liao</a><nav class="nav"><a href="/work/" class="mode" >Work</a><a href="/family/" class="mode" aria-current="page">家庭</a><a href="/catalog/" class="archive" >全部目录</a><a class="locklink" aria-label="密码专区" href="/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="/family/">家庭与生活</a><span>›</span><a href="/tools/">工具箱</a></nav><div class="kit-title"><h1>两地天气与汇率</h1><p class="local">金额只在本机换算，不获取你的位置。</p></div>
+<div class="feed-tools">
+  <div><span class="feed-label" id="feedCities">两地数据</span><span class="feed-caption">天气每小时更新，汇率每 6 小时检查</span>
+    <p id="syncResult" role="status" aria-live="polite">正在读取最新数据…</p></div>
+  <button id="syncNow" type="button"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8.3 8.3 0 1 0-1.4 6"/></svg><span>刷新数据</span></button>
+</div><section id="rates" class="feed" aria-labelledby="ratesTitle">
+  <div class="bar section-head">
+    <h2 id="ratesTitle">参考汇率</h2>
+    <div class="updated"><span id="ratesStamp"></span><strong id="ratesOld" hidden>数据可能已过期</strong></div>
+  </div>
+  <div class="state" role="status" id="ratesState">正在读取本站汇率…</div>
+  <div id="ratesBody" hidden>
+    <div class="exchange">
+      <div class="convert">
+        <div class="bar"><div id="pair" class="pair" aria-label="选择报价货币"></div></div>
+        <p class="quote"><span id="start"></span><strong id="spot"></strong><span id="end"></span></p>
+        <p id="cnySource" class="hint" hidden>按欧洲央行参考价折算，与人民银行中间价、银行牌价略有差异</p>
+        <p id="inverse" class="hint"></p>
+        <div class="amounts">
+          <label><span id="fromLabel">美元</span><input id="fromAmount" type="text" inputmode="decimal" maxlength="19" autocomplete="off" value="100"></label>
+          <span aria-hidden="true">=</span>
+          <label><span id="toLabel">人民币</span><input id="toAmount" type="text" inputmode="decimal" maxlength="19" autocomplete="off"></label>
+        </div>
+        <p class="hint" id="amountHint" role="status">两边都可以输入金额。</p>
+      </div>
+      <div class="trend">
+        <div class="bar"><h3 id="seriesTitle">最近 90 天</h3><span class="fine" id="quoteDay"></span></div>
+        <div class="chart-area"><svg id="plot" aria-label="近 90 天汇率曲线" role="img"></svg></div>
+        <div class="legend-list" id="values"></div>
+        <div class="inspect">
+          <label class="sr" for="cursor">查看日期和汇率</label>
+          <input id="cursor" type="range" min="0" max="89" value="89" step="1">
+          <output for="cursor" id="picked"></output>
+        </div>
+      </div>
+    </div>
+    <p class="note">欧洲央行在工作日公布参考价。休市期间沿用上次报价，滑动日期条可查看原始报价日。</p>
+  </div>
+</section>
+<section id="weather" class="feed" aria-labelledby="weatherTitle">
+  <div class="bar section-head">
+    <div class="rail"><h2 id="weatherTitle">两地天气</h2>
+      <div class="unit" role="group" aria-label="温度单位"><button id="celsius" aria-label="°C 摄氏度" aria-pressed="true">°C</button><button id="fahrenheit" aria-label="°F 华氏度" aria-pressed="false">°F</button></div>
+    </div>
+    <div class="updated"><span id="weatherStamp"></span><strong id="weatherOld" hidden>数据可能已过期</strong></div>
+  </div>
+  <div class="state" id="weatherState" role="status">正在读取本站天气…</div>
+  <div class="cities" id="weatherBody" hidden></div>
+  <div class="bar preference"><p class="note" id="prefHint" role="status">每小时检查天气。温度偏好只保存在这台设备上。</p><button id="forget">清除偏好</button></div>
+</section>
+<aside class="related"><a href="/time/">中美时间与农历</a><a href="/tools/">浏览工具箱</a></aside>
+<div class="credits">
+  <p>本页只从 tianliao.me 读取定时更新的数据文件，不会向第三方发送你的任何信息。</p>
+  <div class="rail"><a href="https://frankfurter.dev/" rel="external noopener noreferrer">汇率数据：Frankfurter</a>
+  <span>天气数据：<a href="https://open-meteo.com/" rel="external noopener noreferrer">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/" rel="external noopener noreferrer">CC BY 4.0</a>）</span></div>
+  <p>参考汇率：欧洲央行每日参考价（经 Frankfurter 获取），人民币、港币由欧元报价折算。不等于人民银行中间价或银行的实际买入卖出价，换汇以银行报价为准。</p>
+  <p>本站整理了每日参考价、天气代码的中文描述、图标与温度单位。数据时间按各城市当地日期计算。</p>
+</div>
+</div><section id="share" class="sharebar"><div><div><h2>分享这一页</h2><p>https://tianliao.me/live/</p></div></div>
+ <div><button type="button" class="copy" hidden data-address="https://tianliao.me/live/">复制链接</button></div></section><p class="tip tool-safety">最近核对日期 2026-12-14 · 请勿在公用电脑上处理含个人信息的文件</p></main><footer class="foot"><a href="/">Tian Liao</a><span><a href="/family/">家庭与生活</a><a href="/work/">Work &amp; Research</a><a href="/">首页</a></span></footer></div></body></html>

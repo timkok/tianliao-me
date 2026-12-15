@@ -1,0 +1,94 @@
+
+#tianv11portfolio{color-scheme:light dark;--paper:light-dark(#fff,#172028);--text:light-dark(#19243c,#edf3ff);--canvas:light-dark(#f4f6fb,#0b111e);--rule:light-dark(#dfe5f0,#3a4758);--soft:light-dark(#5c6880,#b1bbcd);--main:light-dark(#4257c9,#aebeff);--hover:light-dark(#e8eefe,#2e3a57);--cta:light-dark(#fff,#101a32);font:16px/1.55 "DM Sans",system-ui,sans-serif;color:var(--text);background:var(--canvas);border:1px solid var(--rule);border-radius:15px;overflow:hidden;overflow-wrap:anywhere;container-type:inline-size}
+#tianv11portfolio *{box-sizing:border-box;min-width:0}
+#tianv11portfolio :is(button,input,select,textarea){background:var(--paper);color:var(--text);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;line-height:1.4;font-family:inherit;font-size:15px;max-width:100%}
+#tianv11portfolio :is(input,select,textarea){width:100%;display:block;margin-top:6px;font-size:16px}
+#tianv11portfolio button,#tianv11portfolio summary{cursor:pointer;font-weight:600}
+#tianv11portfolio button.chosen,#tianv11portfolio button:hover{background:var(--hover);color:var(--main)}
+#tianv11portfolio button.go{background:var(--main);border-color:var(--main);color:var(--cta)}
+#tianv11portfolio button.go:hover{filter:brightness(.91)}
+#tianv11portfolio header,#tianv11portfolio nav,#tianv11portfolio .flex,#tianv11portfolio .bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#tianv11portfolio header,#tianv11portfolio .bar{justify-content:space-between}
+#tianv11portfolio header{padding:18px 22px;background:var(--paper);border-bottom:1px solid var(--rule)}
+#tianv11portfolio header strong{font-size:20px;letter-spacing:-.5px}
+#tianv11portfolio nav{padding:14px 20px 0}
+#tianv11portfolio nav button{border-color:transparent;background:transparent;padding:8px 12px}
+#tianv11portfolio article{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:17px}
+#tianv11portfolio .pad{padding:20px}
+#tianv11portfolio .flow>*+*{margin-top:14px}
+#tianv11portfolio h1,#tianv11portfolio h2,#tianv11portfolio h3,#tianv11portfolio p{padding:0;margin:0}
+#tianv11portfolio h1{font-size:27px;line-height:1.3;letter-spacing:-.7px}
+#tianv11portfolio h2{font-size:19px;line-height:1.4}
+#tianv11portfolio h3{font-size:16px}
+#tianv11portfolio p{font-size:15px;color:var(--soft);line-height:1.6}
+#tianv11portfolio label,#tianv11portfolio small,#tianv11portfolio .dim{font-size:14px;color:var(--soft);display:block}
+#tianv11portfolio .num{font-size:28px;letter-spacing:-1px;line-height:1.5;font-weight:700;font-variant-numeric:tabular-nums}
+#tianv11portfolio .pill{border-radius:6px;padding:4px 9px;background:var(--hover);color:var(--main);font-size:13px;font-weight:600}
+#tianv11portfolio .duo,#tianv11portfolio .trio{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#tianv11portfolio .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tianv11portfolio .row{padding:13px 0;border-bottom:1px solid var(--rule)}
+#tianv11portfolio .row:last-child{border-bottom:0}
+#tianv11portfolio .banner{border-radius:12px;background:var(--hover);color:var(--main);padding:16px}
+#tianv11portfolio details summary{padding:7px 0;color:var(--main);font-size:15px}
+#tianv11portfolio pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#tianv11portfolio footer{padding:10px 20px 18px;color:var(--soft);font-size:13px}
+#tianv11portfolio .grow{flex:1;min-width:min(160px,100%)}
+#tianv11portfolio .track{border-radius:20px;background:var(--canvas);display:flex;width:100%;height:9px;overflow:hidden}
+#tianv11portfolio .track span{background:var(--main)}
+#tianv11portfolio .track span+span{background:light-dark(#da9435,#fad795)}
+#tianv11portfolio [hidden]{display:none!important}
+@container(max-width:570px){#tianv11portfolio .duo,#tianv11portfolio .trio{grid-template-columns:1fr}#tianv11portfolio .pad,#tianv11portfolio header{padding:14px}#tianv11portfolio nav{padding:10px 10px 0;gap:4px}#tianv11portfolio nav button{padding:8px;font-size:14px}#tianv11portfolio button{min-height:42px}#tianv11portfolio .trio.compact{grid-template-columns:1fr 1fr}#tianv11portfolio .trio.compact article:last-child{grid-column:1/-1}#tianv11portfolio .num{font-size:24px}}
+
+#tianv11portfolio{--amber:light-dark(#c95420,#ffab68);--main:light-dark(#244cde,#a0b8ff);background:var(--paper)}#tianv11portfolio .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:8px 0 25px;border-bottom:1px solid var(--rule)}#tianv11portfolio .hero h1{font:normal clamp(32px,6cqw,60px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:14px 0}#tianv11portfolio .hero small,#tianv11portfolio em,#tianv11portfolio [data-surface]{color:var(--main)}#tianv11portfolio .hero small{font-weight:700;letter-spacing:.08em;font-size:12px}#tianv11portfolio h2{font:normal 28px/1.2 Georgia,serif;letter-spacing:-.03em}#tianv11portfolio [data-surface]{display:block;width:100%}#tianv11portfolio input[type=range]{padding:0;accent-color:var(--main)}#tianv11portfolio .keys{font-size:14px;display:grid;gap:6px}#tianv11portfolio .keys span:before{content:'';display:inline-block;width:22px;height:3px;margin-right:8px;background:var(--main);vertical-align:middle}#tianv11portfolio .keys span+span:before{background:var(--amber)}#tianv11portfolio header button{border:none}@container(max-width:570px){#tianv11portfolio .hero{grid-template-columns:1fr}#tianv11portfolio .hero svg{max-width:290px;justify-self:center}#tianv11portfolio .hero h1{font-size:38px}}
+html{background:light-dark(#fff,#172028);color-scheme:light dark;scroll-behavior:smooth}
+body{margin:0 auto;max-width:1280px;padding:0 5%}
+#tianv11portfolio{border:0;border-radius:0}
+#tianv11portfolio .pad{padding:0}
+#tianv11portfolio header{padding:22px 0}
+#tianv11portfolio header strong{font-size:1.38rem;display:flex;align-items:center;gap:12px}
+#tianv11portfolio header svg{width:30px;color:var(--main)}
+#tianv11portfolio p{font-size:1.06rem;max-width:72ch}
+#tianv11portfolio .hero{padding:3.2cqw 0 4cqw;grid-template-columns:1.04fr 1fr}
+#tianv11portfolio .hero h1{font-size:clamp(2.15rem,6.62cqw,5.3rem);letter-spacing:-.055em;margin:20px 0 24px}
+#tianv11portfolio .hero p{max-width:43ch;font-size:clamp(1rem,1.55cqw,1.27rem)}
+#tianv11portfolio .hero small{font-size:.8125rem;letter-spacing:.115em}
+#tianv11portfolio button.go{margin-top:26px;padding:13px 22px;border-radius:7px}
+#tianv11portfolio h2{font-size:clamp(1.8rem,3.4cqw,2.8rem)}
+#tianv11portfolio section:not(.hero){padding:clamp(24px,4cqw,60px) 0;border-bottom:1px solid var(--rule);margin:0}
+#tianv11portfolio article{padding:clamp(16px,3cqw,40px);background:var(--canvas);margin-top:26px}
+#tianv11portfolio article .trio{gap:3cqw;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:25px}
+#tianv11portfolio input[type=range]{margin:15px 0;cursor:pointer}
+#tianv11portfolio label,#tianv11portfolio small{font-size:.95rem}
+#tianv11portfolio .num{font-size:2.25rem;color:var(--main)}
+#tianv11portfolio footer{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+#tianv11portfolio [data-chart]{display:block}
+#tianv11portfolio [data-surface]{overflow:visible}
+@container(max-width:690px){
+#tianv11portfolio header{padding:14px 0;gap:4px}
+#tianv11portfolio header strong{gap:5px;font-size:1.08rem}
+#tianv11portfolio header svg{width:23px}
+#tianv11portfolio header button{font-size:.875rem;padding:8px 5px}
+#tianv11portfolio header .flex{gap:2px}
+#tianv11portfolio .hero{grid-template-columns:1fr;padding:28px 0 14px}
+#tianv11portfolio .hero h1{font-size:clamp(2.1rem,12cqw,3.6rem);margin:12px 0 16px}
+#tianv11portfolio .hero svg{width:min(78%,320px);margin-top:6px;justify-self:center}
+#tianv11portfolio .trio{grid-template-columns:1fr}
+#tianv11portfolio p{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+#tianv11portfolio nav.flex{gap:clamp(12px,2vw,30px)}
+#tianv11portfolio nav a,#tianv11portfolio footer a{color:var(--text);text-decoration:none;font-size:1rem;font-weight:550;line-height:1.8}
+#tianv11portfolio a:focus-visible{outline:3px solid var(--main);outline-offset:4px}
+#tianv11portfolio nav a:hover,#tianv11portfolio footer a:hover{color:var(--main);text-decoration:underline;text-underline-offset:5px}
+#tianv11portfolio .hero h1{font-size:clamp(2.35rem,5.04cqw,4.45rem)}
+#tianv11portfolio .hero p{font-size:clamp(1rem,1.45cqw,1.16rem);line-height:1.5;max-width:53ch;margin:0 0 .56rem}
+#tianv11portfolio .hero small{font-size:.9rem;letter-spacing:.045em;font-weight:650}
+#tianv11portfolio a.go{display:inline-block;background:var(--main);color:var(--cta);padding:12px 20px;margin-top:16px;border-radius:9px;text-decoration:none;font-weight:600}
+#tianv11portfolio a.go:hover{filter:brightness(.92)}
+#tianv11portfolio .profile-contact{display:flex;flex-wrap:wrap;gap:18px 32px;margin:15px 0;font-weight:600}
+#tianv11portfolio .profile-contact small{margin-left:6px;color:var(--soft);font-weight:400;font-size:.94rem}
+#tianv11portfolio #about a{color:var(--main);text-underline-offset:4px}
+#tianv11portfolio section{scroll-margin-top:10px}
+@media(max-width:560px){#tianv11portfolio nav.flex{gap:18px}#tianv11portfolio header{row-gap:12px}#tianv11portfolio nav a{font-size:.95rem}}

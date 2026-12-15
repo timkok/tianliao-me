@@ -1,0 +1,199 @@
+body{margin:0} .portal{font:500 15px system-ui;display:block;text-decoration:none;color:#334fc5;background:#f1f4ff;padding:11px 22px}
+#tianv11life{color-scheme:light dark;--paper:light-dark(#fff,#172028);--text:light-dark(#19243c,#edf3ff);--canvas:light-dark(#f4f6fb,#0b111e);--rule:light-dark(#dfe5f0,#3a4758);--soft:light-dark(#5c6880,#b1bbcd);--main:light-dark(#4257c9,#aebeff);--hover:light-dark(#e8eefe,#2e3a57);--cta:light-dark(#fff,#101a32);font:16px/1.55 "DM Sans",system-ui,sans-serif;color:var(--text);background:var(--canvas);border:1px solid var(--rule);border-radius:15px;overflow:hidden;overflow-wrap:anywhere;container-type:inline-size}
+#tianv11life *{box-sizing:border-box;min-width:0}
+#tianv11life :is(button,input,select,textarea){background:var(--paper);color:var(--text);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;line-height:1.4;font-family:inherit;font-size:15px;max-width:100%}
+#tianv11life :is(input,select,textarea){width:100%;display:block;margin-top:6px;font-size:16px}
+#tianv11life button,#tianv11life summary{cursor:pointer;font-weight:600}
+#tianv11life button.chosen,#tianv11life button:hover{background:var(--hover);color:var(--main)}
+#tianv11life button.go{background:var(--main);border-color:var(--main);color:var(--cta)}
+#tianv11life button.go:hover{filter:brightness(.91)}
+#tianv11life header,#tianv11life nav,#tianv11life .flex,#tianv11life .bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#tianv11life header,#tianv11life .bar{justify-content:space-between}
+#tianv11life header{padding:18px 22px;background:var(--paper);border-bottom:1px solid var(--rule)}
+#tianv11life header strong{font-size:20px;letter-spacing:-.5px}
+#tianv11life nav{padding:14px 20px 0}
+#tianv11life nav button{border-color:transparent;background:transparent;padding:8px 12px}
+#tianv11life article{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:17px}
+#tianv11life .pad{padding:20px}
+#tianv11life .flow>*+*{margin-top:14px}
+#tianv11life h1,#tianv11life h2,#tianv11life h3,#tianv11life p{padding:0;margin:0}
+#tianv11life h1{font-size:27px;line-height:1.3;letter-spacing:-.7px}
+#tianv11life h2{font-size:19px;line-height:1.4}
+#tianv11life h3{font-size:16px}
+#tianv11life p{font-size:15px;color:var(--soft);line-height:1.6}
+#tianv11life label,#tianv11life small,#tianv11life .dim{font-size:14px;color:var(--soft);display:block}
+#tianv11life .num{font-size:28px;letter-spacing:-1px;line-height:1.5;font-weight:700;font-variant-numeric:tabular-nums}
+#tianv11life .pill{border-radius:6px;padding:4px 9px;background:var(--hover);color:var(--main);font-size:13px;font-weight:600}
+#tianv11life .duo,#tianv11life .trio{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#tianv11life .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tianv11life .row{padding:13px 0;border-bottom:1px solid var(--rule)}
+#tianv11life .row:last-child{border-bottom:0}
+#tianv11life .banner{border-radius:12px;background:var(--hover);color:var(--main);padding:16px}
+#tianv11life details summary{padding:7px 0;color:var(--main);font-size:15px}
+#tianv11life pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#tianv11life footer{padding:10px 20px 18px;color:var(--soft);font-size:13px}
+#tianv11life .grow{flex:1;min-width:min(160px,100%)}
+#tianv11life .track{border-radius:20px;background:var(--canvas);display:flex;width:100%;height:9px;overflow:hidden}
+#tianv11life .track span{background:var(--main)}
+#tianv11life .track span+span{background:light-dark(#da9435,#fad795)}
+#tianv11life [hidden]{display:none!important}
+@container(max-width:570px){#tianv11life .duo,#tianv11life .trio{grid-template-columns:1fr}#tianv11life .pad,#tianv11life header{padding:14px}#tianv11life nav{padding:10px 10px 0;gap:4px}#tianv11life nav button{padding:8px;font-size:14px}#tianv11life button{min-height:42px}#tianv11life .trio.compact{grid-template-columns:1fr 1fr}#tianv11life .trio.compact article:last-child{grid-column:1/-1}#tianv11life .num{font-size:24px}}
+
+#tianv11life{--canvas:light-dark(#f5f7f4,#111f1b);--main:light-dark(#14614c,#90e4c2);--text:light-dark(#16372d,#edfef5);--hover:light-dark(#e3f0e6,#203e35);--rule:light-dark(#dfe7e2,#345d4c)}#tianv11life header{background:transparent;color:var(--text)}#tianv11life .banner{background:linear-gradient(110deg,var(--hover),light-dark(#f6ecd0,#373f2c))}
+html{color-scheme:light dark; background:light-dark(#f6f8fc,#0d141f);scrollbar-gutter:stable}
+body{margin:0}
+.boot{padding:5rem;text-align:center}
+#tianv11life{display:grid;grid-template-columns:234px 1fr;min-height:100svh;background:var(--canvas);color:var(--text);border:0;border-radius:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#tianv11life .rail{background:var(--paper);border-right:1px solid var(--rule);padding:28px 16px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100svh}
+#tianv11life .logo{display:flex;align-items:center;gap:11px;padding:0 7px 30px;font-size:1.28rem;letter-spacing:-.04em;font-weight:700}
+#tianv11life .logo svg{width:35px;color:var(--main);flex-shrink:0}
+#tianv11life .rail small{padding:0 10px 8px;letter-spacing:.08em;font:600 .76rem/1.6 ui-monospace,monospace}
+#tianv11life nav{display:grid;gap:6px;padding:0}
+#tianv11life nav button{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:12px 14px;line-height:1.2;border:0;color:var(--soft);font-size:1rem;font-weight:500;white-space:nowrap}
+#tianv11life nav button:is(:hover,.chosen){color:var(--main);background:var(--hover);font-weight:650}
+#tianv11life nav svg, #tianv11life .tiny svg{width:20px;height:20px;flex-shrink:0}
+#tianv11life .person{margin-top:auto;border-top:1px solid var(--rule);padding:16px 6px 0;display:flex;align-items:center;gap:12px}
+#tianv11life .avatar{display:grid;place-items:center;width:37px;height:37px;background:var(--hover);color:var(--main);border-radius:50%;font-weight:700}
+#tianv11life .person small{padding:0;letter-spacing:0;font:400 .84rem/1.6 system-ui}
+#tianv11life .workspace{width:100%;max-width:1290px;margin:0 auto;padding:0 clamp(16px,3.5vw,56px)}
+#tianv11life header{border-bottom:1px solid var(--rule);background:transparent;color:var(--soft);gap:12px;padding:18px 0;font-size:.875rem}
+#tianv11life .tiny{display:flex;align-items:center;gap:8px;color:var(--soft)}
+#tianv11life header button{font-size:.875rem;padding:6px 10px;font-weight:500}
+#tianv11life header b{color:var(--main)}
+#tianv11life [data-body]{padding:26px 0}
+#tianv11life .flow>*+*{margin-top:16px}
+#tianv11life .flow>.lead:first-child{margin-bottom:24px}
+#tianv11life .lead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#tianv11life .lead h1{font-size:clamp(1.6rem,2.7vw,2.05rem);font-weight:680;letter-spacing:-.04em}
+#tianv11life .lead p{margin-top:6px;color:var(--soft);font-size:.94rem}
+#tianv11life p{font-size:1rem}
+#tianv11life small{font-size:.875rem}
+#tianv11life h3{font-weight:600}
+#tianv11life h2{font-size:1.2rem;letter-spacing:-.02em}
+#tianv11life h3+small,#tianv11life h2+small{margin-top:5px}
+#tianv11life article{padding:22px 24px;border-radius:16px;box-shadow:0 3px 8px #1f304504}
+#tianv11life .trio,#tianv11life .duo{gap:16px}
+#tianv11life .num{font-size:2rem;font-weight:620;letter-spacing:-.04em}
+#tianv11life .metric{position:relative;overflow:hidden;padding:18px 22px}
+#tianv11life .metric .num{margin-top:3px;line-height:1.32}
+#tianv11life .metric svg{position:absolute;right:18px;top:50%;width:44px;height:44px;transform:translateY(-50%);padding:11px;border-radius:14px;color:var(--main);background:var(--hover)}
+#tianv11life .metric:nth-child(2) svg{color:light-dark(#05705d,#94dfcb);background:light-dark(#e3f5f0,#183931)}
+#tianv11life .metric:nth-child(3) svg{color:light-dark(#9d5414,#fdc67c);background:light-dark(#fff2d9,#422e1b)}
+#tianv11life .pill{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;letter-spacing:0;font-weight:550;line-height:1.5;border-radius:7px;padding:4px 10px}
+#tianv11life .amber{background:light-dark(#fff2dc,#4b3011);color:light-dark(#884700,#ffdda8)}
+#tianv11life :is(button,summary){transition:color .16s,background .16s}
+#tianv11life button{font-size:.9375rem;padding:9px 15px;font-weight:530;line-height:1.4}
+#tianv11life button.go{font-weight:600}
+#tianv11life button:disabled{opacity:.5;cursor:wait}
+#tianv11life :focus-visible{outline:3px solid var(--main);outline-offset:3px}
+#tianv11life select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+#tianv11life [data-result]+[data-result]{border-top:1px solid var(--rule)}
+#tianv11life [data-result] .row{padding:19px 0}
+#tianv11life .row{gap:16px}
+#tianv11life .row .grow{flex:2;min-width:145px}
+#tianv11life .row .doc{display:grid;width:40px;height:40px;place-items:center;background:var(--hover);color:var(--main);border-radius:12px}
+#tianv11life .doc svg{width:21px}
+#tianv11life .filters{border-bottom:1px solid var(--rule);padding-bottom:18px;gap:12px}
+#tianv11life .filters :is(select,input){margin-top:0}
+#tianv11life .filters select{width:auto;max-width:220px}
+#tianv11life .filters input{flex:1;min-width:180px}
+#tianv11life .row:last-child{border-bottom:none}
+#tianv11life .schedule{margin-top:16px}
+#tianv11life .callout{margin-bottom:20px}
+#tianv11life .banner{padding:16px 20px}
+#tianv11life details{scroll-margin-top:18px}
+#tianv11life details summary{font-size:1rem;font-weight:550}
+#tianv11life details form{margin-top:12px}
+#tianv11life .track{height:10px}
+#tianv11life .track span+span{background:#ecab52}
+#tianv11life footer{font-size:.875rem;border-top:1px solid var(--rule);padding:15px 0 28px}
+#tianv11life footer button{font-size:.875rem;background:transparent;border-color:transparent;color:var(--soft);padding:5px 8px}
+#tianv11life [role=alert]{color:light-dark(#922d25,#ffc3b4);background:light-dark(#fff0ec,#442013);padding:15px;border-radius:10px;margin:12px 0}
+#tianv11life .art{position:relative;overflow:hidden;background:#174f41;color:#fff;padding:28px;border-radius:18px}
+#tianv11life .art h1{z-index:1;position:relative;font-size:1.86rem}
+#tianv11life .art p{margin-top:8px;font-size:.956rem;color:#e1f4ea;position:relative;z-index:1}
+#tianv11life .art svg{position:absolute;width:355px;right:-18px;height:100%;top:0;opacity:.86}
+#tianv11life .art time{position:relative;font-size:.875rem;color:#cae5d5;display:block;margin-bottom:5px;z-index:1}
+#tianv11life .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tianv11life .list-title{margin:28px 0 10px;gap:12px}
+#tianv11life .searchbar{display:flex;gap:10px}
+#tianv11life .searchbar input{margin:0;flex:1}
+#tianv11life .help{font-size:.88rem;color:var(--soft)}
+#tianv11life [type=checkbox]{display:inline-block;width:auto;vertical-align:top;margin:4px 8px 4px 0;accent-color:var(--main)}
+#tianv11life pre{max-height:320px;overflow:auto;white-space:pre-wrap}
+#tianv11life .code{font-family:ui-monospace,monospace;font-size:.88rem}
+#tianv11life .formlabel{font-size:1rem;color:var(--text);font-weight:600}
+#tianv11life details+details{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}
+#tianv11life .overdue{font-weight:650;color:light-dark(#964d11,#fcce91)}
+#tianv11life .ghost{background:transparent;color:var(--main);border-color:transparent}
+#tianv11life .hint{padding:12px 0}
+#tianv11life .stack{display:flex;flex-direction:column;gap:14px}
+#tianv11life .journalcard h2{margin:0}
+#tianv11life .twin{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+#tianv11life a{color:var(--main);font-weight:600}
+#tianv11life [data-save]{font-size:.85rem}
+#tianv11life :is(aside,footer,article,header) [hidden]{display:none!important}
+@media(max-width:1100px){
+#tianv11life{grid-template-columns:196px 1fr}
+#tianv11life .rail{padding:24px 12px 16px}
+#tianv11life .logo{font-size:1.15rem}
+#tianv11life .metric svg{width:34px;height:34px;right:12px;padding:7px}
+#tianv11life .metric{padding:15px}
+#tianv11life .art svg{width:275px}
+}
+@media(max-width:900px){
+#tianv11life{display:block}
+#tianv11life .rail{height:auto;padding:15px 20px 0;position:relative;border-right:none;border-bottom:1px solid var(--rule)}
+#tianv11life .rail>small,#tianv11life .person{display:none}
+#tianv11life .logo{padding:0 0 12px;font-size:1.22rem}
+#tianv11life nav{display:flex;gap:3px;flex-wrap:wrap;padding-bottom:10px}
+#tianv11life nav button{padding:9px;font-size:.94rem;gap:7px}
+#tianv11life nav svg{width:17px;height:17px}
+#tianv11life header{padding:12px 0}
+#tianv11life .workspace{padding:0 20px}
+#tianv11life [data-body]{padding:18px 0}
+}
+@media(max-width:690px){
+#tianv11life .duo,#tianv11life .trio,#tianv11life .twin,#tianv11life .edit-grid{grid-template-columns:1fr}
+#tianv11life .trio.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#tianv11life .trio.compact .metric{grid-column:auto;padding:12px}
+#tianv11life article{padding:16px}
+#tianv11life .metric svg,#tianv11life .row .doc{display:none}
+#tianv11life .metric .num{font-size:1.45rem}
+#tianv11life .metric small{font-size:.8125rem}
+#tianv11life .art svg{opacity:.35;width:210px}
+#tianv11life .art{padding:18px}
+#tianv11life .workspace{padding:0 13px}
+#tianv11life .rail{padding:15px 13px 0}
+#tianv11life .logo svg{width:29px}
+#tianv11life nav button{font-size:.9rem;padding:7px;min-height:37px}
+#tianv11life nav svg{display:none}
+#tianv11life button{min-height:40px;padding:8px 12px}
+#tianv11life .row{gap:10px}
+#tianv11life .filters{gap:8px}
+#tianv11life .filters select{flex:1;max-width:100%}
+#tianv11life .filters input{min-width:100%}
+#tianv11life .lead{margin-bottom:16px}
+#tianv11life .lead h1{font-size:1.5rem}
+#tianv11life .lead p{font-size:.875rem}
+#tianv11life .tiny{font-size:.8rem}
+#tianv11life .tiny svg{width:16px}
+#tianv11life [data-save]{font-size:.8rem}
+#tianv11life .bar{gap:8px}
+#tianv11life .row .grow{min-width:128px}
+#tianv11life .pill{font-size:.82rem}
+#tianv11life .num{font-size:1.5rem}
+#tianv11life footer .flex{gap:4px}
+}
+@media(max-width:400px){
+#tianv11life .trio.compact .metric{padding:11px 8px}
+#tianv11life .metric .num{font-size:1.26rem}
+#tianv11life .metric small{font-size:.79rem}
+}
+@media(prefers-reduced-motion: reduce){*{transition:none!important}}
+
+
+.usernotice{font:14px/1.7 system-ui;color:#495e7c;background:#f2f6ff;padding:16px 5% 22px;margin:0}
+#tianv11life .completed{text-decoration:line-through}
+#tianv11life .track rect{fill:var(--main)}
+#tianv11life .track rect+rect{fill:#ecab52}

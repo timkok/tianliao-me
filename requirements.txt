@@ -1,0 +1,4 @@
+beautifulsoup4>=4.13,<5
+Pillow>=11
+qrcode>=8,<9
+zxing-cpp>=2.3,<4

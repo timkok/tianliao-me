@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>文字整理 · Tian Liao</title><meta name="description" content="转换繁简和全半角，修复 PDF 断行，统计字数并复制结果。"><link rel="canonical" href="https://tianliao.me/text/">
+<meta property="og:title" content="文字整理 · Tian Liao"><meta property="og:description" content="转换繁简和全半角，修复 PDF 断行，统计字数并复制结果。"><meta property="og:image" content="https://tianliao.me/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/text/">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css?v=6"><script src="/portal.js?v=6" defer></script><link rel="stylesheet" href="/utility.css"><link rel="stylesheet" href="/text/page.css"><script defer src="/utility.js"></script><script defer src="/text/page.js"></script></head>
+<body><div class="wrap"><a class="sr skip" href="#main">跳至内容</a><header class="head"><a class="logo" href="/"><img width="37" height="37" alt="" src="/logo.svg">Tian Liao</a><nav class="nav"><a href="/work/" class="mode" >Work</a><a href="/family/" class="mode" aria-current="page">家庭</a><a href="/catalog/" class="archive" >全部目录</a><a class="locklink" aria-label="密码专区" href="/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="/family/">家庭与生活</a><span>›</span><a href="/tools/">工具箱</a></nav><div class="kit-title"><h1>文字整理</h1><p class="local">只在浏览器里处理，不上传。</p></div><section class="panel stack actions" aria-label="整理方式">
+  <div class="action-row"><h2>中文转换</h2><div class="rail">
+    <button data-op="tw">简体转繁体（台湾）</button><button data-op="cn">繁体转简体</button>
+  </div></div>
+  <div class="action-row"><h2>整理格式</h2><div class="rail">
+    <button data-op="all" class="button">一键整理</button><button data-op="empty">去多余空行</button><button data-op="join">合并 PDF 断行</button><button data-op="trim">去首尾空格</button>
+  </div></div>
+  <div class="action-row"><h2>字符宽度</h2><div class="rail">
+    <button data-op="half">全角转半角</button><button data-op="full">半角转全角</button>
+  </div></div>
+</section>
+<p class="hint note">一键整理只去掉各行首尾空格和多余空行，保留正常换行。需要拼接断行时，请单独点「合并 PDF 断行」。可连续操作，每次都在上一次的结果上继续整理。</p>
+<section class="twins" aria-label="文字编辑">
+  <div class="panel stack">
+    <div class="bar"><h2><label for="source">原文</label></h2><button id="clear">清除</button></div>
+    <textarea id="source" rows="11" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入文字，或粘贴从 PDF 复制的内容"></textarea>
+    <div id="originalCounts" class="counts"></div>
+  </div>
+  <div class="panel stack">
+    <div class="bar"><h2><label for="output">整理结果</label></h2><div class="rail"><button id="restore">还原</button><button class="button" id="copy">复制结果</button></div></div>
+    <textarea id="output" rows="11" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="整理后的文字会出现在这里，也可以直接编辑"></textarea>
+    <div id="resultCounts" class="counts"></div>
+  </div>
+</section>
+<p id="message" class="status" role="status"></p>
+<details class="section"><summary>转换和计数规则</summary>
+  <p>繁简转换首次使用时从本站读取 OpenCC 词典。台湾繁体会转换部分地区用词，专有名词请核对。修改原文会重置整理结果。刷新或关闭页面后不会保留输入。</p>
+  <p>合并 PDF 断行时，段落之间、句末标点之后和列表符号之前保留换行。其余断行处，连续的汉字直接拼接，英文单词之间补一个空格。全半角转换覆盖英文字母、数字、ASCII 标点和空格。全角转半角还会将常见中文句读转为对应的英文标点。</p>
+  <p>按 Unicode 码点计算字符，计入空格和换行。英文单词按连续英文字母计算，单词内部的撇号和连字符不拆分。</p>
+  <a href="/text/vendor/MIT.txt">OpenCC-JS 1.4.2 · MIT</a><a href="/text/vendor/Apache-2.0.txt">词典 · Apache 2.0</a>
+</details>
+</div><section id="share" class="sharebar"><div><div><h2>分享这一页</h2><p>https://tianliao.me/text/</p></div></div>
+ <div><button type="button" class="copy" hidden data-address="https://tianliao.me/text/">复制链接</button></div></section><p class="tip tool-safety">最近核对日期 2026-12-13 · 请勿在公用电脑上处理含个人信息的文件</p></main><footer class="foot"><a href="/">Tian Liao</a><span><a href="/family/">家庭与生活</a><a href="/work/">Work &amp; Research</a><a href="/">首页</a></span></footer></div></body></html>

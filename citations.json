@@ -1,0 +1,793 @@
+{
+  "D01": {
+    "sources": [
+      {
+        "author": "中华人民共和国财政部",
+        "title": "企业会计准则第33号——合并财务报表",
+        "year": "2014",
+        "publication": "财会〔2014〕10号",
+        "url": "https://www.mof.gov.cn/gp/xxgkml/hjs/201402/t20140220_2512607.htm",
+        "doi": "",
+        "scope": "第七、八条说明如何按控制关系确定合并范围，以及何时需要重新评估控制关系。"
+      },
+      {
+        "author": "U.S. Government Accountability Office",
+        "title": "Private Health Insurance: Market Concentration Generally Increased from 2011 through 2022",
+        "year": "2024",
+        "publication": "GAO-25-107194",
+        "url": "https://www.gao.gov/assets/gao-25-107194.pdf#page=3",
+        "doi": "",
+        "scope": "第3至4页说明如何按州和保险市场汇总同一母公司旗下的参保人数，再计算市场份额。"
+      }
+    ],
+    "gap": ""
+  },
+  "D02": {
+    "sources": [
+      {
+        "author": "中华人民共和国财政部",
+        "title": "管理会计应用指引第401号——本量利分析、第402号——敏感性分析",
+        "year": "2017",
+        "publication": "财会〔2017〕24号，附件4",
+        "url": "https://kjs.mof.gov.cn/zhengcefabu/201710/P020171019290297338815.pdf#page=9",
+        "doi": "",
+        "scope": "第401号第二条用单价和单位变动成本计算营业利润。第402号第七至九条说明如何确定利润基准值并选取敏感性分析的因素。"
+      }
+    ],
+    "gap": ""
+  },
+  "D03": {
+    "sources": [
+      {
+        "author": "Cecilia Kållberg, Christine Årdal, Hege Salvesen Blix, Eili Klein, Elena M. Martinez, Morten Lindbæk, Kevin Outterson, John-Arne Røttingen, Ramanan Laxminarayan",
+        "title": "Introduction and geographic availability of new antibiotics approved between 1999 and 2014",
+        "year": "2018",
+        "publication": "PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191083/",
+        "doi": "10.1371/journal.pone.0205166",
+        "scope": "研究分别核对上市许可和各地的销售记录，并说明用销售记录衡量可得性的局限。"
+      },
+      {
+        "author": "Wei Zhang, Huiying Sun, Daphne P. Guh, Paul Grootendorst, Aidan Hollis, Aslam H. Anis",
+        "title": "The impact of proposed price regulations on new patented medicine launches in Canada: a retrospective cohort study",
+        "year": "2024",
+        "publication": "CMAJ",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11142024/",
+        "doi": "10.1503/cmaj.231485",
+        "scope": "研究按国家查找季度销售数据中的首次销售记录，以此界定进入当地市场的时间。"
+      }
+    ],
+    "gap": ""
+  },
+  "D04": {
+    "sources": [
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "Medicare Drug Price Negotiation Program and Medicare Prescription Drug Benefit Program (CMS-4215-F)",
+        "year": "2026",
+        "publication": "Federal Register 91 FR 72176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22792.htm",
+        "doi": "",
+        "scope": "首页列明刊登日期，DATES 栏分别列出生效日期和首次适用的年度或日期。"
+      },
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "National Fee Schedule for Vaccine Administration Quarterly Update – January 2027",
+        "year": "2026",
+        "publication": "Medicare Claims Processing Manual, Transmittal 14056, CR 14687",
+        "url": "https://www.cms.gov/files/document/r14056cp.pdf#page=1",
+        "doi": "",
+        "scope": "首页分别列出发文日、生效日和执行日，并注明生效日通常按服务发生日确定。"
+      }
+    ],
+    "gap": ""
+  },
+  "D05": {
+    "sources": [
+      {
+        "author": "William Hollingworth, Emily Beth Devine, Ryan N. Hansen, Nathan M. Lawless, Bryan A. Comstock, Jennifer L. Wilson-Norton, Kathleen L. Tharp, Sean D. Sullivan",
+        "title": "The Impact of e-Prescribing on Prescriber and Staff Time in Ambulatory Care Clinics: A Time–Motion Study",
+        "year": "2007",
+        "publication": "Journal of the American Medical Informatics Association",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2213487/",
+        "doi": "10.1197/jamia.M2377",
+        "scope": "研究用同一套任务分类记录各环节耗时，再比较两种工作流程。"
+      },
+      {
+        "author": "Robert M. Schumacher, Svetlana Z. Lowry",
+        "title": "Customized Common Industry Format Template for Electronic Health Record Usability Testing",
+        "year": "2010",
+        "publication": "National Institute of Standards and Technology, NISTIR 7742",
+        "url": "https://www.nist.gov/publications/nistir-7742-customized-common-industry-format-template-electronic-health-record",
+        "doi": "10.6028/NIST.IR.7742",
+        "scope": "测试报告模板按任务并列记录成功率、耗时和错误次数。"
+      }
+    ],
+    "gap": ""
+  },
+  "D06": {
+    "sources": [
+      {
+        "author": "U.S. Securities and Exchange Commission",
+        "title": "EDGAR Application Programming Interfaces (APIs)",
+        "year": "2024",
+        "publication": "U.S. Securities and Exchange Commission",
+        "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "doi": "",
+        "scope": "SEC 提供公司申报文件及财务事实接口。按每小时 80 美元、全程等待计算，三秒折合 80 × 3 ÷ 3,600 ≈ 0.0667 美元。"
+      }
+    ],
+    "gap": "六家公司和 48 个财季的取样表、2,257 条候选记录、两次 48/48、96 个评分单元、432 个成本情景及三秒计时的原始记录。"
+  },
+  "D07": {
+    "sources": [
+      {
+        "author": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz",
+        "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+        "year": "2026",
+        "publication": "Management Science 72(11), 9408–9420",
+        "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535",
+        "doi": "10.1287/mnsc.2025.00535",
+        "scope": "三家企业的随机现场实验合计 4,867 名开发者。"
+      },
+      {
+        "author": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz",
+        "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers — Online Appendix",
+        "year": "2026",
+        "publication": "Management Science · 附录 A.1–A.3",
+        "url": "https://pubsonline.informs.org/doi/suppl/10.1287/mnsc.2025.00535/suppl_file/mnsc.2025.00535.sm1.pdf#page=1",
+        "doi": "10.1287/mnsc.2025.00535",
+        "scope": "附录第 1 页列出清理后的三个样本，1,521 + 316 + 3,030 = 4,867。"
+      },
+      {
+        "author": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz",
+        "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+        "year": "2025",
+        "publication": "Massachusetts Institute of Technology · 作者公开稿",
+        "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf",
+        "doi": "10.1287/mnsc.2025.00535",
+        "scope": "作者公开稿首页也报告合计 4,867 人。与期刊版为同一研究，DOI 指向最终发表版。"
+      },
+      {
+        "author": "Tomohiro Takayama, Keina Sado, Kenji Suda, Hiroshi Tamura, Naoko Ueda-Arakawa, Kenji Ishihara, Yuta Ueda, Kazuya Okamoto, Luciano Henrique de Oliveira Santos, Tetsuro Oshika, Tomohiro Kuroda, Akitaka Tsujikawa, Masahiro Miyake",
+        "title": "Evaluating an LLM-assisted workflow for clinical documentation: A pilot randomized controlled trial on time and quality",
+        "year": "2026",
+        "publication": "PLOS Digital Health 5(10), e0001799",
+        "url": "https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001799",
+        "doi": "10.1371/journal.pdig.0001799",
+        "scope": "这项随机试验使用京都大学医院的模拟病历，研究对象与开发者实验不同。"
+      }
+    ],
+    "gap": "24 份报告、161 项判断的两轮复核底表，包括 8.07 和 11.18 个百分点、多 5 份达标、选证占时 86% 至 89%。四组留出、5 万次重抽、16 组效应核对、145 项通过与 3 项未完成的复算记录，以及另述研发案例。"
+  },
+  "D08": {
+    "sources": [
+      {
+        "author": "SQLite",
+        "title": "Write-Ahead Logging",
+        "year": "2026",
+        "publication": "SQLite Documentation",
+        "url": "https://www.sqlite.org/wal.html",
+        "doi": "",
+        "scope": "第 2 节解释预写日志中提交记录的作用。"
+      },
+      {
+        "author": "SQLite",
+        "title": "Pragma statements supported by SQLite",
+        "year": "2026",
+        "publication": "SQLite Documentation",
+        "url": "https://sqlite.org/pragma.html#pragma_integrity_check",
+        "doi": "",
+        "scope": "说明 integrity_check 返回 ok 的含义和检查边界。"
+      }
+    ],
+    "gap": "22 条队列记录与 22 次中断恢复的原始日志、快照和校验结果。"
+  },
+  "D09": {
+    "sources": [
+      {
+        "author": "New York City Police Department",
+        "title": "NYPD Announces Safest Summer for Shooting Incidents, Shooting Victims, and Murders in Recorded History",
+        "year": "2026",
+        "publication": "City of New York",
+        "url": "https://www.nyc.gov/site/nypd/news/PR014/nypd-safest-summer-shooting-incidents-shooting-victims-murders-recorded",
+        "doi": "",
+        "scope": "9 月 3 日通报列出纽约地铁前八个月重大案件数，2025 年为 1,443 件，2026 年为 1,439 件。"
+      },
+      {
+        "author": "Office of the New York City Comptroller",
+        "title": "New York by the Numbers Monthly Economic and Fiscal Outlook No. 118 – Oct 2026",
+        "year": "2026",
+        "publication": "Office of the New York City Comptroller",
+        "url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-118-oct-2026/",
+        "doi": "",
+        "scope": "图 6 前说明前八个月地铁客流同比增长 2.3%。结合警方件数推算每乘次案件率约降 2.52%，精度受公布增幅的四舍五入影响。"
+      },
+      {
+        "author": "Bay Area Rapid Transit Police Department",
+        "title": "August 2026 Monthly Report",
+        "year": "2026",
+        "publication": "Bay Area Rapid Transit",
+        "url": "https://www.bart.gov/sites/default/files/2026-11/2026-08%20Chief%27s%20Monthly%20Report_Final.pdf",
+        "doi": "",
+        "scope": "第 2 页全系统累计表显示，暴力与财产案件合计从 779 增至 829 件，增长 6.42%。剔除车内盗窃和整车盗窃后，从 435 增至 525 件。车内盗窃已计入盗窃总数。"
+      },
+      {
+        "author": "Bay Area Rapid Transit",
+        "title": "Ridership Reports",
+        "year": "2025–2026",
+        "publication": "Bay Area Rapid Transit",
+        "url": "https://www.bart.gov/about/reports/ridership",
+        "doi": "",
+        "scope": "两年 1 至 8 月共 16 份月度快照分别合计 36,411,911 与 41,680,698 乘次。按各月原发布值复算，两类案件合计每乘次率降 7.03%，剔除两类车辆盗窃后升 5.43%。"
+      },
+      {
+        "author": "FM3 Research（Curt Below、Miranda Everitt）",
+        "title": "Bay Area Resident Views of BART Service",
+        "year": "2026",
+        "publication": "Bay Area Rapid Transit",
+        "url": "https://www.bart.gov/sites/default/files/2026-03/320-1227%20BART%20Rider%20and%20Non-Rider%20Survey%20Analysis%20-%20Long%202D%20032726.pdf",
+        "doi": "",
+        "scope": "五县问卷共 1,397 名成年人，非乘客子组 932 人。"
+      },
+      {
+        "author": "Bay Area Rapid Transit Police Department",
+        "title": "Policy and Reports",
+        "year": "2026",
+        "publication": "Bay Area Rapid Transit",
+        "url": "https://www.bart.gov/about/police/reports",
+        "doi": "",
+        "scope": "可查 2026 年 1 至 8 月警长月报。BART 自 2025 年 1 月起使用 NIBRS 统计口径，月报数据可能因迟报或重新分类而修订。"
+      }
+    ],
+    "gap": "纽约三个累计窗口的对照底表、七篇双语文本的清单及编码。"
+  },
+  "D10": {
+    "sources": [
+      {
+        "author": "U.S. Bureau of Labor Statistics",
+        "title": "Tutors",
+        "year": "2026",
+        "publication": "Occupational Outlook Handbook",
+        "url": "https://www.bls.gov/OOH/education-training-and-library/tutors.htm",
+        "doi": "",
+        "scope": "2025 年 5 月美国辅导教师工资中位数为每小时 20.84 美元。此处用作人工时间估价，未测量实际节省的工时。"
+      },
+      {
+        "author": "Shihao Yang, Marshall Van Alstyne, Chrysanthos Dellarocas",
+        "title": "When AI Tutors Speak: Evidence from a Randomized Field Experiment",
+        "year": "2026",
+        "publication": "arXiv 2609.23958v1（预印本）",
+        "url": "https://arxiv.org/abs/2609.23958",
+        "doi": "10.48550/arXiv.2609.23958",
+        "scope": "表 6 的辅导服务总账单为 562.59 美元，完成 144 人周。按时薪折算，562.59 ÷ 144 ÷ 20.84 × 60 ≈ 11.25 分钟。总额包含语言模型费及其他服务费。"
+      }
+    ],
+    "gap": "18 个人力成本情景的参数表。11.25 分钟是按原始账单换算的收支平衡点。"
+  },
+  "D11": {
+    "sources": [
+      {
+        "author": "Internal Revenue Service",
+        "title": "Publication 974: Premium Tax Credit (PTC), 2025 Returns",
+        "year": "2026",
+        "publication": "U.S. Department of the Treasury",
+        "url": "https://www.irs.gov/pub/irs-prior/p974--2025.pdf#page=24",
+        "doi": "",
+        "scope": "第 24 页 Andrew 示例列明全年抵免 4,336 美元，9 至 12 月基准保费每月 400 美元，月分担额为 358 美元。"
+      },
+      {
+        "author": "Internal Revenue Service",
+        "title": "2025 Instructions for Form 8962: Premium Tax Credit (PTC)",
+        "year": "2025",
+        "publication": "U.S. Department of the Treasury",
+        "url": "https://www.irs.gov/pub/irs-prior/i8962--2025.pdf",
+        "doi": "",
+        "scope": "按第 12 至 23 行逐月计算，末四月各有 42 美元抵免，全年为 4,504 美元。168 美元是复算值与示例正文的差额，未见 IRS 就此发布勘误。"
+      },
+      {
+        "author": "Internal Revenue Service",
+        "title": "2026 Instructions for Form 8962: Premium Tax Credit (PTC) — Draft",
+        "year": "2026",
+        "publication": "U.S. Department of the Treasury",
+        "url": "https://www.irs.gov/pub/irs-dft/i8962--dft.pdf#page=10",
+        "doi": "",
+        "scope": "2026 年说明草案表 1-1 和工作表 2 列明新泽西双人家庭适用的贫困线为 21,150 美元，四倍为 84,600 美元。超过四倍须填 401。草案不能用于报税。"
+      },
+      {
+        "author": "Internal Revenue Service（Clara L. Raymond）",
+        "title": "Revenue Procedure 2025-25",
+        "year": "2025",
+        "publication": "U.S. Department of the Treasury",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf#page=3",
+        "doi": "",
+        "scope": "第 3.01 节列出适用于 2026 年的比例表。"
+      },
+      {
+        "author": "Internal Revenue Service",
+        "title": "Questions and answers on the Premium Tax Credit",
+        "year": "2026",
+        "publication": "U.S. Department of the Treasury",
+        "url": "https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit",
+        "doi": "",
+        "scope": "第 7、31 问说明 400% 收入上限的临时放宽止于 2025 年，2025 年后多预付的保费抵免须全额偿还。"
+      },
+      {
+        "author": "New Jersey Division of Taxation",
+        "title": "2026 NJ-1040 New Jersey Resident Return",
+        "year": "2026",
+        "publication": "New Jersey Department of the Treasury",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+        "doi": "",
+        "scope": "第 20 页解释退休收入扣除，第 54 至 62 页列出 10 万美元以下州税表。18 条退休路径的模拟结果及健康储蓄账户州税归类仍待核实。"
+      }
+    ],
+    "gap": "11,456 美元差额所用合成家庭保费、换岗月份和州工资情景，18 条退休路径、432 个月份、2,000 档逐项核算及 35 项检验的复算记录。"
+  },
+  "D12": {
+    "sources": [
+      {
+        "author": "U.S. Bureau of Labor Statistics",
+        "title": "American Time Use Survey—2024 Microdata Files",
+        "year": "2025",
+        "publication": "American Time Use Survey",
+        "url": "https://www.bls.gov/tus/data/datafiles-2024.htm",
+        "doi": "",
+        "scope": "可下载 2024 年受访者、活动明细、活动汇总及复制权重四份数据。两年合计的 13,815 份日记及 253,686 条活动尚未逐行核验。"
+      },
+      {
+        "author": "U.S. Bureau of Labor Statistics",
+        "title": "American Time Use Survey—2025 Microdata Files",
+        "year": "2026",
+        "publication": "American Time Use Survey",
+        "url": "https://www.bls.gov/tus/data/datafiles-2025.htm",
+        "doi": "",
+        "scope": "可查 2025 年对应的四份原始数据。"
+      },
+      {
+        "author": "U.S. Bureau of Labor Statistics, U.S. Census Bureau",
+        "title": "American Time Use Survey User’s Guide: Understanding ATUS 2003 to 2025",
+        "year": "2026",
+        "publication": "American Time Use Survey",
+        "url": "https://www.bls.gov/tus/atususersguide.pdf",
+        "doi": "",
+        "scope": "第 44 至 45 页说明如何用 160 套复制权重估计方差，并说明主活动记录的限制。"
+      },
+      {
+        "author": "U.S. Bureau of Labor Statistics",
+        "title": "Federal Government Shutdown: 2025 American Time Use Survey",
+        "year": "2026",
+        "publication": "American Time Use Survey",
+        "url": "https://www.bls.gov/tus/notices/2026/october2025shutdown.htm",
+        "doi": "",
+        "scope": "2025 年 9 月 30 日至 11 月 11 日缺少日记。第四季度按后续日期加权，无法量化停摆期间行为变化造成的偏差。"
+      }
+    ],
+    "gap": "13,815 份日记、253,686 条活动的筛选表，四类事务的分类和加权计算（23.17%、约三成、77.4%），300 种情景、官方读数复核记录及 60 人实验原文。"
+  },
+  "D13": {
+    "sources": [
+      {
+        "author": "Health Level Seven International",
+        "title": "FHIR R4 – PractitionerRole",
+        "year": "2019",
+        "publication": "HL7 FHIR v4.0.1",
+        "url": "https://hl7.org/fhir/R4/practitionerrole.html",
+        "doi": "",
+        "scope": "PractitionerRole 分别关联人员、机构和服务地点，并用 period 字段记录任职的有效期。"
+      },
+      {
+        "author": "James Doidge, Peter Christen, Katie Harron",
+        "title": "Quality assessment in data linkage",
+        "year": "2021",
+        "publication": "Office for National Statistics and Government Analysis Function",
+        "url": "https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+        "doi": "",
+        "scope": "说明标识信息随时间变化如何造成漏配，以及把同一人的记录拆成多组会怎样影响计数。"
+      }
+    ],
+    "gap": ""
+  },
+  "D14": {
+    "sources": [
+      {
+        "author": "Olivier J. Wouters, Martin McKee, Jeroen Luyten",
+        "title": "Estimated Research and Development Investment Needed to Bring a New Medicine to Market, 2009-2018",
+        "year": "2020",
+        "publication": "JAMA",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2762311",
+        "doi": "10.1001/jama.2020.1166",
+        "scope": "研究从企业首次披露项目费用的年度起，追踪研发支出至产品获批的季度。"
+      },
+      {
+        "author": "Joseph A. DiMasi, Ronald W. Hansen, Henry G. Grabowski",
+        "title": "The price of innovation: new estimates of drug development costs",
+        "year": "2003",
+        "publication": "Journal of Health Economics",
+        "url": "https://doi.org/10.1016/S0167-6296(02)00126-1",
+        "doi": "10.1016/S0167-6296(02)00126-1",
+        "scope": "研究将观察期末仍在试验的项目作为右删失数据处理，与已经终止的项目分开。"
+      }
+    ],
+    "gap": ""
+  },
+  "D15": {
+    "sources": [
+      {
+        "author": "World Intellectual Property Organization",
+        "title": "A Primer on Technology Transfer in the Field of Biotechnology",
+        "year": "2025",
+        "publication": "WIPO",
+        "url": "https://www.wipo.int/web-publications/a-primer-on-technology-transfer-in-the-field-of-biotechnology/en/7-technology-transfer-in-biotechnology-continuum-of-agreements.html",
+        "doi": "10.34667/tind.50126",
+        "scope": "第7章专栏7.4区分许可协议的首付款和达到约定里程碑后才触发的付款。"
+      },
+      {
+        "author": "中华人民共和国财政部",
+        "title": "企业会计准则第31号——现金流量表",
+        "year": "2006",
+        "publication": "财会〔2006〕3号",
+        "url": "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46250.htm",
+        "doi": "",
+        "scope": "第二条界定现金流量表所反映的范围，即当期现金和现金等价物的流入与流出。"
+      }
+    ],
+    "gap": ""
+  },
+  "D16": {
+    "sources": [
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "Medicare National Correct Coding Initiative Policy Manual, Chapter XII – Supplemental Services, HCPCS Level II Codes A0000–V9999",
+        "year": "2026",
+        "publication": "Medicare NCCI Policy Manual",
+        "url": "https://www.cms.gov/files/document/12-chapter12-ncci-medicare-policy-manual-2026-final.pdf#page=10",
+        "doi": "",
+        "scope": "第十二章 D 节列出代码描述、计量单位和停用日期的实例。"
+      },
+      {
+        "author": "National Center for Health Statistics",
+        "title": "Diagnosis Code Set General Equivalence Mappings: ICD-10-CM to ICD-9-CM and ICD-9-CM to ICD-10-CM, Documentation and User’s Guide",
+        "year": "2016",
+        "publication": "Centers for Disease Control and Prevention",
+        "url": "https://www.cms.gov/files/document/2016-diagnosis-code-set-general-equivalence-mappings-icd-10-cm-icd-9-cm-and-icd-9-cm-icd-10-cm.pdf",
+        "doi": "",
+        "scope": "指南说明新旧诊断代码之间为何会出现一对多映射，以及如何识别多种可能的对应关系。"
+      }
+    ],
+    "gap": ""
+  },
+  "D17": {
+    "sources": [
+      {
+        "author": "RentCafe Market Analysis",
+        "title": "Dallas, TX Rental Market Trends",
+        "year": "2026",
+        "publication": "RentCafe / Yardi Matrix",
+        "url": "https://www.rentcafe.com/average-rent-market-trends/us/tx/dallas/",
+        "doi": "",
+        "scope": "2026年11月29日两居月租均价1,864美元、均面积1,070平方英尺。按90平方米折算月租1,687.62美元，年差约2,117美元，与两情景结余之差吻合。"
+      },
+      {
+        "author": "U.S. Department of Housing and Urban Development",
+        "title": "FY 2027 Schedule of Metropolitan & Non-Metropolitan Fair Market Rents",
+        "year": "2026",
+        "publication": "HUD USER",
+        "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf#page=45",
+        "doi": "",
+        "scope": "第45页达拉斯租金区两居标准为每月1,807美元。该标准仅用于地区对照，家庭月租上限1,837美元取决于预算假设。"
+      },
+      {
+        "author": "U.S. Bureau of Labor Statistics",
+        "title": "Consumer Expenditures for the Dallas Metropolitan Area — 2023–2024",
+        "year": "2026",
+        "publication": "U.S. Department of Labor",
+        "url": "https://www.bls.gov/regions/southwest/news-release/consumerexpenditures_dallasfortworth.htm",
+        "doi": "",
+        "scope": "都会区消费调查用于核对支出项目和地域范围，未单列单薪双孩家庭。"
+      }
+    ],
+    "gap": "达拉斯上限 1,837 美元、结余 1,792 美元与缺口 325 美元的预算表，成都挂牌样本与 4,138 元、34 元的复算表。跨城样本、2,037 条路径、1,946 条交互情景、48,888 条年度记录和 45 项校验的明细。"
+  },
+  "D18": {
+    "sources": [
+      {
+        "author": "Core Scientific, Inc.",
+        "title": "Form 10-Q for the quarterly period ended September 30, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+        "doi": "",
+        "scope": "9月末CoreWeave已计费485 MW、租约590 MW，占82.2%，余105 MW。三季度托管收入215,432千美元，其中电力及燃料转收57,556千美元，占26.7%。"
+      },
+      {
+        "author": "Core Scientific, Inc.",
+        "title": "Form 10-Q for the quarterly period ended June 30, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000014/core-20260630.htm",
+        "doi": "",
+        "scope": "托管递延表以前九月减前六月，收款181,937−181,149＝788千美元。转出包括已计费收入54,730千美元和非现金直线调整25,317千美元，共8,004.7万美元。"
+      },
+      {
+        "author": "Core Scientific, Inc.",
+        "title": "Form 10-Q for the quarterly period ended March 31, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026031396/core-20260331.htm",
+        "doi": "",
+        "scope": "一季度托管新增客户资金129,952千美元，期末递延余额652,710千美元。仅计托管，另列的矿机托管款未纳入。"
+      },
+      {
+        "author": "Amazon.com, Inc.",
+        "title": "Form 10-K for the fiscal year ended December 31, 2025",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+        "doi": "",
+        "scope": "2025全年合并固定资产净增加142,352百万美元。扣除2025年前九个月97,095，再加2026年前九个月196,910，滚动十二个月合计242,167百万美元。"
+      },
+      {
+        "author": "Amazon.com, Inc.",
+        "title": "Form 10-Q for the quarterly period ended September 30, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+        "doi": "",
+        "scope": "滚动十二个月的三项合计为 241,979 百万美元，与 242,167 百万美元相差 188 百万美元，即 1.88 亿美元。"
+      },
+      {
+        "author": "CoreWeave, Inc.",
+        "title": "Form 10-Q for the quarterly period ended September 30, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "doi": "",
+        "scope": "9月末递延收入100亿美元，另有19亿美元因合同可取消转为客户负债。递延余额变化不能直接代表收款。"
+      },
+      {
+        "author": "CoreWeave, Inc.",
+        "title": "CoreWeave Advances Financing Strategy to Fund Existing Backlog Through 2027",
+        "year": "2026",
+        "publication": "CoreWeave Investor Relations",
+        "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx",
+        "doi": "",
+        "scope": "12月7日公告预计季报电话会后三个月内收到逾105亿美元客户预付及押金，尚缺逐笔到账凭证。"
+      },
+      {
+        "author": "Backblaze, Inc.",
+        "title": "Form 10-Q for the quarterly period ended September 30, 2026",
+        "year": "2026",
+        "publication": "U.S. Securities and Exchange Commission, EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026068869/blze-20260930.htm",
+        "doi": "",
+        "scope": "三季度客户权证冲减收入约10万美元。授予日公允价值与当期收入抵减额分开列示。"
+      },
+      {
+        "author": "Oracle Corporation",
+        "title": "Oracle Sets the Date for its Second Quarter Fiscal Year 2027 Earnings Announcement",
+        "year": "2026",
+        "publication": "Oracle Investor Relations",
+        "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+        "doi": "",
+        "scope": "公告用于核对季报的预定发布日期，无法证明到账金额。"
+      }
+    ],
+    "gap": "22 条合同与融资记录的汇总表、六组收款情景、117 项通过与 4 项未完成的校验明细，以及 Amazon 1.88 亿美元差额的逐项归因。"
+  },
+  "D19": {
+    "sources": [
+      {
+        "author": "United Nations, Department of Economic and Social Affairs, Population Division",
+        "title": "World Population Prospects 2024: Dataset",
+        "year": "2024",
+        "publication": "United Nations",
+        "url": "https://www.un.org/development/desa/pd/content/world-population-prospects-2024",
+        "doi": "",
+        "scope": "联合国数据门户指标 46 按性别和五岁年龄组列示年中人口。"
+      },
+      {
+        "author": "International Labour Organization",
+        "title": "Labour force participation rate by sex and age -- ILO modelled estimates, Nov. 2026 (%)",
+        "year": "2026",
+        "publication": "ILOSTAT, ILO Modelled Estimates (ILOEST)",
+        "url": "https://ilostat.ilo.org/databases/iloest/",
+        "doi": "",
+        "scope": "可查 2026 年 11 月版分龄性别参与率。以简报的 18.06% 降幅为条件，维持总产出所需年增速为 (1 − 0.1806) 的 −1/25 次方减 1，约 0.80%。"
+      }
+    ],
+    "gap": "24.47%、18.06% 和 11.68% 的年龄界限、权重与情景底表，跨地区样本、57 次回看、31 项检查及低于 0.0122% 的误差复算记录。"
+  },
+  "D20": {
+    "sources": [
+      {
+        "author": "U.S. Bureau of Economic Analysis",
+        "title": "Regional Price Parities by State and Metro Area",
+        "year": "2026",
+        "publication": "U.S. Department of Commerce",
+        "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+        "doi": "",
+        "scope": "地区价格按同年全美价格水平为100衡量。7个都会区、4个专业和3组消费篮子可组合为84种情景。"
+      },
+      {
+        "author": "U.S. Bureau of Economic Analysis",
+        "title": "Regional Price Parities: All Items for San Francisco-Oakland-Hayward, CA (MSA)",
+        "year": "2026",
+        "publication": "FRED, Federal Reserve Bank of St. Louis",
+        "url": "https://fred.stlouisfed.org/series/RPPALL41860",
+        "doi": "",
+        "scope": "RPPALL41860 在2026年12月10日更新的2024年综合价格指数为115.846。原模拟所用数据版本待核。"
+      },
+      {
+        "author": "U.S. Bureau of Economic Analysis",
+        "title": "Regional Price Parities: All Items for New York-Newark-Jersey City, NY-NJ-PA (MSA)",
+        "year": "2026",
+        "publication": "FRED, Federal Reserve Bank of St. Louis",
+        "url": "https://fred.stlouisfed.org/series/RPPALL35620",
+        "doi": "",
+        "scope": "可查纽约都会区同期的地区价格指数。两条地区价格序列都可能修订。"
+      }
+    ],
+    "gap": "两校净现值差从正 6,222 美元变为负 12,409 美元所用的工资、净价、地区指数版本、消费篮子和折现明细。"
+  },
+  "D21": {
+    "sources": [
+      {
+        "author": "Indiana University Athletics",
+        "title": "2024 Football Schedule",
+        "year": "2024",
+        "publication": "Indiana University Bloomington",
+        "url": "https://iuhoosiers.com/sports/football/schedule/2024",
+        "doi": "",
+        "scope": "按每季前12场常规赛统计，四网限ABC、CBS、FOX、NBC。2024年11胜、四网4场，另列季后赛。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "2025 Football Schedule",
+        "year": "2025",
+        "publication": "Indiana University Bloomington",
+        "url": "https://iuhoosiers.com/sports/football/schedule/2025",
+        "doi": "",
+        "scope": "2025年常规赛12胜、四网6场。含联盟冠军赛及季后赛在内，全季16胜。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "2026 Football Schedule",
+        "year": "2026",
+        "publication": "Indiana University Bloomington",
+        "url": "https://iuhoosiers.com/sports/football/schedule/2026",
+        "doi": "",
+        "scope": "2026 年常规赛 10 胜，四网 7 场。三季的常规赛合计 33 胜、四网 17 场。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "Indiana 2025 Football Game Notes",
+        "year": "2026",
+        "publication": "Indiana University Bloomington",
+        "url": "https://static.iuhoosiers.com/custompages/PDF/fb/2025/26-01-19-Notes_Miami.pdf#page=4",
+        "doi": "",
+        "scope": "2026年1月19日对迈阿密赛前资料第4页列2024年转入30人、2025年22人。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "Indiana 2026 Football Game Notes",
+        "year": "2026",
+        "publication": "Indiana University Bloomington",
+        "url": "https://static.iuhoosiers.com/custompages/PDF/fb/2026/26-11-28-Notes_Purdue.pdf#page=7",
+        "doi": "",
+        "scope": "11月28日对普渡赛前资料第7页回述2025年转入18人，与此前22人不一致。2026年写18人，分项6、8、3合计17人。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "Preseason Central: Football",
+        "year": "2026",
+        "publication": "Indiana University Bloomington",
+        "url": "https://iuhoosiers.com/news/2026/7/1/preseason-central-football-2026",
+        "doi": "",
+        "scope": "2026年季前名单说明列防守9人、进攻6人、特勤3人，合计18人。逐人转学时间仍缺。"
+      },
+      {
+        "author": "Indiana University Athletics",
+        "title": "Big Ten Announces Football Opponents for 2024-28 Seasons",
+        "year": "2023",
+        "publication": "Indiana University Bloomington",
+        "url": "https://iuhoosiers.com/news/2023/10/5/big-ten-football-schedule-2024-2028",
+        "doi": "",
+        "scope": "可核对原公告列出的 2027 年联盟内主客场安排。"
+      }
+    ],
+    "gap": "五校排名、208 次查询、10,791 场比赛、10,054 场平台记录、163 场比分及 134 场收视底表。转入版本对照、收视误差、90 分钟时差、41 项通过与 3 项未运行的核查记录，以及第十场对手或豁免文件。"
+  },
+  "D22": {
+    "sources": [
+      {
+        "author": "Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze",
+        "title": "Introduction to Information Retrieval",
+        "year": "2008",
+        "publication": "Cambridge University Press · Chapter 8",
+        "url": "https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C",
+        "doi": "10.1017/CBO9780511809071",
+        "scope": "第 8 章介绍如何用固定查询与相关性判断评估检索效果。这里引用的是评估方法，书中没有本站的检索测试数据。"
+      }
+    ],
+    "gap": "20 个检索词、两版语料和逐条排名表，包括 13/20、19/20、六次找回与一次未命中。项目验收状态和其余 21 项进度亦缺原始记录。"
+  },
+  "denominators": {
+    "sources": [
+      {
+        "author": "U.S. Office of Management and Budget",
+        "title": "Standards and Guidelines for Statistical Surveys",
+        "year": "2006",
+        "publication": "Executive Office of the President",
+        "url": "https://obamawhitehouse.archives.gov/sites/default/files/omb/inforeg/statpolicy/standards_stat_surveys.pdf#page=21",
+        "doi": "",
+        "scope": "Guideline 3.2.6 defines an item’s response rate using the respondents asked to answer that question as the denominator."
+      },
+      {
+        "author": "Jeff Dominitz, Charles F. Manski",
+        "title": "Accounting for Nonresponse in Election Polls: Total Margin of Error",
+        "year": "2024",
+        "publication": "National Bureau of Economic Research, Working Paper 32782",
+        "url": "https://www.nber.org/system/files/working_papers/w32782/w32782.pdf",
+        "doi": "10.3386/w32782",
+        "scope": "Equation 2 gives the lower and upper bounds for a binary outcome when nonrespondents’ answers are unknown."
+      }
+    ],
+    "gap": ""
+  },
+  "policy": {
+    "sources": [
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "National Fee Schedule for Vaccine Administration Quarterly Update – January 2027",
+        "year": "2026",
+        "publication": "Medicare Claims Processing Manual, Transmittal 14056, CR 14687",
+        "url": "https://www.cms.gov/files/document/r14056cp.pdf#page=1",
+        "doi": "",
+        "scope": "The first page lists the issue, effective and implementation dates separately."
+      },
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly (CMS-4214-P2)",
+        "year": "2026",
+        "publication": "Federal Register 91 FR 76314",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/html/2026-23960.htm",
+        "doi": "",
+        "scope": "The November 25 notice identifies the text as a proposed rule and gives the deadline for public comments."
+      },
+      {
+        "author": "Centers for Medicare & Medicaid Services",
+        "title": "Medicare Drug Price Negotiation Program and Medicare Prescription Drug Benefit Program (CMS-4215-F)",
+        "year": "2026",
+        "publication": "Federal Register 91 FR 72176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22792.htm",
+        "doi": "",
+        "scope": "The November 9 final rule lists its December 2026 effective date and separate applicability dates in 2029."
+      }
+    ],
+    "gap": ""
+  },
+  "review": {
+    "sources": [
+      {
+        "author": "Shakked Noy, Whitney Zhang",
+        "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+        "year": "2023",
+        "publication": "Science",
+        "url": "https://doi.org/10.1126/science.adh2586",
+        "doi": "10.1126/science.adh2586",
+        "scope": "The experiment measured both time spent on professional writing tasks and the quality of the finished work."
+      },
+      {
+        "author": "Joel Becker, Nate Rush, Elizabeth Barnes, David Rein",
+        "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+        "year": "2025",
+        "publication": "arXiv preprint 2507.09089",
+        "url": "https://arxiv.org/abs/2507.09089",
+        "doi": "10.48550/arXiv.2507.09089",
+        "scope": "The software study recorded initial work and follow-up after review separately and examined time spent checking AI output."
+      }
+    ],
+    "gap": ""
+  }
+}

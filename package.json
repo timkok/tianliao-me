@@ -1,0 +1,11 @@
+{
+  "name": "tianliao-public-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "python3 scripts/check.py && python3 scripts/qrcheck.py && node --test tests/*.test.mjs && node scripts/examples.mjs",
+    "dev": "node scripts/dev.mjs",
+    "verify": "npm run build && npm test && node scripts/http-audit.mjs && node scripts/dom-qa.cjs && node scripts/interaction-qa.cjs && node scripts/roadbook-dom.cjs rendered"
+  }
+}

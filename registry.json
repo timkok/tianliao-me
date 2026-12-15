@@ -1,0 +1,6101 @@
+[
+  {
+    "id": "s0",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "一起过暑假 · 2027 粤湘赣亲子活动指南",
+    "desc": "广东、湖南、江西。47 条线索 · 2 条 2027 已公布 · 45 条往届参考。报名以主办方当期简章为准。",
+    "source": "本站",
+    "access": "活动指南",
+    "url": "/summer/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Summer 2027",
+    "title_zh": "一起过暑假 · 2027 粤湘赣亲子活动指南",
+    "description_en": "Compare family activities across Guangdong, Hunan and Jiangxi.",
+    "description_zh": "广东、湖南、江西。47 条线索 · 2 条 2027 已公布 · 45 条往届参考。报名以主办方当期简章为准。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "活动指南",
+      "summer 2027 广州 深圳 夏令营",
+      "learning",
+      "活动日历",
+      "暑期地图",
+      "营地"
+    ],
+    "thumbnail": "/v3/thumbs/s0.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": "2026-12-13",
+    "verified_date": "2026-12-13",
+    "featured": "family",
+    "related_projects": [],
+    "display_order": 0,
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "新增活动清单和明确日程导出"
+      }
+    ],
+    "slug": "summer-activity-guide",
+    "data_type": "public"
+  },
+  {
+    "id": "s1",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "生活管理 · Life OS",
+    "desc": "用示例数据安排家庭事项、比较选择，试做一份自己的生活计划。数据只保存在当前浏览器。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/life/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Life OS",
+    "title_zh": "生活管理 · Life OS",
+    "description_en": "Try planning household tasks with sample data on this device.",
+    "description_zh": "用示例数据安排家庭事项、比较选择，试做一份自己的生活计划。数据只保存在当前浏览器。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "示例工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s1.svg",
+    "language": "bilingual",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-planning",
+    "data_type": "example"
+  },
+  {
+    "id": "s2",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "研究工作台 · Decision Lab",
+    "desc": "整理研究项目、记录证据和待查问题。示例工作台支持在本机编辑与导出。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/lab/",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Decision Lab",
+    "title_zh": "研究工作台 · Decision Lab",
+    "description_en": "Compare two reports, trace assumptions and record what would change a decision.",
+    "description_zh": "整理研究项目、记录证据和待查问题。示例工作台支持在本机编辑与导出。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "示例工具",
+      "Applied AI",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/s2.svg",
+    "language": "bilingual",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "decision-lab",
+    "data_type": "example"
+  },
+  {
+    "id": "s3",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "英文作品集 · Tian Liao",
+    "desc": "用英文了解几个项目的设计思路，动手试算盈亏平衡点。",
+    "source": "本站",
+    "access": "英文作品",
+    "url": "/portfolio/",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Break-even model",
+    "title_zh": "英文作品集 · Tian Liao",
+    "description_en": "Change unit revenue or cost and find the volume needed to cover fixed costs.",
+    "description_zh": "用英文了解几个项目的设计思路，动手试算盈亏平衡点。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "英文作品",
+      "decision science break even 盈亏平衡",
+      "decisions",
+      "盈亏平衡",
+      "price cut"
+    ],
+    "thumbnail": "/v3/thumbs/s3.svg",
+    "language": "en",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "break-even-model",
+    "data_type": "example"
+  },
+  {
+    "id": "s6",
+    "kind": "网站",
+    "topic": "医药",
+    "name": "Medicare 文件与适用日期",
+    "source": "历史资料",
+    "access": "资料摘读",
+    "news": [
+      {
+        "title": "疫苗给药费表",
+        "summary": "对照文件编号 CR 14687，分开记录发文日期、适用月份和系统切换安排。",
+        "refs": [
+          [
+            "Transmittal 14056 · CR 14687 · January 2027 vaccine administration fee schedule",
+            "https://www.cms.gov/files/document/r14056cp.pdf#page=1"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      },
+      {
+        "title": "谈判价格公告",
+        "summary": "同时查看新闻稿和正式公告表。先确认使用年度，再确认统计对象。",
+        "refs": [
+          [
+            "CMS Announces Lower Negotiated Prices for 13 High-Cost Drugs",
+            "https://www.cms.gov/newsroom/press-releases/cms-announces-lower-negotiated-prices-13-high-cost-drugs#:~:text=In%20January%202026"
+          ],
+          [
+            "Medicare Drug Price Negotiation Program: Negotiated Prices for Initial Price Applicability Year 2028",
+            "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf#page=3"
+          ],
+          [
+            "MLN Connects Newsletter for November 25, 2026",
+            "https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-november-25-2026#:~:text=CMS%20Announces%20Lower%20Negotiated%20Prices"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      }
+    ],
+    "desc": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "sourceDate": "2026-12-01",
+    "title_en": "Reading Medicare documents",
+    "title_zh": "Medicare 文件与适用日期",
+    "description_en": "Separate publication, implementation and service dates in two public documents.",
+    "description_zh": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "category": "网站",
+    "tags": [
+      "医药",
+      "资料摘读",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/s6.svg",
+    "language": "zh",
+    "status": "Archived",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "url": "/read/s6/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了资料日期"
+      }
+    ],
+    "slug": "reading-medicare-documents",
+    "data_type": "public"
+  },
+  {
+    "id": "s12",
+    "kind": "网站",
+    "topic": "医药",
+    "name": "阅读联邦法规的两个步骤",
+    "source": "历史资料",
+    "access": "资料摘读",
+    "news": [
+      {
+        "title": "拟议条款的版本",
+        "summary": "用文件编号对照联邦公报与预发布稿，记录意见截止时间。提案可能在定案时改变。",
+        "refs": [
+          [
+            "CY 2028 MA and Part D Proposed Rule (CMS-4214-P2) fact sheet",
+            "https://www.cms.gov/newsroom/fact-sheets/contract-year-2028-policy-technical-changes-medicare-advantage-program-medicare-prescription-drug"
+          ],
+          [
+            "CMS-4214-P2, 91 FR 76314, FR Doc 2026-23960",
+            "https://www.govinfo.gov/content/pkg/FR-2026-11-25/html/2026-23960.htm"
+          ],
+          [
+            "CMS-4214-P2, Federal Register PDF",
+            "https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23960.pdf#page=1"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      },
+      {
+        "title": "生效日与适用年度",
+        "summary": "阅读正式条文时，分别查找生效日期和适用的首个年份。两者可能不同。",
+        "refs": [
+          [
+            "Medicare Drug Price Negotiation Program and Medicare Prescription Drug Benefit Program Final Rule (CMS-4215-F)",
+            "https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-medicare-prescription-drug-benefit-program-final-rule-cms"
+          ],
+          [
+            "CMS-4215-F, FR Doc. 2026-22792",
+            "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22792.pdf#page=2"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      }
+    ],
+    "desc": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "sourceDate": "2026-12-01",
+    "title_en": "Reading federal rules",
+    "title_zh": "阅读联邦法规的两个步骤",
+    "description_en": "Locate the original rule and check when it applies.",
+    "description_zh": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "category": "网站",
+    "tags": [
+      "医药",
+      "资料摘读",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/s12.svg",
+    "language": "zh",
+    "status": "Archived",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "url": "/read/s12/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了资料日期"
+      }
+    ],
+    "slug": "reading-federal-rules",
+    "data_type": "public"
+  },
+  {
+    "id": "s15",
+    "kind": "网站",
+    "topic": "医药",
+    "name": "从新闻简讯回到执行文件",
+    "source": "历史资料",
+    "access": "资料摘读",
+    "news": [
+      {
+        "title": "居家输注服务的计量单位",
+        "summary": "先从 CMS 简讯定位文件，再核对服务范围、计费单位与表格年份。",
+        "refs": [
+          [
+            "MLN Connects Newsletter for November 25, 2026",
+            "https://www.cms.gov/training-education/medicare-learning-network/newsletter/mln-connects-newsletter-november-25-2026"
+          ],
+          [
+            "Intravenous Immune Globulin Items & Services (MLN3191598)",
+            "https://www.cms.gov/files/document/mln3191598-intravenous-immune-globulin-items-services.pdf"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      },
+      {
+        "title": "北卡罗来纳州药房服务",
+        "summary": "从州级 Medicaid 通知里找出服务场所和结算方式。保留地区边界，避免外推到全国。",
+        "refs": [
+          [
+            "NC Medicaid Coverage for Influenza Test and Treat Services in Pharmacies",
+            "https://medicaid.ncdhhs.gov/blog/2026/11/13/nc-medicaid-coverage-influenza-test-and-treat-services-pharmacies"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      }
+    ],
+    "desc": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "sourceDate": "2026-12-01",
+    "title_en": "From news to policy text",
+    "title_zh": "从新闻简讯回到执行文件",
+    "description_en": "Follow a public announcement to its implementation document.",
+    "description_zh": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "category": "网站",
+    "tags": [
+      "医药",
+      "资料摘读",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/s15.svg",
+    "language": "zh",
+    "status": "Archived",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "url": "/read/s15/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了资料日期"
+      }
+    ],
+    "slug": "from-news-to-policy-text",
+    "data_type": "public"
+  },
+  {
+    "id": "s16",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "家庭电力账本",
+    "desc": "改变用电量和电价，比较不同用电方案。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/energy/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Household electricity",
+    "title_zh": "家庭电力账本",
+    "description_en": "Compare two rates for the same monthly consumption.",
+    "description_zh": "改变用电量和电价，比较不同用电方案。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "示例工具",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/s16.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-electricity",
+    "data_type": "example"
+  },
+  {
+    "id": "s17",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "匹兹堡 · 三河周末",
+    "source": "本站",
+    "url": "/pittsburgh/",
+    "desc": "匹兹堡冬季周末公开导览，附三道双语观察题和场馆官网。出发前请复核开放时间。",
+    "access": "历史路线",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "A Pittsburgh weekend",
+    "title_zh": "匹兹堡 · 三河周末",
+    "description_en": "Explore three city landmarks with bilingual observation prompts.",
+    "description_zh": "匹兹堡冬季周末公开导览，附三道双语观察题和场馆官网。出发前请复核开放时间。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "历史路线",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s17.svg",
+    "language": "bilingual",
+    "status": "Archived",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "family",
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了项目入口、简介、来源标注"
+      }
+    ],
+    "display_order": 3,
+    "slug": "pittsburgh-weekend-guide",
+    "data_type": "public"
+  },
+  {
+    "id": "s18",
+    "kind": "网站",
+    "topic": "医药",
+    "name": "FDA 公开材料的阅读方法",
+    "source": "历史资料",
+    "access": "资料摘读",
+    "news": [
+      {
+        "title": "生物类似药用户付费计划",
+        "summary": "核对 FDA 公示文件处于建议、征求意见还是正式采用阶段。",
+        "refs": [
+          [
+            "FDA",
+            "https://www.fda.gov/drugs/news-events-human-drugs/public-meeting-reauthorization-biosimilar-user-fee-act-bsufa-10262026"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      },
+      {
+        "title": "生物类似药问答",
+        "summary": "对照问答的更新日期和原文适用范围，分别记录监管说明和仍未解答的问题。",
+        "refs": [
+          [
+            "FDA",
+            "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-biosimilar-development-and-bpci-act"
+          ]
+        ],
+        "before": "",
+        "note": ""
+      }
+    ],
+    "desc": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "sourceDate": "2026-11-11",
+    "title_en": "Reading FDA documents",
+    "title_zh": "FDA 公开材料的阅读方法",
+    "description_en": "Trace a public announcement to its underlying records.",
+    "description_zh": "两则政府文件阅读示例，附原始来源及需要区分的概念。",
+    "category": "网站",
+    "tags": [
+      "医药",
+      "资料摘读",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/s18.svg",
+    "language": "zh",
+    "status": "Archived",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "url": "/read/s18/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了资料日期"
+      }
+    ],
+    "slug": "reading-fda-documents",
+    "data_type": "public"
+  },
+  {
+    "id": "s19",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "游泳配速实验室",
+    "desc": "拆分目标配速，输入逐趟耗时，比较实际成绩和前后半程。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/swim/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Swim pace planner",
+    "title_zh": "游泳配速实验室",
+    "description_en": "Turn a target time into a split for each length.",
+    "description_zh": "拆分目标配速，输入逐趟耗时，比较实际成绩和前后半程。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "示例工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s19.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": "2026-12-13",
+    "verified_date": "2026-12-13",
+    "featured": "family",
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "增加分段成绩和配速对照"
+      }
+    ],
+    "display_order": 2,
+    "slug": "swim-pace-planner",
+    "data_type": "example"
+  },
+  {
+    "id": "s22",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "家庭福利方案比较",
+    "desc": "用假设的保费和自付费用，比较两种福利方案。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/benefits/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Benefit plans",
+    "title_zh": "家庭福利方案比较",
+    "description_en": "Compare illustrative annual premiums, subsidies and out-of-pocket costs.",
+    "description_zh": "用假设的保费和自付费用，比较两种福利方案。",
+    "category": "网站",
+    "tags": [
+      "生活",
+      "示例工具",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/s22.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "benefit-plans",
+    "data_type": "example"
+  },
+  {
+    "id": "s23",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "PDF 小工具",
+    "desc": "照片转 PDF、合并 PDF、文字转 PDF，文件只在浏览器里处理，不上传。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/pdf/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "PDF tools",
+    "title_zh": "PDF 小工具",
+    "description_en": "Create and combine PDFs locally.",
+    "description_zh": "照片转 PDF、合并 PDF、文字转 PDF，文件只在浏览器里处理，不上传。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s23.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "pdf-tools",
+    "data_type": "public"
+  },
+  {
+    "id": "s24",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "证件照与图片尺寸",
+    "desc": "调整证件照构图，制作 4×6 英寸冲印照，或批量压缩图片。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/photo/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Photo sizing",
+    "title_zh": "证件照与图片尺寸",
+    "description_en": "Crop an ID photo or compress images on this device.",
+    "description_zh": "调整证件照构图，制作 4×6 英寸冲印照，或批量压缩图片。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s24.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": "2026-12-13",
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "更新中国签证照的核对来源"
+      }
+    ],
+    "slug": "photo-sizing",
+    "data_type": "public"
+  },
+  {
+    "id": "s25",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "中美时间与农历",
+    "desc": "对照纽约和北京时间，找出通话时段，换算农历生日。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/time/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Time zones and lunar dates",
+    "title_zh": "中美时间与农历",
+    "description_en": "Compare clocks and convert lunar calendar dates.",
+    "description_zh": "对照纽约和北京时间，找出通话时段，换算农历生日。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/s25.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "time-zones-and-lunar-dates",
+    "data_type": "public"
+  },
+  {
+    "id": "s26",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "文字整理",
+    "desc": "转换繁简和全半角，合并 PDF 断行，统计中英文字数。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/text/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Text cleanup",
+    "title_zh": "文字整理",
+    "description_en": "Convert Chinese scripts and repair line breaks.",
+    "description_zh": "转换繁简和全半角，合并 PDF 断行，统计中英文字数。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s26.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": "2026-12-13",
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "分开处理行尾和 PDF 断行"
+      }
+    ],
+    "slug": "text-cleanup",
+    "data_type": "public"
+  },
+  {
+    "id": "s27",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "Sample size & power calculator",
+    "desc": "比较两组比例或均值，估算样本量，反推最小可检测效应。英文界面。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/work/sample-size/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Sample size & power",
+    "title_zh": "样本量与检验效能",
+    "description_en": "Estimate group sizes or the smallest detectable difference.",
+    "description_zh": "比较两组比例或均值，估算样本量，反推最小可检测效应。英文界面。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/s27.svg",
+    "language": "en",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "sample-size-and-power",
+    "data_type": "example"
+  },
+  {
+    "id": "s28",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "工具箱",
+    "desc": "集中使用 PDF、照片、时间、文字、游泳配速和家庭账本等工具。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/tools/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Toolbox",
+    "title_zh": "工具箱",
+    "description_en": "Browse browser-based tools for everyday tasks.",
+    "description_zh": "集中使用 PDF、照片、时间、文字、游泳配速和家庭账本等工具。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/s28.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "toolbox",
+    "data_type": "public"
+  },
+  {
+    "id": "s29",
+    "kind": "网站",
+    "topic": "工具",
+    "name": "两地天气与汇率",
+    "desc": "对照两地天气和未来 7 天预报，换算美元、人民币等货币，查看 90 天汇率走势。",
+    "source": "本站",
+    "access": "实用工具",
+    "url": "/live/",
+    "checked": "2026-12-14",
+    "checkType": "入口",
+    "title_en": "Weather and exchange rates",
+    "title_zh": "两地天气与汇率",
+    "description_en": "Compare local forecasts and convert currencies.",
+    "description_zh": "对照两地天气和未来 7 天预报，换算美元、人民币等货币，查看 90 天汇率走势。",
+    "category": "网站",
+    "tags": [
+      "工具",
+      "实用工具",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/s29.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": "2026-12-14",
+    "verified_date": "2026-12-14",
+    "featured": false,
+    "related_projects": [],
+    "display_order": 1,
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "注明欧洲央行折算口径"
+      },
+      {
+        "date": "2026-12-14",
+        "note": "新增自动检查与手动刷新。同步失败时保留上一次有效数据并显示提示。"
+      }
+    ],
+    "slug": "weather-and-exchange-rates",
+    "data_type": "public"
+  },
+  {
+    "id": "v9",
+    "kind": "网站",
+    "topic": "医药",
+    "name": "商业情景比较",
+    "desc": "调整市场规模、份额和价格等假设，观察销售额的变化。",
+    "source": "本站",
+    "access": "示例工具",
+    "url": "/sales/",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Commercial scenarios",
+    "title_zh": "商业情景比较",
+    "description_en": "Explore the effect of coverage and adoption on revenue.",
+    "description_zh": "调整市场规模、份额和价格等假设，观察销售额的变化。",
+    "category": "网站",
+    "tags": [
+      "医药",
+      "示例工具",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/v9.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "commercial-scenarios",
+    "data_type": "example"
+  },
+  {
+    "id": "g29",
+    "kind": "网站",
+    "topic": "社会",
+    "name": "中国足球联赛",
+    "source": "GitHub Pages",
+    "access": "静态预览",
+    "desc": "中国联赛的静态示例。页面使用样本数据，无法写入或更新。",
+    "target": "https://timkok.github.io/china-league/",
+    "links": [
+      "c29"
+    ],
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "China League",
+    "title_zh": "中国足球联赛",
+    "description_en": "Review fixtures, results and attendance by league.",
+    "description_zh": "中国联赛的静态示例。页面使用样本数据，无法写入或更新。",
+    "category": "网站",
+    "tags": [
+      "社会",
+      "静态预览",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/g29.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "c29"
+    ],
+    "url": "https://timkok.github.io/china-league/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "chinese-football-leagues",
+    "data_type": "public"
+  },
+  {
+    "id": "g32",
+    "kind": "网站",
+    "topic": "社会",
+    "name": "中国足球看台",
+    "source": "GitHub Pages",
+    "access": "项目介绍",
+    "desc": "按赛季、球队和场馆对比主场观众人数。",
+    "target": "https://timkok.github.io/china-football-dashboard/",
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "Football attendance in China",
+    "title_zh": "中国足球看台",
+    "description_en": "Compare home attendance across clubs.",
+    "description_zh": "按赛季、球队和场馆对比主场观众人数。",
+    "category": "网站",
+    "tags": [
+      "社会",
+      "项目介绍",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/g32.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "url": "https://timkok.github.io/china-football-dashboard/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题、简介、关联项目"
+      }
+    ],
+    "slug": "football-attendance-in-china",
+    "data_type": "public"
+  },
+  {
+    "id": "g61",
+    "kind": "网站",
+    "topic": "社会",
+    "name": "中国数据地图",
+    "source": "GitHub Pages",
+    "access": "项目介绍",
+    "desc": "按地区和年份对照指标，查阅原始资料与数据缺口。",
+    "target": "https://timkok.github.io/china-data-atlas-platform/",
+    "links": [
+      "c61",
+      "comparisons"
+    ],
+    "checked": "2026-12-13",
+    "checkType": "入口",
+    "title_en": "China Data Atlas",
+    "title_zh": "中国数据地图",
+    "description_en": "Compare provincial indicators over time and inspect the source notes.",
+    "description_zh": "按地区和年份对照指标，查阅原始资料与数据缺口。",
+    "category": "网站",
+    "tags": [
+      "社会",
+      "项目介绍",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/g61.svg",
+    "language": "zh",
+    "status": "Interactive Tool",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [
+      "c61",
+      "comparisons"
+    ],
+    "url": "https://timkok.github.io/china-data-atlas-platform/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题、简介、关联项目"
+      }
+    ],
+    "slug": "china-data-atlas",
+    "data_type": "public"
+  },
+  {
+    "id": "duet",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "Duet 研究选读",
+    "desc": "13 份阶段简报与 9 则方法笔记，涵盖研究方法、教育和社会数据。",
+    "question": "先看问题和样本，再核对局限性。方法笔记仅介绍分析步骤。",
+    "source": "研究专题",
+    "links": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22"
+    ],
+    "access": "研究合集",
+    "related": "Duet",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Duet research collection",
+    "title_zh": "Duet 研究选读",
+    "description_en": "Reading guide · Duet research collection",
+    "description_zh": "13 份阶段简报与 9 则方法笔记，涵盖研究方法、教育和社会数据。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "研究合集",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/duet.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22"
+    ],
+    "url": "/read/duet/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "duet-research-collection",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "adil",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "应用决策研究室",
+    "desc": "哪些核查会改变决策？研究室将比较证据缺口、审核时间和误报代价如何影响采取行动的门槛。",
+    "question": "从一个可验证的问题出发，先确定可用的数据和比较对象，再定义哪些证据会改变判断。",
+    "source": "研究专题",
+    "links": [
+      "H00",
+      "H06",
+      "H07",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H20",
+      "H21",
+      "H22",
+      "H23",
+      "H24",
+      "H25",
+      "H26",
+      "H27",
+      "H28",
+      "H29",
+      "H30",
+      "H31"
+    ],
+    "access": "进行中",
+    "related": "ADIL",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Applied Decision Intelligence Lab",
+    "title_zh": "应用决策研究室",
+    "description_en": "Which checks change a decision? The lab will study how missing evidence, review time and the cost of a false alarm affect when to act.",
+    "description_zh": "哪些核查会改变决策？研究室将比较证据缺口、审核时间和误报代价如何影响采取行动的门槛。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "进行中",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/adil.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "H00",
+      "H06",
+      "H07",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H20",
+      "H21",
+      "H22",
+      "H23",
+      "H24",
+      "H25",
+      "H26",
+      "H27",
+      "H28",
+      "H29",
+      "H30",
+      "H31"
+    ],
+    "url": "/read/adil/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "applied-decision-intelligence-lab",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "air",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究情报计划",
+    "desc": "怎样核验 AI 辅助生成的预测？本课题计划对照一手来源比较不同模型的答案，再限定当时可用的信息，回测历史预测。",
+    "question": "比较不同研究方法时，先锁定它们能够看到的信息，再回看后来发生的结果。",
+    "source": "研究专题",
+    "links": [
+      "R01",
+      "R02",
+      "R05",
+      "R06"
+    ],
+    "access": "进行中",
+    "related": "AIR",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "AI Research Intelligence",
+    "title_zh": "研究情报计划",
+    "description_en": "How can a reader check a forecast made with AI? The project will compare AI answers with primary sources and test past forecasts using only the information available at the time.",
+    "description_zh": "怎样核验 AI 辅助生成的预测？本课题计划对照一手来源比较不同模型的答案，再限定当时可用的信息，回测历史预测。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/air.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "R01",
+      "R02",
+      "R05",
+      "R06"
+    ],
+    "url": "/read/air/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "ai-research-intelligence",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "abmc",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "古老的生理系统与现代文明",
+    "desc": "有关进化错配、医学指标和健康寿命的研究问题，尚无面向个人的结论。",
+    "question": "区分机制假设、观察关联与干预研究。阅读每项时，留意研究人群、比较组、终点和随访时间。",
+    "source": "研究专题",
+    "links": [
+      "aP01",
+      "aP02",
+      "aP03",
+      "aP04",
+      "aP05",
+      "aP06",
+      "aP07",
+      "aP08",
+      "aP09",
+      "aP10",
+      "aP11",
+      "aP12",
+      "aP13",
+      "aP14",
+      "aP15"
+    ],
+    "access": "进行中",
+    "related": "ABMC",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Evolutionary mismatch and longevity",
+    "title_zh": "古老的生理系统与现代文明",
+    "description_en": "Open research question · Evolutionary mismatch and longevity",
+    "description_zh": "有关进化错配、医学指标和健康寿命的研究问题，尚无面向个人的结论。",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/abmc.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "aP01",
+      "aP02",
+      "aP03",
+      "aP04",
+      "aP05",
+      "aP06",
+      "aP07",
+      "aP08",
+      "aP09",
+      "aP10",
+      "aP11",
+      "aP12",
+      "aP13",
+      "aP14",
+      "aP15"
+    ],
+    "url": "/read/abmc/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "evolutionary-mismatch-and-longevity",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "master",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究资料的证据与分歧",
+    "desc": "比较多份报告如何引用证据、说明假设和记录分歧。",
+    "question": "先从证据裁决开始，再做盲评和独立复算。每份研究留下来源、关键假设与未解决的分歧。",
+    "source": "研究专题",
+    "links": [
+      "duet",
+      "adil",
+      "air",
+      "abmc",
+      "H31"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Research archive",
+    "title_zh": "研究资料的证据与分歧",
+    "description_en": "Reading guide · Research archive",
+    "description_zh": "比较多份报告如何引用证据、说明假设和记录分歧。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/master.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet",
+      "adil",
+      "air",
+      "abmc",
+      "H31"
+    ],
+    "url": "/read/master/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "research-archive",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "kb",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究资料如何归档",
+    "desc": "从一份资料到一次可重复的研究。",
+    "question": "原文保存时间和出处，抽取结果标记页码或表格位置。每次更正都保留旧版，并列出受影响的结论。",
+    "source": "研究专题",
+    "links": [
+      "D22",
+      "H24",
+      "H31",
+      "s2"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Organizing research files",
+    "title_zh": "研究资料如何归档",
+    "description_en": "Reading guide · Organizing research files",
+    "description_zh": "从一份资料到一次可重复的研究。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/kb.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "D22",
+      "H24",
+      "H31",
+      "s2"
+    ],
+    "url": "/read/kb/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "organizing-research-files",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "atlas",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "中国数据地图",
+    "desc": "各省统计指标的时序比较、口径和出处。",
+    "question": "用同一年、同一指标核对地区边界与计量单位，再比较总量、人均值和增长率。不同模型生成的版本统一在跨模型研究对比中讨论。",
+    "source": "研究专题",
+    "links": [
+      "g61",
+      "c61",
+      "comparisons"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "How to read China Data Atlas",
+    "title_zh": "中国数据地图阅读指南",
+    "description_en": "Reading guide · How to read China Data Atlas",
+    "description_zh": "各省统计指标的时序比较、口径和出处。",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "阅读路线",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/atlas.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "g61",
+      "c61",
+      "comparisons"
+    ],
+    "url": "/read/atlas/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了问题、简介、关联项目"
+      }
+    ],
+    "slug": "how-to-read-china-data-atlas",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "comparisons",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "跨模型研究对比",
+    "desc": "用同一组问题比较 Claude、Gemini 与 GPT 生成的地图原型。",
+    "question": "先隐藏模型名称，逐项核对来源、单位、年份与缺失值。区分出处缺失、原文误读和计算偏差。这里说明比较方法，不给未经复现的版本打分。",
+    "source": "研究专题",
+    "links": [
+      "atlas",
+      "g61",
+      "c61",
+      "p0"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "brief": "如何抽查一张地图\n选定一个省份、一个统计年份和一个指标。先用发布机构的原始表记录数值、单位和更新日期，再逐一对照各版地图的提示框和下载表。\n缺失值检查\n如果原表留空，检查图例是否把空白当成零。遇到行政区划变化，先核对边界，再比较趋势。\n怎样记录差异\n保留原文位置、复算式和影响判断的差异。例如把亿元误作万元会使数值差一万倍。如果某一版无法定位出处，把它标为待核实。",
+    "title_en": "Comparing AI models",
+    "title_zh": "跨模型研究对比",
+    "description_en": "Reading guide · Comparing AI models",
+    "description_zh": "用同一组问题比较 Claude、Gemini 与 GPT 生成的地图原型。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/comparisons.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "atlas",
+      "g61",
+      "c61",
+      "p0"
+    ],
+    "url": "/read/comparisons/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了问题、简介、正文、关联项目"
+      }
+    ],
+    "slug": "comparing-ai-models",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "hub",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "Personal AI Hub",
+    "desc": "把问题、假设、证据和下一步组织在同一个工作台。",
+    "question": "从一个决策和一条可检验假设开始。完成后导出一份记录，下一次检查情景变化是否足以改变选择。",
+    "source": "研究专题",
+    "links": [
+      "s2",
+      "D08",
+      "D22",
+      "R06"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Personal AI Hub",
+    "title_zh": "个人 AI 工作台",
+    "description_en": "Reading guide · Personal AI Hub",
+    "description_zh": "把问题、假设、证据和下一步组织在同一个工作台。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/hub.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s2",
+      "D08",
+      "D22",
+      "R06"
+    ],
+    "url": "/read/hub/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "personal-ai-hub",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "fin",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "家庭方案比较",
+    "desc": "用合成案例讨论年度支出和长期风险。",
+    "question": "把固定支出与按实际使用发生的支出分开。分别在低、中、高用量情景下比较，观察哪一项假设最可能改变排序。",
+    "source": "研究专题",
+    "links": [
+      "s22",
+      "s16",
+      "D11",
+      "D17"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Household scenarios",
+    "title_zh": "家庭方案比较",
+    "description_en": "Reading guide · Household scenarios",
+    "description_zh": "用合成案例讨论年度支出和长期风险。",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "阅读路线",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/fin.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s22",
+      "s16",
+      "D11",
+      "D17"
+    ],
+    "url": "/read/fin/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-scenarios",
+    "data_type": "example",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "intel",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "美国医药政策原文选读",
+    "desc": "四组公开资料，学习如何区分新闻稿、提案、最终文件与实施日期。",
+    "question": "从原始文件的标题、适用范围、时间和版本开始，每组提供两个例子。",
+    "source": "研究专题",
+    "links": [
+      "s6",
+      "s12",
+      "s15",
+      "s18"
+    ],
+    "access": "阅读路线",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "U.S. policy source notes",
+    "title_zh": "美国医药政策原文选读",
+    "description_en": "Reading guide · U.S. policy source notes",
+    "description_zh": "四组公开资料，学习如何区分新闻稿、提案、最终文件与实施日期。",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "阅读路线",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/intel.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s6",
+      "s12",
+      "s15",
+      "s18"
+    ],
+    "url": "/read/intel/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "united-states-policy-source-notes",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "api",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "医药数据与分析流程",
+    "desc": "追溯从政策原文到结构化记录的每一步。",
+    "question": "为每条记录保留来源、原文位置、版本时间和提取规则。抽样复核表格错行、单位变更与重复记录。",
+    "source": "研究专题",
+    "links": [
+      "H21",
+      "H22",
+      "H24"
+    ],
+    "access": "阅读路线",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Pharmaceutical analytics workflow",
+    "title_zh": "医药数据与分析流程",
+    "description_en": "Reading guide · Pharmaceutical analytics workflow",
+    "description_zh": "追溯从政策原文到结构化记录的每一步。",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "阅读路线",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/api.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "H21",
+      "H22",
+      "H24"
+    ],
+    "url": "/read/api/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "pharmaceutical-analytics-workflow",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "energy",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "家庭用电情景分析",
+    "desc": "用电量和电价分别如何影响账单。",
+    "question": "固定用量对比电价，再固定价格对比用量。遇到月度波动时，先核实账期天数和季节性。",
+    "source": "研究专题",
+    "links": [
+      "s16",
+      "s1",
+      "D11"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Household energy scenarios",
+    "title_zh": "家庭用电情景分析",
+    "description_en": "Reading guide · Household energy scenarios",
+    "description_zh": "用电量和电价分别如何影响账单。",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "阅读路线",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/energy.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s16",
+      "s1",
+      "D11"
+    ],
+    "url": "/read/energy/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-energy-scenarios",
+    "data_type": "example",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "gdp",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "主要经济体的外交与贸易",
+    "desc": "人口、产业投资与贸易比较的口径。",
+    "question": "同一笔跨境交易可按贸易总额或增加值统计。对比多年趋势时须区分名义汇率、本地通胀和实际增长。",
+    "source": "研究专题",
+    "links": [
+      "D19",
+      "D18",
+      "atlas"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Diplomacy and trade",
+    "title_zh": "主要经济体的外交与贸易",
+    "description_en": "Reading guide · Diplomacy and trade",
+    "description_zh": "人口、产业投资与贸易比较的口径。",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "阅读路线",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/gdp.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "D19",
+      "D18",
+      "atlas"
+    ],
+    "url": "/read/gdp/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "diplomacy-and-trade",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "travel",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "匹兹堡行程对照",
+    "desc": "如何把城市研究变成周末散步和亲子活动。",
+    "question": "以河流与桥梁为线索，把室外路段和室内停留交替安排。为每段保留一个雨天方案，出发前再看开放时间。",
+    "source": "研究专题",
+    "links": [
+      "s17",
+      "s1",
+      "p3"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Pittsburgh itinerary notes",
+    "title_zh": "匹兹堡行程对照",
+    "description_en": "Reading guide · Pittsburgh itinerary notes",
+    "description_zh": "如何把城市研究变成周末散步和亲子活动。",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "阅读路线",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/travel.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s17",
+      "s1",
+      "p3"
+    ],
+    "url": "/read/travel/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "pittsburgh-itinerary-notes",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "d22",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究项目版本管理",
+    "desc": "研究的版本、证据和复算记录。",
+    "question": "为项目设置固定编号，分别保存输入、数据字典、方法和结论。让另一位读者尝试只凭说明重做关键计算。",
+    "source": "研究专题",
+    "links": [
+      "D22",
+      "H24",
+      "H31",
+      "s2"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Managing a research collection",
+    "title_zh": "研究项目版本管理",
+    "description_en": "Reading guide · Managing a research collection",
+    "description_zh": "研究的版本、证据和复算记录。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/d22.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "D22",
+      "H24",
+      "H31",
+      "s2"
+    ],
+    "url": "/read/d22/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "managing-a-research-collection",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "hlaa",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "Agentic Analytics Workflow",
+    "desc": "从任务拆解到交付验证。",
+    "question": "先选择一项有明确验收标准的任务，分别记录自动处理、人工检查、返工耗时和漏检率。",
+    "source": "研究专题",
+    "links": [
+      "D06",
+      "H25",
+      "H27",
+      "H31"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Agentic analytics workflow",
+    "title_zh": "智能体分析流程",
+    "description_en": "Reading guide · Agentic analytics workflow",
+    "description_zh": "从任务拆解到交付验证。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/hlaa.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "D06",
+      "H25",
+      "H27",
+      "H31"
+    ],
+    "url": "/read/hlaa/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "agentic-analytics-workflow",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "bench",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "AI 项目基准评测",
+    "desc": "比较质量、成本和可靠性。",
+    "question": "同一任务给定同一时间窗和相同资料，预先写好评分标准。用未参与调试的样本做最终比较。",
+    "source": "研究专题",
+    "links": [
+      "R01",
+      "H00",
+      "H23",
+      "H30"
+    ],
+    "access": "阅读路线",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "AI evaluation",
+    "title_zh": "AI 项目基准评测",
+    "description_en": "Reading guide · AI evaluation",
+    "description_zh": "比较质量、成本和可靠性。",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "阅读路线",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/bench.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "R01",
+      "H00",
+      "H23",
+      "H30"
+    ],
+    "url": "/read/bench/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "ai-evaluation",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "guide",
+    "kind": "文档",
+    "topic": "工具",
+    "name": "如何浏览与分享",
+    "desc": "分开分享英文作品、中文活动或单个项目。",
+    "brief": "选一个入口\n工作与研究用英文介绍作品。家庭与生活收录中文活动、旅行和运动工具。全部目录可以按主题和关键词检索。\n微信分享\n进入对应的页面复制网址，或长按保存分享图片。网络不便时，可以下载暑期活动 PDF 离线阅读。\n本机收藏\n点星标收藏目录条目。收藏和示例工具的编辑记录都只保存在当前浏览器。",
+    "links": [
+      "s0",
+      "duet",
+      "s1",
+      "s2"
+    ],
+    "source": "实用指南",
+    "access": "站内阅读",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Sharing a project",
+    "title_zh": "如何浏览与分享",
+    "description_en": "Reading guide · Sharing a project",
+    "description_zh": "分开分享英文作品、中文活动或单个项目。",
+    "category": "文档",
+    "tags": [
+      "工具",
+      "站内阅读",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/guide.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s0",
+      "duet",
+      "s1",
+      "s2"
+    ],
+    "url": "/read/guide/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "sharing-a-project",
+    "data_type": "public"
+  },
+  {
+    "id": "D01",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "集团归属与市场集中度",
+    "series": "Duet",
+    "key": "D01",
+    "desc": "方法笔记 · 集团归属与市场集中度",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "企业更名或合并后，先固定观察期和最终控制人，再按同一分母合并成员数。保留合并前的版本，逐项列出归属变更对集中度的影响。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Ownership and market concentration",
+    "title_zh": "集团归属与市场集中度",
+    "description_en": "Methods and scope · Ownership and market concentration",
+    "description_zh": "方法笔记 · 集团归属与市场集中度",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D01.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D01/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "ownership-and-market-concentration",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D02",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "如何读懂收入与成本口径",
+    "series": "Duet",
+    "key": "D02",
+    "desc": "方法笔记 · 如何读懂收入与成本口径",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "分开记录单位收入、可变成本与一次性调整。若收入与成本的计量单位不同，先按共同的单位换算，再做敏感性分析。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Revenue and cost definitions",
+    "title_zh": "如何读懂收入与成本口径",
+    "description_en": "Methods and scope · Revenue and cost definitions",
+    "description_zh": "方法笔记 · 如何读懂收入与成本口径",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D02.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D02/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "revenue-and-cost-definitions",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D03",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "如何确定一项产品的起始日期",
+    "series": "Duet",
+    "key": "D03",
+    "desc": "方法笔记 · 如何确定一项产品的起始日期",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "将许可日期、首次可得日期和首次公开销售记录分开。每个日期要能回到一条原始记录，缺失的月份保留为空。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Defining a product start date",
+    "title_zh": "如何确定一项产品的起始日期",
+    "description_en": "Methods and scope · Defining a product start date",
+    "description_zh": "方法笔记 · 如何确定一项产品的起始日期",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D03.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D03/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "defining-a-product-start-date",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D04",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "一项政策里的多种时间",
+    "series": "Duet",
+    "key": "D04",
+    "desc": "方法笔记 · 一项政策里的多种时间",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "公告、生效与首次适用可能发生在不同年份。给每条原始记录保留三个日期字段，再画出可比的时间段。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Policy timelines",
+    "title_zh": "一项政策里的多种时间",
+    "description_en": "Compare the release, effective and first applicable dates.",
+    "description_zh": "方法笔记 · 一项政策里的多种时间",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D04.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D04/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "policy-timelines",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D05",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "比较团队的工作时间",
+    "series": "Duet",
+    "key": "D05",
+    "desc": "方法笔记 · 比较团队的工作时间",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "从同一组任务中记录阅读、操作、复核、返工各自的时长。报告中位完成时间时，也要写明有多少任务通过最终检查。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Comparing time spent on work",
+    "title_zh": "比较团队的工作时间",
+    "description_en": "Methods and scope · Comparing time spent on work",
+    "description_zh": "方法笔记 · 比较团队的工作时间",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D05.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D05/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "comparing-time-spent-on-work",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D06",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "AI Agent真实生产力与成本研究",
+    "series": "Duet",
+    "key": "D06",
+    "desc": "The Real Economics of AI Agents",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D06 / 执行摘要 2026 年 12 月 阶段研究\n公开财报配对实测与代理成本\n两份独立脚本在同一 48 个公司财季均获 48/48 严格合格。三秒的墙钟差在每小时 80 美\n元、全程阻塞下仅值 0.0667 美元/批。\n决策建议\n先测复核及返工分钟，再决定是否为更短等待付费。无阻塞时三秒差的人工价值为零。\n分析范围\n六家上市公司，2024–2025 公司财年，2,257 条候选记录，两个同平台独立分支，96 个评分单元，432 个成\n本情景。\n计算方法\n按公司财年还原单季流量，匿名程序计分、发行人整群配对自举、盲题后压力测试与单位合格交付成本敏感\n性。\n证据质量\nSEC 原始报表、事先冻结输入、逐行证据、独立基准程序和离线复算。时间仅各一个样本。\n尚未解决\n实际信用、现金、人工复核时间、外部平台配对及多题型表现仍未知。\n下一项核查\n收集同题多平台真实交付和授权计时记录，随机交叉顺序，按任务与领域留出再估计返工成本。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "The Real Economics of AI Agents",
+    "title_zh": "AI Agent真实生产力与成本研究",
+    "description_en": "Where time goes when two approaches meet the same quality threshold.",
+    "description_zh": "AI Agent真实生产力与成本研究",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "Duet",
+      "阶段简报",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/D06.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D06/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "the-real-economics-of-ai-agents",
+    "data_type": "public",
+    "data_note": "实测运行时间，人工时薪为假设"
+  },
+  {
+    "id": "D07",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "AI生产力悖论",
+    "series": "Duet",
+    "key": "D07",
+    "desc": "The AI Productivity Paradox",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D07 / 执行摘要 2026 年 12 月 阶段研究\nAI 交付质量与人工复核的时间成本\n24 份研究报告中，两名复核者将单项判断与参考的一致率提高 8.07 和 11.18 个百分点。\n两轮均只多 5 份报告达到全部评估项一致。选证占人工时间约 86% 至 89%。\n决策建议\n先减少寻找原文的重复工作，保留末端审核。按整份合格交付决定扩容，区分开放权限与实际采用者的效\n果。\n分析范围\n161 个去标识判断、两轮独立复核、四组领域留出。三家企业共 4,867 名开发者的公开效应，另有京都医院\n模拟文书试验与 公开的研发案例。\n计算方法\n按试验报告重算配对差和精确符号检验。逐领域留出检验复核优先级，逐企业留出检验采用效应预测，并对\n比不同文书重复测量模型。\n证据质量\n逐项重算标签，按报告聚类重抽 5 万次。16 组企业效应和标准误与论文相符。145 项检查通过，3 项尚未完\n成。\n尚未解决\n两名复核者处理同一批报告，时间只有阶段合计。选择性抽查仅作回顾模拟，未获得企业开发者微观记录、\n制药商业团队逐份复核与利润数据。\n下一项核查\n按报告或团队随机测试辅助选证，保留独立复核，将最后验收、撤回及实际外包成本归入相同任务编号。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "When is AI good enough?",
+    "title_zh": "AI生产力悖论",
+    "description_en": "Two reviewers checked 161 judgments in 24 reports. Research brief in Chinese.",
+    "description_zh": "AI生产力悖论",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "Duet",
+      "阶段简报",
+      "ai",
+      "复核",
+      "when is ai good enough"
+    ],
+    "thumbnail": "/v3/thumbs/D07.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [
+      "review",
+      "D06",
+      "D22"
+    ],
+    "url": "/read/D07/",
+    "display_order": 2,
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "when-is-ai-good-enough",
+    "data_type": "public",
+    "data_note": "本站实测汇总"
+  },
+  {
+    "id": "D08",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "一个人的AI研究院",
+    "series": "Duet",
+    "key": "D08",
+    "desc": "The One-Person Research Institute",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D08 强制终止后的研究队列恢复\n22 条真实队列记录，22 次子进程异常退出\n22 次未提交 WAL 写入后强制退出，重连时队列表摘要均与原始快照一致。\n每次重连检查 run 表排序后的 SHA256 与 SQLite 完整性。22\n次均返回\nok，未观察到部分状态写入。每次在同机使用同一快照，数据不是独立失效率样本。\n待补工作｜补跨主机、提交后断电、身份认证与真人冲突复核。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "The One-Person Research Institute",
+    "title_zh": "一个人的AI研究院",
+    "description_en": "Methods and scope · The One-Person Research Institute",
+    "description_zh": "一个人的AI研究院",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "Duet",
+      "阶段简报",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/D08.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D08/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "the-one-person-research-institute",
+    "data_type": "public",
+    "data_note": "本站实测汇总"
+  },
+  {
+    "id": "D09",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "从实际风险到感知风险",
+    "series": "Duet",
+    "key": "D09",
+    "desc": "From Actual Risk to Perceived Risk",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D09 / 执行摘要 2026 年 12 月 阶段研究\n纽约与湾区同窗乘次、案件构成和出行障碍\n2026 年前八月纽约地铁每乘次重大案件率估计降 2.52%。湾区两类案件合计件数升\n6.42%，每乘次率降 7.03%，剔除车内和整车盗窃后则升 5.43%。\n决策建议\n按通勤方式先选案件类型与暴露量，同时检查可达性和治安顾虑，不据城市总量推断个人风险。\n分析范围\n纽约三个累计窗口及一个匹配客流窗口，湾区 16 份客流和 8 份警情月报，五县 1,397 人问卷及 932 人子\n组，七篇双语文本。\n计算方法\n窗口匹配及版本复算，月度固定权重、逐月剔除、方差翻倍检验，调查交集界限与同一数字的中英文编码。\n证据质量\n湾区逐月加总与 8 月两年累计对平，保留早期累计不一致与乘次修订。纽约前八月为官方客流增幅推算，问\n卷仅作边际约束。\n尚未解决\n未取到纽约前 11 月逐日完整表、跨境同题追踪、推荐展示量和独立复码，尚缺全国调查联合方差与固定都会\n边界重建。\n下一项核查\n重建纽约全期逐日客流，匹配停车暴露、受害对象和同题调查，在同一文本内检验分母呈现的影响。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "From Actual Risk to Perceived Risk",
+    "title_zh": "从实际风险到感知风险",
+    "description_en": "How changing the denominator changes a transit risk comparison.",
+    "description_zh": "从实际风险到感知风险",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "Duet",
+      "阶段简报",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/D09.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D09/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "display_order": 4,
+    "slug": "from-actual-risk-to-perceived-risk",
+    "data_type": "public"
+  },
+  {
+    "id": "D10",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "AI时代的教育投资回报率",
+    "series": "Duet",
+    "key": "D10",
+    "desc": "Education in the Post-AI Era",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D10 · AI时代的教育投资回报率\n决策发现\n按 BLS 辅导教师时薪中位数折算辅导服务总账单，每完成一人周约需净减少 11.25 分钟人工才可抵消。\n本轮覆盖\n美国辅导教师工资、实践账单和 18 个人力成本情景。\n证据与限制\nBLS 2025 年 5 月工资与上版 MBA 预印本账单。\n服务与薪酬时期不同，工时均为假设，未实测学习转移。\n下一步\n补实际课堂工时、复测与跨任务迁移。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Education in the Post-AI Era",
+    "title_zh": "AI时代的教育投资回报率",
+    "description_en": "Methods and scope · Education in the Post-AI Era",
+    "description_zh": "AI时代的教育投资回报率",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "Duet",
+      "阶段简报",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/D10.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D10/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "education-in-the-post-ai-era",
+    "data_type": "example",
+    "data_note": "公开工资，辅导时间为估算"
+  },
+  {
+    "id": "D11",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "美国家庭全生命周期经济效率研究",
+    "series": "Duet",
+    "key": "D11",
+    "desc": "Household Economic Optimization",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D11 / 执行摘要 2026 年 12 月 阶段研究\n保费抵免核算与新泽西退休现金流\nIRS 示例的 168 美元差额对应末四月每月 42 美元。合成双人家庭在 2026 年规则下年收入\n由 84,600 美元增加至 84,601 美元，全年抵免减少 11,456 美元。\n决策建议\n按月跟踪资格与实际预付的不同生效时间。核对年末银行余额时，另计下一年应退或应补的保费抵免。\n分析范围\n复算正式示例 12 个月、换岗 96 个月份、五种州工资口径及 18 条退休路径共 432 个月份。另附州税表\n2,000 档及十二月审计清单。\n计算方法\n逐栏重算公开 1095-A 和 8962 示例。固定 2026 年购买力和政策，对合成家庭按九档提款、两档回报模拟退\n休两年。\n证据质量\n35 项检查通过。逐月结果与年金及现金流加权公式的差异低于一美分。公开算例与复算值并列保存。\n尚未解决\n待核 IRS 正式说明、具体健康储蓄账户州税归类及 2026 年最终表软件对照。未覆盖全部低收入抵免、遗属\n及联邦老年医保路径。\n下一项核查\n取得当年正式 8962 后重新核算，并把低收入和遗属资格变动接入月度现金表。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Household Economic Optimization",
+    "title_zh": "美国家庭全生命周期经济效率研究",
+    "description_en": "Methods and scope · Household Economic Optimization",
+    "description_zh": "美国家庭全生命周期经济效率研究",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "Duet",
+      "阶段简报",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/D11.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D11/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-economic-optimization",
+    "data_type": "example",
+    "data_note": "公开税务示例，家庭现金流为模拟值"
+  },
+  {
+    "id": "D12",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "个人认知负担的经济学",
+    "series": "Duet",
+    "key": "D12",
+    "desc": "The Economics of Personal Cognitive Load",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D12 / 执行摘要 2026 年 12 月 阶段研究\n家庭事务集中在哪些日子\n四类事务出现在 23.17% 的日记中。发生日中，约三成耗时至少一小时，却占总时长\n77.4%。在假设可减少一成用时的情景下，每天复核一分钟会抵消收益。\n决策建议\n先试验低损失且可验收的高时长任务，同时记录误报和遗漏。保留高损失事项人工确认。\n分析范围\n2024 与 2025 年 13,815 份日记、253,686 条活动、160 组复制权重，300 种触发与经济情景。另对 60 人的\n公开实验做缺失界限复核。\n计算方法\n逐项对账主活动与汇总文件，分解发生率与条件时长，使用复制权重估计不确定性。把实际时长与模拟可避\n免用时分列。\n证据质量\nBLS 八个原始数据包与公开匿名实验。两个日型六项官方读数复现，分类总和与发布表区别有明确依据。\n尚未解决\n日记漏掉同时进行的次要活动，2025 年关停期真实行为未知。未实测私人提醒的净节省或漏项率。原实验标\n签生成机制仍未明。\n下一项核查\n针对独立到期清单记录检出、误报、完成与凭证，在自愿匿名试点中测量实际时间。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "The Economics of Personal Cognitive Load",
+    "title_zh": "个人认知负担的经济学",
+    "description_en": "A look at the days that account for most household coordination time.",
+    "description_zh": "个人认知负担的经济学",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "Duet",
+      "阶段简报",
+      "decisions",
+      "家庭时间",
+      "cognitive burden"
+    ],
+    "thumbnail": "/v3/thumbs/D12.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D12/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "display_order": 5,
+    "slug": "the-economics-of-personal-cognitive-load",
+    "data_type": "public",
+    "data_note": "公开日记数据，节时比例为假设"
+  },
+  {
+    "id": "D13",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "如何识别重复记录",
+    "series": "Duet",
+    "key": "D13",
+    "desc": "方法笔记 · 如何识别重复记录",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "为机构、地点和人员分别建立标识表。机构搬迁或多地点办公时，保留时间信息，防止同一条服务记录被计算两次。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Identifying duplicate records",
+    "title_zh": "如何识别重复记录",
+    "description_en": "Methods and scope · Identifying duplicate records",
+    "description_zh": "方法笔记 · 如何识别重复记录",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D13.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D13/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "identifying-duplicate-records",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D14",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "研发投入的时间窗口",
+    "series": "Duet",
+    "key": "D14",
+    "desc": "方法笔记 · 研发投入的时间窗口",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "先确定观察起点，再比较同一批项目的累计投入与里程碑。尚在观察中的项目单独列示，避免提前归入失败组。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Time windows for R&D",
+    "title_zh": "研发投入的时间窗口",
+    "description_en": "Methods and scope · Time windows for R&D",
+    "description_zh": "方法笔记 · 研发投入的时间窗口",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D14.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D14/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "research-and-development-time-windows",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D15",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "合同上限与实际付款",
+    "series": "Duet",
+    "key": "D15",
+    "desc": "方法笔记 · 合同上限与实际付款",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "把签约时已付、后续有条件付款和最高可能金额分开记录。只有后续披露了实际支付依据，才能把条件金额记入现金流。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Contract ceiling and payment",
+    "title_zh": "合同上限与实际付款",
+    "description_en": "Methods and scope · Contract ceiling and payment",
+    "description_zh": "方法笔记 · 合同上限与实际付款",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D15.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D15/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "contract-ceiling-and-payment",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D16",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "历史代码如何对齐",
+    "series": "Duet",
+    "key": "D16",
+    "desc": "方法笔记 · 历史代码如何对齐",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "方法笔记",
+    "question": "代码、描述和单位都需要保存适用区间。按事件发生时的版本匹配，并列出无法唯一匹配的记录。",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Harmonizing historical codes",
+    "title_zh": "历史代码如何对齐",
+    "description_en": "Methods and scope · Harmonizing historical codes",
+    "description_zh": "方法笔记 · 历史代码如何对齐",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "Duet",
+      "方法笔记",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/D16.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D16/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "harmonizing-historical-codes",
+    "data_type": "public",
+    "data_note": "方法参考"
+  },
+  {
+    "id": "D17",
+    "kind": "研究",
+    "topic": "生活",
+    "name": "中美家庭生活质量与全生命周期决策",
+    "series": "Duet",
+    "key": "D17",
+    "desc": "US vs China Household Quality of Life",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D17 / 执行摘要 2026 年 12 月 阶段研究\n从城市月租到家庭现金缺口\n达拉斯单薪双孩家庭的合成月租上限为 1,837 美元。按 90 平方米折算首年余 1,792 美元，\n用当地两居平均租金则缺 325 美元。成都同类人民币情景由小区中位数改用加权均价，首\n年结余从 4,138 元降至 34 元。\n决策建议\n优先核对可实际租到的户型、合同费用及首年月租平衡点。用逐年缺口决定需要检验的起始储备，另看远期\n余额。合成情景仅供比较。\n分析范围\n美国七个目标区带的 14 个市场、中国 10 城，另核 14 个 HUD 租金区、美国八个都市区消费和中国十城收\n支。七类家庭共 2,037 条路径，覆盖 2027 至 2050 年。\n计算方法\n美方按两居平均面积换算并以跨户型插值复核。中方对比挂牌小区单价中位数和面积加权均价。按本币递推\n年度结余，逆推起始储备，并求终值为零的租金实际增速。\n证据质量\n45 项分析校验通过。离线计算器验证 1,946 条可交互情景，另复算 48,888 条年度记录。市场样本与住户调\n查分列，部分中国城市依靠公报转载。\n尚未解决\n尚缺套内面积、社区与费用同质的可签约房源，成都全年八分类原表、地方税费及真实保障权益。支出差额\n仅可配对美国十处和中国三城，未作跨国排名。\n下一项核查\n匹配同社区、同面积、同卧室及费用的有效租约，按实际医疗教育资格和通勤时间重算储备。补核成都消费\n分类及深圳原图。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "US vs China Household Quality of Life",
+    "title_zh": "中美家庭生活质量与全生命周期决策",
+    "description_en": "Methods and scope · US vs China Household Quality of Life",
+    "description_zh": "中美家庭生活质量与全生命周期决策",
+    "category": "研究",
+    "tags": [
+      "生活",
+      "Duet",
+      "阶段简报",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/D17.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D17/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "household-quality-of-life-united-states-and-china",
+    "data_type": "example",
+    "data_note": "公开租金，家庭预算为模拟值"
+  },
+  {
+    "id": "D18",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "全球AI产业资金循环、真实收入与资本支出",
+    "series": "Duet",
+    "key": "D18",
+    "desc": "Follow the Money: AI Industry Economics",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D18 / 执行摘要 2026 年 12 月 阶段研究\n从机房计费到客户付款，云扩容还需要多少现金\nCore Scientific 的 CoreWeave 计费容量达到租约的 82.2%。三季度托管收入 2.154 亿美\n元，其中能源转收占 26.7%。同期新增递延收款仅 78.8 万美元，另有约 8,005 万美元从递\n延科目转出。\n决策建议\n按已开始计费的容量验收扩容进度，分列预付、转收能源、已确认服务收入及实际到账的融资。先验证付款\n时间，再核算可用资金。\n分析范围\n五家申报主体，新增 Core Scientific、CoreWeave、Backblaze。三季计费与客户递延核对，22 条合同及融\n资记录，6 组 2027 至 2035 年收款情景。\n计算方法\n用三份季报重建递延收款与收入释放，核对能源转收、客户权证折让及融资交割。对履约金额及资产差额计\n算取整边界，按六组假设重估未来租金现值。\n证据质量\n按季报、年报及融资交割文件复核。117 项数值和完整性测试通过，4 项未完成。仅部分交易能核到具名客\n户的实收款。\n尚未解决\nAmazon 滚动 1.88 亿美元差额已排除单纯取整和融资余额替代，逐笔归因仍未知。Oracle 11 月季报尚未发\n布。终端销售、全球及中国样本、历史方法差异仍未补齐。\n下一项核查\n对照 Oracle 12 月 14 日后发布的报表及客户抵扣情况，追踪 CoreWeave 待收预付与约 105 MW 未计费容\n量，补建造资产的逐季非现金调节。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Follow the Money: AI Industry Economics",
+    "title_zh": "全球AI产业资金循环、真实收入与资本支出",
+    "description_en": "Follow a capacity commitment through billing and collection.",
+    "description_zh": "全球AI产业资金循环、真实收入与资本支出",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "Duet",
+      "阶段简报",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/D18.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D18/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "follow-the-money-ai-industry-economics",
+    "data_type": "public"
+  },
+  {
+    "id": "D19",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "全球人口结构、经济增长与长期竞争力",
+    "series": "Duet",
+    "key": "D19",
+    "desc": "Global Demography & Economic Power 2050",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D19 / 执行摘要 2026 年 12 月 阶段研究\n分龄劳动参与、老龄化与维持产出的门槛\n中国2025至2050年劳动年龄人口减少24.47%，按固定分龄参与率重算，劳动力减少\n18.06%，每名劳动力年产出门槛约0.80%。联合提高参与率后仍减少11.68%。\n决策建议\n用岗位吸收与分龄劳动参与校准技术投入门槛，东亚优先校核老年工时，印度重点看核心年龄女性就业。\n分析范围\n175个国家和地区加固定欧盟，56,000条分龄性别参与率，7,040个地区年核对，19个目标经济体1990至\n2050年路径和57次回看。\n计算方法\nWPP 2024五岁人口与ILO 2026年11月四组男女参与率匹配，端点分解和三窗口回看，检验高龄再分组和联\n合参与情景。\n证据质量\n31项检查通过。法国四地区拼接修正后全样本重算误差低于0.0122%。回看使用同一发布版本和终点人口。\n尚未解决\n老年参与率仍缺更细观察，缺分龄工时、就业转化和制度缴费数据。情景为条件假设。\n下一项核查\n核验65岁以上分龄就业工时，把有效劳动投入接入资本和财政收支模型。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Global Demography & Economic Power 2050",
+    "title_zh": "全球人口结构、经济增长与长期竞争力",
+    "description_en": "Methods and scope · Global Demography & Economic Power 2050",
+    "description_zh": "全球人口结构、经济增长与长期竞争力",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "Duet",
+      "阶段简报",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/D19.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D19/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "global-demography-and-economic-power-2050",
+    "data_type": "public",
+    "data_note": "公开人口预测，劳动参与率为情景假设"
+  },
+  {
+    "id": "D20",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "美国大学、专业与教育投资回报率",
+    "series": "Duet",
+    "key": "D20",
+    "desc": "US Higher Education Return on Investment",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D20 · 美国大学、专业与教育投资回报率\n决策发现\n假定工资不随城市改变，计算机科学中档消费场景中，密歇根相对 NJIT 的净现值从同城正 6,222 美\n元变为旧金山对纽约负 12,409 美元。\n本轮覆盖\n7 个 BEA 都会区指数、4 专业、3 组消费篮子，84 组模拟。\n证据与限制\nFRED 所载 BEA 2024 地区价格指数，叠加既有两校样本。\n未观测校友实际去向和当地工资，冻结地区相对价格。\n下一步\n同届同城对照、专业净价、毕业轨迹与 OM 勘误。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "US Higher Education Return on Investment",
+    "title_zh": "美国大学、专业与教育投资回报率",
+    "description_en": "How a change in living costs can reverse a comparison of two degrees.",
+    "description_zh": "美国大学、专业与教育投资回报率",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "Duet",
+      "阶段简报",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/D20.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D20/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "united-states-higher-education-return-on-investment",
+    "data_type": "example",
+    "data_note": "公开工资，居住成本和跨城工资为假设"
+  },
+  {
+    "id": "D21",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "美国大学体育商业利益、联盟权力与竞争公平性",
+    "series": "Duet",
+    "key": "D21",
+    "desc": "The Political Economy of American College Sports",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "D21 / 执行摘要 2026 年 12 月 阶段研究\n全国电视窗口、Indiana 曝光与转入人数核对\n2024至2026年IU常规赛赢33场，五校最多，四大广播网仅播17场，五校最少。全国竞争替代五\n校窗口后两年收视误差变化相反。\n决策建议\n媒体谈判分开比较四网曝光和入选时段后的收视，不从胜场直接推定转播收入或偏见。\n分析范围\n2014至2026年208次周查询，10,791场已完赛，10,054场有平台。复核五校163场及134场公开收视，另有6\n项IU转入版本。\n计算方法\n以东部开球时间重建全国30、60、120分钟窗口，用相同赛前特征逐年留出并按比赛日成组重抽。\n证据质量\n41项通过，3项未运行。163场比分一致，唯一90分钟时差另有天气延迟佐证。十联盟与独立校每季均有电视\n窗口。\n尚未解决\n仍缺NIL和转学逐笔时间、逐周原始SOR、Nielsen微观面板与未来实际入选。IU第十场对手或豁免未核实。\n下一项核查\n补赛程公告原版、频道缺口及逐周战绩难度，再核2027对手合同和豁免。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "The Political Economy of American College Sports",
+    "title_zh": "美国大学体育商业利益、联盟权力与竞争公平性",
+    "description_en": "Methods and scope · The Political Economy of American College Sports",
+    "description_zh": "美国大学体育商业利益、联盟权力与竞争公平性",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "Duet",
+      "阶段简报",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/D21.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "duet"
+    ],
+    "url": "/read/D21/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "political-economy-of-american-colleges",
+    "data_type": "public"
+  },
+  {
+    "id": "D22",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "个人AI研究成果管理与验证系统",
+    "series": "Duet",
+    "key": "D22",
+    "desc": "Personal AI Research Intelligence System",
+    "source": "Duet",
+    "links": [
+      "duet"
+    ],
+    "access": "阶段简报",
+    "brief": "旧报告为何仍需检索\n结论\n用事先固定的 20 个词检索，按单篇出现频数排序，只查本轮正文时，指定项目 13 次进入前三。按各\n项目所有已收录版本的最高词频排序，有 19 次进入前三。六个找回的项目包括 Exkivity 和 Trodelvy。\n最新报告经常换了研究对象，不能承担完整历史检索。\n唯一未命中\nMedicare Advantage 没有找到 D01，本轮报告采用 MA 缩写。看板加入了仅针对 D01 的别名提示。该\n修复是在观察结果后做的，因此保留 19/20 原始成绩，不作为新的盲测命中。\n使用方法\n在看板选择含历史记录，搜索旧药品名，展开历史记录核对原文。卡片仍显示本轮结论。历史检索\n并不验证有效日期，更不能把不同适应证、地区和披露期的金额相加。\n边界\n问题来自旧项目，目标已知。未做外部独立盲测。当前检索以正文为单位；网页同时支持查标题、\n问题与证据，因此结果顺序不能与离线词频实验直接比较。D10 沿用历史验收，其他 21 项仍为部分\n完成。",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Can search recover earlier findings?",
+    "title_zh": "个人AI研究成果管理与验证系统",
+    "description_en": "A 20-query test of current and historical reports. Research brief in Chinese.",
+    "description_zh": "个人AI研究成果管理与验证系统",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "Duet",
+      "阶段简报",
+      "ai",
+      "历史检索",
+      "AI search"
+    ],
+    "thumbnail": "/v3/thumbs/D22.svg",
+    "language": "zh",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [
+      "D07",
+      "D06",
+      "kb"
+    ],
+    "url": "/read/D22/",
+    "display_order": 1,
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "can-search-recover-earlier-findings",
+    "data_type": "public",
+    "data_note": "本站实测汇总"
+  },
+  {
+    "id": "H00",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "执行基线与复现",
+    "series": "ADIL",
+    "key": "H00",
+    "desc": "Run registration and reproducible baseline",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can this execution be compared honestly with another model or effort?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Run registration and reproducible baseline",
+    "title_zh": "执行基线与复现",
+    "description_en": "Can this execution be compared honestly with another model or effort?",
+    "description_zh": "执行基线与复现",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H00.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H00/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "run-registration-and-reproducible-baseline",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H06",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "临床试验设计与证据溯源",
+    "series": "ADIL",
+    "key": "H06",
+    "desc": "Clinical trial design and evidence provenance audit",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which trial-design errors materially distort commercial models and clinical interpretation?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Clinical trial design and evidence provenance audit",
+    "title_zh": "临床试验设计与证据溯源",
+    "description_en": "Which trial-design errors materially distort commercial models and clinical interpretation?",
+    "description_zh": "临床试验设计与证据溯源",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H06.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H06/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "clinical-trial-design-and-evidence-provenance-audit",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H07",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "临床终点与比较证据",
+    "series": "ADIL",
+    "key": "H07",
+    "desc": "Clinical endpoint and comparative evidence transportability",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which apparent efficacy comparisons disappear when populations, estimands and endpoints are aligned?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Clinical endpoint and comparative evidence transportability",
+    "title_zh": "临床终点与比较证据",
+    "description_en": "Which apparent efficacy comparisons disappear when populations, estimands and endpoints are aligned?",
+    "description_zh": "临床终点与比较证据",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H07.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H07/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "clinical-endpoint-and-comparative-evidence-transportability",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H10",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "监管审批与医保支付证据",
+    "series": "ADIL",
+    "key": "H10",
+    "desc": "Regulatory evidence to coverage and HTA translation casebook",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Where do approval, label scope, HTA judgment and payer coverage diverge, and why?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Regulatory evidence to coverage and HTA translation casebook",
+    "title_zh": "监管审批与医保支付证据",
+    "description_en": "Where do approval, label scope, HTA judgment and payer coverage diverge, and why?",
+    "description_zh": "监管审批与医保支付证据",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H10.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H10/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "regulatory-evidence-to-coverage-and-hta-translation-casebook",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H11",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "报销政策变化的因果识别",
+    "series": "ADIL",
+    "key": "H11",
+    "desc": "Causal identification under reimbursement-policy changes",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can an analyst separate actual effects of a policy from background trends, anticipation and confounding?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Causal identification under reimbursement-policy changes",
+    "title_zh": "报销政策变化的因果识别",
+    "description_en": "Can an analyst separate actual effects of a policy from background trends, anticipation and confounding?",
+    "description_zh": "报销政策变化的因果识别",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H11.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H11/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "causal-identification-under-reimbursement-policy-changes",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H12",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "低频政策预警及误判成本",
+    "series": "ADIL",
+    "key": "H12",
+    "desc": "Rare-event policy alerting and cost-sensitive evaluation",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "What model actually improves detection of policy changes relative to reviewing recent versions or simple rules?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Rare-event policy alerting and cost-sensitive evaluation",
+    "title_zh": "低频政策预警及误判成本",
+    "description_en": "What model actually improves detection of policy changes relative to reviewing recent versions or simple rules?",
+    "description_zh": "低频政策预警及误判成本",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H12.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H12/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "rare-event-policy-alerting-and-cost-sensitive-evaluation",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H13",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "预测复原与不确定性",
+    "series": "ADIL",
+    "key": "H13",
+    "desc": "Forecast vintage reconstruction and predictive uncertainty",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "How much forecast error comes from time horizon, initial expectations, launch delays or scope misalignment?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Forecast vintage reconstruction and predictive uncertainty",
+    "title_zh": "预测复原与不确定性",
+    "description_en": "How much forecast error comes from time horizon, initial expectations, launch delays or scope misalignment?",
+    "description_zh": "预测复原与不确定性",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H13.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H13/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "forecast-vintage-reconstruction-and-predictive-uncertainty",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H14",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "信息价值与取证预算",
+    "series": "ADIL",
+    "key": "H14",
+    "desc": "Value of information and evidence-acquisition budget simulator",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which additional market-access evidence is most likely to change a launch decision, rather than merely reduce uncertainty on paper?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Value of information and evidence-acquisition budget simulator",
+    "title_zh": "信息价值与取证预算",
+    "description_en": "Which additional market-access evidence is most likely to change a launch decision, rather than merely reduce uncertainty on paper?",
+    "description_zh": "信息价值与取证预算",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/H14.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H14/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "value-of-information-and-evidence-acquisition-budget-simulator",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H20",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "制药分析与 AI 分工",
+    "series": "ADIL",
+    "key": "H20",
+    "desc": "Pharma analytics work decomposition and AI augmentation experiment design",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which analyst tasks can be augmented safely by AI, and which require domain judgment, governance and human review?",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Pharma analytics work decomposition and AI augmentation experiment design",
+    "title_zh": "制药分析与 AI 分工",
+    "description_en": "Which analyst tasks can be augmented safely by AI, and which require domain judgment, governance and human review?",
+    "description_zh": "制药分析与 AI 分工",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H20.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H20/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "pharma-analytics-work-decomposition-and-ai-augmentation-experiment",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H21",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "来源可查的表格提取",
+    "series": "ADIL",
+    "key": "H21",
+    "desc": "Source-grounded PDF/table extraction benchmark",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can extraction systems retain exact dates, numbers, table structure and scope rather than merely fluent summaries?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Source-grounded PDF/table extraction benchmark",
+    "title_zh": "来源可查的表格提取",
+    "description_en": "Can extraction systems retain exact dates, numbers, table structure and scope rather than merely fluent summaries?",
+    "description_zh": "来源可查的表格提取",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H21.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H21/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "source-grounded-pdf-table-extraction-benchmark",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H22",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "政策证据助手",
+    "series": "ADIL",
+    "key": "H22",
+    "desc": "Runnable policy evidence assistant with abstention and audit trail",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can a local-first assistant answer plan-specific policy questions with evidence and refuse ambiguous cases?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Runnable policy evidence assistant with abstention and audit trail",
+    "title_zh": "政策证据助手",
+    "description_en": "Can a local-first assistant answer plan-specific policy questions with evidence and refuse ambiguous cases?",
+    "description_zh": "政策证据助手",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H22.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H22/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "runnable-policy-evidence-assistant-with-abstention-and-audit",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H23",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "多模型盲评",
+    "series": "ADIL",
+    "key": "H23",
+    "desc": "Matched benchmark harness for models and reasoning effort",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "How can different models and effort settings be scored fairly when coverage, runtime and tool access differ?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Matched benchmark harness for models and reasoning effort",
+    "title_zh": "多模型盲评",
+    "description_en": "How can different models and effort settings be scored fairly when coverage, runtime and tool access differ?",
+    "description_zh": "多模型盲评",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H23.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H23/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "matched-benchmark-harness-for-models-and-reasoning-effort",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H24",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究复现与数据溯源",
+    "series": "ADIL",
+    "key": "H24",
+    "desc": "Research build system, data lineage and artifact integrity",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can a researcher re-create a published result from an input snapshot without relying on the original chat?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Research build system, data lineage and artifact integrity",
+    "title_zh": "研究复现与数据溯源",
+    "description_en": "Can a researcher re-create a published result from an input snapshot without relying on the original chat?",
+    "description_zh": "研究复现与数据溯源",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H24.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H24/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "research-build-system-data-lineage-and-artifact-integrity",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H25",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "研究助手的可靠性",
+    "series": "ADIL",
+    "key": "H25",
+    "desc": "Research-agent robustness, evidence governance and benign red-team tests",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "How can a research workflow fail safely when documents contain misleading instructions, stale facts or conflicting data?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Research-agent robustness, evidence governance and benign red-team tests",
+    "title_zh": "研究助手的可靠性",
+    "description_en": "How can a research workflow fail safely when documents contain misleading instructions, stale facts or conflicting data?",
+    "description_zh": "研究助手的可靠性",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H25.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H25/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "research-agent-robustness-evidence-governance-and-benign-red",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H26",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "制药决策案例库",
+    "series": "ADIL",
+    "key": "H26",
+    "desc": "Case-based pharma and decision-science learning laboratory",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "How can an expert convert research into durable skills rather than accumulate unread reports?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Case-based pharma and decision-science learning laboratory",
+    "title_zh": "制药决策案例库",
+    "description_en": "How can an expert convert research into durable skills rather than accumulate unread reports?",
+    "description_zh": "制药决策案例库",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/H26.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H26/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "case-based-pharma-and-decision-science-learning-laboratory",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H27",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "AI 工作负荷与边际收益",
+    "series": "ADIL",
+    "key": "H27",
+    "desc": "AI workload economics, latency and marginal quality experiment",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "At what point does extra reasoning or multiple independent runs cease to improve decision value?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "AI workload economics, latency and marginal quality experiment",
+    "title_zh": "AI 工作负荷与边际收益",
+    "description_en": "At what point does extra reasoning or multiple independent runs cease to improve decision value?",
+    "description_zh": "AI 工作负荷与边际收益",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H27.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H27/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "ai-workload-economics-latency-and-marginal-quality-experiment",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H28",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "决策日志与预测校准",
+    "series": "ADIL",
+    "key": "H28",
+    "desc": "Decision journal, forecast calibration and evidence-to-action system",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Can a structured decision workflow reduce rework and make uncertainty testable?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Decision journal, forecast calibration and evidence-to-action system",
+    "title_zh": "决策日志与预测校准",
+    "description_en": "Can a structured decision workflow reduce rework and make uncertainty testable?",
+    "description_zh": "决策日志与预测校准",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/H28.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H28/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "decision-journal-forecast-calibration-and-evidence-to-action",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H29",
+    "kind": "研究",
+    "topic": "社会",
+    "name": "地区生活与公共设施选择",
+    "series": "ADIL",
+    "key": "H29",
+    "desc": "Public data decision lab for regional living and infrastructure choices",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "How do transparent scenario assumptions alter common regional decisions without exposing personal data?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Public data decision lab for regional living and infrastructure choices",
+    "title_zh": "地区生活与公共设施选择",
+    "description_en": "How do transparent scenario assumptions alter common regional decisions without exposing personal data?",
+    "description_zh": "地区生活与公共设施选择",
+    "category": "研究",
+    "tags": [
+      "社会",
+      "ADIL",
+      "进行中",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/H29.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H29/",
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "public-data-decision-lab-for-regional-living",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H30",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "独立复现与反例研究",
+    "series": "ADIL",
+    "key": "H30",
+    "desc": "Independent within-run replication and counterexample laboratory",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which important conclusions in this run survive an independently implemented replication and adversarial alternative?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Independent within-run replication and counterexample laboratory",
+    "title_zh": "独立复现与反例研究",
+    "description_en": "Which important conclusions in this run survive an independently implemented replication and adversarial alternative?",
+    "description_zh": "独立复现与反例研究",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H30.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H30/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "independent-within-run-replication-and-counterexample-laboratory",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "H31",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "成果整合与交付核验",
+    "series": "ADIL",
+    "key": "H31",
+    "desc": "Cross-track synthesis, decision portfolio and verified release",
+    "source": "ADIL",
+    "links": [
+      "adil"
+    ],
+    "access": "进行中",
+    "question": "Which verified findings should actually change a decision, and what remains unknown?",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Cross-track synthesis, decision portfolio and verified release",
+    "title_zh": "成果整合与交付核验",
+    "description_en": "Which verified findings should actually change a decision, and what remains unknown?",
+    "description_zh": "成果整合与交付核验",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "ADIL",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/H31.svg",
+    "language": "bilingual",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "adil"
+    ],
+    "url": "/read/H31/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "synthesizing-research-for-decisions",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "R01",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "多模型研究与证据裁决",
+    "series": "AIR",
+    "key": "R01",
+    "desc": "Multi-Model Research Intelligence and Evidence Adjudication",
+    "source": "AIR",
+    "links": [
+      "air"
+    ],
+    "access": "进行中",
+    "question": "多个模型给出不同数字时，哪一份原始材料足以解决分歧？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Multi-Model Research Intelligence and Evidence Adjudication",
+    "title_zh": "多模型研究与证据裁决",
+    "description_en": "Open research question · Multi-Model Research Intelligence and Evidence Adjudication",
+    "description_zh": "多个模型给出不同数字时，哪一份原始材料足以解决分歧？",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "AIR",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/R01.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "air"
+    ],
+    "url": "/read/R01/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "multi-model-research-intelligence-and-evidence-adjudication",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "R02",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "制药预测的历史回测",
+    "series": "AIR",
+    "key": "R02",
+    "desc": "Pharma Forecasting Historical Backtesting",
+    "source": "AIR",
+    "links": [
+      "air"
+    ],
+    "access": "进行中",
+    "question": "使用当年可见数据重做预测，误差主要来自销量、价格还是上市时间？",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Pharma Forecasting Historical Backtesting",
+    "title_zh": "制药预测的历史回测",
+    "description_en": "Open research question · Pharma Forecasting Historical Backtesting",
+    "description_zh": "使用当年可见数据重做预测，误差主要来自销量、价格还是上市时间？",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "AIR",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/R02.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "air"
+    ],
+    "url": "/read/R02/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "pharma-forecasting-historical-backtesting",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "R05",
+    "kind": "研究",
+    "topic": "医药",
+    "name": "全球制药商业模式与资本效率",
+    "series": "AIR",
+    "key": "R05",
+    "desc": "Global Pharma Business Model and Capital Efficiency",
+    "source": "AIR",
+    "links": [
+      "air"
+    ],
+    "access": "进行中",
+    "question": "如何比较研发投入、收购价款和授权支出的长期产出？",
+    "disclosure": true,
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Global Pharma Business Model and Capital Efficiency",
+    "title_zh": "全球制药商业模式与资本效率",
+    "description_en": "Open research question · Global Pharma Business Model and Capital Efficiency",
+    "description_zh": "如何比较研发投入、收购价款和授权支出的长期产出？",
+    "category": "研究",
+    "tags": [
+      "医药",
+      "AIR",
+      "进行中",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/R05.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "air"
+    ],
+    "url": "/read/R05/",
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "global-pharma-business-model-and-capital-efficiency",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "R06",
+    "kind": "研究",
+    "topic": "工具",
+    "name": "个人 AI 研究与决策系统",
+    "series": "AIR",
+    "key": "R06",
+    "desc": "Personal AI Research and Decision Operating System",
+    "source": "AIR",
+    "links": [
+      "air"
+    ],
+    "access": "进行中",
+    "question": "一条新证据进入系统后，哪些判断需要重新检查？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Personal AI Research and Decision Operating System",
+    "title_zh": "个人 AI 研究与决策系统",
+    "description_en": "Open research question · Personal AI Research and Decision Operating System",
+    "description_zh": "一条新证据进入系统后，哪些判断需要重新检查？",
+    "category": "研究",
+    "tags": [
+      "工具",
+      "AIR",
+      "进行中",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/R06.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "air"
+    ],
+    "url": "/read/R06/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "personal-ai-research-and-decision-operating-system",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP01",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "进化错配",
+    "series": "ABMC",
+    "key": "P01",
+    "desc": "P01 Evolutionary Mismatch",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "哪些环境变化具有可测量的暴露指标和可反驳的机制假设？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Evolutionary Mismatch",
+    "title_zh": "进化错配",
+    "description_en": "Open research question · Evolutionary Mismatch",
+    "description_zh": "哪些环境变化具有可测量的暴露指标和可反驳的机制假设？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP01.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP01/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "evolutionary-mismatch",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP02",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "饥饿调节、遗传与行为",
+    "series": "ABMC",
+    "key": "P02",
+    "desc": "P02 Hunger Genetics Self Control",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "怎样把饥饿体验、食物环境和遗传差异放在同一研究框架？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Hunger Genetics Self Control",
+    "title_zh": "饥饿调节、遗传与行为",
+    "description_en": "Open research question · Hunger Genetics Self Control",
+    "description_zh": "怎样把饥饿体验、食物环境和遗传差异放在同一研究框架？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP02.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP02/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题"
+      }
+    ],
+    "slug": "hunger-genetics-self-control",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP03",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "肥胖与药物适应",
+    "series": "ABMC",
+    "key": "P03",
+    "desc": "P03 Obesity Pharmacological Adaptation",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "体重、代谢指标和患者关心的长期结局分别如何追踪？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Obesity Pharmacological Adaptation",
+    "title_zh": "肥胖与药物适应",
+    "description_en": "Open research question · Obesity Pharmacological Adaptation",
+    "description_zh": "体重、代谢指标和患者关心的长期结局分别如何追踪？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP03.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP03/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "obesity-pharmacological-adaptation",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP04",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "炎症共同通路",
+    "series": "ABMC",
+    "key": "P04",
+    "desc": "P04 Inflammation Common Pathway",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "不同疾病中共同出现的炎症信号，何时有因果证据支持？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Inflammation Common Pathway",
+    "title_zh": "炎症共同通路",
+    "description_en": "Open research question · Inflammation Common Pathway",
+    "description_zh": "不同疾病中共同出现的炎症信号，何时有因果证据支持？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP04.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP04/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "inflammation-common-pathway",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP05",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "儿童环境暴露",
+    "series": "ABMC",
+    "key": "P05",
+    "desc": "Childhood environmental exposures",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "如何区分儿童队列研究中的暴露时间窗、测量误差与环境差异？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Childhood environmental exposures",
+    "title_zh": "儿童环境暴露",
+    "description_en": "Open research question · Childhood environmental exposures",
+    "description_zh": "如何区分儿童队列研究中的暴露时间窗、测量误差与环境差异？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP05.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP05/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了问题、简介"
+      }
+    ],
+    "slug": "childhood-environmental-exposures",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP06",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "免疫训练与感染",
+    "series": "ABMC",
+    "key": "P06",
+    "desc": "P06 Immune Training Infections",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "研究如何处理既往感染、接种史和随访时间等混杂因素？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Immune Training Infections",
+    "title_zh": "免疫训练与感染",
+    "description_en": "Open research question · Immune Training Infections",
+    "description_zh": "研究如何处理既往感染、接种史和随访时间等混杂因素？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP06.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP06/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "immune-training-infections",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP07",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "慢性风险与健康寿命",
+    "series": "ABMC",
+    "key": "P07",
+    "desc": "P07 Chronic Risk Lifespan Healthspan",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "长期风险下降与健康生活年数增加之间需要哪些数据连接？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Chronic Risk Lifespan Healthspan",
+    "title_zh": "慢性风险与健康寿命",
+    "description_en": "Open research question · Chronic Risk Lifespan Healthspan",
+    "description_zh": "长期风险下降与健康生活年数增加之间需要哪些数据连接？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP07.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP07/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "chronic-risk-lifespan-healthspan",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP08",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "FH 与长寿：证据综述",
+    "series": "ABMC",
+    "key": "P08",
+    "desc": "Familial hypercholesterolemia and longevity · Evidence review protocol",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "遗传信息、终生暴露与幸存者偏差如何共同影响队列结果？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Familial hypercholesterolemia and longevity · Evidence review protocol",
+    "title_zh": "FH 与长寿：证据综述",
+    "description_en": "Open research question · Familial hypercholesterolemia and longevity · Evidence review protocol",
+    "description_zh": "Familial hypercholesterolemia and longevity · Evidence review protocol",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP08.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP08/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题、简介"
+      }
+    ],
+    "slug": "familial-hypercholesterolemia-and-longevity-evidence-review-protocol",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP09",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "医学指标与替代终点",
+    "series": "ABMC",
+    "key": "P09",
+    "desc": "P09 Medical KPI Surrogate Validation",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "一个替代终点在另一人群中使用前，哪些证据还需验证？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Medical KPI Surrogate Validation",
+    "title_zh": "医学指标与替代终点",
+    "description_en": "Open research question · Medical KPI Surrogate Validation",
+    "description_zh": "一个替代终点在另一人群中使用前，哪些证据还需验证？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP09.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP09/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "medical-kpi-surrogate-validation",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP10",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "药物试验成败数据库",
+    "series": "ABMC",
+    "key": "P10",
+    "desc": "P10 Drug Trial Success Failure Database",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "对照注册记录和论文，如何识别结局更改和未发表结果？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Drug Trial Success Failure Database",
+    "title_zh": "药物试验成败数据库",
+    "description_en": "Open research question · Drug Trial Success Failure Database",
+    "description_zh": "对照注册记录和论文，如何识别结局更改和未发表结果？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP10.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP10/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "drug-trial-success-failure-database",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP11",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "血脂、炎症与因果证据",
+    "series": "ABMC",
+    "key": "P11",
+    "desc": "P11 Lipid Inflammation Causal Evidence",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "遗传、观察和随机研究对同一机制的证据在哪里一致？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Lipid Inflammation Causal Evidence",
+    "title_zh": "血脂、炎症与因果证据",
+    "description_en": "Open research question · Lipid Inflammation Causal Evidence",
+    "description_zh": "遗传、观察和随机研究对同一机制的证据在哪里一致？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP11.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP11/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "lipid-inflammation-causal-evidence",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP12",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "GLP-1 多适应证研究",
+    "series": "ABMC",
+    "key": "P12",
+    "desc": "P12 GLP1 Multi Indication Health Value",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "不同适应证的试验在人群、比较组和结局上是否可比？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "GLP1 Multi Indication Health Value",
+    "title_zh": "GLP-1 多适应证研究",
+    "description_en": "Open research question · GLP1 Multi Indication Health Value",
+    "description_zh": "不同适应证的试验在人群、比较组和结局上是否可比？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP12.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP12/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "health-value-across-indications",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP13",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "临床决策框架示例",
+    "series": "ABMC",
+    "key": "P13",
+    "desc": "An illustrative framework for clinical decisions",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "如何用虚构案例说明基线风险、绝对差异和个人偏好？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "An illustrative framework for clinical decisions",
+    "title_zh": "临床决策框架示例",
+    "description_en": "Open research question · An illustrative framework for clinical decisions",
+    "description_zh": "如何用虚构案例说明基线风险、绝对差异和个人偏好？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP13.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP13/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题、简介"
+      }
+    ],
+    "slug": "an-illustrative-framework-for-clinical-decisions",
+    "data_type": "example",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP14",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "健康寿命综合图谱",
+    "series": "ABMC",
+    "key": "P14",
+    "desc": "P14 Integrated Healthspan Atlas",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "怎样把机制研究、干预试验和生活质量证据放在同一张图里？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Integrated Healthspan Atlas",
+    "title_zh": "健康寿命综合图谱",
+    "description_en": "Open research question · Integrated Healthspan Atlas",
+    "description_zh": "怎样把机制研究、干预试验和生活质量证据放在同一张图里？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP14.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP14/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "integrated-healthspan-atlas",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "aP15",
+    "kind": "研究",
+    "topic": "健康",
+    "name": "研究结果的独立复核",
+    "series": "ABMC",
+    "key": "P15",
+    "desc": "P15 Adversarial Audit Validation",
+    "source": "ABMC",
+    "links": [
+      "abmc"
+    ],
+    "access": "进行中",
+    "question": "什么反例能改变主结论，哪些结果仍需独立复核？",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Adversarial Audit Validation",
+    "title_zh": "研究结果的独立复核",
+    "description_en": "Open research question · Adversarial Audit Validation",
+    "description_zh": "什么反例能改变主结论，哪些结果仍需独立复核？",
+    "category": "研究",
+    "tags": [
+      "健康",
+      "ABMC",
+      "进行中",
+      "health"
+    ],
+    "thumbnail": "/v3/thumbs/aP15.svg",
+    "language": "zh",
+    "status": "In Progress",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "abmc"
+    ],
+    "url": "/read/aP15/",
+    "field": "health",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了标题"
+      }
+    ],
+    "slug": "adversarial-audit-validation",
+    "data_type": "public",
+    "data_note": "拟用，暂无结果"
+  },
+  {
+    "id": "c13",
+    "kind": "代码",
+    "topic": "工具",
+    "name": "Continual-Learning-for-Rotated-MNIST",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/Continual-Learning-for-Rotated-MNIST",
+    "desc": "合著研究 · 在旋转手写数字数据上比较持续学习方法。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "Continual learning on Rotated MNIST",
+    "title_zh": "旋转手写数字的持续学习",
+    "description_en": "Co-authored study of learning across changing tasks.",
+    "description_zh": "合著研究 · 在旋转手写数字数据上比较持续学习方法。",
+    "category": "代码",
+    "tags": [
+      "工具",
+      "公开仓库",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/c13.svg",
+    "language": "en",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "continual-learning-on-rotated-mnist",
+    "data_type": "public"
+  },
+  {
+    "id": "c14",
+    "kind": "代码",
+    "topic": "工具",
+    "name": "SHAP-for-Deep-Learning",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/SHAP-for-Deep-Learning",
+    "desc": "合著研究 · 用 SHAP 分析深度学习分类器的预测依据。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "Explaining deep learning with SHAP",
+    "title_zh": "用 SHAP 解释深度学习",
+    "description_en": "Co-authored study of feature contributions to classification.",
+    "description_zh": "合著研究 · 用 SHAP 分析深度学习分类器的预测依据。",
+    "category": "代码",
+    "tags": [
+      "工具",
+      "公开仓库",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/c14.svg",
+    "language": "en",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "explaining-deep-learning-with-shap",
+    "data_type": "public"
+  },
+  {
+    "id": "c29",
+    "kind": "代码",
+    "topic": "社会",
+    "name": "china-league",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/china-league",
+    "desc": "中国足球赛事跟踪，记录赛程、赛果、上座人数与来源差异。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "China League Tracker",
+    "title_zh": "中国足球联赛源码",
+    "description_en": "Inspect fixtures and compare attendance figures.",
+    "description_zh": "中国足球赛事跟踪，记录赛程、赛果、上座人数与来源差异。",
+    "category": "代码",
+    "tags": [
+      "社会",
+      "公开仓库",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/c29.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "china-league-tracker",
+    "data_type": "public"
+  },
+  {
+    "id": "c43",
+    "kind": "代码",
+    "topic": "游戏",
+    "name": "three-kingdoms-card-game",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/three-kingdoms-card-game",
+    "desc": "三国题材单机卡牌游戏，包含回合逻辑和自动化测试。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "Three Kingdoms card game",
+    "title_zh": "三国卡牌",
+    "description_en": "Practice turn-based strategy.",
+    "description_zh": "三国题材单机卡牌游戏，包含回合逻辑和自动化测试。",
+    "category": "代码",
+    "tags": [
+      "游戏",
+      "公开仓库",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/c43.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "three-kingdoms-card-game",
+    "data_type": "public"
+  },
+  {
+    "id": "c51",
+    "kind": "代码",
+    "topic": "工具",
+    "name": "accent-remix",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/accent-remix",
+    "desc": "拼音互动练习。通过声音和反馈练习声调，学习记录保存在浏览器中。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "Accent Remix",
+    "title_zh": "拼音声调练习",
+    "description_en": "Practice Mandarin tones with audio feedback.",
+    "description_zh": "拼音互动练习。通过声音和反馈练习声调，学习记录保存在浏览器中。",
+    "category": "代码",
+    "tags": [
+      "工具",
+      "公开仓库",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/c51.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "accent-remix",
+    "data_type": "public"
+  },
+  {
+    "id": "c52",
+    "kind": "代码",
+    "topic": "社会",
+    "name": "cfp-forecast-lab",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/cfp-forecast-lab",
+    "desc": "美国大学橄榄球预测与赛后复盘。保留早期预测版本，便于回看判断。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "title_en": "College football forecast lab",
+    "title_zh": "大学橄榄球预测",
+    "description_en": "Explore archived forecasts and the dashboard.",
+    "description_zh": "美国大学橄榄球预测与赛后复盘。保留早期预测版本，便于回看判断。",
+    "category": "代码",
+    "tags": [
+      "社会",
+      "公开仓库",
+      "predictive analytics",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/c52.svg",
+    "language": "en",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介"
+      }
+    ],
+    "slug": "college-football-forecast-lab",
+    "data_type": "public"
+  },
+  {
+    "id": "c61",
+    "kind": "代码",
+    "topic": "社会",
+    "name": "china-data-atlas-platform",
+    "source": "GitHub",
+    "url": "https://github.com/timkok/china-data-atlas-platform",
+    "desc": "按省份核对统计指标，含数据质量、页面生成与导出测试。Claude、Gemini 与 GPT 版本的比较方法见跨模型研究对比。",
+    "access": "公开仓库",
+    "checked": "2026-12-13",
+    "checkType": "公开仓库信息",
+    "links": [
+      "comparisons",
+      "g61"
+    ],
+    "title_en": "China Data Atlas platform",
+    "title_zh": "中国数据地图源码",
+    "description_en": "Review the provincial data pipeline and quality checks.",
+    "description_zh": "按省份核对统计指标，含数据质量、页面生成与导出测试。Claude、Gemini 与 GPT 版本的比较方法见跨模型研究对比。",
+    "category": "代码",
+    "tags": [
+      "社会",
+      "公开仓库",
+      "society"
+    ],
+    "thumbnail": "/v3/thumbs/c61.svg",
+    "language": "bilingual",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "comparisons",
+      "g61"
+    ],
+    "field": "society",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      },
+      {
+        "date": "2026-12-13",
+        "note": "修订了简介、关联项目"
+      }
+    ],
+    "slug": "china-data-atlas-platform",
+    "data_type": "public"
+  },
+  {
+    "id": "p0",
+    "kind": "文档",
+    "topic": "工具",
+    "name": "如何独立核对一份研究",
+    "desc": "把报告拆成能用原文核查的主张。",
+    "brief": "准备对照表\n每行只记录一件事，包括来源、发布日、适用范围、指标定义、原文位置和数值单位。\n两次核算\n第一轮只看原文，独立算一次。第二轮再读原报告，按数据、公式、取整和解释四类登记差异。\n记录分歧\n保留能推翻判断的证据。若两边来源覆盖不同时间段，先分别陈述，再讨论能否放在一起比较。",
+    "links": [
+      "comparisons",
+      "H23",
+      "R01"
+    ],
+    "source": "实用指南",
+    "access": "站内阅读",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "How to verify a study",
+    "title_zh": "如何独立核对一份研究",
+    "description_en": "Reading guide · How to verify a study",
+    "description_zh": "把报告拆成能用原文核查的主张。",
+    "category": "文档",
+    "tags": [
+      "工具",
+      "站内阅读",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/p0.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "comparisons",
+      "H23",
+      "R01"
+    ],
+    "url": "/read/p0/",
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "how-to-verify-a-study",
+    "data_type": "public"
+  },
+  {
+    "id": "p1",
+    "kind": "文档",
+    "topic": "生活",
+    "name": "暑期活动联系清单",
+    "desc": "可直接抄用的中英文询问信，适用于海外家庭。",
+    "brief": "中文咨询\n您好！我们计划 2027 年暑假来访。请问贵校是否接受海外在读、非本校的学生按周走读？孩子想多和本地同龄人一起做项目、玩游戏。可以只参加下午活动，或用数学、科学、艺术替换英语学习课吗？烦请提供分龄课表、接送时间、费用、退费规则及官方报名微信，谢谢！\nEnglish inquiry\nHello! Do you accept visiting students for a week of day camp in summer 2027? Can children join afternoon activities only, or choose math, science or art instead of English lessons? Could you share age groups, pick-up times, fees, cancellation terms and an official registration link? Thank you!\n需要额外支持时\n首封信可只询问小组人数、固定带班老师、短时试课、家长陪同和安静休息区。先确认接待能力，再通过主办方指定的私密渠道提供必要信息。",
+    "links": [
+      "s0",
+      "p3"
+    ],
+    "source": "实用指南",
+    "access": "站内阅读",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Summer inquiry checklist",
+    "title_zh": "暑期活动联系清单",
+    "description_en": "Reading guide · Summer inquiry checklist",
+    "description_zh": "可直接抄用的中英文询问信，适用于海外家庭。",
+    "category": "文档",
+    "tags": [
+      "生活",
+      "站内阅读",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/p1.svg",
+    "language": "bilingual",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s0",
+      "p3"
+    ],
+    "url": "/read/p1/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "summer-inquiry-checklist",
+    "data_type": "public"
+  },
+  {
+    "id": "p2",
+    "kind": "文档",
+    "topic": "工具",
+    "name": "工作台数据如何备份",
+    "desc": "在更换设备或清理浏览记录之前，保留自己的工作。",
+    "brief": "先导出\n在研究或生活工作台找到数据导出功能。把下载的文件放在自己掌控的位置，在文件名里标上日期。\n再核对\n检查文件内是否包含预期项目。若要导入另一设备，先备份目标设备上的记录，并阅读导入页的覆盖提示。\n分享之前\n网站链接不会携带你的浏览器记录。分享导出文件前需自行删去个人资料和非公开的笔记。",
+    "links": [
+      "s1",
+      "s2"
+    ],
+    "source": "实用指南",
+    "access": "站内阅读",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "Backing up your workspace",
+    "title_zh": "工作台数据如何备份",
+    "description_en": "Reading guide · Backing up your workspace",
+    "description_zh": "在更换设备或清理浏览记录之前，保留自己的工作。",
+    "category": "文档",
+    "tags": [
+      "工具",
+      "站内阅读",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/p2.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s1",
+      "s2"
+    ],
+    "url": "/read/p2/",
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "backing-up-your-workspace",
+    "data_type": "public"
+  },
+  {
+    "id": "p3",
+    "kind": "文档",
+    "topic": "生活",
+    "name": "走读营的一周怎么安排",
+    "desc": "用一周观察孩子是否喜欢活动和小组节奏。",
+    "brief": "报名前\n确认每天的实际活动时间、组内年龄跨度、共同任务比例和能否连续五天与同一批孩子一起。问清英语是授课语言，还是需要单独上语言课。\n第一天\n把接送地点、午餐和休息时间画在一张小日程表上。先认识带班老师，约定想休息时怎么表达。\n周中到周末\n留出半天空档，听孩子讲一件和同伴完成的事。再决定下周继续同组，或换成节奏更合适的短活动。",
+    "links": [
+      "s0",
+      "p1",
+      "s1"
+    ],
+    "source": "实用指南",
+    "access": "站内阅读",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "title_en": "A week at day camp",
+    "title_zh": "走读营的一周怎么安排",
+    "description_en": "Reading guide · A week at day camp",
+    "description_zh": "用一周观察孩子是否喜欢活动和小组节奏。",
+    "category": "文档",
+    "tags": [
+      "生活",
+      "站内阅读",
+      "learning"
+    ],
+    "thumbnail": "/v3/thumbs/p3.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [
+      "s0",
+      "p1",
+      "s1"
+    ],
+    "url": "/read/p3/",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "可核对的站内目录基线"
+      }
+    ],
+    "slug": "a-week-at-day-camp",
+    "data_type": "public"
+  },
+  {
+    "id": "denominators",
+    "name": "One sample, two different rates",
+    "desc": "收回 50 份问卷，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。",
+    "kind": "文档",
+    "topic": "工具",
+    "url": "/methods/",
+    "access": "英文笔记",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "source": "本站",
+    "disclosure": true,
+    "title_en": "One sample, two different rates",
+    "title_zh": "同一样本，两种比例",
+    "description_en": "Why 34 yes answers out of 50 returned surveys can yield 68% or 85%.",
+    "description_zh": "收回 50 份问卷，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。",
+    "category": "文档",
+    "tags": [
+      "工具",
+      "英文笔记",
+      "survey data visualization",
+      "decisions"
+    ],
+    "thumbnail": "/v3/thumbs/denominators.svg",
+    "language": "en",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "decisions",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "V2 将已有页面纳入统一目录"
+      }
+    ],
+    "data_type": "example"
+  },
+  {
+    "id": "review",
+    "name": "What does a time saving include?",
+    "desc": "把核实和修改所用的时间也计入 AI 辅助写作的成本。",
+    "kind": "文档",
+    "topic": "工具",
+    "url": "/work/review/",
+    "access": "英文笔记",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "source": "本站",
+    "disclosure": true,
+    "title_en": "What does a time saving include?",
+    "title_zh": "AI 节省了多少时间？",
+    "description_en": "Count verification and revision time when evaluating an AI-assisted workflow.",
+    "description_zh": "把核实和修改所用的时间也计入 AI 辅助写作的成本。",
+    "category": "文档",
+    "tags": [
+      "工具",
+      "英文笔记",
+      "AI workflow verification",
+      "ai"
+    ],
+    "thumbnail": "/v3/thumbs/review.svg",
+    "language": "en",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": false,
+    "related_projects": [],
+    "field": "ai",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "V2 将已有页面纳入统一目录"
+      }
+    ],
+    "data_type": "example"
+  },
+  {
+    "id": "policy",
+    "name": "Reading a policy update",
+    "desc": "区分发文、生效与适用时间，回查美国医保政策文件。",
+    "kind": "文档",
+    "topic": "医药",
+    "url": "/work/source-notes/",
+    "access": "英文笔记",
+    "checked": "2026-12-13",
+    "checkType": "页面",
+    "source": "本站",
+    "disclosure": true,
+    "title_en": "Reading a policy update",
+    "title_zh": "如何读懂一项政策更新",
+    "description_en": "Separate publication, effective date and application period in U.S. market access policy.",
+    "description_zh": "区分发文、生效与适用时间，回查美国医保政策文件。",
+    "category": "文档",
+    "tags": [
+      "医药",
+      "英文笔记",
+      "payer analytics CMS Medicare market access 准入",
+      "healthcare"
+    ],
+    "thumbnail": "/v3/thumbs/policy.svg",
+    "language": "en",
+    "status": "Research Note",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-13",
+    "featured": "research",
+    "related_projects": [],
+    "display_order": 0,
+    "field": "healthcare",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "V2 将已有页面纳入统一目录"
+      }
+    ],
+    "data_type": "public"
+  },
+  {
+    "id": "cityguide",
+    "kind": "网站",
+    "category": "网站",
+    "name": "城市与博物馆探索",
+    "title_zh": "城市与博物馆探索",
+    "title_en": "City walks and museums",
+    "desc": "在城市地图上找博物馆，或沿着匹兹堡三河读一段亲子路线。",
+    "description_zh": "在城市地图上找博物馆，或沿着匹兹堡三河读一段亲子路线。",
+    "description_en": "Browse places to explore in China and a riverside walk in Pittsburgh.",
+    "url": "/family/explore/",
+    "language": "zh",
+    "topic": "生活",
+    "verified_date": "2026-12-13",
+    "checked": "2026-12-13",
+    "checkType": "内容",
+    "updated_date": "2026-12-13",
+    "published_date": null,
+    "featured": "family",
+    "display_order": 1,
+    "visibility": "PUBLIC",
+    "status": "Interactive Tool",
+    "related_projects": [
+      "s17",
+      "s0",
+      "g61"
+    ],
+    "source": "本站",
+    "tags": [
+      "地理",
+      "亲子",
+      "旅行",
+      "博物馆",
+      "museum",
+      "Pittsburgh",
+      "learning"
+    ],
+    "access": "城市指南",
+    "thumbnail": "/v3/thumbs/cityguide.svg",
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-13",
+        "note": "新增城市浏览及亲子观察题"
+      }
+    ],
+    "data_type": "public"
+  },
+  {
+    "id": "s30",
+    "kind": "网站",
+    "topic": "生活",
+    "name": "一路向南 · 南行手记",
+    "source": "本站",
+    "url": "/southbound/",
+    "desc": "从新泽西自驾到萨凡纳。比较八天和九天的冬季示例路线，按天查找散步路线、餐馆、停车和住宿。",
+    "access": "自驾路书",
+    "checked": "2026-12-14",
+    "checkType": "入口",
+    "title_en": "Southbound · A Winter Road Trip",
+    "title_zh": "一路向南 · 南行手记",
+    "description_en": "Compare eight- and nine-day drives from New Jersey to Savannah, with daily walks, food, parking and lodging.",
+    "description_zh": "从新泽西自驾到萨凡纳。比较八天和九天的冬季示例路线，按天查找散步路线、餐馆、停车和住宿。",
+    "category": "网站",
+    "tags": [
+      "亲子旅行",
+      "跨年",
+      "南行",
+      "冬季自驾",
+      "路书",
+      "萨凡纳",
+      "travel",
+      "road trip",
+      "winter",
+      "southbound",
+      "一路向南",
+      "九案合看",
+      "每日路书",
+      "沿途美食",
+      "查尔斯顿",
+      "里士满",
+      "萨凡纳自驾",
+      "Savannah",
+      "Charleston"
+    ],
+    "thumbnail": "/v3/thumbs/s30.svg",
+    "language": "zh",
+    "status": "Published",
+    "visibility": "PUBLIC",
+    "published_date": null,
+    "updated_date": null,
+    "verified_date": "2026-12-14",
+    "featured": false,
+    "related_projects": [
+      "s17",
+      "travel"
+    ],
+    "field": "learning",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "note": "在家庭页和公开目录收录南行路书。"
+      },
+      {
+        "date": "2026-12-14",
+        "note": "路书迁入本站，可直接查看每日安排和九套方案，导出离线版、日历和对照表。"
+      }
+    ],
+    "data_type": "public"
+  }
+]

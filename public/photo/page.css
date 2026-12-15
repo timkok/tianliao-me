@@ -1,0 +1,17 @@
+.studio{justify-items:stretch}
+.studio .frame{display:grid;place-items:center;min-width:0}
+#crop{display:block;width:auto;height:auto;max-width:100%;max-height:370px;min-width:0;touch-action:none;box-shadow:0 3px 14px #18316b16;cursor:grab;background:white;border:1px solid var(--border)}
+#crop:active{cursor:grabbing}
+.studio .rail{justify-content:center}
+.studio label,.studio .hint{margin:auto;width:100%;max-width:505px}
+#guideNote{text-align:center}
+#proof{display:block;max-width:100%;max-height:220px;margin:auto;border:1px solid var(--line)}
+.specs{background:var(--mist);padding:17px;border-radius:12px;font-size:.94rem;color:var(--muted)}
+.specs .number{font-size:1.62rem;margin-bottom:5px}
+#caution{margin-top:8px}
+.kit .exports{gap:10px}
+#list:empty{display:none}
+.batch-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.batch-row>div{flex:1 1 140px;min-width:0}
+.batch-row canvas{max-width:70px;max-height:70px;border-radius:7px}
+@media(max-width:500px){#crop{max-height:290px}.kit .studio .rail{gap:6px}.studio button{padding:9px 11px}}

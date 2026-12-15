@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>证件照与图片尺寸 · Tian Liao</title><meta name="description" content="调整证件照构图，排版 4×6 英寸冲印照，或批量压缩图片。"><link rel="canonical" href="https://tianliao.me/photo/">
+<meta property="og:title" content="证件照与图片尺寸 · Tian Liao"><meta property="og:description" content="调整证件照构图，排版 4×6 英寸冲印照，或批量压缩图片。"><meta property="og:image" content="https://tianliao.me/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/photo/">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css?v=6"><script src="/portal.js?v=6" defer></script><link rel="stylesheet" href="/utility.css"><link rel="stylesheet" href="/photo/page.css"><script defer src="/utility.js"></script><script defer src="/photo/page.js"></script></head>
+<body><div class="wrap"><a class="sr skip" href="#main">跳至内容</a><header class="head"><a class="logo" href="/"><img width="37" height="37" alt="" src="/logo.svg">Tian Liao</a><nav class="nav"><a href="/work/" class="mode" >Work</a><a href="/family/" class="mode" aria-current="page">家庭</a><a href="/catalog/" class="archive" >全部目录</a><a class="locklink" aria-label="密码专区" href="/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="/family/">家庭与生活</a><span>›</span><a href="/tools/">工具箱</a></nav><div class="kit-title"><h1>证件照与图片尺寸</h1><p class="local">只在浏览器里处理，不上传。</p></div><div class="tabs" role="tablist" aria-label="图片工具">
+  <button role="tab" aria-selected="true" aria-controls="portrait" id="cropTab">证件照排版</button>
+  <button role="tab" aria-selected="false" aria-controls="batch" id="batchTab" tabindex="-1">批量压缩</button>
+</div>
+<section class="split" id="portrait" role="tabpanel" aria-labelledby="cropTab">
+  <div class="panel soft stack studio">
+    <div class="bar"><h2>构图预览</h2><button id="guide" aria-pressed="true">辅助线</button></div>
+    <div class="frame"><canvas tabindex="0" id="crop" width="700" height="700" aria-label="照片取景框，可拖动照片或按方向键调整位置"></canvas></div>
+    <p class="hint" id="guideNote">虚线从上到下依次为头顶、下巴，竖线为中线。对齐后可关闭辅助线。</p>
+    <div class="rail"><button class="button" id="pick">选择照片</button><button id="reset">重置构图</button><button id="clear">清除</button></div>
+    <input type="file" id="file" aria-label="选择证件照片" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden>
+    <label><span class="bar">缩放 <output id="zoomLabel">100%</output></span><input type="range" id="zoom" min="100" max="450" value="100"></label>
+    <p id="read" class="status" role="status"></p>
+  </div>
+  <div class="panel stack">
+    <h2>照片规格</h2>
+    <label>用途<select id="spec">
+      <option value="us">美国护照 · 纸质申请</option>
+      <option value="visa">美国签证 · 电子上传</option>
+      <option value="cn">中国签证</option>
+      <option value="pass">中国护照 · 海外申请</option>
+      <option value="custom">自定义尺寸</option>
+    </select></label>
+    <div id="custom" hidden class="stack">
+      <div class="group"><label>宽度（px）<input id="cw" type="number" min="20" max="4000" value="600"></label><label>高度（px）<input id="ch" type="number" min="20" max="4000" value="800"></label></div>
+      <label>文件上限（KB）<input id="cap" type="number" min="5" max="20000" value="500"></label>
+    </div>
+    <div class="specs"><p class="number" id="size"></p><p id="physical"></p><p id="fileRule"></p></div>
+    <div><h3>构图要求</h3><p id="heads"></p><p class="hint" id="caution"></p></div>
+    <p class="hint">请在白色或浅色墙前拍摄。这里只裁切和缩放，不抠图、不换背景。请自行核对面部比例、背景与光线。</p>
+    <div class="stack exports"><button class="button wide" id="single" disabled>生成单张 JPG</button><button class="wide" id="sheet" disabled>生成 4×6 英寸冲印照</button></div>
+    <p class="hint" id="sheetNote"></p>
+    <p id="result" class="status" role="status"></p>
+    <div id="ready" class="stack" hidden><canvas id="proof" aria-label="下载效果预览"></canvas><a class="button wide" download id="save">下载 JPG</a></div>
+  </div>
+</section>
+<section class="split" role="tabpanel" id="batch" aria-labelledby="batchTab" hidden>
+  <div class="panel soft stack">
+    <h2>批量处理图片</h2><p>选择 JPG、PNG 或 WebP 图片。每张单独处理，原文件保持不变。</p>
+    <div class="rail"><button class="button" id="add">添加图片</button><button id="removeAll">清除全部</button></div>
+    <input type="file" id="many" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-label="批量选择图片" hidden>
+    <div id="list"></div>
+  </div>
+  <div class="panel stack">
+    <h2>压缩设置</h2>
+    <label>设置方式<select id="mode"><option value="width">按目标宽度</option><option value="bytes">按目标文件大小</option></select></label>
+    <label><span id="unit">最大宽度（px）</span><input type="number" id="target" min="1" max="8000" value="1600"></label>
+    <p id="explain" class="hint">保持原比例，小图不会被放大。</p>
+    <button class="button wide" id="run">开始压缩</button>
+    <p class="status" id="batchStatus" role="status"></p>
+    <p class="hint">输出 JPG。通过画布重新编码，自动校正 EXIF 方向并移除原照片的 EXIF 和定位信息，透明区域填白。通用压缩不适用于需要保留原始文件的场景。</p>
+  </div>
+</section>
+<div class="sources">
+  <details><summary>拍摄与冲印说明</summary><p>拖动照片调整位置，滑动缩放条对齐头顶与下巴。辅助线只是参照，不会印出。请使用近半年、正面、无阴影的原始彩照，避免美颜或修改外貌。</p><p>在冲印店选择 4×6 英寸原尺寸、无额外裁剪，关闭自动放大及修图。先测量成品再沿细线裁切。电子版的容量限制不适用于整张排版。照片细节太少或过多时，工具会提示无法满足文件限制，不会填充无效数据。</p></details>
+  <details open><summary>官方规格与来源 · 2026-12-13</summary>
+    <p>美国护照纸照和签证的纸照均为 2×2 英寸，头高 1 至 1⅜ 英寸，白色或近白色背景。纸照没有电子文件上限。网上续护照请使用原始彩照并在官网裁切，文件须为 54 KB 至 10 MB。</p>
+    <a href="https://travel.state.gov/en/passports/apply/help/photos.html">美国国务院 · 护照</a><a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">网上续照</a>
+    <p>美国签证电子照为正方形，600 至 1200 px，彩色 sRGB JPEG，最多 240 KB，压缩比不超过 20∶1。头高为照片的 50% 至 69%，眼睛距底边 56% 至 69%。</p>
+    <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html">签证电子规格</a><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/photo-composition-template.html">签证构图</a>
+    <p>中国签证电子照为 354×472 至 420×560 px，JPEG 通常为 40–120 KB，白色或近白色背景。按 354×472 px 计算，脸宽 205±14 px，头顶距上沿 10–70 px，眼睛距下沿至少 256 px。纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。</p>
+    <a href="https://newyork.china-consulate.gov.cn/zjfw/lshzhj/fhqzh/201611/t20161129_5570479.htm">中国驻纽约总领事馆 · 中国签证申请相片规格要求</a>（核对日期 2026-12-13）
+    <p>海外申请中国护照须用白底，纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。电子版参考多伦多总领馆的 30–80 KB 要求。所列领馆未指定统一像素，本页按 300 ppi 换算。请以受理领馆及「中国领事」应用提示为准。</p>
+    <a href="https://newyork.china-consulate.gov.cn/zjfw/lshzhj/hzlxz/hzlxzzpyq/202312/t20231229_11214646.htm">驻纽约总领馆 · 护照</a><a href="https://toronto.china-consulate.gov.cn/lsfw/HQGR/40/202407/t20240709_11451110.htm">驻多伦多总领馆 · 电子文件</a>
+    <p>最终以官方要求为准。工具不判断证件照是否会被受理。</p>
+  </details>
+</div>
+</div><section id="share" class="sharebar"><div><div><h2>分享这一页</h2><p>https://tianliao.me/photo/</p></div></div>
+ <div><button type="button" class="copy" hidden data-address="https://tianliao.me/photo/">复制链接</button></div></section><p class="tip tool-safety">最近核对日期 2026-12-13 · 请勿在公用电脑上处理含个人信息的文件</p></main><footer class="foot"><a href="/">Tian Liao</a><span><a href="/family/">家庭与生活</a><a href="/work/">Work &amp; Research</a><a href="/">首页</a></span></footer></div></body></html>
