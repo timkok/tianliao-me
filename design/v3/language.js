@@ -20,7 +20,7 @@
   const valid=s=>s==='en'||s==='zh';
   const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
-  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
     if(lang==='en'){
@@ -33,11 +33,18 @@
       const energy=k.match(/^日均用电 (.+?) kWh。按 A 费率计，充电对应电费为 (.+?)。$/);
       if(energy)return 'Daily average '+energy[1]+' kWh. Charging costs '+energy[2]+' at plan A rates.';
       if(location.pathname==='/pdf/'){
-        const count=k.match(/^(\d+) 个文件 · (\d+) 页$/);
-        if(count)return count[1]+' files · '+count[2]+' pages';
-        if(/^\d+ 页$/.test(k))return k.replace(' 页',' pages');
-        if(/^正在处理 /.test(k))return k.replace('正在处理','Processing');
-        if(/^第 \d+ 页，/.test(k))return k.replace(/^第 (\d+) 页，/,'Page $1, ').replace('横向','landscape').replace('纵向','portrait');
+        // Localize the action only. The rest of its accessible name is a literal file name.
+        const action=text.match(/^(前移|后移|顺时针旋转 90°|删除) /);
+        if(action)return v.get(action[1])+' '+text.slice(action[0].length);
+        const count=k.match(/^(\d+) (张图片|个文件|页)$/);
+        if(count)return count[1]+' '+({'张图片':'image','个文件':'file','页':'page'})[count[2]]+(count[1]==='1'?'':'s');
+        if(/^长边最多 \d+ px$/.test(k))return k.replace('长边最多','Long edge up to');
+        if(/^正在读取 \d+ \/ \d+$/.test(k))return k.replace('正在读取','Reading');
+        if(/^正在处理 \d+ \/ \d+$/.test(k))return k.replace('正在处理','Processing');
+        const skipped=k.match(/^已跳过 (\d+) 个文件，原因见列表。$/);
+        if(skipped)return 'Skipped '+skipped[1]+(skipped[1]==='1'?' file.':' files.')+' See the list for details.';
+        const thumb=k.match(/^第 (\d+) 页，(正方形|横向|纵向)$/);
+        if(thumb)return 'Page '+thumb[1]+', '+v.get(thumb[2]).toLowerCase();
       }
     }
     const local=window.tlToolText?.(k,lang);

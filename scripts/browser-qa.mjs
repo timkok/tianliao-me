@@ -53,6 +53,18 @@ async function layout(name,shot=true){
  assert.ok(data.sw<=data.max,JSON.stringify(data));
  if(/^(home|work|research|about|southbound)-[0-9]+(-zh)?$/.test(name))assert.deepEqual(data.blocked,[],name+' blocked header or hero '+JSON.stringify(data.blocked))
 }
+async function checkBrand(name){
+ const ok=await page.locator('.tl-bar .tl-logo').evaluate(a=>{
+  const r=a.getBoundingClientRect(),i=[...a.querySelectorAll('img')].find(i=>i.getBoundingClientRect().width);
+  const v=i?.getBoundingClientRect()||r;
+  const ready=i?i.complete&&i.naturalWidth===462&&v.height>=15&&v.left>=r.left-1&&v.right<=r.right+1:
+   getComputedStyle(a).backgroundImage.includes('/brand/tl.svg');
+  return ready&&a.getAttribute('aria-label')==='廖天 | Tian Liao'&&a.pathname==='/'&&r.height>=44&&
+   r.left>=0&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight&&
+   a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+ });
+ assert.ok(ok,name+' header mark, link or hit target');
+}
 async function homeGrid(width,lang){
  const rects=await page.evaluate(()=>{
   const measure=s=>{const {left,right,top,bottom,width,height}=document.querySelector(s).getBoundingClientRect();return {left,right,top,bottom,width,height}};
@@ -73,14 +85,14 @@ try{
   for(const p of ['/','/work/','/research/','/about/','/southbound/']){
    const name=(p.split('/')[1]||'home')+'-'+width;
    await run(name,async()=>{
-    await visit(p+'?lang=en');await layout(name);
+    await visit(p+'?lang=en');await layout(name);await checkBrand(name);
     if(p==='/'){
      const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
      assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
      assert.ok(loaded.includes('/work.svg'));
      await homeGrid(width,'en');
     }
-    await toggle();await layout(name+'-zh');
+    await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
     if(p==='/')await homeGrid(width,'zh');
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
@@ -277,6 +289,21 @@ try{
   }
  });
  await moduleChecks({page,visit,layout,run,toggle});
+ await page.setViewportSize({width:844,height:390});
+ for(const lang of ['en','zh'])for(const path of ['/','/southbound/']){
+  const name='landscape-'+(path.split('/')[1]||'home')+'-'+lang;
+  await run(name,async()=>{
+   await visit(path+'?lang='+lang);await layout(name);await checkBrand(name);
+   if(path==='/southbound/'){
+    const buttons=page.locator('.navinner nav a');assert.equal(await buttons.count(),6);
+    assert.ok(await buttons.evaluateAll(items=>items.every(a=>{
+     const r=a.getBoundingClientRect();
+     return r.top>=0&&r.bottom<=innerHeight+1&&r.width>=44&&r.height>=44&&
+      a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    })));
+   }
+  });
+ }
  await roadChecks({browser,page,visit,layout,run,toggle,out,origin,screens});
  const pages=JSON.parse(read('rendered/v3/map.json'));
  const sitemap=await context.request.get(origin+'/sitemap.xml'),robots=await context.request.get(origin+'/robots.txt');

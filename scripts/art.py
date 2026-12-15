@@ -2,6 +2,8 @@ from storage import file_key
 from pathlib import Path
 from math import exp,sin,cos
 def surface(out):
+ from brand import icons
+ icons(out)
  # The same saddle is traced in both directions, like a family of contour maps.
  svg=['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 350" fill="none">
  <defs><linearGradient id="mesh" x1="0" x2="1" y1=".1" y2=".4">

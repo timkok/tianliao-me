@@ -13,6 +13,15 @@ mkdirSync(out,{recursive:true});
 const save=(file,object)=>writeFileSync(out+'/'+file+'.json',JSON.stringify(object,null,2));
 const categories=['performance','accessibility','best-practices','seo'];
 const summary={};
+// Check the two public discovery files without recording their contents.
+if(phase==='baseline')for(const path of ['/robots.txt','/sitemap.xml']){
+ try{
+  const res=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(10000)});
+  const data=await res.text();
+  console.log('DISCOVERY',JSON.stringify({path,status:res.status,type:res.headers.get('content-type'),
+   valid:res.ok&&(path.endsWith('.txt')?/^user-agent\s*:/mi.test(data):/<(urlset|sitemapindex)\b/.test(data))}));
+ }catch{console.log('DISCOVERY',JSON.stringify({path,status:null}))}
+}
 const portNumber=()=>new Promise((resolve,reject)=>{
  const server=createServer();
  server.on('error',reject);

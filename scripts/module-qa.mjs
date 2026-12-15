@@ -38,17 +38,36 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();
   assert.ok(files>=1);await toggle();assert.equal(await $('#images .files > *').count(),files);await toggle();
+  assert.equal(await $('.ed-crumb').getAttribute('aria-label'),'Breadcrumb');
+  assert.equal(await $('#images .queue-head h2').textContent(),'2 images · 2 pages');
+  assert.match(await $('#images .files .rotate').first().getAttribute('aria-label'),/^Rotate 90° clockwise /);
+  assert.doesNotMatch((await $('#images .file-info p').allTextContents()).join(' '),/\p{Script=Han}/u);
   const custom=$('#images .filename');
   assert.match(await custom.inputValue(),/^photos-/);
   await custom.fill('demo-proof.pdf');await toggle();await toggle();
   assert.equal(await custom.inputValue(),'demo-proof.pdf');
   await $('#images .generate').click();
   const pdf=await download('#images .result a');assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+  // File names can contain dictionary entries, separators and String.replace patterns.
+  const literal='地图 · $&.pdf';
+  await custom.fill(literal);
+  for(const [i,pages] of ['2 pages','2 页','2 pages'].entries()){
+   if(i)await toggle();
+   assert.equal(await $('#images .result a').getAttribute('download'),literal);
+   assert.ok((await $('#images .result p').textContent()).startsWith(literal+' · '+pages+' · '));
+  }
   await $('#merge-tab').click();await $('#merge input[type=file]').setInputFiles(['A','B'].map(name=>({name:name+'.pdf',mimeType:'application/pdf',buffer:pdf})));
   await $('#merge .generate:enabled').click();const merged=await download('#merge .result a');
   assert.equal(merged.subarray(0,5).toString(),'%PDF-');
+  assert.equal(await $('#merge .queue-head h2').textContent(),'2 files · 4 pages');
   await layout('pdf-merged-390');
-  await $('#text-tab').click();await $('#copy-text').fill('Example\nTwo lines');await toggle();
+  await $('#merge input[type=file]').setInputFiles({name:'bad.pdf',mimeType:'application/pdf',buffer:Buffer.from('invalid')});
+  await $('#merge .file-info .error').first().waitFor();
+  assert.match(await $('#merge .status').textContent(),/Skipped 1 file\./);
+  assert.match(await $('#merge .file-info .error').first().textContent(),/Could not read this PDF/);
+  await $('#text-tab').click();await $('#print').click();
+  assert.equal(await $('#print-note').textContent(),'Enter a title or some text first.');
+  await $('#copy-text').fill('Example\nTwo lines');await toggle();
   assert.equal(await $('#copy-text').inputValue(),'Example\nTwo lines')
  });
  await run('Photo crop, zoom, language, JPEG export and clear',async()=>{

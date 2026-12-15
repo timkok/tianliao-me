@@ -27,6 +27,7 @@ try{
   await sheet(p+'-mobile',widths.slice(0,4).map(n=>p+'-'+n),4,260);
   await sheet(p+'-wide',widths.slice(4).map(n=>p+'-'+n),2,550);
  }
+ await sheet('landscape',['landscape-home-en','landscape-home-zh','landscape-southbound-en','landscape-southbound-zh'],2,530);
  await sheet('mobile-zh',['home','work','research','about','southbound'].map(p=>p+'-320-zh'),5,235);
  await sheet('options',['menu-320-en','menu-320-zh','southbound-dark-320','road-large-en-320','road-dark-zh-320','road-light-en-320'],3,286);
  await sheet('modules',['lab-compare-390','life-example-390','pdf-merged-390','photo-export-390','energy-390','summer-list-390','pittsburgh-390','review-touch-390'],4,260);

@@ -3624,6 +3624,62 @@
   "当前位置"
  ],
  [
+  "Breadcrumb",
+  "页面位置"
+ ],
+ [
+  "Move earlier",
+  "前移"
+ ],
+ [
+  "Move later",
+  "后移"
+ ],
+ [
+  "Rotate 90° clockwise",
+  "顺时针旋转 90°"
+ ],
+ [
+  "Square",
+  "正方形"
+ ],
+ [
+  "Could not read this image. Try a JPG or PNG file.",
+  "图片无法读取，已跳过。请试试 JPG 或 PNG。"
+ ],
+ [
+  "Could not read this PDF. The file was skipped.",
+  "无法读取这份 PDF，已跳过"
+ ],
+ [
+  "Could not read the files. Try fewer files.",
+  "暂时无法读取文件。请减少文件数量后重试。"
+ ],
+ [
+  "Enter a title or some text first.",
+  "请先输入标题或正文。"
+ ],
+ [
+  "This browser cannot decode images. Update it or use the PDF merge or text tools.",
+  "当前浏览器无法解码图片。请更新浏览器，或使用合并 PDF 和文字转 PDF。"
+ ],
+ [
+  "This document has no pages to merge.",
+  "没有可合并的页面"
+ ],
+ [
+  "This PDF is password-protected and cannot be merged.",
+  "设了密码，无法合并"
+ ],
+ [
+  "Could not merge this PDF. The file was skipped.",
+  "无法合并这份 PDF，已跳过"
+ ],
+ [
+  "Could not process this image. The file was skipped.",
+  "图片处理失败，已跳过"
+ ],
+ [
   "Choose a PDF tool",
   "选择 PDF 工具"
  ],

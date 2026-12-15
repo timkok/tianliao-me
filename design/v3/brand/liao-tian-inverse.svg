@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="198" height="100" viewBox="0 0 198 100" role="img"><title>廖天</title><g fill="#F1F5FE">
+<circle cx="52" cy="7.5" r="6" fill="#FFB56C"/>
+<path d="M12 15H93L89 20H21V40C21 65 16 77 1 89C9 73 12 62 12 40Z"/>
+<path transform="translate(28 0)" d="M0 23H24V42L17 44V27H0Z M1 29L14 31L11.5 35.5L1 31.5Z M0 40.5L14 35.5V38L2.3 45.5Z"/><path transform="translate(59 0)" d="M0 23H24V42L17 44V27H0Z M1 29L14 31L11.5 35.5L1 31.5Z M0 40.5L14 35.5V38L2.3 45.5Z"/>
+<path d="M51 45H60C68 52 80 56 96 58L89 66Q69 62 55 50Q39 65 17 69Q41 57 51 45Z"/>
+<path d="M53 56.8L60 60.5Q46 70 30 72Q44 65 53 56.8Z M59 65L67 69Q49 82 25 83Q46 76 59 65Z M69 74L78 79Q55 95 18 96Q52 88 69 74Z"/>
+<g transform="translate(97 0)">
+<path d="M14 12H82L77 18H14Z M5 38H91L86 44H5Z"/>
+<path d="M43 16H54C54 56 48 78 1 95C35 73 43 57 43 16Z"/>
+<path fill="#67D9C2" d="M52 45C60 64 77 78 98 82L86 94Q60 85 49 50Z"/>
+</g></g></svg>

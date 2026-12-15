@@ -102,7 +102,9 @@
     function updateResult() {
       if (!output) return;
       link.download = filename(name.value, defaultName);
-      find('.result p').textContent = [link.download, output.pages + ' 页', sizeOf(output.blob.size)].join(' · ');
+      const outputName = el('bdi', '', link.download);
+      outputName.dataset.userContent = '';
+      find('.result p').replaceChildren(outputName, ' · ', output.pages + ' 页', ' · ', sizeOf(output.blob.size));
     }
     document.addEventListener('tl:language', () => {
       const untouched = name.value === defaultName;
@@ -124,6 +126,7 @@
       const li = el('li'), info = el('div','file-info'), tools = el('div','tools');
       const file = item.file;
       const label = el('strong','',file.name);
+      label.dataset.userContent = '';
       label.title = file.name;
       label.dir = 'auto';
       info.append(label);
