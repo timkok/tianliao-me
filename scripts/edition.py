@@ -51,6 +51,18 @@ def add(s,p,R,x,en,origin,quick):
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
  if contact.settings.get('email'):js('contact')
+ if p=='/summer/list/':
+  js('locale-summer')
+  s.select_one('main h1').insert_after(html('<p class="list-language">活动名称与摘要可切换语言。展开后，主办方资料、地点、报名条件与来源保留中文原文。</p>'))
+  for row in s.select('main details'):
+   for note in row.select('p')[1:]:
+    note['lang']='zh-CN'
+    note['data-source-text']=''
+   name=row.select_one('summary')
+   if name and name.contents and isinstance(name.contents[0],str):
+    city,sep,title=str(name.contents[0]).partition(' · ')
+    if sep:
+     name.contents[0].replace_with(city, ' · ', title)
  if p in ('/benefits/','/summer/','/live/','/time/','/work/sample-size/'):
   js('locale-'+p.strip('/').split('/')[-1])
  js('ui')

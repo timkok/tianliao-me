@@ -407,3 +407,28 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
   html[data-language=en] body[data-record=s0] .scene>img{width:100%}
   html[data-language=en] .forecast-row .condition{white-space:normal;line-height:1.25}
 }
+
+/* Roadbook uses its own light artwork and a tinted reading area at night. */
+@media screen{
+ html[data-theme=dark] #roadbook{
+  --ink:#edf6ef;--soft:#d0ded8;--soft2:#b9c9c3;--paper:#132522;--mint:#23403a;
+  --terra:#ffa57a;--line:#415f57;--green:#99e6c5;--forest:#a0e8cd;--tan:#3c3028
+ }
+ html[data-theme=dark] #roadbook :is(#header,.navinner nav,.weave,.wintro,.daycard,.cardtext,.tail,.panel,.seg,.viewtgl,dialog){
+  background-color:#162d29;color:var(--ink);border-color:var(--line)
+ }
+ html[data-theme=dark] #roadbook :is(.navinner .logo,.navinner nav a,.navinner .favorite,.tagline,.dateline,.hero h1,.hand,.outline,.plain,.quiet,.hero .dateline small){color:var(--ink)}
+ html[data-theme=dark] #roadbook .navinner nav a[aria-current]{color:var(--green);background:#23453c}
+ html[data-theme=dark] #roadbook :is(.export,.solid,.seg .sel){color:#102d25;background:#a2e8cd;border-color:#a2e8cd}
+ html[data-theme=dark] #roadbook :is([data-depart],.hero .plain){background:#1c3831;border-color:#a4c7b9;color:#f0fcf5;color-scheme:dark}
+ html[data-theme=dark] #roadbook .hero{background-color:#112622;background-image:linear-gradient(90deg,#102420fa 5%,#122c27f0 39%,#132a258e 63%,#12251d22 100%),var(--hero)}
+ html[data-theme=dark] #roadbook .hero .paperlight{background:none}
+ .ed-topic h2[lang=en]{overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;line-height:1.24}
+ .ed-topic>div{min-width:0}
+}
+@media screen and (max-width:680px){
+ html[data-theme=dark] #roadbook .hero{background:#142b26}
+ html[data-theme=dark] #roadbook .hero .paperlight{background:var(--hero) right 74% / 163% auto no-repeat;filter:brightness(.75)}
+ .ed-topic:has(h2[lang=en]){grid-template-columns:minmax(0,1fr);align-items:start;flex-direction:column;gap:10px}
+ .ed-topic h2[lang=en]{font-size:clamp(1.18rem,5.6vw,1.48rem)}
+}

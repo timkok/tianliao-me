@@ -62,7 +62,9 @@ for r in rows:
  r['data_page']=url in prose.DATA
 graphics.build(out,R)
 def lexicon():
- pairs=[]
+ import centers
+ profile=centers.approved_profile()
+ pairs=[[profile['en'],profile['zh']]]
  for r in rows:
   for k in ('title','description'):
    a,b=r[k+'_en'],r[k+'_zh']

@@ -1,4 +1,4 @@
-// Southbound, winter 2026. The route, comparison data and interactions are self-contained.
+// Southbound, an undated sample itinerary. The route, comparison data and interactions are self-contained.
 // This named function is also the entry point of the user-generated offline guide.
 function startSouthbound(prefs){
 'use strict';
@@ -1305,7 +1305,7 @@ if(!validDate(state.depart))state.depart="";
 const dateISO=i=>state.depart?new Date(Date.parse(state.depart)+i*86400000).toISOString().slice(0,10):"第"+(i+1)+"天";
 const dateStr=i=>state.depart?dateISO(i).slice(5).replace("-",'.'):dateISO(i);
 const week=i=>state.depart?"周"+"日一二三四五六"[new Date(dateISO(i)).getUTCDay()]:"";
-const departureField=()=>'<label>选填出发日 <input type="date" min="2000-01-01" max="2099-12-20" data-depart value="'+state.depart+'"><small>只保存在这台设备上，可清空</small></label>';
+const departureField=()=>'<label><span>选填出发日</span> <input type="date" aria-label="选填出发日" min="2000-01-01" max="2099-12-20" data-depart value="'+state.depart+'"><small>只保存在这台设备上，可清空</small></label>';
 function needDate(){if(state.depart)return false;toast('请先选出发日，再导出日历');$('#modal [data-depart]')?.focus();return true}
 function localTime(day,time){
  const date=dateISO(day), noon=new Date(date+'T12:00:00Z');
@@ -1341,7 +1341,7 @@ const defaultDay=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Ame
 function setNav(page) {
  const navitems=[["home","行程总览","compass","总览"],["compare","九案合看","grid","九案"],["day-"+defaultDay(),"每日路书","book","路书"],["food","沿途美食","food","美食"],["stay","住宿补给","bed","住宿"],["todo","行前清单","todo","清单"]];
  $('#header').innerHTML=`<div class="wrap navinner"><a href="#home" class="brand" aria-label="南行手记首页">${mark}</a>
- <nav aria-label="主要导航">${navitems.map(([k,n,ic,l])=>`<a href="#${k}" ${k.split('-')[0]===page?'aria-current="page"':''}>${icon(ic,21)}<span>${n}</span><small>${l}</small></a>`).join('')}</nav>
+ <nav aria-label="主要导航">${navitems.map(([k,n,ic,l])=>`<a href="#${k}" aria-label="${n}" ${k.split('-')[0]===page?'aria-current="page"':''}>${icon(ic,21)}<span>${n}</span><small>${l}</small></a>`).join('')}</nav>
  <div class="tools"><a class="favorite ${page==='saved'?'active':''}" href="#saved" title="行程收藏" aria-label="行程收藏">${icon('bookmark',21)}<span>收藏</span>${state.stars.length?`<b>${state.stars.length}</b>`:''}</a>
  ${action(page==="compare"?"wexport":"export",page==="compare"?"导出专题":"导出路书","down","btn export")}</div></div>`;
  $('#footer').innerHTML=`<div class="wrap footinner"><a href="#home">${mark}</a><span>${checked} 整理　·　美国东部时间　·　行程规划，尚未预订</span>${action('about','使用说明与来源')}</div>`;
@@ -1646,6 +1646,7 @@ function draw(keep=false,focusID=''){
  const content=$('#content'),scroll=window.scrollY;
  const oldTabs=$('.datebar')?.scrollLeft,chipScroll=$('.chips')?.scrollLeft;
  setNav(page);document.title=(page==='day'?days()[i].cn:({home:'一路向南',compare:'九案合看',stay:'住宿补给',food:'沿途美食',todo:'行前清单',saved:'收藏'})[page])+" · 南行手记"+(prefs.exportID?" · 离线随身版":" · 廖天 | Tian Liao");
+ document.dispatchEvent(new CustomEvent('tl:road-title',{detail:document.title}));
  content.innerHTML=page==="day"?daily(i):({home,food:foodPage,stay,todo,saved,compare:weavePage})[page]();
  if(page==="day"){let bar=$('.datebar'),a=$('.datebar .sel');bar.scrollLeft=keep&&previous===h&&oldTabs!==undefined?oldTabs:a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;}
  if(page==="food"){

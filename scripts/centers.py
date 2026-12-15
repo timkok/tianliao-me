@@ -52,8 +52,13 @@ def home(R,m):
  directory.select_one('div').append(html('<button type="button" data-open-library>Search all projects <kbd>Ctrl / ⌘ K</kbd></button>'))
  directory.append(directory.select_one('div').extract())
  directory.h3.name='h2'
- root.select_one('.v-me p').string='I started in environmental consulting and now work in pharmaceutical analytics. As a dad, I like exploring new cities, finding museums to visit and figuring out what changes from one lap to the next in the pool.'
+ root.select_one('.v-me p').string=approved_profile()['en']
  return str(root)
+def approved_profile():
+ from pathlib import Path
+ import json
+ return json.loads(Path('approved-profile.json').read_text())
+
 def notice():return '<aside class="v-note">I use public information and illustrative examples. These are my personal views and do not represent my employer.</aside>'
 def research(R):
  intro='''<section class="ed-research"><div><div class="v-label">Research · 研究中心</div><h1>Research Intelligence Center</h1><p>Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.</p><div class="v-tabs"><a href="/catalog/?type=研究">Browse the library</a><a href="/lab/">Decision Lab</a><a href="/work/">Professional work</a></div></div><img src="/v2/surface.svg" width="610" height="350" alt=""></section>'''
@@ -73,9 +78,9 @@ def research(R):
   head=f'<img width="108" height="72" alt="" src="/v3/thumbs/{k}.svg">'
   queued.extend(pending);past.extend(old)
   if live:
-   parts.append(f'<a class="ed-topic" href="{url}">{head}<div><small lang="zh-CN">{cn}</small><h2>{name}</h2><p>{q}</p><span>{len(live)} available</span></div></a>')
+   parts.append(f'<a class="ed-topic" href="{url}">{head}<div><small lang="zh-CN">{cn}</small><h2 lang="en">{name}</h2><p>{q}</p><span>{len(live)} available</span></div></a>')
   else:
-   preparing.append(f'<a class="ed-topic ed-prep" href="{url}"><div><small lang="zh-CN">筹备中 · {cn}</small><h2>{name}</h2></div></a>')
+   preparing.append(f'<a class="ed-topic ed-prep" href="{url}"><div><small lang="zh-CN">筹备中 · {cn}</small><h2 lang="en">{name}</h2></div></a>')
   details=f'<section class="ed-field"><div>{head}<span lang="zh-CN">{cn}</span></div><h1>{name}</h1><h2>{q}</h2><p>{desc}</p></section>'
   featured=[R[i]for i in focus.split() if R[i] in live]
   def group(title,rows,expl=''):

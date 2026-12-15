@@ -83,5 +83,81 @@ async function onPage(url,name,fn,deny=false){
   input('[data-n0]','');assert.equal(one('[data-volume]').textContent,'Check inputs');
   toggle();assert.equal(one('[data-n0]').value,'');input('[data-n0]','1000');assert.match(one('[data-volume]').textContent,/^67/)
  });
+ await onPage('/?lang=en','Full family sentence, approved profile and denominator counts',async({one,toggle})=>{
+  assert.equal(one('.v-gate.green p').textContent,'Summer activities, family trips and everyday tools.');
+  assert.equal(one('.v-me p').textContent,require('../approved-profile.json').en);
+  assert.match(one('.tl-cases').textContent,/50 returned surveys, 34 said yes, 6 said no and 10 skipped/);
+  toggle();await wait();assert.match(one('.tl-cases').textContent,/50 份问卷/);
+  assert.doesNotMatch(one('.tl-cases').textContent,/受邀者/);
+ });
+ await onPage('/benefits/?lang=en','Benefit labels, cost redraw, invalid state and reset',async({one,all,input,toggle})=>{
+  assert.equal(one('input[type=range]').getAttribute('aria-label'),'Out-of-pocket spending');
+  assert.equal(all('.tool input').length,7);
+  assert.doesNotMatch(one('.tool').textContent,/\p{Script=Han}/u);
+  input('input[type=range]','125');await wait();
+  assert.match(one('.tool article').textContent,/125% of the estimate/);
+  toggle();await wait();assert.match(one('.tool article').textContent,/125% 计/);
+  toggle();input('.tool input[type=number]','');await wait();
+  assert.match(one('.tool article').textContent,/Fill in every field/);
+  one('.tool button[type=reset]').click();await new Promise(ok=>setTimeout(ok,42));
+  assert.equal(one('.tool input[type=range]').value,'100');
+ });
+ await onPage('/live/?lang=en','ECB basis, change currency and redraw chart, Fahrenheit and invalid amount',async({one,input,toggle})=>{
+  assert.match(one('#cnySource').textContent,/European Central Bank/);
+  assert.doesNotMatch(one('#weatherBody').textContent,/\p{Script=Han}/u);
+  input('#fromAmount','123.45');one('#pair [data-code=EUR]').click();input('#cursor','1');one('#fahrenheit').click();await wait();
+  assert.match(one('#plot').getAttribute('aria-label'),/USD to EUR over 90 days/);
+  assert.match(one('#cursor').getAttribute('aria-valuetext'),/rate date/);
+  assert.match(one('#inverse').textContent,/1 EUR = .+ USD/);
+  assert.match(one('#weatherBody').textContent,/°F/);
+  toggle();await wait();assert.equal(one('#fromAmount').value,'123.45');
+  assert.match(one('#plot').getAttribute('aria-label'),/美元兑欧元/);
+  toggle();input('#fromAmount','-10');await wait();assert.match(one('#amountHint').textContent,/Enter an amount/);
+ });
+ await onPage('/time/?lang=en','DST transitions, repeated hours, lunar birthdays and literal nickname',async({one,w,input,toggle})=>{
+  assert.match(one('#dst').textContent,/Daylight saving time/);
+  input('#planDate','2027-03-14');input('#when','02:30');await wait();
+  assert.match(one('#dayLabel').textContent,/23 hours/);assert.match(one('#moment').textContent,/skip this time/);
+  input('#planDate','2027-11-07');input('#when','01:30');await wait();
+  assert.match(one('#dayLabel').textContent,/25 hours/);assert.equal(one('#foldBox').hidden,false);
+  const first=one('#moment').textContent;
+  one('#fold').value='1';one('#fold').dispatchEvent(new w.Event('change'));await wait();
+  assert.notEqual(one('#moment').textContent,first);
+  assert.doesNotMatch(one('#moment').textContent+one('#overlap').textContent,/\p{Script=Han}/u);
+  one('#month').value='1';one('#day').value='5';one('#nickname').value='地图';one('#store').click();await wait();
+  assert.match(one('#people h3').textContent,/地图 · Month 1, Day 5/);
+  toggle();await wait();assert.match(one('#people h3').textContent,/地图 · 正月初五/);
+  assert.equal(one('#fold').value,'1');one('#clear').click();
+ });
+ await onPage('/work/sample-size/?lang=zh','Sample-size chart, units, absolute, relative, means and validation',async({one,input,toggle})=>{
+  const desc=()=>one('#chartBox svg').getAttribute('aria-label');
+  assert.match(desc(),/5 个百分点.*2,184/);assert.match(one('#point').textContent,/5 个百分点.*2,184/);
+  input('#scale','rel');await wait();assert.match(desc(),/相对变化/);
+  one('#meanTab').click();await wait();assert.match(desc(),/均值差/);
+  one('#mde').click();await wait();assert.match(one('#results').textContent,/最小可检测效应/);
+  input('#sd','0');await wait();assert.match(one('#results').textContent,/大于零的标准差/);
+  toggle();await wait();assert.equal(one('#sd').value,'0');assert.match(one('#results').textContent,/positive standard deviation/);
+ });
+ await onPage('/summer/?lang=en','Summer lists in three groups, comparison, exports, empty-state and alt text',async({one,w,toggle,input})=>{
+  w.TextEncoder=TextEncoder;
+  assert.match(one('img[src="river.svg"]').alt,/Guangzhou skyline/);
+  for(const group of ['care','exchange','play']){
+   one('[data-group='+group+']').click();await wait();
+   for(const selector of ['#cards','#groups','#filters','.act-options','#results','#note']){
+    assert.doesNotMatch(one(selector).textContent,/\p{Script=Han}/u,selector)
+   }
+  }
+  one('[data-filter=dates]').click();await wait();
+  assert.match(one('#results').textContent,/2/);
+  const rows=w.eval('exportRows()');assert.equal(rows.length,2);
+  assert.match(w.eval('csvData(exportRows())'),/Activity","City"/);
+  assert.match(w.eval('calendarFile(exportRows())'),/SUMMARY:SoccerRangers/);
+  one('#cards [data-compare]').click();await wait();assert.match(one('.act-views').textContent,/Compare 1\/4/);
+  toggle();await wait();
+  assert.match(one('img[src="river.svg"]').alt,/广州塔与珠江/);
+  assert.match(w.eval('csvData(exportRows())'),/项目","城市"/);
+  toggle();input('#q','No-matching-activity-000');await wait();assert.match(one('#cards').textContent,/No activities match/);
+  input('#q','Pottery');await wait();assert.match(one('#cards').textContent,/Jingdezhen/);
+ });
  csv('interactions.csv',['path','test','result','method / error'],cases);
 })().catch(e=>{console.error(e);process.exitCode=1});

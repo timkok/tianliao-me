@@ -42,7 +42,7 @@ html:has(#roadbook){scroll-padding-block-start:98px;scrollbar-gutter:stable;-web
 #roadbook .plain{background:#fffcf442;border-color:#446254}
 #roadbook .btn.light,#roadbook .ison{color:var(--forest);background:#e6efe7}
 #roadbook .quiet{color:var(--green);font-size:.92rem;min-height:33px;gap:5px}
-#roadbook .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:386px;height:min(32.5vw,540px);background:var(--hero) center 55%/cover no-repeat,#fbeacd}
+#roadbook .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(386px,32.5vw,540px);background:var(--hero) center 55%/cover no-repeat,#fbeacd}
 #roadbook .herowrap{position:relative}
 #roadbook .heroText{width:max-content;max-width:50%;padding-bottom:2px}
 #roadbook .hand{display:flex;align-items:center;gap:12px;color:#ae4d27;font:700 clamp(1.65rem,2.1vw,2.15rem)/1.15 "Snell Roundhand","Segoe Print","Bradley Hand","Comic Sans MS",Georgia,serif;letter-spacing:.024em}
@@ -298,16 +298,18 @@ body:has(#roadbook dialog[open]){overflow:hidden}
 @media(min-width:1550px){#roadbook .hero{background-position:50% 61%}
 #roadbook .toolbar{margin-bottom:30px}
 }
-@media(min-width:1800px){#roadbook .hero{background-color:#fae8c7;background-size:100% auto;height:34vw;max-height:none}
+@media(min-width:1800px){#roadbook .hero{background-color:#fae8c7;background-size:cover;min-height:34vw}
 }
 @media(max-width:860px){#roadbook{--width:91%;--top:65px}
 html:has(#roadbook){scrollbar-gutter:auto;scroll-padding-block-start:75px}
-body.tl-southbound{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+html:has(#roadbook){--road-dock:calc(66px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--road-dock) + 16px)}
+body.tl-southbound{padding-bottom:calc(var(--road-dock) + 16px)}
+html[data-tl-big]:has(#roadbook){--road-dock:calc(80px + env(safe-area-inset-bottom,0px))}
 #roadbook #status{bottom:calc(84px + env(safe-area-inset-bottom))}
-#roadbook .navinner nav{position:fixed;bottom:0;left:0;height:calc(63px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);width:100%;background:#fffef9;border-top:1px solid var(--line);gap:0;z-index:13;box-shadow:0 -4px 15px #15413005}
-#roadbook .navinner nav a{flex:1;height:100%;padding:8px 5px 5px;justify-content:center;flex-direction:column;gap:4px;line-height:1.2;color:#53655c}
+#roadbook .navinner nav{position:fixed;inset:auto 0 0;height:auto;min-height:var(--road-dock);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fffef9;border-top:1px solid var(--line);gap:0;z-index:13;box-shadow:0 -4px 15px #15413005}
+#roadbook .navinner nav a{min-width:0;min-height:62px;height:auto;padding:6px 1px;justify-content:center;flex-direction:column;gap:4px;line-height:1.2;color:#53655c}
 #roadbook .navinner nav .ico,#roadbook .navinner nav small{display:block}
-#roadbook .navinner nav small{font-size:.82rem}
+#roadbook .navinner nav small{font-size:clamp(.77rem,3.6vw,.91rem);white-space:nowrap}
 #roadbook .navinner nav [aria-current]{color:var(--forest)}
 #roadbook .navinner nav [aria-current]:after{top:0;bottom:auto;left:30%;right:30%}
 #roadbook nav a span{display:none}
@@ -365,7 +367,7 @@ body.tl-southbound{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 #roadbook .logo{gap:7px;font-size:1.23rem}
 #roadbook .logo svg{width:37px;height:38px}
 #roadbook .navinner{gap:0}
-#roadbook .favorite span{display:none}
+#roadbook .favorite span{display:inline}
 #roadbook .tools{gap:14px}
 #roadbook .tools .btn{min-height:36px;font-size:.85rem;gap:6px;padding:8px 11px}
 #roadbook .tools .btn .ico{height:16px;width:16px}
@@ -526,7 +528,7 @@ body>*:not(#roadbook),#roadbook>*:not(#paper){display:none!important}
 @media(min-width:861px) and (max-width:1100px){#roadbook .navinner nav{gap:13px}
 #roadbook .navinner nav a{font-size:.89rem;letter-spacing:0}
 #roadbook .navinner,#roadbook .tools{gap:11px}
-#roadbook .favorite span{display:none}
+#roadbook .favorite span{display:inline}
 #roadbook .navinner .logo{letter-spacing:0;font-size:1.16rem}
 #roadbook .navinner .logo svg{width:34px}
 #roadbook .navinner .export{font-size:.9rem;padding:7px 10px}
@@ -757,8 +759,93 @@ body>*:not(#roadbook),#roadbook>*:not(#paper){display:none!important}
 @media(max-width:430px){
  #roadbook .navinner{height:auto;min-height:54px;flex-wrap:wrap;row-gap:4px;padding-block:4px}
  #roadbook .navinner .tools{max-width:100%;flex-wrap:wrap;align-items:center}
- #roadbook .navinner .tools button.btn{min-width:44px;min-height:44px;white-space:normal}
- #roadbook .navinner .logo,#roadbook .dateline>*{min-width:0;overflow-wrap:anywhere}
+ #roadbook .navinner .tools button.btn{min-width:44px;min-height:44px;white-space:nowrap}
+ #roadbook .dateline>*{min-width:0;overflow-wrap:break-word}
  #roadbook .depart input{box-sizing:border-box;min-width:0}
- #roadbook .navinner nav{top:100%}
+}
+
+/* Keep the winter illustration separate from the controls. The content determines the height. */
+@media screen{
+ #roadbook .hero{padding-top:clamp(24px,3vw,52px);padding-bottom:clamp(26px,3.2vw,54px)}
+ #roadbook .heroText{width:min(51%,42rem);max-width:none;min-width:0}
+ #roadbook .hero h1{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+ html:lang(en) #roadbook .hero h1{font:700 clamp(2.75rem,6.65vw,6.35rem)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:8px 0 12px}
+ html:lang(en) #roadbook .tagline{letter-spacing:0;line-height:1.35;text-wrap:balance}
+ #roadbook .heroActs{flex-wrap:wrap;gap:12px}
+ #roadbook .heroActs .btn{min-height:46px;white-space:normal;overflow-wrap:normal;text-align:center;line-height:1.35}
+ #roadbook .dateline{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;line-height:1.4;letter-spacing:0}
+ #roadbook .dateline label{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+ #roadbook .dateline label small{width:100%;font-size:.875rem;margin:0;line-height:1.35}
+ #roadbook .dateline>span{display:block;text-wrap:pretty}
+ #roadbook [data-depart]{min-width:0;border:1px solid var(--green);background:var(--paper);color:var(--ink);border-radius:9px;line-height:1.3;padding:6px 10px}
+ #roadbook .navinner{height:auto;min-height:var(--top);padding-block:6px}
+ #roadbook .brand,#roadbook .favorite,#roadbook .favorite span,#roadbook .tools .btn{flex-shrink:0;white-space:nowrap;overflow-wrap:normal;min-width:max-content}
+ #roadbook .favorite,#roadbook .brand{display:inline-flex;align-items:center;min-height:44px}
+ #roadbook .navinner a:focus-visible,#roadbook .hero :focus-visible{outline:3px solid var(--terra);outline-offset:-3px;border-radius:5px}
+ #roadbook .navinner nav a{min-width:44px}
+ #roadbook .tagline,#roadbook .heroActs,#roadbook .dateline{position:relative}
+ #roadbook .hero .paperlight{pointer-events:none}
+ #roadbook .quiet,#roadbook .star,#roadbook .seg button,#roadbook .viewtgl button{min-height:44px}
+ #roadbook .star,#roadbook .viewtgl button{min-width:44px}
+}
+@media screen and (min-width:861px){
+ #roadbook .navinner nav{align-self:stretch;height:auto}
+ #roadbook .navinner nav a{justify-content:center}
+ #roadbook .navinner{flex-wrap:wrap;row-gap:4px}
+}
+@media screen and (min-width:861px) and (max-width:1000px){
+ #roadbook .navinner{gap:8px}
+ #roadbook .navinner nav{gap:8px}
+ #roadbook .navinner .tools{gap:8px}
+ #roadbook .navinner .logo svg{display:none}
+}
+@media screen and (min-width:681px) and (max-width:1100px){
+ #roadbook .heroText{width:55%}
+ #roadbook .hero{background-position:54% center;background-size:cover}
+ #roadbook .paperlight{position:absolute;inset:0;background:linear-gradient(90deg,#ffebce 2%,#ffebceef 33%,#ffebceb5 50%,transparent 73%)}
+ #roadbook .heroActs .btn{padding:10px 12px;font-size:.92rem}
+}
+@media screen and (max-width:860px){
+ #roadbook .navinner nav{inset:auto 0 0;z-index:18}
+ #roadbook .navinner nav a{align-items:center;justify-content:center;line-height:1.18;letter-spacing:0}
+ #roadbook .navinner nav a small{display:block;overflow-wrap:normal}
+ #roadbook .navinner nav a svg{flex-shrink:0}
+ #roadbook .navinner{flex-wrap:wrap;gap:4px 10px}
+ #roadbook #content{scroll-margin-bottom:var(--road-dock)}
+}
+@media screen and (max-width:680px){
+ #roadbook .hero{padding:0 0 49vw}
+ #roadbook .heroText{width:100%;padding-block:19px 13px}
+ #roadbook .heroActs,#roadbook .dateline label{justify-content:center}
+ #roadbook .heroActs{gap:9px;margin-top:15px}
+ #roadbook .heroActs .btn{font-size:.93rem;gap:6px;padding:9px 12px}
+ #roadbook .hero h1{margin-inline:0}
+ html:lang(en) #roadbook .hero h1{font-size:clamp(2.6rem,13.7vw,4.9rem)}
+ #roadbook .dateline{width:100%;gap:6px;text-align:center;text-wrap:balance}
+ #roadbook .dateline label small{font-size:.82rem}
+ #roadbook .dateline>span{text-wrap:balance}
+ #roadbook .tools{gap:9px}
+ #roadbook .favorite{min-width:44px;justify-content:center}
+}
+@media screen and (max-width:390px){
+ #roadbook .navinner{gap:3px}
+ #roadbook .navinner .tools{gap:5px}
+ #roadbook .navinner .logo{font-size:1.06rem;letter-spacing:0}
+ #roadbook .navinner .logo svg{display:none}
+ #roadbook .navinner .favorite{gap:3px}
+ #roadbook .heroActs .btn{padding-inline:8px;font-size:.875rem}
+ #roadbook .navinner .tools button.btn{padding-inline:7px}
+ #roadbook .navinner .export svg{display:none}
+ #roadbook .navinner .favorite:has(b)>span{display:none}
+}
+@media screen and (max-width:860px){
+ html[data-tl-big] #roadbook .navinner nav a small{font-size:clamp(14px,4.25vw,18px)!important;line-height:1.25!important}
+ html[data-tl-big] #roadbook .navinner nav a{min-height:70px}
+ html[data-tl-big] #roadbook .navinner .tools :is(.favorite,button){min-width:52px;min-height:52px}
+ html[data-tl-big] #roadbook .heroActs .btn{flex:1 1 auto}
+}
+@media screen and (max-width:430px){
+ html[data-tl-big] #roadbook .navinner .favorite span{display:none}
+ html[data-tl-big] #roadbook .navinner .logo svg{display:none}
+ html[data-tl-big] #roadbook .navinner .tools button.btn{font-size:16px!important;white-space:nowrap!important}
 }

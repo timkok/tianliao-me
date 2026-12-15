@@ -1,4 +1,6 @@
 /* Run only against a locally hosted, sanitized build. Records actual rendering, not snapshots of source. */
+import {moduleChecks} from './module-qa.mjs';
+import {roadChecks} from './roadbook-qa.mjs';
 import {createRequire} from 'node:module';
 import {readFileSync as read,writeFileSync as put,mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -46,7 +48,7 @@ try{
    const name=(p.split('/')[1]||'home')+'-'+width;
    await run(name,async()=>{
     await visit(p+'?lang=en');await layout(name);
-    await toggle();await layout(name+'-zh',width===320);
+    await toggle();await layout(name+'-zh');
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){
@@ -157,11 +159,15 @@ try{
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');
-  assert.match(await page.locator('.v-me p').textContent(),/As a dad,/);
+  const profile=JSON.parse(read('approved-profile.json'));
+  assert.equal(await page.locator('.v-me p').textContent(),profile.en);
+  await toggle();assert.equal(await page.locator('.v-me p').textContent(),profile.zh);await toggle();
   assert.match(await page.locator('.tl-cases').textContent(),/50 returned surveys/);
   await visit('/methods/?lang=en');
   assert.match(await page.locator('table').textContent(),/34 \/ 50.*68%.*34 \/ 40.*85%/s);
  });
+ await moduleChecks({page,visit,layout,run,toggle});
+ await roadChecks({browser,page,visit,layout,run,toggle,out,origin,screens});
  const pages=JSON.parse(read('rendered/v3/map.json'));
  for(const {path:p} of pages)await run('language '+p,async()=>{
   await visit(p+'?lang=en');

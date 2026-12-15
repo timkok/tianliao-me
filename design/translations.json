@@ -144,10 +144,6 @@
   "关于廖天"
  ],
  [
-  "I started in environmental consulting and now work in pharmaceutical analytics. As a dad, I like exploring new cities, finding museums to visit and figuring out what changes from one lap to the next in the pool.",
-  "我从环境咨询做起，现在从事医药数据分析。做了爸爸以后，我喜欢逛陌生的城市，找有意思的博物馆，也爱琢磨游泳时前后两趟的用时为什么不同。"
- ],
- [
   "More about me",
   "了解更多"
  ],
@@ -720,10 +716,6 @@
   "输入池长、比赛距离和目标成绩，查看每一趟的目标用时。"
  ],
  [
-  "Electricity ledger",
-  "家庭用电账本"
- ],
- [
   "Compare monthly bills using energy consumption and rates.",
   "根据本月用电量和费率，比较两种方案的月电费。"
  ],
@@ -988,10 +980,6 @@
   "请启用 JavaScript，在本机处理文件。"
  ],
  [
-  "Images to PDF",
-  "图片转 PDF"
- ],
- [
   "Merge PDFs",
   "合并 PDF"
  ],
@@ -1078,10 +1066,6 @@
  [
   "File name",
   "文件名"
- ],
- [
-  "Create PDF",
-  "生成 PDF"
  ],
  [
   "Frequently asked questions",
@@ -1920,10 +1904,6 @@
   "PDF 小工具"
  ],
  [
-  "ID photos and resizing",
-  "证件照与图片尺寸"
- ],
- [
   "Time zones and lunar dates",
   "中美时间与农历"
  ],
@@ -1978,10 +1958,6 @@
  [
   "Enter project",
   "进入项目"
- ],
- [
-  "Download",
-  "下载"
  ],
  [
   "Choose PDFs",
@@ -2232,14 +2208,6 @@
   "导出路书"
  ],
  [
-  "Departure date (optional)",
-  "选填出发日"
- ],
- [
-  "Illustrative itinerary, costs and accommodation. No reservations made.",
-  "行程、费用与住宿均为示例，未预订"
- ],
- [
   "Stored on this device only. Clear anytime.",
   "只保存在这台设备上，可清空"
  ],
@@ -2442,14 +2410,6 @@
  [
   "At $45 per unit, 67 sales cover fixed costs",
   "单价为 45 美元时，售出 67 件即可覆盖固定成本"
- ],
- [
-  "Drag the photo or use arrow keys to adjust the crop",
-  "照片取景框，可拖动照片或按方向键调整位置"
- ],
- [
-  "Preview of the downloaded image",
-  "下载效果预览"
  ],
  [
   "Map of Foshan, Nanchang and Jingdezhen",
@@ -2674,14 +2634,6 @@
  [
   "View the daily itinerary and compare nine routes. Export an offline guide, calendar or comparison table.",
   "路书迁入本站，可直接查看每日安排和九套方案，导出离线版、日历和对照表。"
- ],
- [
-  "Southbound home",
-  "南行手记首页"
- ],
- [
-  "Saved stops",
-  "行程收藏"
  ],
  [
   "Trip duration",
@@ -3314,5 +3266,465 @@
  [
   "Search projects (Ctrl / ⌘ K)",
   "全站搜索 (Ctrl / ⌘ K)"
+ ],
+ [
+  "Compare two electricity plans using the billing period, energy used and rates. Each monthly fee is counted once. The starting values are examples.",
+  "填入本月的电量、天数和费率，比较两个方案。每月固定费用只计一次。 下方为示例数据。"
+ ],
+ [
+  "Adjust inputs",
+  "调整参数"
+ ],
+ [
+  "Reset example",
+  "重置示例"
+ ],
+ [
+  "Billing period",
+  "本期天数"
+ ],
+ [
+  "days",
+  "天"
+ ],
+ [
+  "Total electricity used",
+  "全月用电"
+ ],
+ [
+  "Used for charging",
+  "其中用于充电"
+ ],
+ [
+  "Plan A rate",
+  "方案 A 综合费率"
+ ],
+ [
+  "USD / kWh",
+  "美元 / kWh"
+ ],
+ [
+  "Plan B rate",
+  "方案 B 综合费率"
+ ],
+ [
+  "Plan A fixed fee",
+  "方案 A 固定费"
+ ],
+ [
+  "Plan B fixed fee",
+  "方案 B 固定费"
+ ],
+ [
+  "Monthly cost difference",
+  "月度电费相差"
+ ],
+ [
+  "Plan A costs more.",
+  "方案 A 金额更高。"
+ ],
+ [
+  "Plan A",
+  "方案 A"
+ ],
+ [
+  "Plan B",
+  "方案 B"
+ ],
+ [
+  "How the calculation works",
+  "计算方法与限制"
+ ],
+ [
+  "Monthly cost equals electricity use times the all-in rate, plus the fixed fee. Charging is included in the total. Convert tiered rates, time-of-use charges and taxes into an equivalent rate first.",
+  "月电费等于当月用电量乘以每度综合费率，再加固定费。充电用电包含在总量中。阶梯、分时费率及税费需要先折算。"
+ ],
+ [
+  "Calculations stay on this page. Refresh to clear entries. Shared links open the initial example.",
+  "计算在当前页面完成。刷新即可清空输入，分享网址只会打开初始示例。"
+ ],
+ [
+  "The PDF component could not load. Refresh or use the text-to-PDF option.",
+  "PDF 组件未载入。请刷新页面，或使用文字转 PDF。"
+ ],
+ [
+  "Clear",
+  "清空"
+ ],
+ [
+  "Download PDF",
+  "下载 PDF"
+ ],
+ [
+  "Drop PDFs here",
+  "把 PDF 拖到这里"
+ ],
+ [
+  "Add multiple files and change their order before merging.",
+  "可一次选择多个文件，添加后能调整顺序"
+ ],
+ [
+  "Add PDFs",
+  "添加 PDF"
+ ],
+ [
+  "Merge settings",
+  "合并设置"
+ ],
+ [
+  "Merge in list order and keep each page at its original size. Password-protected and unreadable files are skipped.",
+  "按列表从上到下合并，保留每份 PDF 的原始页面大小。设了打开密码或无法读取的文件会自动跳过。"
+ ],
+ [
+  "Print settings",
+  "打印设置"
+ ],
+ [
+  "Text size",
+  "正文字号"
+ ],
+ [
+  "Small",
+  "小"
+ ],
+ [
+  "Medium",
+  "中"
+ ],
+ [
+  "Large",
+  "大"
+ ],
+ [
+  "Print / Save as PDF",
+  "打印 / 存储为 PDF"
+ ],
+ [
+  "Computer",
+  "电脑"
+ ],
+ [
+  "Choose Save as PDF in the print dialog, turn off headers and footers, then save.",
+  "在打印窗口选择「另存为 PDF」或「存储为 PDF」，取消勾选「页眉和页脚」，然后保存。"
+ ],
+ [
+  "Spread two fingers on the print preview, tap Share and choose Save to Files.",
+  "在打印预览上用两指向外放大，点「分享」，再选「存储到文件」。"
+ ],
+ [
+  "Width (px)",
+  "宽度（px）"
+ ],
+ [
+  "Height (px)",
+  "高度（px）"
+ ],
+ [
+  "File limit (KB)",
+  "文件上限（KB）"
+ ],
+ [
+  "Download JPG",
+  "下载 JPG"
+ ],
+ [
+  "Batch processing",
+  "批量处理图片"
+ ],
+ [
+  "Choose JPG, PNG or WebP images. Process each image separately and keep the originals.",
+  "选择 JPG、PNG 或 WebP 图片。每张单独处理，原文件保持不变。"
+ ],
+ [
+  "Clear all",
+  "清除全部"
+ ],
+ [
+  "Compression settings",
+  "压缩设置"
+ ],
+ [
+  "Mode",
+  "设置方式"
+ ],
+ [
+  "Target width",
+  "按目标宽度"
+ ],
+ [
+  "Target file size",
+  "按目标文件大小"
+ ],
+ [
+  "Maximum width (px)",
+  "最大宽度（px）"
+ ],
+ [
+  "Keep proportions. Smaller images will not be enlarged.",
+  "保持原比例，小图不会被放大。"
+ ],
+ [
+  "Compress images",
+  "开始压缩"
+ ],
+ [
+  "JPG output is re-encoded on the canvas. Orientation is corrected, EXIF and location data are removed, and transparent areas become white. Keep the original if it is required.",
+  "输出 JPG。通过画布重新编码，自动校正 EXIF 方向并移除原照片的 EXIF 和定位信息，透明区域填白。通用压缩不适用于需要保留原始文件的场景。"
+ ],
+ [
+  "Taking and printing photos",
+  "拍摄与冲印说明"
+ ],
+ [
+  "Drag to reposition the photo and use the zoom slider to align the head and chin. Guides are for reference and will not print. Use a recent front-facing color photo taken within six months, without shadows or appearance filters.",
+  "拖动照片调整位置，滑动缩放条对齐头顶与下巴。辅助线只是参照，不会印出。请使用近半年、正面、无阴影的原始彩照，避免美颜或修改外貌。"
+ ],
+ [
+  "Print at actual size on 4 × 6 inch paper. Turn off cropping, enlargement and retouching. Measure before cutting along the fine lines. Digital file limits apply to individual pictures. If the image cannot meet a file limit, the tool will explain why.",
+  "在冲印店选择 4×6 英寸原尺寸、无额外裁剪，关闭自动放大及修图。先测量成品再沿细线裁切。电子版的容量限制不适用于整张排版。照片细节太少或过多时，工具会提示无法满足文件限制，不会填充无效数据。"
+ ],
+ [
+  "Official specifications and sources · 2026-12-13",
+  "官方规格与来源 · 2026-12-13"
+ ],
+ [
+  "The cited US passport and visa print specifications call for a 2 × 2 inch photo, head height of 1 to 1⅜ inches and a white or off-white background. Digital file limits do not apply to prints. For online passport renewal use the original color photo, crop it on the official site and check the 54 KB to 10 MB file range.",
+  "美国护照纸照和签证的纸照均为 2×2 英寸，头高 1 至 1⅜ 英寸，白色或近白色背景。纸照没有电子文件上限。网上续护照请使用原始彩照并在官网裁切，文件须为 54 KB 至 10 MB。"
+ ],
+ [
+  "US Department of State · Passports",
+  "美国国务院 · 护照"
+ ],
+ [
+  "Online renewal",
+  "网上续照"
+ ],
+ [
+  "US visa digital photos are square sRGB color JPEGs, 600 to 1200 pixels per side, up to 240 KB and a maximum compression ratio of 20 to 1. Head height is 50–69% of the photo and eyes are 56–69% from the bottom.",
+  "美国签证电子照为正方形，600 至 1200 px，彩色 sRGB JPEG，最多 240 KB，压缩比不超过 20∶1。头高为照片的 50% 至 69%，眼睛距底边 56% 至 69%。"
+ ],
+ [
+  "Visa file specifications",
+  "签证电子规格"
+ ],
+ [
+  "Visa photo composition",
+  "签证构图"
+ ],
+ [
+  "The listed Chinese visa photo size is 354 × 472 to 420 × 560 pixels, generally 40–120 KB JPEG on white or near-white. At 354 × 472 pixels, face width is 205 ± 14 pixels, the top margin is 10–70 pixels and eyes are at least 256 pixels above the bottom. Prints are 33 × 48 mm, with a head width of 15–22 mm, head height of 28–33 mm, 3–5 mm above the head and at least 7 mm below the chin.",
+  "中国签证电子照为 354×472 至 420×560 px，JPEG 通常为 40–120 KB，白色或近白色背景。按 354×472 px 计算，脸宽 205±14 px，头顶距上沿 10–70 px，眼睛距下沿至少 256 px。纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。"
+ ],
+ [
+  "Chinese Consulate in New York · Visa photo requirements",
+  "中国驻纽约总领事馆 · 中国签证申请相片规格要求"
+ ],
+ [
+  "(Checked December 13, 2026)",
+  "（核对日期 2026-12-13）"
+ ],
+ [
+  "For Chinese passport applications overseas the listed print has a white background and measures 33 × 48 mm. Head width is 15–22 mm and height is 28–33 mm. Leave 3–5 mm above the head and at least 7 mm below the chin. The Toronto consulate lists 30–80 KB for digital files. The references give no universal pixel size. The conversion here assumes 300 ppi. Check the receiving consulate and its app.",
+  "海外申请中国护照须用白底，纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。电子版参考多伦多总领馆的 30–80 KB 要求。所列领馆未指定统一像素，本页按 300 ppi 换算。请以受理领馆及「中国领事」应用提示为准。"
+ ],
+ [
+  "New York consulate · Passports",
+  "驻纽约总领馆 · 护照"
+ ],
+ [
+  "Toronto consulate · Digital files",
+  "驻多伦多总领馆 · 电子文件"
+ ],
+ [
+  "Follow the current official requirements. This tool cannot determine whether a photo will be accepted.",
+  "最终以官方要求为准。工具不判断证件照是否会被受理。"
+ ],
+ [
+  "Updated the reference for Chinese visa photos",
+  "更新中国签证照的核对来源"
+ ],
+ [
+  "Pittsburgh",
+  "匹兹堡"
+ ],
+ [
+  "A weekend on three rivers",
+  "三河周末"
+ ],
+ [
+  "Household electricity",
+  "家庭用电账本"
+ ],
+ [
+  "Charging cannot exceed total electricity use.",
+  "充电电量需小于或等于总用电量。"
+ ],
+ [
+  "Enter all values within the allowed ranges.",
+  "请在范围内填完所有项目。"
+ ],
+ [
+  "Plan B costs more.",
+  "方案 B 金额更高。"
+ ],
+ [
+  "The two plans cost the same.",
+  "两个方案相当。"
+ ],
+ [
+  "Roadbook navigation",
+  "主要导航"
+ ],
+ [
+  "Saved stops",
+  "行程收藏"
+ ],
+ [
+  "Roadbook home",
+  "南行手记首页"
+ ],
+ [
+  "Choose a departure date before exporting a calendar.",
+  "请先选出发日，再导出日历"
+ ],
+ [
+  "Departure date (optional)",
+  "选填出发日"
+ ],
+ [
+  "This sample route, lodging and costs are illustrative. No bookings have been made.",
+  "行程、费用与住宿均为示例，未预订"
+ ],
+ [
+  "Offline edition",
+  "离线随身版"
+ ],
+ [
+  "Photo tools",
+  "图片工具"
+ ],
+ [
+  "Drag the photo or use the arrow keys to reposition it.",
+  "照片取景框，可拖动照片或按方向键调整位置"
+ ],
+ [
+  "Select a photo",
+  "选择证件照片"
+ ],
+ [
+  "Preview the download",
+  "下载效果预览"
+ ],
+ [
+  "Choose multiple images",
+  "批量选择图片"
+ ],
+ [
+  "Breadcrumbs",
+  "当前位置"
+ ],
+ [
+  "Choose a PDF tool",
+  "选择 PDF 工具"
+ ],
+ [
+  "Select images",
+  "选取图片文件"
+ ],
+ [
+  "Image order and preview",
+  "图片顺序与预览"
+ ],
+ [
+  "Select PDF files",
+  "选取 PDF 文件"
+ ],
+ [
+  "Merge order",
+  "合并顺序"
+ ],
+ [
+  "Enter a title (optional)",
+  "输入标题（选填）"
+ ],
+ [
+  "Type or paste text here. Line breaks are preserved.",
+  "在这里输入或粘贴文字，换行会保留。"
+ ],
+ [
+  "Opening Decision Lab…",
+  "正在打开 Decision Lab…"
+ ],
+ [
+  "Opening Life OS…",
+  "正在打开 Life OS…"
+ ],
+ [
+  "Fictional example · Records stay in this browser. Avoid personal information on shared devices.",
+  "虚构示例 · 记录保存在当前浏览器。请勿在共享设备录入个人信息。"
+ ],
+ [
+  "Could not generate the PDF. Try fewer or smaller files.",
+  "生成失败，请减少文件数量或大小后重试。"
+ ],
+ [
+  "No pages to export. Check the file list.",
+  "没有可生成的页面，请检查文件列表。"
+ ],
+ [
+  "Images to PDF",
+  "图片转 PDF"
+ ],
+ [
+  "ID photos and image sizing",
+  "证件照与图片尺寸"
+ ],
+ [
+  "Download",
+  "下载"
+ ],
+ [
+  "Create PDF",
+  "生成 PDF"
+ ],
+ [
+  "Move up",
+  "上移"
+ ],
+ [
+  "Move down",
+  "下移"
+ ],
+ [
+  "Text list with Chinese originals",
+  "文字版"
+ ],
+ [
+  "2027 · Guangdong, Hunan and Jiangxi",
+  "2027 · 广东、湖南、江西"
+ ],
+ [
+  "Summer guide · Text list with Chinese originals",
+  "一起过暑假 · 文字版"
+ ],
+ [
+  "47 listings · 2 with dates announced for 2027 · 45 past listings.",
+  "47 条线索 · 2 条 2027 已公布 · 45 条往届参考。"
+ ],
+ [
+  "Check the latest enrollment notices. Past listings include venues and contacts. Ask organizers about availability.",
+  "报名以主办方当期简章为准。 往届参考包括场馆及联系渠道，名额请另询。"
+ ],
+ [
+  "Use interactive filters",
+  "使用互动筛选"
+ ],
+ [
+  "Titles and summaries are bilingual. Expand a listing to see the original Chinese details, addresses, registration terms and sources.",
+  "活动名称与摘要可切换语言。展开后，主办方资料、地点、报名条件与来源保留中文原文。"
+ ],
+ [
+  "Open interactive guide",
+  "查看互动版"
  ]
 ]

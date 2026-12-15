@@ -40,7 +40,7 @@ def notes():
   body+=f'<section class="tl-release"><h2><time datetime="{day}">{day}</time></h2><ul>{items}</ul></section>'
  return ('更新记录 · 廖天 | Tian Liao',body)
 
-large_pages={'/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
+large_pages={'/southbound/','/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
 
 def enhance(s,p,en,fragment):
  if p in large_pages:

@@ -20,9 +20,20 @@
   const valid=s=>s==='en'||s==='zh';
   const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
-  const skip='#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
+    if(lang==='en'){
+      const energy=k.match(/^日均用电 (.+?) kWh。按 A 费率计，充电对应电费为 (.+?)。$/);
+      if(energy)return 'Daily average '+energy[1]+' kWh. Charging costs '+energy[2]+' at plan A rates.';
+      if(location.pathname==='/pdf/'){
+        const count=k.match(/^(\d+) 个文件 · (\d+) 页$/);
+        if(count)return count[1]+' files · '+count[2]+' pages';
+        if(/^\d+ 页$/.test(k))return k.replace(' 页',' pages');
+        if(/^正在处理 /.test(k))return k.replace('正在处理','Processing');
+        if(/^第 \d+ 页，/.test(k))return k.replace(/^第 (\d+) 页，/,'Page $1, ').replace('横向','landscape').replace('纵向','portrait');
+      }
+    }
     const local=window.tlToolText?.(k,lang);
     if(local!=null)return text.replace(text.trim(),()=>local);
     let result=v.get(k);
@@ -68,6 +79,13 @@
     const old=originals.get(n);
     const native=(old&&n.data===old.output)?old.native:n.data;
     let output=translate(native);
+    // Full labels stay accessible on the link, with concise labels inside the six mobile tabs.
+    if(lang==='en'&&n.parentElement.matches('#roadbook .navinner nav :is(span,small)')){
+      const nav=n.parentElement.tagName==='SMALL'
+        ?{'总览':'Trip','九案':'Plans','路书':'Days','美食':'Food','住宿':'Stay','清单':'List'}
+        :{'行程总览':'Overview','九案合看':'Compare','每日路书':'Daily guide','沿途美食':'Food','住宿补给':'Stays','行前清单':'Checklist'};
+      output=nav[native]||output;
+    }
     if(n.parentElement.matches('[data-tl-large] span'))output=lang==='en'?'A+':'大字';
     if(output!==n.data){
       if(n.parentElement.tagName==='OPTION'&&!n.parentElement.hasAttribute('value'))n.parentElement.value=n.parentElement.value;
@@ -106,7 +124,11 @@
       else for(const node of record.addedNodes)localize(node)
     }
   });
-  const title=document.title;
+  let title=document.title;
+  const roadTitle=()=>title.split(' · ').map(translate).join(' · ');
+  document.addEventListener('tl:road-title',e=>{
+    if(typeof e.detail==='string'){title=e.detail;document.title=roadTitle()}
+  });
   function apply(save){
     observer.disconnect();
     if(save){
@@ -127,7 +149,7 @@
       const h=document.querySelector('main h1');
       if(h)h.textContent=row[lang];
       document.title=row[lang]+' · 廖天 | Tian Liao';
-    }else document.title=title.split(' · ').map(translate).join(' · ');
+    }else document.title=roadTitle();
     for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
     }

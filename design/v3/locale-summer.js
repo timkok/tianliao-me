@@ -351,6 +351,7 @@
     if(label(k)!=null)return label(k);
     const count=k.match(/^(共|我的收藏|全站搜索|已选|筛选结果) (\d+) 项$/);
     if(count)return ({共:'Activities',我的收藏:'Favorites',全站搜索:'Search results',已选:'Selected',筛选结果:'Matches'})[count[1]]+' · '+count[2];
+    if(/^\d+ 条线索.*。$/.test(k))return; // Full prose uses the bilingual catalog entry.
     if(/^对比 \d+\/4$/.test(k))return k.replace('对比','Compare');
     if(/^\d+ 条线索/.test(k))return k.replace('条线索','listings').replace('条 2027 已公布','with 2027 dates').replace('条往届参考','past listings');
     if(/^文字版 · /.test(k))return k.replace('文字版','Text only (Chinese)').replace(' 项',' activities');
