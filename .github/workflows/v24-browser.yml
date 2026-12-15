@@ -7,7 +7,7 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 26
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,13 +64,18 @@ jobs:
             for issue in report['issues'][:35]:print('ISSUE',json.dumps(issue,ensure_ascii=False)[:540])
           PY
           exit "$result"
+      - name: Prepare labeled visual review sheets
+        if: always() && hashFiles('evidence/browser.json') != ''
+        run: |
+          cd "$RUNNER_TEMP/site"
+          TL_QA="$GITHUB_WORKSPACE/evidence" node scripts/visual-review.mjs
       - name: Preserve captures from the public development build only
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: public-chromium
           path: evidence/
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: warn
       - name: Measure mobile performance of the local preview
         if: always() && hashFiles('evidence/browser.json') != ''
@@ -80,7 +85,6 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           export PATH="$PWD/node_modules/.bin:$PATH"
-          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           export TL_QA="$GITHUB_WORKSPACE/measurements"
           curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
           node scripts/lighthouse-qa.mjs preview || { cat "$TL_QA/lighthouse/preview/summary.json"; exit 1; }
@@ -91,7 +95,7 @@ jobs:
         with:
           name: public-lighthouse
           path: measurements/lighthouse/
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: warn
   baseline:
     if: contains(github.event.head_commit.message, '[public baseline]')
@@ -111,7 +115,6 @@ jobs:
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.60.0 lighthouse@13.0.1
           npx playwright install --with-deps chromium
           export PATH="$PWD/node_modules/.bin:$PATH"
-          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           export TL_QA="$GITHUB_WORKSPACE/measurements"
           node scripts/lighthouse-qa.mjs baseline
       - uses: actions/upload-artifact@v4
@@ -119,5 +122,5 @@ jobs:
         with:
           name: public-baseline
           path: measurements/lighthouse/baseline/
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: warn
