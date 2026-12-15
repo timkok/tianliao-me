@@ -48,18 +48,21 @@ async function layout(name,shot=true){
   }).slice(0,20).map(el=>[el.tagName,el.id,el.getAttribute('class'),el.getBoundingClientRect().right])}
  });
  checks.push([name,data]);
- if(/^(home|work|about|research|southbound)-\d+$/.test(name))await page.screenshot({path:out+'/core/'+name+'.jpg',type:'jpeg',quality:76,animations:'disabled'});
+ if(/^(home|work|about|research|southbound)-\d+$/.test(name))await page.screenshot({path:out+'/core/'+name+'.jpg',type:'jpeg',quality:name.startsWith('home-')?94:76,animations:'disabled'});
  if(shot)await page.screenshot({path:screens+'/'+name+'.png',animations:'disabled'});
  assert.ok(data.sw<=data.max,JSON.stringify(data));
  if(/^(home|work|research|about|southbound)-[0-9]+(-zh)?$/.test(name))assert.deepEqual(data.blocked,[],name+' blocked header or hero '+JSON.stringify(data.blocked))
 }
 async function checkBrand(name){
  const ok=await page.locator('.tl-bar .tl-logo').evaluate(a=>{
-  const r=a.getBoundingClientRect(),i=[...a.querySelectorAll('img')].find(i=>i.getBoundingClientRect().width);
-  const v=i?.getBoundingClientRect()||r;
-  const ready=i?i.complete&&i.naturalWidth===462&&v.height>=15&&v.left>=r.left-1&&v.right<=r.right+1:
-   getComputedStyle(a).backgroundImage.includes('/brand/tl.svg');
-  return ready&&a.getAttribute('aria-label')==='廖天 | Tian Liao'&&a.pathname==='/'&&r.height>=44&&
+  const r=a.getBoundingClientRect(),i=a.querySelector('img');
+  const v=i?.getBoundingClientRect();
+  const target=document.documentElement.hasAttribute('data-tl-big')?52:44;
+  const ready=a.querySelectorAll('img').length===1&&i.complete&&i.naturalWidth===100&&i.naturalHeight===100&&
+   i.getAttribute('src')==='/v3/brand/tl.svg'&&i.alt===''&&i.getAttribute('aria-hidden')==='true'&&
+   i.checkVisibility({checkVisibilityCSS:true,checkOpacity:true})&&v.width>=36&&v.width===v.height&&
+   v.left>=r.left-1&&v.right<=r.right+1&&r.width>=target&&r.height>=target;
+  return ready&&a.getAttribute('aria-label')==='廖天 | Tian Liao'&&a.pathname==='/'&&
    r.left>=0&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight&&
    a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
  });
@@ -71,6 +74,10 @@ async function homeGrid(width,lang){
   return [measure('.v3-hero>div'),measure('.v3-hero picture img')];
  });
  const [copy,art]=rects;
+ const title=page.locator('.v3-hero h1');
+ assert.match(await title.textContent(),/廖天\s*Tian Liao/);
+ assert.ok(await title.locator('span').evaluate(el=>
+  el.getBoundingClientRect().width>44&&getComputedStyle(el).backgroundImage.includes('/brand/liao-tian')));
  console.log('HOMECHECK',JSON.stringify([width,lang,...rects]));
  if(width<=760)assert.equal(art.width,0);
  else{
@@ -93,7 +100,10 @@ try{
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
-    if(p==='/')await homeGrid(width,'zh');
+    if(p==='/'){
+     await homeGrid(width,'zh');
+     if([390,1440].includes(width))await page.screenshot({path:out+'/core/'+name+'-zh.jpg',type:'jpeg',quality:94,animations:'disabled'});
+    }
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){

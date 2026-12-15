@@ -22,6 +22,12 @@ with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) a
      assert img.size==(width,844 if width<=430 else 1000)
      img.verify()
     add(p)
+  for width in (390,1440):
+   p=root/'core'/f'home-{width}-zh.jpg'
+   with Image.open(p) as img:
+    assert img.size==(width,844 if width==390 else 1000)
+    img.verify()
+   add(p)
  else:
   for name in ['home','work','research','about']:
    for i in range(1,4):

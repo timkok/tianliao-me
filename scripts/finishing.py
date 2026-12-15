@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import pages
+from bs4 import BeautifulSoup
 
 # Append in chronological order. Entries with the same date display together.
 changes=[
@@ -42,7 +43,16 @@ def notes():
 
 large_pages={'/southbound/','/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
 
+def brand_icon(s):
+ # Keep the bilingual name on the link and the full signature in the home hero.
+ link=s.select_one('.tl-bar a.tl-logo')
+ link.clear()
+ link.append(s.new_tag('img',src='/v3/brand/tl.svg',width='44',height='44',
+                       alt='',attrs={'aria-hidden':'true'}))
+ return s
+
 def enhance(s,p,en,fragment):
+ brand_icon(s)
  if p in large_pages:
   s.head.append(fragment('<link rel="stylesheet" href="/v3/large.css"><script defer src="/v3/large.js"></script>'))
   label='Large text' if en else '大字模式'
@@ -53,6 +63,7 @@ def enhance(s,p,en,fragment):
 
 def missing():
  # No path reflection, no indexable 200 route. Reuse the normal site search.
+ nav=brand_icon(BeautifulSoup(pages.navigation('/404/',False,'/members/'),'html.parser'))
  return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>页面未找到 · 廖天 | Tian Liao</title>
@@ -60,7 +71,7 @@ def missing():
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/v3/brand/tl.svg"><link rel="stylesheet" href="/v2/site.css">
 <link rel="stylesheet" href="/v3/edition.css"><script defer src="/v2/site.js"></script><script defer src="/v3/contact.js"></script></head>
-<body><a class="sr skip" href="#main">跳至内容</a>{pages.navigation('/404/',False,'/members/')}
+<body><a class="sr skip" href="#main">跳至内容</a>{nav}
 <main id="main" class="v-page tl-missing"><strong>404</strong><h1>找不到这个页面。</h1><p lang="en">This page could not be found.</p>
 <form role="search" data-missing-search><input aria-label="站内搜索" type="search" placeholder="搜索项目、研究或工具" maxlength="120" required><button type="submit">搜索</button></form>
 <nav aria-label="常用入口"><a href="/">首页</a><a href="/tools/">工具箱</a><a href="/catalog/">全部目录</a></nav></main>
