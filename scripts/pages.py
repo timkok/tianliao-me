@@ -26,7 +26,7 @@ def navigation(p,en,member):
  active='/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/swim/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else p
  links=primary(en,member,active)
  search='Search projects' if en else '全站搜索'
- return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/" aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="34"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="34"></a>
+ return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/" aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="31"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="31"></a>
  <nav id="tl-nav" aria-label="{'Main' if en else '主导航'}">{links}</nav>
  <div class="tl-actions"><button type="button" data-lang-toggle aria-label="{'切换到中文' if en else 'Switch to English'}">{'中文' if en else 'EN'}</button><button data-search aria-label="{search}" aria-keyshortcuts="Control+k Meta+k /" title="{search} (Ctrl / ⌘ K)">{icon('search')}</button><button data-dark aria-label="{'Dark mode' if en else '深色模式'}" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
  <button data-menu aria-label="{'Menu' if en else '菜单'}" aria-controls="tl-nav" aria-expanded="false">{icon('menu')}{icon('close')}</button></div></div></div>

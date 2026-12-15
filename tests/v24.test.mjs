@@ -49,3 +49,23 @@ test('Research search index and catalog retain data provenance without visible p
   for(const k of ['name','title_en','title_zh','description_en','description_zh','desc','fulltext','brief'])assert.doesNotMatch(x[k]||'',/\b(?:D|[am]?P|H|R)\d{2}\b/,x.id+' '+k)
  }
 });
+test('Header logo: art keeps its drawn ratio, icon sources stay renderable and both themes match',()=>{
+ const brand=f=>read('rendered/v3/brand/'+f,'utf8');
+ const size=s=>s.match(/<svg[^>]*width="(\d+)" height="(\d+)" viewBox="([^"]+)"/).slice(1);
+ const [w,h,view]=size(brand('bilingual.svg'));
+ assert.equal(w,'462','browser-qa expects a 462px intrinsic width');
+ const [,,vw,vh]=view.split(' ').map(Number);
+ assert.ok(Math.abs(vw/vh-w/h)<0.01,'viewBox ratio matches width/height, so the drawing is not squeezed');
+ assert.deepEqual(size(brand('bilingual-inverse.svg')),[w,h,view],'dark header art has the same box');
+ const css=read('rendered/v3/edition.css','utf8');
+ assert.ok(css.includes(`.tl-bar .tl-logo img{width:clamp(145px,14vw,183px);height:auto;aspect-ratio:${w}/${h};`),'header CSS uses the art ratio');
+ const home=read('rendered/index.html','utf8');
+ const imgs=home.match(/<img[^>]*src="\/v3\/brand\/bilingual(?:-inverse)?\.svg"[^>]*>/g);
+ assert.equal(imgs.length,2,'paper and night header art');
+ for(const i of imgs)assert.ok(i.includes('width="174"')&&i.includes(`height="${Math.round(174*h/w)}"`),'img attributes reserve the right height: '+i);
+ for(const f of ['tl.svg','mark.svg']){
+  const s=brand(f);
+  assert.doesNotMatch(s,/stroke|transform|<(?:line|polyline|polygon|ellipse|g)\b/,f+' stays within what scripts/brand.py can draw');
+ }
+ assert.match(brand('liao-tian.svg'),/<g id="liao"/,'hero 廖天 is the calligraphy outline');
+});

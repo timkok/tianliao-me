@@ -4219,5 +4219,6 @@
   "Enable JavaScript to process files on your device.",
   "请启用 JavaScript，在本机处理文件。"
  ],
- ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
+ ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"],
+ ["New \"Network\" logo: on an indigo square, 天 drawn as a network graph, strokes as links and joints as nodes, with a sun at the end of the last stroke. The header, site icons and share images use it, and the homepage 廖天 returns to calligraphy.", "启用「节点」标志：靛蓝底上，“天”字画成一张网络图，笔画是连线，交点是节点，捺的末端是一轮太阳；页头、网站图标和分享图同步更新，首页的“廖天”恢复书法字形。"]
 ]
