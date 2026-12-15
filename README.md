@@ -37,3 +37,9 @@ Visit http://127.0.0.1:5173/ in your browser. This preview serves only built web
 - tests/ covers the public simulator, calculations, PDF processing and local tools. Changes to server-only behavior require separate verification in the authorized project.
 - Start by reading NEXT-AI.txt. Check any changes against the current deployment before proposing a patch. The copy does not track future releases. Logos, articles and included third-party software retain their respective rights and attributions.
 
+
+## Verification and release
+
+Run the HTTP and DOM scripts first, then run python3 scripts/export-audit.py to create CSVs. Pass a preserved baseline rendered directory as the optional argument for original image descriptions. To obtain browser evidence install Playwright 1.60 and Lighthouse 13 alongside jsdom, install Chromium, start npm run dev, and use node scripts/browser-qa.mjs. Run node scripts/lighthouse-qa.mjs preview with Lighthouse on PATH. The other supported capture phases are baseline and released. Use released only after the hosted project has been verified as updated. The local scripts never authorize publication.
+
+For production integration compare all public templates, scripts, registry, UI, assets and tests against the current complete production checkout. Port the reviewed public logic, keep the protected handlers and dynamic data infrastructure, then test a controlled preview. Never deploy this local simulator or its hosting placeholder. Keep the original version and a server-side restore point available until all release checks pass.

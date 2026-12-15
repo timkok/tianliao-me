@@ -3078,5 +3078,237 @@
  [
   "Personal views based only on public information. These views do not represent my employer. All model inputs are illustrative.",
   "仅依据公开资料表达个人观点，不代表雇主。模型输入均为示例。"
+ ],
+ [
+  "Which trial-design errors materially distort commercial models and clinical interpretation?",
+  "哪些试验设计错误会明显扭曲商业模型和临床解读？"
+ ],
+ [
+  "Which apparent efficacy comparisons disappear when populations, estimands and endpoints are aligned?",
+  "统一人群、估计目标和终点后，哪些表面上的疗效差异会消失？"
+ ],
+ [
+  "Where do approval, label scope, HTA judgment and payer coverage diverge, and why?",
+  "监管批准、说明书范围、卫生技术评估和支付方报销在哪些方面存在差异？原因是什么？"
+ ],
+ [
+  "Can an analyst separate actual effects of a policy from background trends, anticipation and confounding?",
+  "如何区分政策的实际影响与原有趋势、预期反应和混杂因素？"
+ ],
+ [
+  "What model actually improves detection of policy changes relative to reviewing recent versions or simple rules?",
+  "和查看近期版本或采用简单规则相比，哪种模型能更准确地发现政策变化？"
+ ],
+ [
+  "How much forecast error comes from time horizon, initial expectations, launch delays or scope misalignment?",
+  "预测期限、初始预期、上市延迟和范围不一致分别造成多少预测误差？"
+ ],
+ [
+  "Which analyst tasks can be augmented safely by AI, and which require domain judgment, governance and human review?",
+  "哪些分析任务适合由 AI 辅助，哪些仍需专业判断、管理规范和人工复核？"
+ ],
+ [
+  "How can an expert convert research into durable skills rather than accumulate unread reports?",
+  "专业人员怎样把研究转化为持久的技能，避免报告越积越多却没人读？"
+ ],
+ [
+  "Can this execution be compared honestly with another model or effort?",
+  "能否将本次执行与其他模型或推理强度下的执行公平比较？"
+ ],
+ [
+  "Can extraction systems retain exact dates, numbers, table structure and scope rather than merely fluent summaries?",
+  "信息提取系统能否在生成流畅摘要的同时准确保留日期、数字、表格结构和适用范围？"
+ ],
+ [
+  "Can a local-first assistant answer plan-specific policy questions with evidence and refuse ambiguous cases?",
+  "优先在本地处理数据的助手能否依据证据回答特定保险计划的问题，并在信息不明确时拒答？"
+ ],
+ [
+  "How can different models and effort settings be scored fairly when coverage, runtime and tool access differ?",
+  "在覆盖范围、运行时间和可用工具不同的情况下，如何公平评价模型和推理强度？"
+ ],
+ [
+  "Can a researcher re-create a published result from an input snapshot without relying on the original chat?",
+  "研究人员能否只凭输入快照复现已发表的结果，无需依赖原对话？"
+ ],
+ [
+  "How can a research workflow fail safely when documents contain misleading instructions, stale facts or conflicting data?",
+  "文档中存在误导性指令、过期事实或冲突数据时，研究流程如何安全地停止？"
+ ],
+ [
+  "At what point does extra reasoning or multiple independent runs cease to improve decision value?",
+  "增加推理强度或独立运行次数，何时不再提高决策价值？"
+ ],
+ [
+  "Which important conclusions in this run survive an independently implemented replication and adversarial alternative?",
+  "独立复现并检验相反解释后，本次研究的哪些关键结论仍然成立？"
+ ],
+ [
+  "Which verified findings should actually change a decision, and what remains unknown?",
+  "哪些已核实的发现足以改变决策？还有什么未知？"
+ ],
+ [
+  "Which additional market-access evidence is most likely to change a launch decision, rather than merely reduce uncertainty on paper?",
+  "哪些新增市场准入证据最可能改变上市决策，哪些只在纸面上减少了不确定性？"
+ ],
+ [
+  "Can a structured decision workflow reduce rework and make uncertainty testable?",
+  "结构化的决策流程能否减少返工，并让不确定性可以检验？"
+ ],
+ [
+  "How do transparent scenario assumptions alter common regional decisions without exposing personal data?",
+  "在保护个人数据的前提下，明确不同情景的假设会怎样影响常见的地区选择？"
+ ],
+ [
+  "Where time goes when two approaches meet the same quality threshold.",
+  "两种做法达到相同质量标准时，各自把时间花在哪里？"
+ ],
+ [
+  "Follow a capacity commitment through billing and collection.",
+  "追踪一项产能承诺从开票到收款的过程。"
+ ],
+ [
+  "How a change in living costs can reverse a comparison of two degrees.",
+  "居住成本的变化怎样逆转两个学位的回报排序？"
+ ],
+ [
+  "More family projects",
+  "展开更多家庭项目"
+ ],
+ [
+  "Compare measures",
+  "切换比较口径"
+ ],
+ [
+  "How many earlier projects does a latest-only search miss?",
+  "只搜最新报告，会漏掉多少旧项目？"
+ ],
+ [
+  "Across the same 20 queries, including older versions retrieved six more targets in the top three. Switch the scope to compare.",
+  "相同的 20 个问题，纳入历史版本后多找回了 6 个前三名目标。试着切换检索范围。"
+ ],
+ [
+  "Latest only",
+  "只查本轮正文"
+ ],
+ [
+  "Include earlier versions",
+  "检索历史版本"
+ ],
+ [
+  "Reports are ranked by term frequency. Targets were fixed in advance, and later abbreviation hints are excluded.",
+  "按正文词频排名，目标预先已知。后加的缩写提示未计入。"
+ ],
+ [
+  "The original brief included 20 fixed queries. Methods and limitations follow.",
+  "数据来源为原站阶段简报的 20 个固定查询。原方法与限制见下文。"
+ ],
+ [
+  "Which days account for most household coordination time?",
+  "家庭事务集中在哪些日子？"
+ ],
+ [
+  "Among days with these tasks, about three in ten accounted for an hour or more and made up most of the time spent.",
+  "记录了这类事务的日子里，约三成花了一小时以上，却占据大部分时间。"
+ ],
+ [
+  "Diary days with these activities",
+  "有此类活动的日记占比"
+ ],
+ [
+  "Share of time on long days",
+  "长耗时日占总时长"
+ ],
+ [
+  "The first measure counts diaries. The second counts time. Their denominators differ, so do not add them.",
+  "第一项按日记数量，第二项按总时长。两项分母不同，不能相加。"
+ ],
+ [
+  "Do more incidents mean a higher rate per ride?",
+  "案件增加时，每乘次发生率也会上升吗？"
+ ],
+ [
+  "In the same Bay Area data, the combined case count rose while the rate per ride fell.",
+  "同一组湾区资料，两类案件合计件数上升，按乘次计算的比率却下降。"
+ ],
+ [
+  "Change in total cases",
+  "两类案件总数变化"
+ ],
+ [
+  "Change per ride",
+  "每乘次发生率变化"
+ ],
+ [
+  "Values left of zero indicate a decrease. Both the categories and the period affect the result.",
+  "图以零为基线，向左代表减少。案件类别和时间范围都影响结果。"
+ ],
+ [
+  "Can a move reverse the ranking of two options?",
+  "换一座城市，两个选项的排序会变吗？"
+ ],
+ [
+  "Compare computer science scenarios at Michigan and NJIT. Change the assumed city to see how the difference in net present value shifts.",
+  "比较密歇根与 NJIT 的计算机科学情景。切换居住地假设，观察净现值差额。"
+ ],
+ [
+  "Same city",
+  "同城"
+ ],
+ [
+  "San Francisco and New York",
+  "旧金山与纽约"
+ ],
+ [
+  "Midrange spending and wages held constant across cities. Actual graduate destinations were not observed.",
+  "中档消费篮子，假设工资不随城市改变。没有观测毕业生实际去向。"
+ ],
+ [
+  "Total time",
+  "总用时"
+ ],
+ [
+  "Time per length (seconds)",
+  "每趟用时（秒）"
+ ],
+ [
+  "Use sample splits",
+  "试用示例数据"
+ ],
+ [
+  "Split analysis",
+  "分段成绩分析"
+ ],
+ [
+  "Enter each length in seconds, separated by spaces, commas or line breaks. Distance, pool length and target time come from the plan above. Leave out names. Refreshing clears the entries.",
+  "按顺序填入每趟实际秒数，用空格、逗号或换行分隔。上方的距离、池长和目标成绩会同步到这里。请勿输入姓名，刷新后清空。"
+ ],
+ [
+  "For example, 22.5 23.5 24.2 25.8",
+  "例如 22.5 23.5 24.2 25.8"
+ ],
+ [
+  "Methods and scope",
+  "方法与范围"
+ ],
+ [
+  "Fixed cost slider",
+  "固定成本滑块"
+ ],
+ [
+  "Unit revenue slider",
+  "单件收入滑块"
+ ],
+ [
+  "Unit variable cost slider",
+  "每件变动成本滑块"
+ ],
+ [
+  "No break-even",
+  "无法达到盈亏平衡"
+ ],
+ [
+  "No time saved.",
+  "没有节省时间。"
  ]
 ]

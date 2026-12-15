@@ -28,7 +28,8 @@ async function open(url,deny=false){
   return new Response(read('public'+u.pathname));
  };
  w.addEventListener('error',e=>errors.push(e.message));
- for(const t of d.scripts){
+ // Classic body scripts run before deferred head scripts. ES modules need a browser.
+ for(const t of [...d.scripts].sort((a,b)=>Number(a.defer)-Number(b.defer))){
   const p=new URL(t.src).pathname;
   if(t.type==='module'||p==='/photo/page.js'&&!w.CanvasRenderingContext2D){skipped.push(p);continue}
   if(/\/(pdf-lib|opencc)[^/]*\.js$/.test(p)){skipped.push(p);continue}

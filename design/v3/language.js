@@ -33,7 +33,7 @@
     if(!result)result=k;
     if(k==='Research Note')return text.replace(k,lang==='zh'?'研究笔记':'Research Note');
     if(lang==='zh'){
-      result=result.replace(/^(\d+) available$/,'已发布 $1 项').replace(/(\d+) min$/,'约 $1 分钟')
+      result=result.replace(/^([\d,]+) units?$/,'$1 件').replace(/^(\d+) available$/,'已发布 $1 项').replace(/(\d+) min$/,'约 $1 分钟')
       .replace(/^(\d+)% more sales required$/,'销量需增加 $1%').replace(/^(\d+)% fewer sales required$/,'销量可减少 $1%')
       .replace(/^Each sale contributes \$(\d+)\. You need (\d+) (more|fewer) sales to cover the same fixed cost\.$/,(_,m,n,d)=>'每件边际贡献为 '+m+' 美元。要覆盖相同的固定成本，需'+(d==='more'?'多':'少')+'卖 '+n+' 件。')
       .replace(/^Each sale contributes \$(\d+)\. The break-even volume stays the same\.$/,'每件边际贡献为 $1 美元，盈亏平衡销量不变。')
@@ -45,6 +45,14 @@
     }else{
       result=result.replace(/^(\d+) 项可读$/,'$1 available').replace(/^第(\d+)天$/,'Day $1').replace(/^(\d+) 天 (\d+) 晚$/,'$1 days, $2 nights')
       .replace(/^核对 (\d{4}-)/,'Checked $1').replace(/^内容更新 (\d{4}-)/,'Updated $1')
+      .replace(/^只查本轮正文 ([\d.]+)次$/,'Latest version only, $1 hits')
+      .replace(/^检索历史版本 ([\d.]+)次$/,'Including earlier versions, $1 hits')
+      .replace(/^有此类活动的日记占比 ([\d.]+)%$/,'Share of diary days with these activities, $1%')
+      .replace(/^长耗时日占总时长 ([\d.]+)%$/,'Share of total time on long days, $1%')
+      .replace(/^两类案件总数变化 ([-\d.]+)%$/,'Change in total cases, $1%')
+      .replace(/^每乘次发生率变化 ([-\d.]+)%$/,'Change in cases per ride, $1%')
+      .replace(/^同城 ([-\d,]+) 美元$/,'Same city, USD $1')
+      .replace(/^旧金山与纽约 ([-\d,]+) 美元$/,'San Francisco and New York, USD $1')
       .replace(/^复核者([一二]) ([\d.]+) 个百分点$/,(_,i,v)=>'Reviewer '+(i==='一'?1:2)+' improved agreement by '+v+' percentage points')
       .replace(/^湿度 /,'Humidity ').replace(/^体感 /,'Feels like ').replace(/^降水概率 /,'Chance of rain ').replace(/^风速 /,'Wind ').replace(/^报价日 /,'Rate date ').replace(/^当地 /,'Local time ')
       .replace(/^最近 (\d+) 天$/,'Past $1 days').replace(/^未来 (\d+) 天$/,'Next $1 days')

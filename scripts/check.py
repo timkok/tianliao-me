@@ -43,6 +43,8 @@ for f in root.rglob('index.html'):
  brand='廖天 | Tian Liao'
  assert s.title.text.count('Tian Liao')==1 and (s.title.text==brand if path=='/' else s.title.text.endswith(' · '+brand)),path
  if path.startswith('/read/'):
+  for t in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
+   assert not re.search(r'\b(?:D|[am]?P|H|R)\d{2}\b',t['content']),path
   assert not any(t in s.get_text() for t in ['内容更新日期未注明','可核对的站内目录基线','目录与网页的修订日期单独记录']),path
   assert len(s.select('main .disclosure'))<=1,path
  if path.startswith('/research/'):

@@ -219,6 +219,9 @@ def sitepage(p):
  finishing.enhance(s,p,en,fragment)
  labels.add(s,p,R,rec,en)
  edition.alt_text(s,R,en)
+ if rec and p.startswith('/read/'):
+  for tag in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
+   tag['content']=routes.reader_copy(tag['content'])
  seo.apply(s,p,discoverable,origin)
  prose.tidy(s,p,rec)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)

@@ -34,4 +34,7 @@ def add(s,p,rows,rec,en):
   for a in s.select('main a[href]'):
    x=find(a)
    if is_study(x) and not a.select_one('.tl-data'):a.insert_after(label(s,x,en))
+ for a in s.select('main.read li a[data-record]'):
+  x=find(a)
+  if is_study(x) and not a.parent.select_one('.tl-data'):a.insert_after(label(s,x,en))
  if is_study(rec) and s.h1 and (p.startswith('/read/') or rec['status']=='Research Note'):s.h1.insert_after(label(s,rec,en))
