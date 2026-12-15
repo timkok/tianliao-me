@@ -4219,5 +4219,6 @@
   "Enable JavaScript to process files on your device.",
   "请启用 JavaScript，在本机处理文件。"
  ],
- ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
+ ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"],
+ ["New \"Skyline\" logo: the two strokes of 天 become a skyline over a data curve. The header, site icons and share images use it, and the homepage 廖天 returns to calligraphy.", "启用「天际」标志：“天”字两横化作天际线，下接一条数据曲线；页头、网站图标和分享图同步更新，首页的“廖天”恢复书法字形。"]
 ]

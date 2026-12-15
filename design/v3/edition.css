@@ -3,7 +3,7 @@ html:not([data-theme=dark]){--tl:#14274a;--shade:#4c6076;--paper2:#f4f7fb;--teal
 html{--v3-blue:#3456d6;--v3-green:#16766c;--v3-paper:#fafaf8;--v3-ink:#202936}
 html[data-theme=dark]{--v3-blue:#abc0ff;--v3-green:#79dfc8;--v3-paper:#121d2d;--v3-ink:#e6edf6}
 .tl-row,.v-page,.tl-end,.ed-share,.ed-more,.ed-crumb,.ed-log{width:min(88%,1184px);margin-inline:auto}
-.tl-bar .tl-logo img{width:clamp(145px,14vw,183px);height:auto;aspect-ratio:462/100;max-width:100%}
+.tl-bar .tl-logo img{width:clamp(145px,14vw,183px);height:auto;aspect-ratio:462/83;max-width:100%}
 .tl-bar .tl-logo .brand-night,[data-theme=dark] .tl-bar .tl-logo .brand-paper{display:none}
 html[data-theme=dark] .tl-bar .tl-logo .brand-night{display:block}
 .tl-row{gap:14px;justify-content:flex-start}
