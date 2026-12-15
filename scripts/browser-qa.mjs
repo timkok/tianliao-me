@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const origin=new URL(process.env.TL_BASE||'http://127.0.0.1:5173').origin;
 assert.equal(new URL(origin).hostname,'127.0.0.1');
 const out=process.env.TL_QA||'qa-preview',screens=out+'/screenshots',issues=[],checks=[],responses=[];
-mkdirSync(screens,{recursive:true});
+mkdirSync(screens,{recursive:true});mkdirSync(out+'/core',{recursive:true});
 const browser=await chromium.launch(),context=await browser.newContext({reducedMotion:'reduce',locale:'en-US',deviceScaleFactor:1});
 const page=await context.newPage();page.setDefaultTimeout(6000);
 const write=()=>put(out+'/browser.json',JSON.stringify({version:browser.version(),checks,issues,responses},null,2));
@@ -27,18 +27,31 @@ async function run(name,f){
  try{await f();checks.push([name,'PASS'])}
  catch(e){issues.push([name,e.message]);checks.push([name,'FAIL'])}finally{write()}
 }
-const visit=async p=>{const r=await page.goto(origin+p,{waitUntil:'load'});assert.equal(r.status(),200);await page.evaluate(()=>document.fonts.ready)};
+const visit=async p=>{const r=await page.goto(origin+p,{waitUntil:'load'});assert.equal(r.status(),200);await page.evaluate(()=>document.fonts.ready);return r};
 async function layout(name,shot=true){
  const data=await page.evaluate(()=>{
   const max=innerWidth,sw=document.documentElement.scrollWidth;
-  return {max,sw,offenders:[...document.querySelectorAll('body *')].filter(el=>{
+  const controls=[...document.querySelectorAll('.tl-bar :is(button,a),.navinner :is(a,button),.heroActs .btn,.hero [data-depart],.v-gate .v-btn')];
+  const blocked=controls.filter(el=>{
+   const r=el.getBoundingClientRect();
+   if(!r.width||!r.height||!el.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}))return false;
+   if(r.right>max+1||r.left< -1)return true;
+   const y=r.top+r.height/2;
+   if(y<=0||y>=innerHeight||document.querySelector('#tl-nav a:focus'))return false;
+   const top=document.elementFromPoint(r.left+r.width/2,y);
+   if(top?.closest('.navinner nav')&&!el.closest('.navinner nav')&&getComputedStyle(el).position!=='fixed')return false;
+   return !el.contains(top);
+  }).map(el=>[el.tagName,el.id,el.getAttribute('class')]);
+  return {max,sw,blocked,offenders:[...document.querySelectorAll('body *')].filter(el=>{
    const r=el.getBoundingClientRect();
    return r.width>0&&r.height>0&&(r.right>max+1||r.left< -1)
   }).slice(0,20).map(el=>[el.tagName,el.id,el.getAttribute('class'),el.getBoundingClientRect().right])}
  });
  checks.push([name,data]);
+ if(/^(home|work|about|research|southbound)-\d+$/.test(name))await page.screenshot({path:out+'/core/'+name+'.jpg',type:'jpeg',quality:76,animations:'disabled'});
  if(shot)await page.screenshot({path:screens+'/'+name+'.png',animations:'disabled'});
- assert.ok(data.sw<=data.max,JSON.stringify(data))
+ assert.ok(data.sw<=data.max,JSON.stringify(data));
+ if(/^(home|work|research|about|southbound)-[0-9]+(-zh)?$/.test(name))assert.deepEqual(data.blocked,[],name+' blocked header or hero '+JSON.stringify(data.blocked))
 }
 const toggle=()=>page.locator('[data-lang-toggle]').first().click();
 try{
@@ -66,8 +79,11 @@ try{
  });
  await run('dark and large text',async()=>{
   await visit('/southbound/?lang=en');await page.locator('[data-dark]').click();
-  const large=page.locator('[data-tl-large]');if(await large.count())await large.click();
-  await layout('southbound-dark-320');
+  const large=page.locator('[data-tl-large]');await large.click();
+  try{
+   assert.equal(await large.getAttribute('aria-pressed'),'true');
+   await layout('southbound-dark-320');
+  }finally{await large.click();await page.locator('[data-dark]').click()}
  });
  await page.setViewportSize({width:390,height:844});
  await run('review input and live region',async()=>{
@@ -169,8 +185,21 @@ try{
  await moduleChecks({page,visit,layout,run,toggle});
  await roadChecks({browser,page,visit,layout,run,toggle,out,origin,screens});
  const pages=JSON.parse(read('rendered/v3/map.json'));
+ const sitemap=await context.request.get(origin+'/sitemap.xml'),robots=await context.request.get(origin+'/robots.txt');
+ const listed=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ const indexed=['/','/about/','/research/','/work/','/methods/','/work/review/','/work/source-notes/',
+  '/read/revenue-and-cost-definitions/','/read/comparing-time-spent-on-work/'].sort();
+ assert.equal(sitemap.status(),200);assert.equal(robots.status(),200);
+ assert.deepEqual(listed.sort(),indexed);assert.equal(await robots.text(),read('rendered/robots.txt','utf8'));
  for(const {path:p} of pages)await run('language '+p,async()=>{
-  await visit(p+'?lang=en');
+  const r=await visit(p+'?lang=en');
+  const fields=await page.evaluate(()=>[
+   document.querySelector('link[rel=canonical]')?.href,document.querySelector('meta[property="og:url"]')?.content,
+   ...['robots','googlebot'].map(name=>document.querySelector('meta[name='+name+']')?.content||'')]);
+  const tag=r.headers()['x-robots-tag']||'',expect=indexed.includes(p)?'':'noindex,nofollow,noarchive';
+  console.log('CHECKURL',JSON.stringify([p,r.status(),tag,...fields,listed.includes(p)]));
+  assert.deepEqual(fields,['https://tianliao.me'+p,'https://tianliao.me'+p,expect,expect]);
+  assert.equal(tag.replaceAll(' ',''),expect);
   for(const lang of ['en','zh','en','zh']){
    assert.ok((await page.locator('html').getAttribute('lang')).startsWith(lang));
    assert.deepEqual((await page.locator('#tl-nav a').allTextContents()).map(x=>x.trim()),lang==='en'?['Work','Research','Family','About','Private']:['工作','研究','家庭','关于','私人专区']);
@@ -181,8 +210,11 @@ try{
  for(const row of JSON.parse(read('rendered/collection.json')).filter(x=>x.slug)){
   const anchor=['D22','D07'].includes(row.id)?'evidence':'main';
   await run('legacy '+row.id,async()=>{
-   const suffix='?lang=en&x=%2B%20%2F#'+anchor;
-   await visit('/read/'+row.id+'/'+suffix);assert.equal(page.url(),origin+row.reader+suffix);
+   const suffix='?lang=en&x=%2B%20%2F&x=two#'+anchor;
+   const r=await visit('/read/'+row.id+'/'+suffix);assert.equal(page.url(),origin+row.reader+suffix);
+   const src=r.request().redirectedFrom();
+   assert.ok(src&&!src.redirectedFrom());const old=await src.response();assert.equal(old.status(),301);
+   console.log('CHECK301',JSON.stringify([row.id,'/read/'+row.id+'/'+suffix,old.status(),old.headers().location,page.url().slice(origin.length),r.status()]));
    assert.equal(await page.locator('#'+anchor+':target').count(),1);
    if(anchor==='evidence')assert.ok(await page.locator('#evidence').evaluate(e=>e.getBoundingClientRect().top<innerHeight));
   })

@@ -115,7 +115,25 @@
   }
   function syncDemo(){
     let el=document.querySelector('#tianv11lab [data-do=lang],#tianv11life [data-do=lang]');
-    if(el&&(el.textContent.trim()==='中文')!==(lang==='en'))el.click();
+    if(!el||(el.textContent.trim()==='中文')===(lang==='en'))return;
+    // Both demo modules redraw the active tab synchronously. Hold form state in memory
+    // for this redraw only. Never write draft text or selected files to storage.
+    const root=el.closest('#tianv11lab,#tianv11life');
+    const fields=()=>[...root.querySelectorAll('[data-body] :is(input,textarea,select,details)')];
+    const before=fields();
+    el.click();
+    fields().forEach((next,i)=>{
+      const old=before[i];
+      if(!old||old===next||next.tagName!==old.tagName||next.name!==old.name||next.type!==old.type)return;
+      if(next.tagName==='DETAILS')next.open=old.open;
+      else if(next.type==='file'){if(old.files?.length)next.files=old.files}
+      else if(next.tagName==='SELECT')next.selectedIndex=old.selectedIndex;
+      else if(next.type==='checkbox'||next.type==='radio')next.checked=old.checked;
+      else if(old.value!==old.defaultValue||next.type==='search'){
+        next.value=old.value;
+        if(next.type==='search')next.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+    });
   }
   const observer=new MutationObserver(list=>{
     for(const record of list){

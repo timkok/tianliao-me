@@ -30,7 +30,8 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
    });
    if(hero&&title){
     const lines=textBox(title);
-    fail(title.textContent.trim()===(lang==='en'?'Southbound':'一路向南')&&lines.length===1&&inside(lines[0],box(title)),'title split or clipped');
+    fail(title.textContent.trim()===(lang==='en'?'Southbound':'一路向南')&&lines.length===1&&inside(lines[0],box(hero))
+     &&lines[0].left>=box(title).left-1&&lines[0].right<=box(title).right+1,'title split or clipped');
     const parts=['.hand','h1','.tagline','.dateline','.heroActs'].map(s=>hero.querySelector(s));
     parts.forEach((el,i)=>{
      fail(inside(box(el),box(hero))&&inside(box(el),{...viewport,top:-Infinity,bottom:Infinity}),'outside hero '+el.className);
@@ -65,10 +66,22 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
      assert.equal(await nav.locator('a[aria-current]').count(),1);
      assert.equal(await tab.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),true);
      assert.ok(await page.locator('#content').evaluate(el=>el.innerText.length>15));
-     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),hash+' overflow');
+     const overflow=await page.evaluate(()=>{
+      if(document.documentElement.scrollWidth<=innerWidth)return [];
+      const bad=[...document.querySelectorAll('#content *')].filter(el=>{
+       const r=el.getBoundingClientRect();
+       return r.width&&(r.left< -1||r.right>innerWidth+1)&&!el.closest('.datebar,.chips:not(.type)');
+      });
+      return [document.documentElement.scrollWidth,...bad.slice(0,9).map(el=>[el.tagName,el.className?.baseVal||el.className,Math.round(el.getBoundingClientRect().right)])]
+     });
+     assert.deepEqual(overflow,[],hash+' overflow '+JSON.stringify(overflow));
     }
    }
-   await page.locator('#roadbook [data-act=map]').click();
+   for(const target of await page.locator('#roadbook .heroActs .btn').all()){
+    await target.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    assert.ok(await target.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}));
+   }
+   await page.locator('#roadbook .heroActs [data-act=map]').click();
    assert.ok(await page.locator('#roadbook dialog[open]').isVisible());
    await page.keyboard.press('Escape');
    await page.locator('#roadbook .heroActs a').click();

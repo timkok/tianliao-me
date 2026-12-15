@@ -27,6 +27,13 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await toggle();assert.ok((await download('[data-do=csv]')).length>40);
   await layout('life-example-390')
  });
+ for(const [path,tab] of [['lab',2],['life',4]])await run(path+' unsaved fields survive two switches',async()=>{
+  await visit('/'+path+'/?lang=en');
+  await $('.rail [data-do=tab][data-index="'+tab+'"]').click();
+  const field=$('form[data-kind=decision] [name=subject]');
+  await field.fill('Example · 123');
+  for(let i=0;i<2;i++){await toggle();assert.equal(await field.inputValue(),'Example · 123')}
+ });
  await run('PDF examples, generated PDF download, re-import and merge',async()=>{
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();
@@ -37,8 +44,8 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await $('#merge .generate:enabled').click();const merged=await download('#merge .result a');
   assert.equal(merged.subarray(0,5).toString(),'%PDF-');
   await layout('pdf-merged-390');
-  await $('#text-tab').click();await $('#text').fill('Example\nTwo lines');await toggle();
-  assert.equal(await $('#text').inputValue(),'Example\nTwo lines')
+  await $('#text-tab').click();await $('#copy-text').fill('Example\nTwo lines');await toggle();
+  assert.equal(await $('#copy-text').inputValue(),'Example\nTwo lines')
  });
  await run('Photo crop, zoom, language, JPEG export and clear',async()=>{
   await visit('/photo/?lang=en');
@@ -67,6 +74,7 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   assert.doesNotMatch(await page.title(),/匹兹堡|三河/);await layout('pittsburgh-390');
   await visit('/summer/list/?lang=en');assert.match(await $('.list-language').innerText(),/original Chinese/);
   assert.equal(await $('main details').count(),47);
+  assert.doesNotMatch((await $('main details summary').allTextContents()).join(' '),/\p{Script=Han}/u);
   await $('main details summary').first().click();await toggle();assert.ok(await $('main details').first().evaluate(x=>x.open));
   await toggle();await layout('summer-list-390')
  });

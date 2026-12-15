@@ -849,3 +849,50 @@ body>*:not(#roadbook),#roadbook>*:not(#paper){display:none!important}
  html[data-tl-big] #roadbook .navinner .logo svg{display:none}
  html[data-tl-big] #roadbook .navinner .tools button.btn{font-size:16px!important;white-space:nowrap!important}
 }
+
+/* Let the controls reflow inside the column, including translated and zoomed content. */
+@media screen{
+ #roadbook #content :is(.toolbar,.summaryTitle,.dayControls,.dayControls>div,.views,.rowlinks,.wtab,.wref,.wbase,.wheading,.filterBottom,.bottomNav,.dayActions,.sectiontitle,.heading,.priceLine,.tail,.wcap){flex-wrap:wrap;min-width:0;row-gap:10px}
+ #roadbook #content :is(.seg,.weave-entry>span,.views,.find,.wlead,.wtop,.wcap,.wdaybody,.wlinks,.wroute,.wref,.dayControls>div,.chips,.wchoices>* ,input,.wtab,.side,.wthree>* ,.weave-entry>div){max-width:100%;min-width:0;white-space:normal}
+ #roadbook #content :is(.seg,.viewtgl,.chips.type){flex-wrap:wrap}
+ #roadbook #content :is(.btn,.quiet,.wtab a,.seg button,.chips button,.bottomNav a){min-width:0;max-width:100%;white-space:normal;line-height:1.36;min-height:44px;height:auto;overflow-wrap:break-word}
+ #roadbook #content .chips button{padding-block:7px}
+ #roadbook #content .chips:not(.type){max-width:none}
+ #roadbook .weave-entry>div,#roadbook .weave-entry>span{overflow-wrap:break-word}
+ #roadbook #content .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:fit-content}
+ #roadbook .hero .dateline>span{max-width:30em}
+ #roadbook .local-note{overflow-wrap:anywhere}
+ #roadbook .source-language{margin:0 auto;padding:10px 0;line-height:1.5;font-size:.94rem;color:var(--soft);max-width:var(--width)}
+ #roadbook .source-language:lang(zh){display:none}
+ html[data-tl-big] #roadbook .toolbar,html[data-tl-big] #roadbook .dayControls{align-items:flex-start;gap:12px}
+ html[data-tl-big] #roadbook #content :is(.seg button, .quiet, .wtab a, .viewtgl button, .star, .chips button){min-height:52px;min-width:52px}
+ html[data-tl-big] #roadbook .heroActs .btn{font-size:1.125rem!important;line-height:1.35!important}
+}
+@media screen and (max-width:860px){
+ #roadbook #header{z-index:24}
+ #roadbook #content{position:relative;isolation:isolate;z-index:0}
+ #roadbook .navinner nav{width:100%;box-sizing:border-box}
+ #roadbook #content :is(.weave-entry,.weave-entry>div,.wlead>div,.wday>summary>*,.dayIntro>*,.wline>*,.wchoices>*,.dayControls>*,.toolbar>*,.wthree>*,.wcap>*,.layout>*,.wref>*,.heading>*,.summaryTitle>*,.weave-entry>span){min-width:0;max-width:100%}
+ #roadbook #content .weave-entry{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px}
+ #roadbook #content .weave-entry>span{grid-column:2;margin:0;justify-self:start}
+ #roadbook #content .wtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+ #roadbook #content .wtab a{display:flex;align-items:center}
+ #roadbook .dayControls>div{flex:1 1 100%;justify-content:space-between}
+ #roadbook #content .toolbar{gap:14px}
+ #roadbook #content .seg button{padding-inline:9px}
+ #roadbook #content .filterBottom .chips.type{gap:6px}
+ #roadbook .overview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #roadbook .dayActions{gap:10px}
+ #roadbook :is(.dateline input,.heroActs .btn,.cardLink,.star,.quiet,summary){scroll-margin-block:80px 98px}
+}
+@media screen and (max-width:540px){
+ #roadbook #content .toolbar,#roadbook #content .dayControls{align-items:flex-start;flex-direction:column}
+ #roadbook #content .dayControls>div,#roadbook #content .views{flex:auto;width:100%}
+ #roadbook #content .seg{width:100%}
+ #roadbook #content .summaryTitle h2{text-wrap:balance}
+ html[data-tl-big] #roadbook .overview .grid{grid-template-columns:minmax(0,1fr)}
+ html[data-tl-big] #roadbook .heroText{padding-block:13px 9px}
+ html[data-tl-big] #roadbook .hero .dateline small{font-size:1.05rem!important}
+ html[data-tl-big] #roadbook .hero .dateline>span{font-size:1.125rem!important;line-height:1.4!important}
+ html[data-tl-big] #roadbook .heroActs{margin-top:10px}
+}

@@ -165,7 +165,7 @@ const day9={cn:"回到新泽西",en:"New Jersey",route:"Wilmington · New Jersey
 stop("08:30","早餐、收拾行李","行李集中到大堂再取车。若补看庄园，先从这里去游客中心。",hotels[5].addr,"",false,"coffee"),
 stop("09:10","河岸步道透透气","沿酒店前的步道走十分钟，河风大就跳过。","Wilmington Riverwalk, Justison St, Wilmington, DE","",true),
 stop("09:45","启程回家","过特拉华纪念桥，按车机实时建议走新泽西收费公路或其他线路。",hotels[5].addr,"de",false,"car"),
-stop("12:00","回到新泽西","家里吃午饭。给第二天开学和上班留个安静的下午。",BASE,"",false,"home")]};
+stop("12:00","回到新泽西","行程结束，预留休息时间。",BASE,"",false,"home")]};
 const tasks=[
 ["先看住宿",["按实际入住人数查一间双床房，对照总价、停车和退改。","确认 第5天 凯悦券的类别、有效期和标准房库存，再订 第4天 同房型。","查 Chase 指定酒店余额，比较 Mount Pleasant 两晚预付价和积分方案。"]],
 ["再看需要预约的项目",["查 第3天 老城午餐和 第4天 下午马车，问清上下车台阶与取消规则。","萨凡纳两晚都尽量订 17 至 18 点的室内桌，等位太久就用备选。","核对节假日和返程周末的特殊营业时间，长途当天不选高额取消费。"]],
@@ -1501,7 +1501,7 @@ function foodPage(){
 }
 function stay(){
  const held=hotels.slice(0,state.n===8?5:6);
- return `<div class="wrap inside">${pageTitle('住宿与补给','REST & RECHARGE','三个人住一间，查尔斯顿和萨凡纳各连住两晚。充电以沿途超充为主。',lengthSwitch())}
+ return `<div class="wrap inside">${pageTitle('住宿与补给','REST & RECHARGE','房型按实际入住人数选择。查尔斯顿和萨凡纳各住两晚，充电站仅供参考。',lengthSwitch())}
  <div class="layout stay"><section><div class="heading"><h2>${held.length} 家酒店 · ${state.n-1} 晚</h2><span>按入住顺序</span></div>
  ${held.map((h,i)=>`<article class="hstay"><div class="hphoto">${art(h.img)}<span>${h.city}</span></div><div><div class="hdates">${h.night}　${dateStr(h.from)}　·　${h.to-h.from} 晚</div>${hotelContent(i)}</div></article>`).join('')}
  <div class="noteBottom">积分和房型按早前查询估算，尚未预订。切换查尔斯顿的住宿方案，会同步更新日程、导航和导出文件。</div>
@@ -1565,7 +1565,7 @@ function popup(title,html,kind=''){
  m.innerHTML=`<div class="modalbar"><h2>${title}</h2>${action("close","","close","close",'aria-label="关闭"')}</div><div class="modalcontent">${html}</div>`;
  if(!m.open)m.showModal();m.scrollTop=0;
 }
-function exportMenu(){popup('导出路书',`<div class="depart">${departureField()}</div><p>${state.n} 天 ${state.n-1} 晚，按你现在选的餐厅和游览节奏生成。</p>
+function exportMenu(){popup('导出路书',`<p>下载和打印件含中文原文及你选的日期和路线，仅供自用。</p><div class="depart">${departureField()}</div><p>${state.n} 天 ${state.n-1} 晚，按你现在选的餐厅和游览节奏生成。</p>
  ${[["offline","book","离线网页版","保存完整路书与插画。导航、天气和预订仍需要联网。"],["ics","cal","日历文件","按天导出时间表，可导入苹果或 Google 日历。"],["print","print","打印或存为 PDF","每天一页，带时间、餐厅地址、酒店和超充备选。"]].map(([a,g,l,sub])=>`<button class="exportOpt" data-act="${a}">${icon(g,25)}<span><b>${l}</b><small>${sub}</small></span></button>`).join("")}`)}
 function dl(name,data,mime){
  let u=URL.createObjectURL(new Blob([data],{type:mime}));let a=document.createElement('a');a.download=name;a.href=u;
@@ -1600,7 +1600,8 @@ async function offline(unified=false){
    }
    stylesheet=encodeText('text/css',css);
   }
-  const selection={...state,exportID:Date.now(),openWeave:unified};
+  const selection=Object.fromEntries([...Object.keys(defaults()),'depart','wLeft','wRight','coastLate','coastPalace'].filter(k=>Object.hasOwn(state,k)).map(k=>[k,state[k]]));
+  selection.exportID=Date.now();selection.openWeave=unified;
   const app=encodeText('text/javascript','('+startSouthbound.toString()+')('+JSON.stringify(selection)+');');
   const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1648,6 +1649,7 @@ function draw(keep=false,focusID=''){
  setNav(page);document.title=(page==='day'?days()[i].cn:({home:'一路向南',compare:'九案合看',stay:'住宿补给',food:'沿途美食',todo:'行前清单',saved:'收藏'})[page])+" · 南行手记"+(prefs.exportID?" · 离线随身版":" · 廖天 | Tian Liao");
  document.dispatchEvent(new CustomEvent('tl:road-title',{detail:document.title}));
  content.innerHTML=page==="day"?daily(i):({home,food:foodPage,stay,todo,saved,compare:weavePage})[page]();
+ if(!['home','saved'].includes(page))content.insertAdjacentHTML('afterbegin','<p class="source-language">长篇旅行笔记保留中文原文。</p>');
  if(page==="day"){let bar=$('.datebar'),a=$('.datebar .sel');bar.scrollLeft=keep&&previous===h&&oldTabs!==undefined?oldTabs:a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;}
  if(page==="food"){
   searchFood(); if(chipScroll)$('.chips').scrollLeft=chipScroll;
@@ -1688,7 +1690,7 @@ function dispatch(act,target){
  ${action('forget','清除本机记录','','btn outline')}`);return;
  case 'forget':popup('清除本机记录',`<p>要清除这份路书里的全部选择、收藏和行前勾选吗？</p><div class="dayActions">${action('close','取消','','btn outline')}${action('forgetYes','确定清除','','btn solid')}</div>`);return;
  case 'forgetYes':{
-  $('#modal').close();state=defaults();filter='all';textQuery='';stateFilter='all';listView='all';
+  $('#modal').close();state={...defaults(),depart:""};filter='all';textQuery='';stateFilter='all';listView='all';
   try{localStorage.removeItem(basekey)}catch{canSave=false}
   if(activeHash()!=='home')location.hash='home';else draw();
   toast(canSave?'本机记录已清除':'已重置当前页面，浏览器未允许清除存储');return;

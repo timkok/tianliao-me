@@ -432,3 +432,13 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
  .ed-topic:has(h2[lang=en]){grid-template-columns:minmax(0,1fr);align-items:start;flex-direction:column;gap:10px}
  .ed-topic h2[lang=en]{font-size:clamp(1.18rem,5.6vw,1.48rem)}
 }
+@media screen{
+ html[data-theme=dark] #roadbook :is(.weave-entry,.dayCard,.mealCard,.hstay,.datebar a,.checklist,.wday,.wthree>div,.wchoices>div,.wwarn,.wnote,.walert,.wfoods>*,.wtowns>*,.wdetail,.filters,.find,.chips button,.switch,.exportOpt,.light,.rowlinks a,.maplist a,.empty,.dialog,.meal,.journal,.pay,.tipbox,.weathers a,.wref,.wtab a,.wtr,.wbase,.wsummary,.timeline article,.dayrow){
+  background-color:#1c3831;border-color:var(--line);color:var(--ink)
+ }
+ html[data-theme=dark] #roadbook :is(.weave-entry p,.weave-entry b,.weave-entry>span,.viewtgl button,.seg button,.tipbox p,.journal p,.miles,.hdates,.carddate,.dayCard p,.datebar a span,.chips button,.heading span,.noteBottom,.wday summary,.weave p,.wlinks a,.panel p,.find input,.dayControls .quiet,.exportOpt small,.mealCard p,.street,.switch span,.walert h3,.weave small,.modalcontent p,.modalbar h2,.local-note,.footinner){color:var(--soft)}
+ html[data-theme=dark] #roadbook :is(.weave-stamp,.datebar a.sel,.datebar .sel span,.chips .active,.viewtgl .on,.seg button.sel,.star.chosen,.weave .btn.solid,.wtab a[aria-current]){background:#a2e8cd;color:#102d25}
+ html[data-theme=dark] #roadbook .weave-entry:hover{background:#294941}
+ html[data-theme=dark] #roadbook .find input{background:transparent}
+ html[data-theme=dark] #roadbook .modalbar{background:#162d29}
+}

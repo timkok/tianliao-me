@@ -4,6 +4,8 @@ on:
     branches: [feature/tianliao-v24]
 permissions:
   contents: read
+env:
+  TL_REVIEW_COPY: ${{ contains(github.event.head_commit.message, '[review copy]') }}
 jobs:
   chromium:
     runs-on: ubuntu-24.04
@@ -68,7 +70,9 @@ jobs:
         if: always() && hashFiles('evidence/browser.json') != ''
         run: |
           cd "$RUNNER_TEMP/site"
-          TL_QA="$GITHUB_WORKSPACE/evidence" node scripts/visual-review.mjs
+          export TL_QA="$GITHUB_WORKSPACE/evidence"
+          node scripts/visual-review.mjs
+          python3 scripts/review-files.py screens
       - name: Preserve captures from the public development build only
         if: always()
         uses: actions/upload-artifact@v4
@@ -89,6 +93,7 @@ jobs:
           curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
           node scripts/lighthouse-qa.mjs preview || { cat "$TL_QA/lighthouse/preview/summary.json"; exit 1; }
           cat "$TL_QA/lighthouse/preview/summary.json"
+          python3 scripts/review-files.py preview
       - name: Preserve local Lighthouse JSON
         if: always()
         uses: actions/upload-artifact@v4
@@ -117,6 +122,7 @@ jobs:
           export PATH="$PWD/node_modules/.bin:$PATH"
           export TL_QA="$GITHUB_WORKSPACE/measurements"
           node scripts/lighthouse-qa.mjs baseline
+          python3 scripts/review-files.py baseline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
