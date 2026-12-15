@@ -17,6 +17,28 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
    const hit=e=>{const r=box(e);return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))};
    const textBox=e=>{const range=document.createRange();range.selectNodeContents(e);return [...range.getClientRects()].filter(r=>r.width>0)};
    const label=dock?'small':'span';
+   const target=document.documentElement.hasAttribute('data-tl-big')?52:44;
+   const largeEnough=r=>r.width>=target-.01&&r.height>=target-.01;
+   // Measure the text against the nearest opaque background. Only flat mobile dark surfaces are covered.
+   const contrast=[];
+   if(innerWidth<=430&&document.documentElement.dataset.theme==='dark'){
+    const rgba=s=>s.match(/[\d.]+/g)?.map(Number)||[];
+    const luma=rgb=>rgb.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+     .reduce((sum,n,i)=>sum+n*[.2126,.7152,.0722][i],0);
+    const samples=[...links.map(e=>[e.hash,e.querySelector(label)]),
+     ['date',$('.hero [data-depart]')],['title',title],['hint',$('.dateline small')],['export',$('.export')]];
+    for(const [key,e] of samples){
+     const fg=getComputedStyle(e).color;
+     let surface=e;
+     while(surface&&rgba(getComputedStyle(surface).backgroundColor)[3]===0)surface=surface.parentElement;
+     const bg=surface&&getComputedStyle(surface).backgroundColor;
+     if(!bg||!/^rgb\(/.test(bg)||!/^rgb\(/.test(fg)){error.push('unmeasured contrast '+key);continue}
+     const [lo,hi]=[luma(rgba(fg)),luma(rgba(bg))].sort((a,b)=>a-b);
+     const ratio=(hi+.05)/(lo+.05);
+     contrast.push([key,fg,bg,+ratio.toFixed(2)]);
+     fail(ratio>=4.5,'low contrast '+key);
+    }
+   }
    fail(links.length===6,'six items');
    fail(nav.querySelectorAll('[aria-current=page]').length===1,'active');
    fail(inside(box(nav),viewport),'navigation outside viewport');
@@ -24,7 +46,7 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
    links.forEach(e=>{
     const text=e.querySelector(label),r=box(e),tag=e.hash;
     fail(inside(r,viewport)&&hit(e)&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}),'hit '+tag);
-    fail(r.width>=43.99&&r.height>=43.99,'target '+tag);
+    fail(largeEnough(r),'target '+target+' '+tag);
     fail(box(text).width>0&&inside(box(text),r)&&textBox(text).every(t=>inside(t,r)),'label '+tag);
     if(dock)fail(box(e.querySelector('svg')).height>0&&inside(box(e.querySelector('svg')),r),'icon '+tag);
    });
@@ -42,11 +64,11 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
      if(el.matches('.btn,input'))fail(box(el).height>=43.99,'short action');
     }
    }
-   for(const e of [saved,$('.export')])fail(inside(box(e),viewport)&&hit(e)&&box(e).height>=43.99,'toolbar '+e.className);
+   for(const e of [saved,$('.export')])fail(inside(box(e),viewport)&&hit(e)&&largeEnough(box(e)),'toolbar '+e.className);
    const t=saved.querySelector('span');
    if(box(t).width>0)fail(textBox(t).length===1&&inside(box(t),box(saved)),'Saved wrap');
    if(dock)fail(parseFloat(getComputedStyle(document.body).paddingBottom)>=box(nav).height,'footer reserve');
-   return {error,nav:geometry(nav),links:links.map(e=>[e.hash,...geometry(e)]),title:geometry(title),hero:geometry(hero),
+   return {error,contrast,target,nav:geometry(nav),links:links.map(e=>[e.hash,...geometry(e)]),title:geometry(title),hero:geometry(hero),
     actions:geometry($('.heroActs')),saved:geometry(saved),reserve:getComputedStyle(document.body).paddingBottom};
   },{dock,lang});
   results.push({name,...record});writeFileSync(out+'/roadbook.json',JSON.stringify(results,null,2));
