@@ -1,0 +1,93 @@
+name: V24 public frontend checks
+on:
+  push:
+    branches: [feature/tianliao-v24]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the original public development export
+        shell: bash
+        run: |
+          set -eu
+          archive="$RUNNER_TEMP/original.zip"
+          for url in \
+            'https://drive.google.com/uc?export=download&id=1CT82w89NP79QY7HlFi1k4TcGx7wxRvia' \
+            'https://drive.usercontent.google.com/download?id=1CT82w89NP79QY7HlFi1k4TcGx7wxRvia&export=download&confirm=t'
+          do
+            if curl -fLsS --retry 2 --max-time 50 --max-filesize 4000000 --proto '=https' "$url" -o "$archive" && echo "1cb260cc0486a139790f883e1112d547cd204d13bc32fdbf19794230114d9501  $archive" | sha256sum -c -; then break; fi
+          done
+          python3 scripts/restore-baseline.py "$archive" "$RUNNER_TEMP/site"
+      - name: Prepare Chromium and Noto fonts
+        run: |
+          cd "$RUNNER_TEMP/site"
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python3 -m pip install -r requirements.txt
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.60.0 lighthouse@13.0.1
+          npx playwright install --with-deps chromium
+      - name: Build and validate
+        run: |
+          cd "$RUNNER_TEMP/site"
+          npm run build
+          npm test
+      - name: Measure eight widths, navigation, slider and deep links
+        run: |
+          cd "$RUNNER_TEMP/site"
+          node scripts/dev.mjs > "$RUNNER_TEMP/local-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
+          export TL_QA="$GITHUB_WORKSPACE/evidence"
+          result=0
+          node scripts/browser-qa.mjs || result=1
+          python3 - <<'PY'
+          import json,os,pathlib
+          out=pathlib.Path(os.environ['TL_QA'])
+          if (out/'browser.json').exists():
+            report=json.loads((out/'browser.json').read_text())
+            print('Screenshots',len(list((out/'screenshots').glob('*.png'))),'Issues',len(report['issues']))
+            print(json.dumps(report['issues'][:12],ensure_ascii=False)[:2500])
+          PY
+          exit "$result"
+      - name: Preserve captures from the public development build only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-chromium
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Measure mobile performance of the local preview
+        if: always() && hashFiles('evidence/browser.json') != ''
+        run: |
+          cd "$RUNNER_TEMP/site"
+          node scripts/dev.mjs > "$RUNNER_TEMP/lh-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          export TL_QA="$GITHUB_WORKSPACE/measurements"
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
+          node scripts/lighthouse-qa.mjs preview || { cat "$TL_QA/lighthouse/preview/summary.json"; exit 1; }
+          cat "$TL_QA/lighthouse/preview/summary.json"
+      - name: Preserve local Lighthouse JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-lighthouse
+          path: measurements/lighthouse/
+          retention-days: 7
+          if-no-files-found: warn
