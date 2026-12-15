@@ -4219,5 +4219,6 @@
   "Enable JavaScript to process files on your device.",
   "请启用 JavaScript，在本机处理文件。"
  ],
- ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
+ ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"],
+ ["Adjusted the navigation logo, current page indicator and homepage links for a more compact mobile layout.", "调整导航标志、当前页标记和首页两个入口的间距，缩短手机首屏。"]
 ]

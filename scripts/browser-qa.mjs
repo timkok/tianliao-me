@@ -93,7 +93,10 @@ try{
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
-    if(p==='/')await homeGrid(width,'zh');
+    if(p==='/'){
+     await homeGrid(width,'zh');
+     assert.equal(await page.locator('html').getAttribute('data-language'),'zh');
+    }
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){
@@ -102,6 +105,30 @@ try{
     }
    });
   }
+   for(const lang of ['zh','en'])await run('home actions '+width+' '+lang,async()=>{
+    await visit('/?lang='+lang);
+    assert.equal(await page.locator('html').getAttribute('data-language'),lang);
+    assert.equal(await page.locator('.tl-logo[aria-current="page"]').count(),1);
+    const gates=page.locator('.v-gate');
+    assert.equal(await gates.count(),2);
+    await gates.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+    const shot=theme=>page.screenshot({path:out+'/core/home-'+width+'-'+lang+'-'+theme+'.jpg',type:'jpeg',quality:90,animations:'disabled'});
+    await shot('light');
+    const theme=page.locator('[data-dark]').first();
+    await theme.click();
+    try{
+     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+     await layout('home-dark-'+width+'-'+lang,false);
+     await checkBrand('home-dark-'+width+'-'+lang);
+     await shot('dark');
+    }finally{await theme.click()}
+    for(const path of ['/work/','/family/']){
+     await page.locator('.v-gate[href="'+path+'"] .ed-go').click();
+     await page.waitForURL(url=>url.pathname===path);
+     assert.equal(await page.locator('#tl-nav a[aria-current]').first().evaluate(a=>a.pathname),path);
+     await visit('/?lang='+lang);
+    }
+   });
  }
  await page.setViewportSize({width:320,height:820});
  for(const lang of ['zh','en'])await run('navigation '+lang,async()=>{
