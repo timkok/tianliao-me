@@ -197,10 +197,23 @@ try{
   assert.equal(await hit.getAttribute('href'),'/read/when-is-ai-good-enough/');
   assert.doesNotMatch(await hit.innerText(),/\bD07\b/);
   assert.match(await hit.innerText(),/Public data/);
-  await page.keyboard.press('Escape');
-  await page.waitForSelector('[data-search]:focus');
-  await page.keyboard.press('Tab');
-  assert.equal(await page.locator('[data-search]:focus').count(),0);
+  for(let i=0;i<4;i++){
+   if(i)await page.locator('[data-search]').click();
+   await q.fill(i===1?'':'D07');
+   await page.evaluate(()=>{
+    window.searchClosed=false;
+    document.querySelector('.tl-search').addEventListener('close',()=>{window.searchClosed=true},{once:true});
+   });
+   if(i===3)await page.locator('[data-dismiss]').click();
+   else await page.keyboard.press('Escape');
+   await page.waitForSelector('[data-search]:focus');
+   await page.keyboard.press('Tab');
+   await page.waitForFunction(()=>window.searchClosed===true,null,{timeout:2500});
+   assert.equal(await page.locator('[data-search]:focus').count(),0,'Tab must leave search after close '+i);
+   assert.equal(await page.locator('[data-dark]:focus').count(),1,'Tab should move to theme '+i);
+   await page.keyboard.press('Shift+Tab');
+   assert.equal(await page.locator('[data-search]:focus').count(),1,'Reverse focus order '+i);
+  }
   await visit('/read/D07/?lang=en');
   const trigger=page.locator('.ed-code');
   await trigger.focus();await page.keyboard.press('Enter');

@@ -46,16 +46,21 @@ function tlReviewText(t,lang) {
   }
   document.addEventListener('tl:language',()=>{if(search.open)refresh()});
   let returnTo;
-  // A nonempty search input can consume Escape before the native dialog does.
+  // The native dialog may already have restored focus when its queued close event fires.
+  // Never steal it back after the visitor has continued through the page with Tab.
+  const restoreSearchFocus=()=>{
+   if(search.open||!returnTo)return;
+   const target=returnTo.isConnected&&returnTo.getClientRects().length?returnTo:$('[data-search]');
+   returnTo=null;
+   const current=document.activeElement;
+   if(!current||current===document.body||current===document.documentElement||search.contains(current))target?.focus({preventScroll:true});
+  };
+  const closeSearch=()=>{search.close();restoreSearchFocus()};
   search.addEventListener('keydown',e=>{
    if(e.key!=='Escape'||e.isComposing||!search.open)return;
-   e.preventDefault();e.stopPropagation();search.close();
+   e.preventDefault();e.stopPropagation();closeSearch();
   });
-  search.addEventListener('close',()=>{
-   if(search.open)return;
-   (returnTo?.isConnected&&returnTo.getClientRects().length?returnTo:$('[data-search]'))?.focus({preventScroll:true});
-   returnTo=null;
-  });
+  search.addEventListener('close',restoreSearchFocus);
   const open=e=>{
    if(search.open)return;
    returnTo=e?.currentTarget||document.activeElement;
@@ -72,7 +77,7 @@ function tlReviewText(t,lang) {
    box.value=missing.querySelector('input').value.trim();open()
   };
   $('[data-search]').onclick=open; $('[data-open-library]')?.addEventListener('click',open);
-  $('[data-dismiss]').onclick=()=>search.close();search.onclick=e=>{if(e.target===search)search.close()};
+  $('[data-dismiss]').onclick=closeSearch;search.onclick=e=>{if(e.target===search)closeSearch()};
   box.oninput=refresh;box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)(hits.querySelector('a')||link).click()};
   document.addEventListener('keydown',e=>{
    if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!e.isComposing&&!$('dialog[open]')){e.preventDefault();open();return}

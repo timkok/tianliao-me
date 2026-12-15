@@ -18,7 +18,10 @@
   close.textContent=en()?'Close':'关闭';close.addEventListener('click',()=>dialog.close());
   label.href=page;label.textContent=page;
   dialog.append(img,label,close);document.body.append(dialog);
-  dialog.onclose=()=>{dialog.remove();code.focus()};dialog.showModal();close.focus()
+  dialog.onclose=()=>{
+   dialog.remove();
+   if(document.activeElement===document.body)code.focus({preventScroll:true});
+  };dialog.showModal();close.focus()
  });
  document.querySelectorAll('.ed-viz').forEach(container=>{
   const buttons=container.querySelectorAll('[data-figure]'), bar=container.querySelector('rect+rect'),d=container.dataset;
