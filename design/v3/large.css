@@ -1,0 +1,28 @@
+/* The switch remains in the action strip when the main navigation collapses. */
+.tl-row .tl-actions button[data-tl-large]{font:650 16px/1.1 var(--tl-font);letter-spacing:0;min-width:44px;white-space:nowrap}
+.tl-actions [data-tl-large][aria-pressed="true"]{color:var(--teal);background:var(--paper2);box-shadow:inset 0 -3px var(--teal)!important}
+@media(max-width:430px){.tl-bar .tl-row{gap:4px;width:calc(100% - 24px);max-width:none}.tl-bar .tl-row .tl-logo img{width:min(156px,calc(100vw - 218px))}}
+@media(min-width:971px) and (max-width:1100px){.tl-bar .tl-logo img{width:138px}.tl-bar .tl-row{gap:8px}.tl-bar #tl-nav{gap:10px}}
+@media(max-width:430px){.tl-bar .tl-row .tl-logo{min-width:0;flex:0 1 auto}.tl-bar .tl-row .tl-actions{margin:0;gap:0}}
+@media screen{
+ html[data-tl-big] body,html[data-tl-big] :is(main,section,article,aside,dialog,footer,.v-page,.tl-search,.tl-end),
+ html[data-tl-big] body :is(p,li,dd,dt,summary,label,small,figcaption,td,th,legend,details,blockquote,output,textarea,select,input,button),
+ html[data-tl-big] body :is(main,article,section,aside,dialog,footer) :is(a,span,div):not(:empty):not(.sr):not([aria-hidden="true"]){
+  font-size:max(20px,1.125rem)!important;line-height:1.55!important;overflow-wrap:anywhere
+ }
+ html[data-tl-big] body :is(h1,h2,h3,h4,h5){overflow-wrap:anywhere}
+ html[data-tl-big] body :is(button,[role=button],a.btn,a.button,a.primary,a.download,summary,select,input:not([type=hidden],[type=checkbox],[type=radio],[type=range])){
+  min-height:52px!important;height:auto!important;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere
+ }
+ html[data-tl-big] body .tl-bar .tl-actions button{min-width:44px;white-space:nowrap!important}
+ html[data-tl-big] body :is(.sharebar,.sharebar>div,.actions,.ed-share,.v-tabs,.tools,.btns){flex-wrap:wrap}
+ html[data-tl-big] body :is(select,textarea,input:not([type=checkbox],[type=radio])){min-width:0;max-width:100%}
+ html[data-tl-big] .tl-search button{min-width:44px}
+}
+@media screen {
+ html[data-tl-big] body .tl-bar .tl-actions button,html[data-tl-big] .tl-search button{min-width:52px;min-height:52px}
+}
+@media screen and (max-width:350px) {
+ html[data-tl-big] body .tl-bar .tl-row{width:calc(100% - 8px);gap:3px;flex-wrap:wrap}
+ html[data-tl-big] body .tl-bar .tl-row .tl-logo img{width:42px;max-width:100%}
+}

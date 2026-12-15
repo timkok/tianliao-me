@@ -1,0 +1,17 @@
+.kit .tool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px;margin:20px 0}
+.tool :is(form,article){border:1px solid var(--line);padding:clamp(16px,2.2vw,26px);border-radius:18px}
+.tool article{background:var(--mist)}
+.tool strong{font-size:clamp(1.65rem,3.5vw,2.2rem);color:var(--blue);display:block}
+.tool :is(.row,.bp div){display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tool label{margin-top:12px}
+.tool label span{float:right;color:var(--muted);font-weight:450}
+.tool small,.tool output,.kit .small{color:var(--muted);font-size:.93rem}
+.tool .bp{padding:16px 0 8px}
+.tool meter{width:100%;height:21px;accent-color:var(--blue)}
+.tool meter::-webkit-meter-optimum-value{background:#4564dd}
+.tool meter.t1::-webkit-meter-optimum-value{background:#21a997}
+.tool table{width:100%;margin-top:1em;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.tool th,.tool td{text-align:right;border-bottom:1px solid var(--line);padding:7px 4px}
+.tool th:first-child,.tool td:first-child{text-align:left}
+.kit .small{margin-top:16px}
+@media(max-width:740px){.kit .tool{grid-template-columns:minmax(0,1fr);gap:14px}.tool table{font-size:.91rem}}

@@ -1,0 +1,58 @@
+name: Build, test and preview public frontend
+on:
+  pull_request:
+  push:
+    branches: [main, handoff/v24-public]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python -m pip install -r requirements.txt
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit jsdom@27.4.0 playwright@1.60.0
+      - run: npm run verify
+      - name: Package offline localhost preview
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/scripts" "$RUNNER_TEMP/site/worker" "$RUNNER_TEMP/site/public"
+          cp -R rendered not-found.generated.html package.json README.md "$RUNNER_TEMP/site/"
+          cp scripts/dev.mjs scripts/preview.mjs "$RUNNER_TEMP/site/scripts/"
+          cp worker/index.js "$RUNNER_TEMP/site/worker/"
+          cp -R public/data "$RUNNER_TEMP/site/public/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localhost-preview
+          path: ${{ runner.temp }}/site/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Check Chromium at eight viewport widths
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          node scripts/dev.mjs &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
+          node scripts/browser-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-browser-checks
+          path: |
+            qa-preview/core/
+            qa-preview/browser.json
+            qa-preview/roadbook.json
+          retention-days: 7

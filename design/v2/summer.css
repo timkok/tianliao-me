@@ -1,0 +1,44 @@
+.act-options{margin:6px 0 22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.act-options button,.act-panel button,.act-check,.act-panel summary{min-height:44px;cursor:pointer}
+.act-views,.act-do{display:flex;gap:4px;flex-wrap:wrap}
+.act-views button,.act-do button{padding:8px 14px;border-radius:8px;font-size:.95rem}
+.act-do button{border:1px solid var(--edge)}
+.act-views button[aria-pressed=true],.act-do button:first-child{color:#fff;background:#146957}
+#act-tip{width:100%;color:var(--shade);font-size:.9rem;margin:0}
+.act-check{position:relative;z-index:1;align-self:flex-start;padding:0 10px;margin-top:5px;border-radius:7px;color:var(--teal);background:var(--paper2)}
+.act-check[aria-pressed=true]{color:white;background:#126750}
+.act-state,article .act-state{display:block;color:var(--teal);font-size:.91rem;font-weight:600;margin:6px 0}
+.act-panel{grid-column:1/-1;background:var(--tl-bg);padding:24px;overflow-wrap:anywhere;min-width:0}
+.act-panel h2{margin:0}
+.act-panel h3,.act-panel dt{margin:1.3rem 0 .5rem;font-weight:700}
+.act-panel dd{margin:0}
+.act-panel a,.act-title{text-decoration:underline;text-underline-offset:4px}
+.act-panel a{display:block;padding:10px 0}
+.act-title{display:block;text-align:left;line-height:1.55}
+.act-grid,.act-cal,.act-geo{display:grid;gap:22px;margin:24px auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.act-grid>div{border-top:2px solid var(--teal);padding:12px 0}
+.act-cal{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.act-month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.act-month span{min-height:50px;background:var(--paper2);border-radius:6px}
+.act-month .on{background:#17675c;color:white}
+.act-month small{display:block;line-height:1.2;font-weight:bold}
+.act-geo{max-width:780px}
+.act-geo svg{width:100%;background:var(--paper2)}
+.act-geo svg path{stroke:#6995ac;fill:none}
+.act-geo svg circle,.act-geo svg rect[rx]{fill:#146957}
+.act-geo svg text{fill:white;text-anchor:middle;font-size:14px}
+.act-geo summary{padding:10px;border-bottom:1px solid var(--edge);font-weight:650}
+#act-print{display:none}
+body #cards article h2 button{min-height:44px}
+body :is(#filters,#groups,.bar,.actions,.tabs,.row,.tools) button,body button.save{min-height:44px;min-width:44px}
+body .save{flex-shrink:0}
+@media(max-width:680px){.act-panel{padding:12px}.act-options button{padding:7px 9px;font-size:.9rem}.act-views,.act-do{justify-content:space-between;width:100%}.act-views button{padding:6px}.act-do button{flex:1}.act-title{max-width:100%}.act-cal{gap:8px}.act-panel .act-grid{grid-template-columns:1fr}.act-panel .act-geo{grid-template-columns:1fr}}
+@media print{
+body>*:not(#act-print){display:none!important}
+body #act-print{display:block!important;color:#111;font:11pt/1.55 sans-serif}
+#act-print section{break-inside:avoid;border-top:1px solid #bbb;padding:10px 0}
+#act-print a{display:block;overflow-wrap:anywhere;font-size:9pt}
+#act-print a:after{content:"  " attr(href)}
+}
+
+@media(max-width:380px){.bar,.status{flex-wrap:wrap}.bar nav{gap:4px}.topline #groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.topline #groups button{white-space:normal;overflow-wrap:anywhere;min-width:0}.act-month{grid-template-columns:repeat(7,minmax(0,1fr));font-size:.84rem}.bar nav button{padding-inline:4px}}

@@ -1,0 +1,4223 @@
+[
+ [
+  "I explore how data, science and artificial intelligence can improve the decisions we make at work and in everyday life.",
+  "数据、科学和人工智能怎样改善工作与生活中的决策？"
+ ],
+ [
+  "Market access, AI and decision models",
+  "医药市场准入、人工智能与决策模型"
+ ],
+ [
+  "Explore work",
+  "探索工作"
+ ],
+ [
+  "Summer activities, family trips and everyday tools.",
+  "暑期活动、亲子旅行与实用工具。"
+ ],
+ [
+  "family trips",
+  "亲子旅行"
+ ],
+ [
+  "Explore family life",
+  "走进家庭"
+ ],
+ [
+  "Interactive model",
+  "互动模型"
+ ],
+ [
+  "Illustrative Example",
+  "示例数据"
+ ],
+ [
+  "What happens when you cut the price by 10%?",
+  "价格降低 10% 会怎样？"
+ ],
+ [
+  "Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.",
+  "固定成本为 1,000 美元，每件成本 30 美元，售价 50 美元。拖动滑块，看看盈亏平衡点如何变化。"
+ ],
+ [
+  "New unit price",
+  "调整后单价"
+ ],
+ [
+  "Reset",
+  "重置"
+ ],
+ [
+  "Break-even volume",
+  "盈亏平衡销量"
+ ],
+ [
+  "· units",
+  "· 件"
+ ],
+ [
+  "Before",
+  "调整前"
+ ],
+ [
+  "After",
+  "调整后"
+ ],
+ [
+  "You need 17 more sales to cover the same fixed cost.",
+  "要覆盖相同的固定成本，还需多卖 17 件。"
+ ],
+ [
+  "Explore full model",
+  "打开完整模型"
+ ],
+ [
+  "Research",
+  "研究"
+ ],
+ [
+  "Featured research",
+  "精选研究"
+ ],
+ [
+  "Public data",
+  "公开数据"
+ ],
+ [
+  "Research Intelligence Center",
+  "研究中心"
+ ],
+ [
+  "Family highlights",
+  "家庭精选"
+ ],
+ [
+  "Explore family life",
+  "浏览家庭与生活"
+ ],
+ [
+  "Recently updated",
+  "最近更新"
+ ],
+ [
+  "Selected cases",
+  "精选案例"
+ ],
+ [
+  "Finding earlier research",
+  "找回旧研究"
+ ],
+ [
+  "Ranking reports by their highest term frequency across versions brought the target into the top three for 19 of 20 searches, up from 13 with the latest version alone.",
+  "检索旧报告时，按各版本中的最高词频排序，20 次搜索中目标进入前三的次数从只查最新版时的 13 次增至 19 次。"
+ ],
+ [
+  "Reading a survey",
+  "读懂调查结果"
+ ],
+ [
+  "Illustrative data",
+  "示例数据"
+ ],
+ [
+  "Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. That’s 68% of all 50 surveys or 85% of the 40 that answered this question.",
+  "收到的 50 份问卷中，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。按全部问卷计算，赞同率为 68%。只看回答了这道题的 40 人，赞同率为 85%。"
+ ],
+ [
+  "The price of a discount",
+  "折扣的代价"
+ ],
+ [
+  "Dividing fixed costs by the contribution per sale shows why a price cut from $50 to $45 raises break-even volume from 50 to 67 units.",
+  "把固定成本除以每件的边际贡献，就能看出单价从 50 美元降至 45 美元后，盈亏平衡销量为何从 50 件增至 67 件。"
+ ],
+ [
+  "Search the library · 全部目录",
+  "搜索全部目录"
+ ],
+ [
+  "Search all projects",
+  "搜索全部项目"
+ ],
+ [
+  "About Tian",
+  "关于廖天"
+ ],
+ [
+  "More about me",
+  "了解更多"
+ ],
+ [
+  "Contact / LinkedIn",
+  "联系 / LinkedIn"
+ ],
+ [
+  "Share this page",
+  "分享这一页"
+ ],
+ [
+  "QR code",
+  "微信二维码"
+ ],
+ [
+  "For about 13 years I’ve worked in analytics. My questions have moved from the environment to health policy and AI. I still start by asking where a number came from.",
+  "约 13 年的分析经历，从环境问题延伸到健康政策和人工智能。每次分析都从追问数字的出处开始。"
+ ],
+ [
+  "How my questions changed",
+  "问题如何演变"
+ ],
+ [
+  "A path through my work and interests.",
+  "沿着工作与兴趣的变化，回看一路上的问题。"
+ ],
+ [
+  "Environmental science",
+  "环境科学"
+ ],
+ [
+  "In environmental consulting, I learned to ask what a measurement captures and what it leaves out.",
+  "环境咨询带来的第一个问题是，测量记录了什么，又遗漏了什么？"
+ ],
+ [
+  "How a denominator changes an answer",
+  "分母怎样改变答案"
+ ],
+ [
+  "Public affairs",
+  "公共事务"
+ ],
+ [
+  "My interest in public affairs centers on how a published policy becomes a practical decision.",
+  "关注发布的政策如何转化为具体决策。"
+ ],
+ [
+  "Three dates in a policy",
+  "政策中的三个日期"
+ ],
+ [
+  "Data science",
+  "数据科学"
+ ],
+ [
+  "It matters to me that someone can question a prediction. In a co-authored project, I used SHAP to examine how features contribute to a classification.",
+  "预测应当经得起质疑。一项合作研究用 SHAP 考察特征对分类的影响。"
+ ],
+ [
+  "Explaining a classifier",
+  "解释分类模型"
+ ],
+ [
+  "Pharmaceutical analytics",
+  "医药分析"
+ ],
+ [
+  "I moved into commercial analytics. A useful model lets another person change an assumption and follow the consequences.",
+  "转入商业分析后，模型是否方便他人改变假设并观察结果，成为重要标准。"
+ ],
+ [
+  "Try the pricing model",
+  "试用定价模型"
+ ],
+ [
+  "Market access",
+  "市场准入"
+ ],
+ [
+  "I work on questions of U.S. pharmaceutical market access and payer analytics. I start with the policy wording, the population and the relevant dates.",
+  "研究美国医药市场准入和支付方分析，从政策原文、适用人群与关键日期入手。"
+ ],
+ [
+  "Reading public policy documents",
+  "阅读公开政策文件"
+ ],
+ [
+  "Artificial intelligence",
+  "人工智能"
+ ],
+ [
+  "An AI draft creates another job for a reader. I study how much verification takes and which errors remain.",
+  "AI 草稿需要读者复核。核验需要多少时间，哪些证据能改变答案？"
+ ],
+ [
+  "Evidence and review time",
+  "证据与审核时间"
+ ],
+ [
+  "Decision intelligence",
+  "决策智能"
+ ],
+ [
+  "My goal is to make it easy to see what would change a decision. I use comparisons at work and in the small choices of family life.",
+  "目标是看清哪些因素会改变决定。工作和家庭生活中的选择都适合用比较来理解。"
+ ],
+ [
+  "Open Decision Lab",
+  "打开决策实验室"
+ ],
+ [
+  "Education & continuous learning",
+  "教育与持续学习"
+ ],
+ [
+  "Environmental science gave me a starting point. I keep learning by building small tests, from",
+  "环境科学是起点，持续学习依靠一个个小实验，从"
+ ],
+ [
+  "continual learning with rotated digits",
+  "旋转数字上的持续学习"
+ ],
+ [
+  "to",
+  "到"
+ ],
+ [
+  "statistical power",
+  "统计检验效能"
+ ],
+ [
+  ". I share the questions that remain open alongside the methods I use.",
+  "。研究方法与尚未解决的问题一同列出。"
+ ],
+ [
+  "Life away from work",
+  "工作之外"
+ ],
+ [
+  "As a father I’m drawn to questions we can explore together. Which rivers meet at the point in Pittsburgh? What does a steady pace feel like after the first turn? Some of our favorite activities have grown into the",
+  "亲子探索常从一个问题开始。匹兹堡的河流在哪里交汇？游泳第一次转身后，怎样保持稳定配速？一些活动被整理成了"
+ ],
+ [
+  "guides.",
+  "指南。"
+ ],
+ [
+  "Questions I’m exploring",
+  "仍在探索的问题"
+ ],
+ [
+  "What makes a good decision when the outcome is uncertain?",
+  "结果尚不确定时，怎样判断一个决策的质量？"
+ ],
+ [
+  "What happens when we optimize the wrong KPI?",
+  "选错关键指标，会把优化引向哪里？"
+ ],
+ [
+  "How should we measure the value of innovation?",
+  "如何衡量创新的价值？"
+ ],
+ [
+  "Can AI reduce the cognitive burden of everyday life?",
+  "AI 能降低日常生活的认知负担吗？"
+ ],
+ [
+  "Which past findings do we lose by searching only the latest report?",
+  "只搜最新报告会遗漏哪些历史发现？"
+ ],
+ [
+  "I use public information and illustrative examples. These are my personal views and do not represent my employer.",
+  "依据公开资料与示例，观点仅代表个人，不代表雇主。"
+ ],
+ [
+  "Contact",
+  "联系"
+ ],
+ [
+  "Pending",
+  "待提供"
+ ],
+ [
+  "Email",
+  "邮箱"
+ ],
+ [
+  "From evidence to decisions",
+  "从证据到决策"
+ ],
+ [
+  "I study U.S. pharmaceutical market access and payer analytics. These examples show how dates, denominators and the cost of review can change a decision.",
+  "研究美国医药市场准入和支付方分析。以下案例展示日期、分母与复核成本如何改变决策。"
+ ],
+ [
+  "Try the break-even model",
+  "试用盈亏平衡模型"
+ ],
+ [
+  "Browse projects and code",
+  "浏览项目与代码"
+ ],
+ [
+  "Research center",
+  "研究中心"
+ ],
+ [
+  "Flagship research",
+  "代表性研究"
+ ],
+ [
+  "Personal analysis of public information and illustrative examples. Views are my own and do not represent my employer.",
+  "分析基于公开资料和示例，观点仅代表个人，不代表雇主。"
+ ],
+ [
+  "Market access · Field note",
+  "市场准入 · 研究笔记"
+ ],
+ [
+  "When does a policy change take effect?",
+  "一项政策调整何时生效？"
+ ],
+ [
+  "A payer announcement can precede the period it covers. I compare the document number, publication date and service window in public CMS records before assigning a change to a period.",
+  "支付方的公告可能早于适用期。先比较 CMS 公开记录里的文件编号、发布日期和服务适用期，再判断变更。"
+ ],
+ [
+  "Read the policy guide and sources",
+  "阅读政策指南与来源"
+ ],
+ [
+  "Three dates to check",
+  "核对三个日期"
+ ],
+ [
+  "Publication",
+  "发布"
+ ],
+ [
+  "Which version?",
+  "哪个版本？"
+ ],
+ [
+  "Effective date",
+  "生效日"
+ ],
+ [
+  "Final or proposed?",
+  "定稿还是提案？"
+ ],
+ [
+  "Application",
+  "适用期"
+ ],
+ [
+  "Which service period?",
+  "适用于哪段服务期？"
+ ],
+ [
+  "Reading framework · Historical documents do not establish current coverage.",
+  "阅读框架 · 历史文件不能说明当前保障范围。"
+ ],
+ [
+  "AI research intelligence · Research note",
+  "AI 研究情报 · 研究笔记"
+ ],
+ [
+  "For 20 fixed queries, I compared word counts in the latest report with the highest count across all versions of each project. Searching the archive recovered six more intended projects in the top three. Open the matching version and check its date before relying on it.",
+  "对 20 个固定查询，比较最新报告词频和项目历次版本的最高词频。纳入旧版本后，前三名中多找回 6 个目标项目。引用前还要核对匹配版本的日期。"
+ ],
+ [
+  "Read the experiment and limitations · 中文",
+  "查看实验与局限"
+ ],
+ [
+  "Target project in the top three",
+  "目标项目进入前三"
+ ],
+ [
+  "Current report · 13 of 20",
+  "最新报告 · 20 次中有 13 次"
+ ],
+ [
+  "All versions · 19 of 20",
+  "全部版本 · 20 次中有 19 次"
+ ],
+ [
+  "The targets were known in advance. An abbreviation accounted for the miss. The later alias fix is excluded from these results.",
+  "目标预先已知。唯一未命中的查询涉及缩写，事后补充别名未计入结果。"
+ ],
+ [
+  "Applied AI · Research note",
+  "应用 AI · 研究笔记"
+ ],
+ [
+  "Two reviewers checked the same 161 judgments across 24 reports. Each round brought five more complete reports into agreement with the reference. Finding evidence took about 86–89% of review time. That makes source retrieval a candidate for testing before changing final review.",
+  "两位审核者核对 24 份报告中的 161 个判断。每轮均新增 5 份完全符合参照的报告。查找证据占复核时间的 86% 至 89%，值得先测试如何缩短检索时间。"
+ ],
+ [
+  "Read the study and evidence limits · 中文",
+  "阅读研究与证据局限"
+ ],
+ [
+  "Gain in agreement per judgment",
+  "单项判断一致率的提升"
+ ],
+ [
+  "Reviewer 1 · 8.07 percentage points",
+  "审核者 1 · 8.07 个百分点"
+ ],
+ [
+  "Reviewer 2 · 11.18 percentage points",
+  "审核者 2 · 11.18 个百分点"
+ ],
+ [
+  "Scale from 0 to 12 percentage points. Both reviewers used the same reports. Timings are available only by stage.",
+  "刻度为 0 至 12 个百分点。两位审核者使用同一批报告，时间仅按阶段记录。"
+ ],
+ [
+  "Research methodology · Illustrative example",
+  "研究方法 · 示例数据"
+ ],
+ [
+  "Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. Which denominator belongs in the headline?",
+  "收到的 50 份问卷中，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。标题应使用哪个分母？"
+ ],
+ [
+  "See the counts and uncertainty bounds",
+  "查看计数和不确定性范围"
+ ],
+ [
+  "Who counts in the denominator?",
+  "分母包括谁？"
+ ],
+ [
+  "All 50 returned surveys · 68%",
+  "全部 50 份问卷 · 68%"
+ ],
+ [
+  "40 who answered · 85%",
+  "作答的 40 人 · 85%"
+ ],
+ [
+  "The 17-point gap comes entirely from excluding missing answers.",
+  "相差的 17 个百分点完全来自排除未作答者。"
+ ],
+ [
+  "Applied AI · Illustrative example",
+  "应用 AI · 示例数据"
+ ],
+ [
+  "How long can review take?",
+  "审核能花多长时间？"
+ ],
+ [
+  "A faster draft still needs checking. Add the extra minutes of review and see when the apparent saving disappears. This example holds the quality standard fixed.",
+  "草稿写得快，仍然要核查。保持质量标准不变，增加审核时间，看看何时会抵消节省的时间。"
+ ],
+ [
+  "Inspect the time log and assumptions",
+  "查看时间记录与假设"
+ ],
+ [
+  "Additional review time",
+  "额外审核时间"
+ ],
+ [
+  "Manual work totals 60 minutes. The assisted example starts at 50. One task cannot establish general productivity.",
+  "人工共用 60 分钟，辅助方式从 50 分钟起算。单项任务无法说明普遍的生产率。"
+ ],
+ [
+  "Interactive case · Illustrative example",
+  "互动案例 · 示例数据"
+ ],
+ [
+  "How much volume makes up for a price cut?",
+  "降价后要多卖多少？"
+ ],
+ [
+  "Cutting the unit price from $50 to $45 reduces the contribution per sale from $20 to $15. At $1,000 in fixed costs, the threshold rises from 50 to 67 units. The model assumes a constant cost per unit.",
+  "单价从 50 美元降到 45 美元，每件边际贡献从 20 美元降至 15 美元。固定成本 1,000 美元时，门槛从 50 件升至 67 件，假定每件成本不变。"
+ ],
+ [
+  "Change the assumptions",
+  "调整假设"
+ ],
+ [
+  "Models & data visualization",
+  "模型与数据可视化"
+ ],
+ [
+  "Predictive analytics",
+  "预测分析"
+ ],
+ [
+  "Research in progress",
+  "在研课题"
+ ],
+ [
+  "These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.",
+  "仅依据公开资料，示例采用假设数据，观点仅代表个人，不代表雇主。"
+ ],
+ [
+  "Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.",
+  "从研究笔记、计算案例或阅读指南开始，沿着证据回到最初的问题。"
+ ],
+ [
+  "Browse the library",
+  "打开目录"
+ ],
+ [
+  "Professional work",
+  "专业作品"
+ ],
+ [
+  "Which date determines when a policy applies?",
+  "以哪个日期判断政策是否适用？"
+ ],
+ [
+  "When does AI save work after review?",
+  "算上审核，AI 何时还能节省时间？"
+ ],
+ [
+  "What changes when the denominator changes?",
+  "更换分母后，结果怎样变化？"
+ ],
+ [
+  "How much does a place change the comparison?",
+  "换一个地方，比较结果会改变多少？"
+ ],
+ [
+  "What does a degree return in different cities?",
+  "同一学位在不同城市的回报有何不同？"
+ ],
+ [
+  "Choose a summer activity, plan a weekend or set a pace for the pool.",
+  "暑假选什么活动，出门看什么，游一趟要多久？把家里常用的指南和工具放在一起。"
+ ],
+ [
+  "Summer activities",
+  "暑期活动"
+ ],
+ [
+  "Summer together · 2027",
+  "一起过暑假 · 2027"
+ ],
+ [
+  "Start with confirmed dates. Compare activities by city, interest and age.",
+  "先看已经公布日期的活动，再按城市、兴趣和年龄比较。往届资料单独标明。"
+ ],
+ [
+  "2027 confirmed",
+  "2027 已公布"
+ ],
+ [
+  "Activity calendar",
+  "活动日历"
+ ],
+ [
+  "Open map",
+  "看地图"
+ ],
+ [
+  "All activities",
+  "全部活动"
+ ],
+ [
+  "Where to go this weekend?",
+  "周末去哪儿？"
+ ],
+ [
+  "Choose a city on the map and take a question into a museum. Look for details on the way.",
+  "先在地图上选一座城市，再选一个想问的问题。在博物馆找一件能讲给别人听的展品。"
+ ],
+ [
+  "Cities and museums",
+  "逛城市与博物馆"
+ ],
+ [
+  "Was the second half faster?",
+  "后一半游得更快吗？"
+ ],
+ [
+  "Plan target splits before a race and enter each length afterward to spot a change in pace.",
+  "赛前拆分目标时间，赛后输入每趟秒数。看哪一段超出计划，下一次下水就有了练习重点。"
+ ],
+ [
+  "Analyze swim splits",
+  "游泳分段分析"
+ ],
+ [
+  "Education and learning",
+  "教育与学习"
+ ],
+ [
+  "Sports",
+  "体育运动"
+ ],
+ [
+  "Football in China",
+  "中国足球"
+ ],
+ [
+  "Compare home attendance by season and stadium, or try a sample league.",
+  "按赛季和球场比较主场上座人数，也可以打开联赛示例看排名。"
+ ],
+ [
+  "Chinese league simulation",
+  "中国足球联赛（示例）"
+ ],
+ [
+  "A weekend on three rivers",
+  "匹兹堡三河周末"
+ ],
+ [
+  "Visit the riverfront with three bilingual prompts, then compare possible weekend routes.",
+  "沿三河看城市，带着三道双语观察题逛场馆，再对照周末行程。"
+ ],
+ [
+  "Weekend guide",
+  "三河周末导览"
+ ],
+ [
+  "Explore cities",
+  "城市探索"
+ ],
+ [
+  "Pick two provinces and compare totals and per-person measures in the same year before a trip.",
+  "旅行前选两个省份，和孩子一起看同一年的总量与人均值，比较排序有什么变化。"
+ ],
+ [
+  "Tools for home",
+  "家里的小工具"
+ ],
+ [
+  "Household planning",
+  "家庭计划与账本"
+ ],
+ [
+  "Summer guide · Text edition",
+  "暑期指南 · 文字版"
+ ],
+ [
+  "Download the summer guide PDF",
+  "下载暑期指南 PDF"
+ ],
+ [
+  "These examples stay in the current browser. Keep real financial and personal details out of demos.",
+  "示例工具只在当前浏览器使用，请勿输入真实的财务、健康或儿童资料。活动日期及报名要求请以主办方当期简章为准。"
+ ],
+ [
+  "Share this page",
+  "分享这一页"
+ ],
+ [
+  "QR code",
+  "微信二维码"
+ ],
+ [
+  "All tools run in your browser. Files and inputs stay on your device.",
+  "所有工具都在你的浏览器里运行，文件和输入不会上传。"
+ ],
+ [
+  "Turn images or text into a PDF, or merge PDFs in any order.",
+  "把图片或文字存为 PDF，或按指定顺序合并多个 PDF。"
+ ],
+ [
+  "Enter pool length, race distance and a goal time to see target splits.",
+  "输入池长、比赛距离和目标成绩，查看每一趟的目标用时。"
+ ],
+ [
+  "Compare monthly bills using energy consumption and rates.",
+  "根据本月用电量和费率，比较两种方案的月电费。"
+ ],
+ [
+  "Compare premiums, subsidies and estimated out-of-pocket costs for two plans.",
+  "比较两个方案的年度保费、补贴与预计自付金额。"
+ ],
+ [
+  "Download WeChat poster",
+  "下载微信海报"
+ ],
+ [
+  "Avoid processing personal files on a public computer.",
+  "请勿在公用电脑上处理含个人信息的文件"
+ ],
+ [
+  "← Family & Life",
+  "← 家庭与生活"
+ ],
+ [
+  "Three rivers",
+  "三河之间"
+ ],
+ [
+  "Pittsburgh · Winter weekend guide",
+  "匹兹堡 · 冬季周末指南"
+ ],
+ [
+  "Build a winter weekend around three stops. Check opening times and ticket rules before leaving.",
+  "可自由选择三个观察点，安排一个冬季周末。出发前，请查看各场馆当季的开放时间和购票要求。"
+ ],
+ [
+  "What to look for",
+  "在现场看什么"
+ ],
+ [
+  "Market Square holiday stalls",
+  "Market Square 的节日木屋"
+ ],
+ [
+  "The 2026 market returned to Market Square. Look at the roofs and the spacing of the stalls.",
+  "2026 年市集回到 Market Square。站在广场边先看一排屋顶，再挑一件手工装饰，找出它重复使用的形状。"
+ ],
+ [
+  "Market schedule",
+  "市集官方安排"
+ ],
+ [
+  "Winter under glass at Phipps",
+  "在 Phipps 看玻璃里的冬天"
+ ],
+ [
+  "Inside the conservatory, look for leaf veins and symmetry even in winter.",
+  "玻璃温室让人在冬天也能近看植物的叶脉和对称形状。Holiday Magic 须提前在线选时段。"
+ ],
+ [
+  "Programs and timed tickets",
+  "温室节目与定时票"
+ ],
+ [
+  "Where two rivers meet",
+  "在 Point 看两河汇成一河"
+ ],
+ [
+  "The Allegheny and Monongahela meet at the Point to form the Ohio River.",
+  "Allegheny 河与 Monongahela 河在此汇成 Ohio 河。站在安全步道或看园区地图，用手指画出两条来路和一条去路。"
+ ],
+ [
+  "State park",
+  "州立公园"
+ ],
+ [
+  "More family activities",
+  "更多家庭活动"
+ ],
+ [
+  "Summer guide to Guangdong, Hunan and Jiangxi",
+  "粤湘赣暑期指南"
+ ],
+ [
+  "Work",
+  "工作"
+ ],
+ [
+  "Family",
+  "家庭"
+ ],
+ [
+  "About",
+  "关于"
+ ],
+ [
+  "Private",
+  "私人专区"
+ ],
+ [
+  "Lab",
+  "实验室"
+ ],
+ [
+  "Tools",
+  "工具箱"
+ ],
+ [
+  "Library",
+  "全部目录"
+ ],
+ [
+  "Changelog",
+  "更新记录"
+ ],
+ [
+  "Search projects",
+  "全站搜索"
+ ],
+ [
+  "Menu",
+  "菜单"
+ ],
+ [
+  "Dark mode",
+  "深色模式"
+ ],
+ [
+  "Close",
+  "关闭"
+ ],
+ [
+  "Large text",
+  "大字模式"
+ ],
+ [
+  "Skip to content",
+  "跳至内容"
+ ],
+ [
+  "Home",
+  "首页"
+ ],
+ [
+  "Search notes, tools and projects",
+  "搜索笔记、工具和活动"
+ ],
+ [
+  "All projects and filters",
+  "全部项目与筛选"
+ ],
+ [
+  "Related projects",
+  "相关项目"
+ ],
+ [
+  "Related reading",
+  "延伸阅读"
+ ],
+ [
+  "Copy page link",
+  "复制本页链接"
+ ],
+ [
+  "Copy link",
+  "复制链接"
+ ],
+ [
+  "Copied",
+  "已复制"
+ ],
+ [
+  "Show email",
+  "显示邮箱"
+ ],
+ [
+  "Decision Lab",
+  "决策实验室"
+ ],
+ [
+  "All six themes",
+  "全部主题"
+ ],
+ [
+  "Start here",
+  "从这里开始"
+ ],
+ [
+  "All projects in this field",
+  "本领域的全部项目"
+ ],
+ [
+  "Research Note",
+  "研究笔记"
+ ],
+ [
+  "Published",
+  "已发布"
+ ],
+ [
+  "Interactive Tool",
+  "互动工具"
+ ],
+ [
+  "In Progress",
+  "进行中"
+ ],
+ [
+  "Archived",
+  "归档"
+ ],
+ [
+  "Published test summary",
+  "本站实测汇总"
+ ],
+ [
+  "Based on public inputs",
+  "公开资料推演"
+ ],
+ [
+  "Includes assumptions",
+  "含情景假设"
+ ],
+ [
+  "Method guide",
+  "方法参考"
+ ],
+ [
+  "Planned, no findings",
+  "拟用，暂无结果"
+ ],
+ [
+  "Research question",
+  "研究问题"
+ ],
+ [
+  "Reading guide",
+  "阅读提示"
+ ],
+ [
+  "Source",
+  "来源"
+ ],
+ [
+  "Sources",
+  "来源与依据"
+ ],
+ [
+  "Go to project",
+  "进入项目"
+ ],
+ [
+  "Open the full directory",
+  "打开完整目录"
+ ],
+ [
+  "Personal views only, independent of any employer.",
+  "观点仅代表个人，不代表雇主。"
+ ],
+ [
+  "Files stay in this browser. Nothing is uploaded.",
+  "文件只在浏览器里处理，不上传。"
+ ],
+ [
+  "Enable JavaScript to process files locally.",
+  "请启用 JavaScript，在本机处理文件。"
+ ],
+ [
+  "Merge PDFs",
+  "合并 PDF"
+ ],
+ [
+  "Text to PDF",
+  "文字转 PDF"
+ ],
+ [
+  "Drop images here",
+  "把图片拖到这里"
+ ],
+ [
+  "Choose multiple JPG, PNG or WebP files.",
+  "可一次选择多张 JPG、PNG 或 WebP 图片"
+ ],
+ [
+  "Choose images",
+  "选择图片"
+ ],
+ [
+  "Try sample images",
+  "用示例图片试一下"
+ ],
+ [
+  "Page settings",
+  "页面设置"
+ ],
+ [
+  "Paper size",
+  "纸张"
+ ],
+ [
+  "Match image size",
+  "按图片大小"
+ ],
+ [
+  "Orientation",
+  "方向"
+ ],
+ [
+  "Auto",
+  "自动"
+ ],
+ [
+  "Portrait",
+  "纵向"
+ ],
+ [
+  "Landscape",
+  "横向"
+ ],
+ [
+  "Margins",
+  "边距"
+ ],
+ [
+  "None",
+  "无"
+ ],
+ [
+  "Narrow",
+  "窄"
+ ],
+ [
+  "Standard",
+  "标准"
+ ],
+ [
+  "Quality",
+  "清晰度"
+ ],
+ [
+  "Long edge up to 2200 px",
+  "长边最多 2200 px"
+ ],
+ [
+  "High",
+  "高清"
+ ],
+ [
+  "Small file",
+  "小文件"
+ ],
+ [
+  "File name",
+  "文件名"
+ ],
+ [
+  "Frequently asked questions",
+  "常见问题"
+ ],
+ [
+  "Are files uploaded?",
+  "文件会上传吗？"
+ ],
+ [
+  "No. Images, PDFs and text are processed in the current browser.",
+  "不会。图片、PDF 和文字都在当前浏览器里处理，本站不上传文件，也不做使用统计。离开前请先下载或保存结果。"
+ ],
+ [
+  "What if HEIC files will not open?",
+  "电脑上的 HEIC 照片打不开怎么办？"
+ ],
+ [
+  "Some desktop browsers cannot read HEIC. Save the image as a JPG first.",
+  "部分电脑浏览器无法读取 HEIC。在 iPhone 的「文件」里长按照片，选「快速操作」里的「转换图像」，另存为 JPEG 或 PNG 后再添加。不支持的图片会自动跳过。"
+ ],
+ [
+  "Why is saving unavailable in WeChat?",
+  "在微信里点了没反应怎么办？"
+ ],
+ [
+  "In the top right menu, choose Open in Browser and try again.",
+  "微信里无法直接保存文件。请点右上角「···」，选择「在浏览器打开」后再使用。"
+ ],
+ [
+  "How can a web page be saved as PDF?",
+  "网页怎么存成 PDF？"
+ ],
+ [
+  "On a computer, open Print with Ctrl+P or Cmd+P and choose Save as PDF. On iPhone, open Share, Print, expand the preview, then save it to Files.",
+  "打开要保存的网页，在电脑上按 Ctrl + P 或 ⌘ + P，选择「另存为 PDF」。在 iPhone 的 Safari 里点「分享」和「打印」，两指放大预览，再点「分享」和「存储到文件」。"
+ ],
+ [
+  "Add city",
+  "添加城市"
+ ],
+ [
+  "Call planner",
+  "通话时间"
+ ],
+ [
+  "Lunar calendar",
+  "农历换算"
+ ],
+ [
+  "Birthdays",
+  "生日清单"
+ ],
+ [
+  "Find a time that works in both cities",
+  "找一个都方便的时间"
+ ],
+ [
+  "New York date",
+  "纽约日期"
+ ],
+ [
+  "Today",
+  "今天"
+ ],
+ [
+  "New York · Start",
+  "纽约 · 开始"
+ ],
+ [
+  "New York · End",
+  "纽约 · 结束"
+ ],
+ [
+  "Beijing · Start",
+  "北京 · 开始"
+ ],
+ [
+  "Beijing · End",
+  "北京 · 结束"
+ ],
+ [
+  "New York above, Beijing below",
+  "上排纽约，下排北京"
+ ],
+ [
+  "Good for both",
+  "双方都合适"
+ ],
+ [
+  "+1 is the next day in Beijing",
+  "+1 表示北京次日"
+ ],
+ [
+  "Call time in New York",
+  "纽约通话时间"
+ ],
+ [
+  "Choose an hour or enter a precise time.",
+  "点击任意小时，或直接输入分钟。时段含起点、不含终点。结束早于开始表示跨夜，起止相同表示全天。夏令时跳过的时刻不可选，重复的时刻可以选择第几次。"
+ ],
+ [
+  "Open weather and exchange rates",
+  "查看两地天气与汇率"
+ ],
+ [
+  "Chinese conversion",
+  "中文转换"
+ ],
+ [
+  "Simplified to Traditional (Taiwan)",
+  "简体转繁体（台湾）"
+ ],
+ [
+  "Traditional to Simplified",
+  "繁体转简体"
+ ],
+ [
+  "Formatting",
+  "整理格式"
+ ],
+ [
+  "Clean up",
+  "一键整理"
+ ],
+ [
+  "Remove extra blank lines",
+  "去多余空行"
+ ],
+ [
+  "Join PDF line breaks",
+  "合并 PDF 断行"
+ ],
+ [
+  "Trim lines",
+  "去首尾空格"
+ ],
+ [
+  "Character width",
+  "字符宽度"
+ ],
+ [
+  "Full to half width",
+  "全角转半角"
+ ],
+ [
+  "Half to full width",
+  "半角转全角"
+ ],
+ [
+  "Clean up trims each line and removes extra blank lines. Use Join PDF line breaks separately.",
+  "一键整理只去掉各行首尾空格和多余空行，保留正常换行。需要拼接断行时，请单独点「合并 PDF 断行」。可连续操作，每次都在上一次的结果上继续整理。"
+ ],
+ [
+  "Original",
+  "原文"
+ ],
+ [
+  "Result",
+  "整理结果"
+ ],
+ [
+  "Restore",
+  "还原"
+ ],
+ [
+  "Copy result",
+  "复制结果"
+ ],
+ [
+  "Conversion and counts",
+  "转换和计数规则"
+ ],
+ [
+  "The OpenCC dictionary is loaded from this site on first use.",
+  "繁简转换首次使用时从本站读取 OpenCC 词典。台湾繁体会转换部分地区用词，专有名词请核对。修改原文会重置整理结果。刷新或关闭页面后不会保留输入。"
+ ],
+ [
+  "PDF cleanup preserves paragraph breaks, sentence endings and list markers.",
+  "合并 PDF 断行时，段落之间、句末标点之后和列表符号之前保留换行。其余断行处，连续的汉字直接拼接，英文单词之间补一个空格。全半角转换覆盖英文字母、数字、ASCII 标点和空格。全角转半角还会将常见中文句读转为对应的英文标点。"
+ ],
+ [
+  "Characters are counted by Unicode code point.",
+  "按 Unicode 码点计算字符，计入空格和换行。英文单词按连续英文字母计算，单词内部的撇号和连字符不拆分。"
+ ],
+ [
+  "Dictionary · Apache 2.0",
+  "词典 · Apache 2.0"
+ ],
+ [
+  "Calculations run locally. Nothing is uploaded.",
+  "只在浏览器里计算，不上传。"
+ ],
+ [
+  "Split analysis",
+  "分段成绩分析"
+ ],
+ [
+  "Enter seconds per length in order, separated by spaces, commas or line breaks. Values above set the distance, pool length and goal. Omit names. Reload to clear.",
+  "按顺序填入每趟实际秒数，用空格、逗号或换行分隔。上方的距离、池长和目标成绩会同步到这里。请勿输入姓名，刷新后清空。"
+ ],
+ [
+  "Seconds per length",
+  "每趟用时（秒）"
+ ],
+ [
+  "Try sample data",
+  "试用示例数据"
+ ],
+ [
+  "Files stay in this browser.",
+  "只在浏览器里处理，不上传。"
+ ],
+ [
+  "ID photo layout",
+  "证件照排版"
+ ],
+ [
+  "Batch compression",
+  "批量压缩"
+ ],
+ [
+  "Crop preview",
+  "构图预览"
+ ],
+ [
+  "Guides",
+  "辅助线"
+ ],
+ [
+  "The horizontal guides show the crown and chin. The vertical line marks the center. Hide guides to check framing.",
+  "虚线从上到下依次为头顶、下巴，竖线为中线。对齐后可关闭辅助线。"
+ ],
+ [
+  "Choose photo",
+  "选择照片"
+ ],
+ [
+  "Reset crop",
+  "重置构图"
+ ],
+ [
+  "Clear",
+  "清除"
+ ],
+ [
+  "Zoom",
+  "缩放"
+ ],
+ [
+  "Photo specifications",
+  "照片规格"
+ ],
+ [
+  "Use",
+  "用途"
+ ],
+ [
+  "US passport · Print",
+  "美国护照 · 纸质申请"
+ ],
+ [
+  "US visa · Digital",
+  "美国签证 · 电子上传"
+ ],
+ [
+  "Chinese visa",
+  "中国签证"
+ ],
+ [
+  "Chinese passport · Overseas application",
+  "中国护照 · 海外申请"
+ ],
+ [
+  "Custom size",
+  "自定义尺寸"
+ ],
+ [
+  "Framing requirements",
+  "构图要求"
+ ],
+ [
+  "Take the photo against a white or light wall. This tool crops the image without changing the background.",
+  "请在白色或浅色墙前拍摄。这里只裁切和缩放，不抠图、不换背景。请自行核对面部比例、背景与光线。"
+ ],
+ [
+  "Create one JPG",
+  "生成单张 JPG"
+ ],
+ [
+  "Create a 4 × 6 inch print",
+  "生成 4×6 英寸冲印照"
+ ],
+ [
+  "Conversion runs locally without requesting your location.",
+  "金额只在本机换算，不获取你的位置。"
+ ],
+ [
+  "Two cities",
+  "两地数据"
+ ],
+ [
+  "Weather updates hourly. Rates are checked every six hours.",
+  "天气每小时更新，汇率每 6 小时检查"
+ ],
+ [
+  "Loading current data…",
+  "正在读取最新数据…"
+ ],
+ [
+  "Refresh",
+  "刷新数据"
+ ],
+ [
+  "Reference rate",
+  "参考汇率"
+ ],
+ [
+  "Loading rates…",
+  "正在读取本站汇率…"
+ ],
+ [
+  "Local weather",
+  "两地天气"
+ ],
+ [
+  "Loading weather…",
+  "正在读取本站天气…"
+ ],
+ [
+  "Weather is checked hourly. Your unit preference is saved only on this device.",
+  "每小时检查天气。温度偏好只保存在这台设备上。"
+ ],
+ [
+  "Clear preference",
+  "清除偏好"
+ ],
+ [
+  "Browse tools",
+  "浏览工具箱"
+ ],
+ [
+  "This page reads scheduled data files from tianliao.me only. It sends no visitor information to third parties.",
+  "本页只从 tianliao.me 读取定时更新的数据文件，不会向第三方发送你的任何信息。"
+ ],
+ [
+  "Exchange rates from Frankfurter",
+  "汇率数据：Frankfurter"
+ ],
+ [
+  "Weather from",
+  "天气数据："
+ ],
+ [
+  "The ECB daily reference rates come through Frankfurter. CNY and HKD are cross-rates via EUR. These differ from central parity and retail rates. Check your bank’s quote before exchanging currency.",
+  "参考汇率：欧洲央行每日参考价（经 Frankfurter 获取），人民币、港币由欧元报价折算。不等于人民银行中间价或银行的实际买入卖出价，换汇以银行报价为准。"
+ ],
+ [
+  "This site presents daily reference rates and translated weather conditions.",
+  "本站整理了每日参考价、天气代码的中文描述、图标与温度单位。数据时间按各城市当地日期计算。"
+ ],
+ [
+  "All calculations run in your browser. Inputs stay on this device.",
+  "所有计算都在浏览器里完成，输入留在本机。"
+ ],
+ [
+  "Two proportions",
+  "两组比例"
+ ],
+ [
+  "Two means",
+  "两组均值"
+ ],
+ [
+  "Sample size",
+  "样本量"
+ ],
+ [
+  "Detectable effect",
+  "可检测效应"
+ ],
+ [
+  "Baseline A (%)",
+  "基线 A（%）"
+ ],
+ [
+  "Direction",
+  "方向"
+ ],
+ [
+  "Increase",
+  "增加"
+ ],
+ [
+  "Decrease",
+  "减少"
+ ],
+ [
+  "Effect units",
+  "效应单位"
+ ],
+ [
+  "Absolute · percentage points",
+  "绝对值 · 百分点"
+ ],
+ [
+  "Relative · % of baseline",
+  "相对值 · 基线百分比"
+ ],
+ [
+  "Minimum detectable effect",
+  "最小可检测效应"
+ ],
+ [
+  "(pp)",
+  "（百分点）"
+ ],
+ [
+  "Significance (α)",
+  "显著性水平（α）"
+ ],
+ [
+  "Power (%)",
+  "检验效能（%）"
+ ],
+ [
+  "Ratio B / A",
+  "分配比 B / A"
+ ],
+ [
+  "Test",
+  "检验方向"
+ ],
+ [
+  "Two-sided",
+  "双侧"
+ ],
+ [
+  "One-sided",
+  "单侧"
+ ],
+ [
+  "Updates as you type",
+  "修改输入即可更新结果"
+ ],
+ [
+  "Sample size by detectable effect",
+  "样本量与可检测效应"
+ ],
+ [
+  "Total across both groups, with the same allocation, α and power.",
+  "两组合计"
+ ],
+ [
+  "Avoid processing files with personal information on public computers.",
+  "请勿在公用电脑上处理含个人信息的文件"
+ ],
+ [
+  "Back to home",
+  "回到首页"
+ ],
+ [
+  "Text directory",
+  "文字版目录"
+ ],
+ [
+  "Drafts have no final conclusions. Update order uses substantive changes, not the date a link was checked.",
+  "进行中的提纲没有定稿结论。内容更新按实质修改日期排序，未知日期排在后面。核对日期只代表检查过入口或页面。医药内容为个人观点，不代表雇主。"
+ ],
+ [
+  "Content type",
+  "内容类型"
+ ],
+ [
+  "All",
+  "全部"
+ ],
+ [
+  "Website",
+  "网站"
+ ],
+ [
+  "Research",
+  "研究"
+ ],
+ [
+  "Document",
+  "文档"
+ ],
+ [
+  "Code",
+  "代码"
+ ],
+ [
+  "Topic",
+  "主题"
+ ],
+ [
+  "Life",
+  "生活"
+ ],
+ [
+  "Tools",
+  "工具"
+ ],
+ [
+  "Pharmaceuticals",
+  "医药"
+ ],
+ [
+  "Society",
+  "社会"
+ ],
+ [
+  "Health",
+  "健康"
+ ],
+ [
+  "Games",
+  "游戏"
+ ],
+ [
+  "Language",
+  "语言"
+ ],
+ [
+  "Chinese",
+  "中文"
+ ],
+ [
+  "Bilingual",
+  "双语"
+ ],
+ [
+  "Status",
+  "完成状态"
+ ],
+ [
+  "Published",
+  "已发布"
+ ],
+ [
+  "Interactive Tool",
+  "互动工具"
+ ],
+ [
+  "Research Note",
+  "研究笔记"
+ ],
+ [
+  "Archived",
+  "归档"
+ ],
+ [
+  "Research field",
+  "研究方向"
+ ],
+ [
+  "All fields",
+  "全部方向"
+ ],
+ [
+  "Reset",
+  "重置"
+ ],
+ [
+  "Share filters",
+  "分享筛选"
+ ],
+ [
+  "Saved items and recent visits stay on this device.",
+  "收藏和最近访问只保存在这台设备上。"
+ ],
+ [
+  "Clear recent visits",
+  "清除最近访问"
+ ],
+ [
+  "All projects",
+  "全部项目"
+ ],
+ [
+  "Open text directory",
+  "打开文字版目录"
+ ],
+ [
+  "Work & Research · Field notes",
+  "工作与研究 · 方法笔记"
+ ],
+ [
+  "A small change to the denominator moves a result by 17 percentage points.",
+  "分母只变一点，就可能改变读者理解的结果。"
+ ],
+ [
+  "Start with the counts",
+  "从人数开始"
+ ],
+ [
+  "Imagine receiving 50 surveys back. On one question, 34 people say yes, 6 say no and 10 leave it blank. A dashboard displays 68%. A second report displays 85%. Both used exactly the same data.",
+  "假设收回 50 份问卷。其中一道题有 34 人回答“是”，6 人回答“否”，10 人留空。看板显示 68%，另一份报告显示 85%。两者用的是同一组数据。"
+ ],
+ [
+  "Question",
+  "问题"
+ ],
+ [
+  "Count",
+  "人数"
+ ],
+ [
+  "Rate",
+  "比例"
+ ],
+ [
+  "What share of all 50 said yes?",
+  "全部受访者中有多少回答是？"
+ ],
+ [
+  "What share of those answering said yes?",
+  "作答者中有多少回答是？"
+ ],
+ [
+  "What would I report?",
+  "如何报告？"
+ ],
+ [
+  "I would lead with the counts and the 20% nonresponse rate. To describe people who answered, I would use 85%. To plan for the minimum number of confirmed participants, I would use 34.",
+  "同时列出两个分母，注明 10 人未作答，避免把未作答当成否。"
+ ],
+ [
+  "Keep the uncertainty visible",
+  "保留不确定性"
+ ],
+ [
+  "If everyone who skipped the question would have said yes, the total would be 44 of 50, or 88%. The possible range across the full group is 68% to 88%. These bounds make no assumption about who chose to answer.",
+  "如果 10 人全都回答否或全都回答是，全部受访者的赞同比例可能在 68% 至 88% 之间。"
+ ],
+ [
+  "The numbers in the worked example are illustrative. These sources describe the methods.",
+  "本例中的数字为示例。以下来源说明方法。"
+ ],
+ [
+  "Tian Liao · Work & Research",
+  "廖天 · 工作与研究"
+ ],
+ [
+  "Projects and field notes",
+  "项目与研究笔记"
+ ],
+ [
+  "Explore a decision model, check a calculation or review the code.",
+  "试用决策模型、阅读方法笔记，或查看相关代码。"
+ ],
+ [
+  "Interactive projects",
+  "互动项目"
+ ],
+ [
+  "Field notes",
+  "研究笔记"
+ ],
+ [
+  "Code",
+  "代码"
+ ],
+ [
+  "Estimate group sizes, explore allocation ratios and find the smallest detectable difference.",
+  "估计每组样本量，探索检验效能与最小可检测效应。"
+ ],
+ [
+  "Open tool",
+  "打开工具"
+ ],
+ [
+  "Change unit revenue or cost and find the sales volume needed to cover fixed costs.",
+  "改变收入或成本，观察盈亏平衡门槛。"
+ ],
+ [
+  "Open model",
+  "打开模型"
+ ],
+ [
+  "Compare two reports, trace the assumptions and record what would change your decision.",
+  "比较两份报告并追溯证据。"
+ ],
+ [
+  "Compare provincial statistics across years and inspect the sources. The interface is in Chinese.",
+  "比较各省统计数据。"
+ ],
+ [
+  "External site",
+  "外部网站"
+ ],
+ [
+  "Read note",
+  "阅读笔记"
+ ],
+ [
+  "Count review and revision time when assessing whether an AI-assisted workflow is faster.",
+  "把复核与修改时间计入总耗时。"
+ ],
+ [
+  "Separate the publication date, effective date and period of application.",
+  "分别记录发布日期、生效日和适用期。"
+ ],
+ [
+  "Selected code",
+  "精选代码"
+ ],
+ [
+  "A pipeline for provincial statistics, quality checks and data exports.",
+  "省级统计数据处理流程。"
+ ],
+ [
+  "Explore archived forecasts alongside a research dashboard.",
+  "查看历史预测。"
+ ],
+ [
+  "Co-authored study of how input features contribute to classification results.",
+  "合作研究，分析模型如何利用不同特征。"
+ ],
+ [
+  "Co-authored study comparing learning methods as the classification task changes.",
+  "合作研究，比较持续学习方法。"
+ ],
+ [
+  "Follow match results and compare attendance figures from different sources.",
+  "查看比赛结果和联赛排名。"
+ ],
+ [
+  "A browser game for practicing Mandarin tones with audio feedback.",
+  "浏览器里的声调练习游戏。"
+ ],
+ [
+  "A single-player strategy game with role assignment and turn-by-turn decisions.",
+  "单人策略游戏。"
+ ],
+ [
+  "A draft can be quick to produce and slow to approve. Measure both steps.",
+  "起草很快，审批可能很慢。两个过程都要计时。"
+ ],
+ [
+  "Run the same task twice",
+  "同一任务做两次"
+ ],
+ [
+  "Consider a short research note. In this example a manual draft takes 45 minutes. An assisted draft takes 15. Now include time spent locating the quoted source and resolving follow-up questions.",
+  "以一个简短的研究任务为例，比较人工和辅助流程。"
+ ],
+ [
+  "Minutes",
+  "分钟"
+ ],
+ [
+  "Manual",
+  "人工"
+ ],
+ [
+  "Assisted",
+  "辅助"
+ ],
+ [
+  "Draft",
+  "起草"
+ ],
+ [
+  "Verify",
+  "核验"
+ ],
+ [
+  "Revise",
+  "修改"
+ ],
+ [
+  "Total",
+  "合计"
+ ],
+ [
+  "Thirty minutes saved at draft stage turns into ten minutes saved at delivery. Another ten minutes of review would erase the gain.",
+  "起草节省 30 分钟，扣除额外核验与修改后只节省 10 分钟。"
+ ],
+ [
+  "What to measure next",
+  "接下来要测什么"
+ ],
+ [
+  "Keep the same acceptance criteria across both workflows. Record rejected drafts, revision counts and final accuracy alongside time. Repeat with a different order of tasks to reduce practice effects.",
+  "采用相同验收标准，记录审核和返工时间。"
+ ],
+ [
+  "Three dates to keep in the record before describing a change.",
+  "描述一项变更前，先记录三个日期。"
+ ],
+ [
+  "Record who published the original document and when. A later newsletter may repeat an earlier announcement. Matching the document number helps avoid counting it twice.",
+  "记录发布机构、文件标题、版本与发布日期。"
+ ],
+ [
+  "Check the status of the document. Keep a proposal and its comment period separate from the final text. When a final document appears, preserve the version you first read.",
+  "确认文件状态及生效条款，区分提案与最终规则。"
+ ],
+ [
+  "Application period",
+  "适用期"
+ ],
+ [
+  "Look for a separate service date, plan year or implementation window. If a date is missing, leave it open. Use the original document to identify the population and geography before making comparisons.",
+  "另查适用的服务日期或付款期间。"
+ ],
+ [
+  "Examples to read",
+  "阅读示例"
+ ],
+ [
+  "These historical government documents illustrate how to find the dates. Check the current version before using a rule.",
+  "以下为历史政府文件，当前要求请查最新原文。"
+ ],
+ [
+  "New York",
+  "纽约"
+ ],
+ [
+  "Beijing",
+  "北京"
+ ],
+ [
+  "Guangzhou",
+  "广州"
+ ],
+ [
+  "Weather and exchange rates",
+  "两地天气与汇率"
+ ],
+ [
+  "PDF tools",
+  "PDF 小工具"
+ ],
+ [
+  "Time zones and lunar dates",
+  "中美时间与农历"
+ ],
+ [
+  "Time zones and lunar dates",
+  "中美时间与农历助手"
+ ],
+ [
+  "Text cleanup",
+  "文字整理"
+ ],
+ [
+  "Swim pace planner",
+  "游泳配速实验室"
+ ],
+ [
+  "Swim pace planner",
+  "泳池配速实验室"
+ ],
+ [
+  "Toolbox",
+  "工具箱"
+ ],
+ [
+  "Southbound",
+  "一路向南"
+ ],
+ [
+  "Compare plans",
+  "对比方案"
+ ],
+ [
+  "Compare",
+  "对比"
+ ],
+ [
+  "Saved",
+  "收藏"
+ ],
+ [
+  "Recent",
+  "最近访问"
+ ],
+ [
+  "Save",
+  "收藏项目"
+ ],
+ [
+  "Read more",
+  "打开全文"
+ ],
+ [
+  "Enter project",
+  "进入项目"
+ ],
+ [
+  "Choose PDFs",
+  "选择 PDF"
+ ],
+ [
+  "Add images",
+  "添加图片"
+ ],
+ [
+  "Title",
+  "标题"
+ ],
+ [
+  "Body",
+  "正文"
+ ],
+ [
+  "Remove",
+  "删除"
+ ],
+ [
+  "Generate",
+  "生成"
+ ],
+ [
+  "Illustrative data",
+  "示例"
+ ],
+ [
+  "Activity guide",
+  "暑期活动指南"
+ ],
+ [
+  "Select all",
+  "全选"
+ ],
+ [
+  "Map",
+  "地图"
+ ],
+ [
+  "Calendar",
+  "日历"
+ ],
+ [
+  "List",
+  "列表"
+ ],
+ [
+  "Clear filters",
+  "清空筛选"
+ ],
+ [
+  "Share",
+  "分享"
+ ],
+ [
+  "Share page",
+  "分享本页"
+ ],
+ [
+  "Search",
+  "搜索"
+ ],
+ [
+  "China Data Atlas",
+  "中国数据地图"
+ ],
+ [
+  "Back to Work",
+  "回到工作"
+ ],
+ [
+  "Break-even model",
+  "盈亏平衡模型"
+ ],
+ [
+  "Latest research",
+  "最近研究"
+ ],
+ [
+  "In preparation",
+  "筹备中"
+ ],
+ [
+  "Version history",
+  "版本记录"
+ ],
+ [
+  "Citations",
+  "参考来源"
+ ],
+ [
+  "Research outline. No final findings are available.",
+  "研究提纲，尚无定稿或可供引用的结论。"
+ ],
+ [
+  "Page not found",
+  "找不到这个页面。"
+ ],
+ [
+  "Site search",
+  "站内搜索"
+ ],
+ [
+  "Search projects, research or tools",
+  "搜索项目、研究或工具"
+ ],
+ [
+  "Contact",
+  "联系"
+ ],
+ [
+  "Related content",
+  "相关内容"
+ ],
+ [
+  "This page uses public sources. The views are personal and independent of any employer.",
+  "仅依据公开资料与已公布的研究摘要，仅代表个人观点，不代表雇主。"
+ ],
+ [
+  "Interim brief",
+  "阶段简报"
+ ],
+ [
+  "Methods note",
+  "方法笔记"
+ ],
+ [
+  "Decision lab",
+  "ADIL"
+ ],
+ [
+  "Reading path",
+  "阅读路线"
+ ],
+ [
+  "Research series",
+  "研究专题"
+ ],
+ [
+  "Research collection",
+  "研究合集"
+ ],
+ [
+  "Implications",
+  "决策建议"
+ ],
+ [
+  "Scope",
+  "分析范围"
+ ],
+ [
+  "Calculation",
+  "计算方法"
+ ],
+ [
+  "Quality of evidence",
+  "证据质量"
+ ],
+ [
+  "Limitations",
+  "边界"
+ ],
+ [
+  "Findings",
+  "结论"
+ ],
+ [
+  "How to use this",
+  "使用方法"
+ ],
+ [
+  "The one missed target",
+  "唯一未命中"
+ ],
+ [
+  "Why search earlier reports?",
+  "旧报告为何仍需检索"
+ ],
+ [
+  "AI quality and the cost of review",
+  "AI 交付质量与人工复核的时间成本"
+ ],
+ [
+  "One example, two rates",
+  "同一样本，两种比例"
+ ],
+ [
+  "Save the PDF",
+  "保存 PDF"
+ ],
+ [
+  "View details",
+  "查看详情"
+ ],
+ [
+  "Project directory",
+  "项目导航"
+ ],
+ [
+  "Sample size & power calculator",
+  "样本量与检验效能计算器"
+ ],
+ [
+  "Family benefits comparison",
+  "家庭福利方案比较"
+ ],
+ [
+  "Summer guide",
+  "暑期指南"
+ ],
+ [
+  "No break-even point",
+  "无法达到盈亏平衡"
+ ],
+ [
+  "No break-even. Each sale covers only variable cost.",
+  "每卖一件刚好覆盖可变成本，无法达到盈亏平衡。"
+ ],
+ [
+  "Same sales required",
+  "销量要求不变"
+ ],
+ [
+  "From New Jersey to Savannah · Winter example",
+  "从新泽西到萨凡纳的冬季自驾示例"
+ ],
+ [
+  "Day-by-day guide",
+  "每日路书"
+ ],
+ [
+  "Local food",
+  "沿途美食"
+ ],
+ [
+  "Where to stay",
+  "住宿补给"
+ ],
+ [
+  "Before leaving",
+  "行前清单"
+ ],
+ [
+  "Save a copy",
+  "导出路书"
+ ],
+ [
+  "Stored on this device only. Clear anytime.",
+  "只保存在这台设备上，可清空"
+ ],
+ [
+  "Three Rivers weekend",
+  "匹兹堡 · 三河周末"
+ ],
+ [
+  "Toolbox",
+  "工具箱"
+ ],
+ [
+  "Compare reviewers",
+  "对比审核者"
+ ],
+ [
+  "Compare the reviewers",
+  "比较复核结果"
+ ],
+ [
+  "Try historical search",
+  "试试历史检索"
+ ],
+ [
+  "What would count as evidence of a longer healthy life?",
+  "哪些证据可以说明健康寿命延长？"
+ ],
+ [
+  "Read the document, identify who it covers and separate publication from first use.",
+  "读原文，确定适用对象，分清发布与首次适用。"
+ ],
+ [
+  "Measure the time spent finding evidence, checking outputs and recovering earlier findings.",
+  "记录查找证据、审核输出和找回旧研究的时间。"
+ ],
+ [
+  "Look at the population behind a percentage, then test what changes when someone is excluded.",
+  "查看百分比背后的人群，测试排除部分对象后结果怎样变化。"
+ ],
+ [
+  "Explore regional measures and check which geographic definitions hold across years.",
+  "探索地区指标，核实地理口径能否跨年比较。"
+ ],
+ [
+  "Compare choices about learning, the cost of living and how families spend their time.",
+  "比较学习选择、生活成本与家庭时间分配。"
+ ],
+ [
+  "These questions outline possible comparisons. No final findings are available.",
+  "这里只列出拟比较的问题，尚无最终结论。"
+ ],
+ [
+  "Activity guide",
+  "活动指南"
+ ],
+ [
+  "Search the library",
+  "搜索全部目录"
+ ],
+ [
+  "Browse projects",
+  "查看项目"
+ ],
+ [
+  "Active research",
+  "研究专题"
+ ],
+ [
+  "Personal research outline. No final conclusions are available.",
+  "个人研究提纲，尚无定稿或可引用的结论。"
+ ],
+ [
+  "Method and assumptions",
+  "方法与假设"
+ ],
+ [
+  "Latest work",
+  "最近成果"
+ ],
+ [
+  "Personal views only.",
+  "个人观点。"
+ ],
+ [
+  "Data source",
+  "数据来源"
+ ],
+ [
+  "No time saved.",
+  "没有节省时间。"
+ ],
+ [
+  "Public data",
+  "公开数据"
+ ],
+ [
+  "Illustrative data",
+  "示例数据"
+ ],
+ [
+  "Enlarge",
+  "大字"
+ ],
+ [
+  "Research",
+  "研究"
+ ],
+ [
+  "Library",
+  "全部目录"
+ ],
+ [
+  "Research center",
+  "研究中心"
+ ],
+ [
+  "Research Intelligence Center",
+  "研究中心"
+ ],
+ [
+  "Family & Life",
+  "家庭与生活"
+ ],
+ [
+  "Family",
+  "家庭"
+ ],
+ [
+  "Work & Research",
+  "工作与研究"
+ ],
+ [
+  "Research topic",
+  "研究专题"
+ ],
+ [
+  "Author test results, aggregate only",
+  "本站实测汇总"
+ ],
+ [
+  "Work",
+  "工作"
+ ],
+ [
+  "About",
+  "关于"
+ ],
+ [
+  "Private",
+  "私人专区"
+ ],
+ [
+  "Roadbook",
+  "南行手记"
+ ],
+ [
+  "Published",
+  "已发布"
+ ],
+ [
+  "Interactive tool",
+  "实用工具"
+ ],
+ [
+  "Illustrative data",
+  "示例数据"
+ ],
+ [
+  "Public data",
+  "公开数据"
+ ],
+ [
+  "Scan to open this page",
+  "扫码打开本页"
+ ],
+ [
+  "QR code for the current filters",
+  "当前筛选条件的二维码"
+ ],
+ [
+  "Canton Tower and the Guangzhou skyline along the Pearl River",
+  "广州塔与珠江两岸的城市天际线"
+ ],
+ [
+  "Photos arranged on a PDF page",
+  "照片转成 PDF 的页面示意"
+ ],
+ [
+  "PDF pages in merge order",
+  "合并多个 PDF 的页面顺序"
+ ],
+ [
+  "Scan to open the toolkit",
+  "微信扫一扫打开工具箱"
+ ],
+ [
+  "Summer activity filters by city and program type",
+  "按城市和活动类型筛选暑期活动"
+ ],
+ [
+  "At $45 per unit, 67 sales cover fixed costs",
+  "单价为 45 美元时，售出 67 件即可覆盖固定成本"
+ ],
+ [
+  "Map of Foshan, Nanchang and Jingdezhen",
+  "佛山、南昌和景德镇三城位置示意图"
+ ],
+ [
+  "The Allegheny and Monongahela join to form the Ohio, not to scale",
+  "Allegheny 与 Monongahela 汇入 Ohio 的示意图，不按比例"
+ ],
+ [
+  "Exchange rates over the past 90 days",
+  "近 90 天汇率曲线"
+ ],
+ [
+  "Revenue and total cost meet at 50 units",
+  "收入和总成本在售出 50 件时相等"
+ ],
+ [
+  "Check inputs",
+  "检查输入"
+ ],
+ [
+  "Use whole dollars. Fixed cost must be $1–10,000 and unit values $0–200.",
+  "请输入整数美元。固定成本范围为 1 至 10,000 美元，单件金额为 0 至 200 美元。"
+ ],
+ [
+  "Revenue never meets cost.",
+  "收入始终低于成本。"
+ ],
+ [
+  "Research outline. No final results are available yet.",
+  "研究提纲，尚无定稿或可供引用的结论。"
+ ],
+ [
+  "Updated navigation, data sources, reader links, review time and indexing rules.",
+  "统一导航、研究来源标签和英文阅读地址，细化审核时间计算与收录范围。"
+ ],
+ [
+  "Skip to itinerary",
+  "跳到行程"
+ ],
+ [
+  "Itinerary",
+  "行程总览"
+ ],
+ [
+  "Overview",
+  "总览"
+ ],
+ [
+  "Compare nine routes",
+  "九案合看"
+ ],
+ [
+  "Compare",
+  "九案"
+ ],
+ [
+  "Guide",
+  "路书"
+ ],
+ [
+  "Food",
+  "美食"
+ ],
+ [
+  "Stays",
+  "住宿"
+ ],
+ [
+  "Checklist",
+  "清单"
+ ],
+ [
+  "A winter drive from New Jersey to Savannah",
+  "从新泽西到萨凡纳的冬季自驾"
+ ],
+ [
+  "Day-by-day guide",
+  "查看每日路书"
+ ],
+ [
+  "Route map",
+  "路线地图"
+ ],
+ [
+  "Nine routes at a glance",
+  "九份路书，一起看"
+ ],
+ [
+  "Drive south from Duke, then take your time heading north through two historic ports. Compare daily driving times and overnight stops to find a route that suits your family.",
+  "从杜克南下，在两座老港慢慢北返。对照每天住哪里、开多久，挑一条适合全家的路。"
+ ],
+ [
+  "See the combined itinerary",
+  "查看综合路线"
+ ],
+ [
+  "Original itinerary",
+  "原版每日行程"
+ ],
+ [
+  "About 1,800 miles",
+  "全程约 1,800 英里"
+ ],
+ [
+  "Richmond",
+  "里士满"
+ ],
+ [
+  "Leave New Jersey and reach the river before sunset",
+  "新泽西出发，日落前到河畔"
+ ],
+ [
+  "Stay in Chester",
+  "住切斯特"
+ ],
+ [
+  "Wilson",
+  "威尔逊"
+ ],
+ [
+  "Cross North Carolina and stay across the bridge from Charleston",
+  "穿过北卡，宿查尔斯顿桥东"
+ ],
+ [
+  "Stay in Mount Pleasant",
+  "住芒特普莱森特"
+ ],
+ [
+  "Charleston",
+  "查尔斯顿"
+ ],
+ [
+  "Sea breezes, historic homes and Lowcountry shrimp",
+  "海风、老宅和低地鲜虾"
+ ],
+ [
+  "Beaufort",
+  "博福特"
+ ],
+ [
+  "Visit a South Carolina waterfront town, then reach Savannah by evening",
+  "南卡水边小镇，傍晚到萨凡纳"
+ ],
+ [
+  "Stay in Savannah",
+  "住萨凡纳"
+ ],
+ [
+  "Savannah",
+  "萨凡纳"
+ ],
+ [
+  "A maritime museum treasure hunt, squares and live oaks",
+  "海事馆寻宝、广场和老橡树"
+ ],
+ [
+  "Explore at your own pace",
+  "市内慢游"
+ ],
+ [
+  "Durham",
+  "达勒姆"
+ ],
+ [
+  "Brick mills, water towers and Carolina smoked beef",
+  "红砖厂房、水塔与北卡烟熏牛肉"
+ ],
+ [
+  "Stay in Durham",
+  "住达勒姆"
+ ],
+ [
+  "Duke University",
+  "杜克大学"
+ ],
+ [
+  "Gardens, a Gothic chapel and historic Virginia streets",
+  "花园、哥特式教堂和弗州老街"
+ ],
+ [
+  "Stay in Fredericksburg",
+  "住弗雷德里克斯堡"
+ ],
+ [
+  "Fredericksburg",
+  "弗雷德里克斯堡"
+ ],
+ [
+  "A Maryland seafood lunch and a day to rest",
+  "马里兰海鲜午餐，留一天休息"
+ ],
+ [
+  "Return to New Jersey",
+  "回新泽西"
+ ],
+ [
+  "Day 9 at home",
+  "第9天留在家休息"
+ ],
+ [
+  "For the Winterthur holiday exhibit, choose nine days. The first seven stay the same.",
+  "想看 Winterthur 节庆展，可以换成九天。前七天保持原样。"
+ ],
+ [
+  "Add one night",
+  "多住一晚"
+ ],
+ [
+  "2026.12.14 · Eastern time · Sample itinerary, no bookings",
+  "2026.12.14 整理 · 美国东部时间 · 行程规划，尚未预订"
+ ],
+ [
+  "Guide and sources",
+  "使用说明与来源"
+ ],
+ [
+  "Southbound is listed under Family and in the catalog.",
+  "在家庭页和公开目录收录南行路书。"
+ ],
+ [
+  "View the daily itinerary and compare nine routes. Export an offline guide, calendar or comparison table.",
+  "路书迁入本站，可直接查看每日安排和九套方案，导出离线版、日历和对照表。"
+ ],
+ [
+  "Trip duration",
+  "选择旅行天数"
+ ],
+ [
+  "Export",
+  "导出路书"
+ ],
+ [
+  "Export comparison",
+  "导出专题"
+ ],
+ [
+  "Sample route from New Jersey to Savannah and back",
+  "新泽西至萨凡纳往返路线示意"
+ ],
+ [
+  "Daily guide",
+  "每日路书"
+ ],
+ [
+  "Food along the way",
+  "沿途美食"
+ ],
+ [
+  "Stays and charging",
+  "住宿补给"
+ ],
+ [
+  "Before you leave",
+  "行前清单"
+ ],
+ [
+  "Choose departure date",
+  "出发日期"
+ ],
+ [
+  "Guide",
+  "指南"
+ ],
+ [
+  "Saved on this device",
+  "本机收藏"
+ ],
+ [
+  "Browse by topic",
+  "按主题浏览"
+ ],
+ [
+  "Healthcare and access",
+  "医药与准入"
+ ],
+ [
+  "AI and tools",
+  "AI 与工具"
+ ],
+ [
+  "Health and science",
+  "健康与科学"
+ ],
+ [
+  "Society and data",
+  "社会与数据"
+ ],
+ [
+  "Games and activities",
+  "游戏与互动"
+ ],
+ [
+  "About this collection",
+  "收录说明"
+ ],
+ [
+  "Decision Lab",
+  "研究工作台"
+ ],
+ [
+  "Life OS",
+  "生活管理"
+ ],
+ [
+  "Portfolio in English",
+  "英文作品集"
+ ],
+ [
+  "Recommended",
+  "推荐顺序"
+ ],
+ [
+  "Recently updated",
+  "最近内容更新"
+ ],
+ [
+  "Sort by name",
+  "名称排序"
+ ],
+ [
+  "These projects list research questions only. Conclusions are pending.",
+  "以下仅列研究问题，尚无最终结论。"
+ ],
+ [
+  "Explore topics",
+  "浏览课题"
+ ],
+ [
+  "Bilingual",
+  "中英双语"
+ ],
+ [
+  "See outline",
+  "查看提纲"
+ ],
+ [
+  "Name and summary",
+  "名称与简介"
+ ],
+ [
+  "Format",
+  "形式"
+ ],
+ [
+  "Open",
+  "打开"
+ ],
+ [
+  "This site",
+  "本站"
+ ],
+ [
+  "Open site",
+  "进入网站"
+ ],
+ [
+  "Illustrative tool",
+  "示例工具"
+ ],
+ [
+  "Project overview",
+  "项目介绍"
+ ],
+ [
+  "Past itinerary",
+  "历史路线"
+ ],
+ [
+  "Read",
+  "开始阅读"
+ ],
+ [
+  "Notes in English",
+  "英文笔记"
+ ],
+ [
+  "City guide",
+  "城市指南"
+ ],
+ [
+  "Work in English",
+  "英文作品"
+ ],
+ [
+  "Practical guide",
+  "实用指南"
+ ],
+ [
+  "Read here",
+  "站内阅读"
+ ],
+ [
+  "Previous",
+  "上一页"
+ ],
+ [
+  "Next",
+  "下一页"
+ ],
+ [
+  "More research",
+  "更多研究"
+ ],
+ [
+  "Public repository",
+  "公开仓库"
+ ],
+ [
+  "Open public repository",
+  "打开公开仓库"
+ ],
+ [
+  "Reading notes",
+  "资料摘读"
+ ],
+ [
+  "View resources on this page",
+  "查看本页加载的资源"
+ ],
+ [
+  "An outline of personal research. No conclusions are ready for citation. It does not represent my employer.",
+  "个人研究提纲，尚无定稿或可引用的结论，不代表雇主。"
+ ],
+ [
+  "Updated the summary",
+  "修订了简介"
+ ],
+ [
+  "These references explain the definitions and methods. The examples use fictional data.",
+  "以下材料供核对定义和方法，文中示例数据为虚构。"
+ ],
+ [
+  "Open questions",
+  "尚未解决"
+ ],
+ [
+  "Next check",
+  "下一项核查"
+ ],
+ [
+  "Source pending",
+  "出处待补"
+ ],
+ [
+  "2026 reference program",
+  "参考往届（2026 年）"
+ ],
+ [
+  "Previous program · 2027 registration pending",
+  "往届参考 · 2027 报名待公布"
+ ],
+ [
+  "+ Compare",
+  "＋ 加入对比"
+ ],
+ [
+  "Information checked through 2026-12-13",
+  "资料核对至 2026-12-13"
+ ],
+ [
+  "Past program",
+  "往期活动"
+ ],
+ [
+  "WeChat and details",
+  "微信与详情"
+ ],
+ [
+  "Contact and details",
+  "联系与详情"
+ ],
+ [
+  "How much did agreement improve after review?",
+  "复核把一致率提高了多少？"
+ ],
+ [
+  "Two reviewers checked the same 161 judgments in 24 reports. Select a reviewer to compare the increase in agreement with the reference.",
+  "两人分别核查同一批 24 份报告中的 161 项判断。切换复核者，比较与参考判断的一致率增幅。"
+ ],
+ [
+  "Reviewer 1",
+  "复核者一"
+ ],
+ [
+  "Reviewer 2",
+  "复核者二"
+ ],
+ [
+  "The scale runs from 0 to 12 percentage points. Both reviewers checked the same sample, so the increases cannot be added.",
+  "横轴为 0 到 12 个百分点。两人检查同一批样本，两次增幅不能相加。"
+ ],
+ [
+  "The figures come from two rounds of review in the original brief. Methods and limitations follow.",
+  "数据来源为原站阶段简报中的两轮复核。原方法与限制见下文。"
+ ],
+ [
+  "A 20-query test of current and historical reports. Research brief in Chinese.",
+  "用 20 条查询比较检索最新版和历史报告的效果。中文研究简报。"
+ ],
+ [
+  "Two reviewers checked 161 judgments in 24 reports. Research brief in Chinese.",
+  "两名复核者核查了 24 份报告中的 161 项判断。中文研究简报。"
+ ],
+ [
+  "How changing the denominator changes a transit risk comparison.",
+  "改变分母会怎样影响交通风险比较？"
+ ],
+ [
+  "A look at the days that account for most household coordination time.",
+  "家庭协调事务主要集中在哪些日子？"
+ ],
+ [
+  "Overcast",
+  "阴"
+ ],
+ [
+  "Showers",
+  "阵雨"
+ ],
+ [
+  "US dollar",
+  "美元"
+ ],
+ [
+  "Chinese yuan",
+  "人民币"
+ ],
+ [
+  "Hong Kong dollar",
+  "港币"
+ ],
+ [
+  "Euro",
+  "欧元"
+ ],
+ [
+  "High",
+  "最高"
+ ],
+ [
+  "Low",
+  "最低"
+ ],
+ [
+  "Current",
+  "当前"
+ ],
+ [
+  "Data may be out of date",
+  "数据可能已过期"
+ ],
+ [
+  "View dates and rates",
+  "查看日期和汇率"
+ ],
+ [
+  "Enter an amount on either side. Results are rounded to cents.",
+  "两边都可以输入金额，结果四舍五入到分。"
+ ],
+ [
+  "How much more would a team need to sell to absorb a price cut?",
+  "降价后需要多卖多少件，才能抵消降价的影响？"
+ ],
+ [
+  "Revenue and cost",
+  "收入与成本"
+ ],
+ [
+  "Illustrative example",
+  "算例"
+ ],
+ [
+  "How many units would a launch need to sell to cover its costs? Adjust the inputs to compare the revenue and total cost lines.",
+  "产品上市后要卖出多少件才能覆盖成本？调整参数，比较收入线和总成本线。"
+ ],
+ [
+  "Fixed cost",
+  "固定成本"
+ ],
+ [
+  "Unit revenue",
+  "每件收入"
+ ],
+ [
+  "Unit variable cost",
+  "每件变动成本"
+ ],
+ [
+  "Revenue",
+  "收入"
+ ],
+ [
+  "Total cost",
+  "总成本"
+ ],
+ [
+  "Units sold",
+  "销量"
+ ],
+ [
+  "Calculation and limitations",
+  "计算方法及局限"
+ ],
+ [
+  "What would change the decision?",
+  "什么会改变决策？"
+ ],
+ [
+  "Subtract variable cost from unit revenue to get the amount each sale contributes to fixed cost. Divide fixed cost by that contribution and round up to a whole unit. The dot marks the exact intersection. This example assumes constant prices, no capacity constraint and one accounting period.",
+  "每件收入减去变动成本，得到可用于覆盖固定成本的边际贡献。用固定成本除以每件边际贡献，向上取整。圆点标示两条线的实际交点。本例假设售价不变、产能不受限，且只考虑一个会计期间。"
+ ],
+ [
+  "Personal views based only on public information. These views do not represent my employer. All model inputs are illustrative.",
+  "仅依据公开资料表达个人观点，不代表雇主。模型输入均为示例。"
+ ],
+ [
+  "Which trial-design errors materially distort commercial models and clinical interpretation?",
+  "哪些试验设计错误会明显扭曲商业模型和临床解读？"
+ ],
+ [
+  "Which apparent efficacy comparisons disappear when populations, estimands and endpoints are aligned?",
+  "统一人群、估计目标和终点后，哪些表面上的疗效差异会消失？"
+ ],
+ [
+  "Where do approval, label scope, HTA judgment and payer coverage diverge, and why?",
+  "监管批准、说明书范围、卫生技术评估和支付方报销在哪些方面存在差异？原因是什么？"
+ ],
+ [
+  "Can an analyst separate actual effects of a policy from background trends, anticipation and confounding?",
+  "如何区分政策的实际影响与原有趋势、预期反应和混杂因素？"
+ ],
+ [
+  "What model actually improves detection of policy changes relative to reviewing recent versions or simple rules?",
+  "和查看近期版本或采用简单规则相比，哪种模型能更准确地发现政策变化？"
+ ],
+ [
+  "How much forecast error comes from time horizon, initial expectations, launch delays or scope misalignment?",
+  "预测期限、初始预期、上市延迟和范围不一致分别造成多少预测误差？"
+ ],
+ [
+  "Which analyst tasks can be augmented safely by AI, and which require domain judgment, governance and human review?",
+  "哪些分析任务适合由 AI 辅助，哪些仍需专业判断、管理规范和人工复核？"
+ ],
+ [
+  "How can an expert convert research into durable skills rather than accumulate unread reports?",
+  "专业人员怎样把研究转化为持久的技能，避免报告越积越多却没人读？"
+ ],
+ [
+  "Can this execution be compared honestly with another model or effort?",
+  "能否将本次执行与其他模型或推理强度下的执行公平比较？"
+ ],
+ [
+  "Can extraction systems retain exact dates, numbers, table structure and scope rather than merely fluent summaries?",
+  "信息提取系统能否在生成流畅摘要的同时准确保留日期、数字、表格结构和适用范围？"
+ ],
+ [
+  "Can a local-first assistant answer plan-specific policy questions with evidence and refuse ambiguous cases?",
+  "优先在本地处理数据的助手能否依据证据回答特定保险计划的问题，并在信息不明确时拒答？"
+ ],
+ [
+  "How can different models and effort settings be scored fairly when coverage, runtime and tool access differ?",
+  "在覆盖范围、运行时间和可用工具不同的情况下，如何公平评价模型和推理强度？"
+ ],
+ [
+  "Can a researcher re-create a published result from an input snapshot without relying on the original chat?",
+  "研究人员能否只凭输入快照复现已发表的结果，无需依赖原对话？"
+ ],
+ [
+  "How can a research workflow fail safely when documents contain misleading instructions, stale facts or conflicting data?",
+  "文档中存在误导性指令、过期事实或冲突数据时，研究流程如何安全地停止？"
+ ],
+ [
+  "At what point does extra reasoning or multiple independent runs cease to improve decision value?",
+  "增加推理强度或独立运行次数，何时不再提高决策价值？"
+ ],
+ [
+  "Which important conclusions in this run survive an independently implemented replication and adversarial alternative?",
+  "独立复现并检验相反解释后，本次研究的哪些关键结论仍然成立？"
+ ],
+ [
+  "Which verified findings should actually change a decision, and what remains unknown?",
+  "哪些已核实的发现足以改变决策？还有什么未知？"
+ ],
+ [
+  "Which additional market-access evidence is most likely to change a launch decision, rather than merely reduce uncertainty on paper?",
+  "哪些新增市场准入证据最可能改变上市决策，哪些只在纸面上减少了不确定性？"
+ ],
+ [
+  "Can a structured decision workflow reduce rework and make uncertainty testable?",
+  "结构化的决策流程能否减少返工，并让不确定性可以检验？"
+ ],
+ [
+  "How do transparent scenario assumptions alter common regional decisions without exposing personal data?",
+  "在保护个人数据的前提下，明确不同情景的假设会怎样影响常见的地区选择？"
+ ],
+ [
+  "Where time goes when two approaches meet the same quality threshold.",
+  "两种做法达到相同质量标准时，各自把时间花在哪里？"
+ ],
+ [
+  "Follow a capacity commitment through billing and collection.",
+  "追踪一项产能承诺从开票到收款的过程。"
+ ],
+ [
+  "How a change in living costs can reverse a comparison of two degrees.",
+  "居住成本的变化怎样逆转两个学位的回报排序？"
+ ],
+ [
+  "More family projects",
+  "展开更多家庭项目"
+ ],
+ [
+  "Compare measures",
+  "切换比较口径"
+ ],
+ [
+  "How many earlier projects does a latest-only search miss?",
+  "只搜最新报告，会漏掉多少旧项目？"
+ ],
+ [
+  "Across the same 20 queries, including older versions retrieved six more targets in the top three. Switch the scope to compare.",
+  "相同的 20 个问题，纳入历史版本后多找回了 6 个前三名目标。试着切换检索范围。"
+ ],
+ [
+  "Latest only",
+  "只查本轮正文"
+ ],
+ [
+  "Include earlier versions",
+  "检索历史版本"
+ ],
+ [
+  "Reports are ranked by term frequency. Targets were fixed in advance, and later abbreviation hints are excluded.",
+  "按正文词频排名，目标预先已知。后加的缩写提示未计入。"
+ ],
+ [
+  "The original brief included 20 fixed queries. Methods and limitations follow.",
+  "数据来源为原站阶段简报的 20 个固定查询。原方法与限制见下文。"
+ ],
+ [
+  "Which days account for most household coordination time?",
+  "家庭事务集中在哪些日子？"
+ ],
+ [
+  "Among days with these tasks, about three in ten accounted for an hour or more and made up most of the time spent.",
+  "记录了这类事务的日子里，约三成花了一小时以上，却占据大部分时间。"
+ ],
+ [
+  "Diary days with these activities",
+  "有此类活动的日记占比"
+ ],
+ [
+  "Share of time on long days",
+  "长耗时日占总时长"
+ ],
+ [
+  "The first measure counts diaries. The second counts time. Their denominators differ, so do not add them.",
+  "第一项按日记数量，第二项按总时长。两项分母不同，不能相加。"
+ ],
+ [
+  "Do more incidents mean a higher rate per ride?",
+  "案件增加时，每乘次发生率也会上升吗？"
+ ],
+ [
+  "In the same Bay Area data, the combined case count rose while the rate per ride fell.",
+  "同一组湾区资料，两类案件合计件数上升，按乘次计算的比率却下降。"
+ ],
+ [
+  "Change in total cases",
+  "两类案件总数变化"
+ ],
+ [
+  "Change per ride",
+  "每乘次发生率变化"
+ ],
+ [
+  "Values left of zero indicate a decrease. Both the categories and the period affect the result.",
+  "图以零为基线，向左代表减少。案件类别和时间范围都影响结果。"
+ ],
+ [
+  "Can a move reverse the ranking of two options?",
+  "换一座城市，两个选项的排序会变吗？"
+ ],
+ [
+  "Compare computer science scenarios at Michigan and NJIT. Change the assumed city to see how the difference in net present value shifts.",
+  "比较密歇根与 NJIT 的计算机科学情景。切换居住地假设，观察净现值差额。"
+ ],
+ [
+  "Same city",
+  "同城"
+ ],
+ [
+  "San Francisco and New York",
+  "旧金山与纽约"
+ ],
+ [
+  "Midrange spending and wages held constant across cities. Actual graduate destinations were not observed.",
+  "中档消费篮子，假设工资不随城市改变。没有观测毕业生实际去向。"
+ ],
+ [
+  "Total time",
+  "总用时"
+ ],
+ [
+  "Time per length (seconds)",
+  "每趟用时（秒）"
+ ],
+ [
+  "Use sample splits",
+  "试用示例数据"
+ ],
+ [
+  "Split analysis",
+  "分段成绩分析"
+ ],
+ [
+  "Enter each length in seconds, separated by spaces, commas or line breaks. Distance, pool length and target time come from the plan above. Leave out names. Refreshing clears the entries.",
+  "按顺序填入每趟实际秒数，用空格、逗号或换行分隔。上方的距离、池长和目标成绩会同步到这里。请勿输入姓名，刷新后清空。"
+ ],
+ [
+  "For example, 22.5 23.5 24.2 25.8",
+  "例如 22.5 23.5 24.2 25.8"
+ ],
+ [
+  "Methods and scope",
+  "方法与范围"
+ ],
+ [
+  "Fixed cost slider",
+  "固定成本滑块"
+ ],
+ [
+  "Unit revenue slider",
+  "单件收入滑块"
+ ],
+ [
+  "Unit variable cost slider",
+  "每件变动成本滑块"
+ ],
+ [
+  "No break-even",
+  "无法达到盈亏平衡"
+ ],
+ [
+  "No time saved.",
+  "没有节省时间。"
+ ],
+ [
+  "Main",
+  "主导航"
+ ],
+ [
+  "Search projects (Ctrl / ⌘ K)",
+  "全站搜索 (Ctrl / ⌘ K)"
+ ],
+ [
+  "Compare two electricity plans using the billing period, energy used and rates. Each monthly fee is counted once. The starting values are examples.",
+  "填入本月的电量、天数和费率，比较两个方案。每月固定费用只计一次。 下方为示例数据。"
+ ],
+ [
+  "Adjust inputs",
+  "调整参数"
+ ],
+ [
+  "Reset example",
+  "重置示例"
+ ],
+ [
+  "Billing period",
+  "本期天数"
+ ],
+ [
+  "days",
+  "天"
+ ],
+ [
+  "Total electricity used",
+  "全月用电"
+ ],
+ [
+  "Used for charging",
+  "其中用于充电"
+ ],
+ [
+  "Plan A rate",
+  "方案 A 综合费率"
+ ],
+ [
+  "USD / kWh",
+  "美元 / kWh"
+ ],
+ [
+  "Plan B rate",
+  "方案 B 综合费率"
+ ],
+ [
+  "Plan A fixed fee",
+  "方案 A 固定费"
+ ],
+ [
+  "Plan B fixed fee",
+  "方案 B 固定费"
+ ],
+ [
+  "Monthly cost difference",
+  "月度电费相差"
+ ],
+ [
+  "Plan A costs more.",
+  "方案 A 金额更高。"
+ ],
+ [
+  "Plan A",
+  "方案 A"
+ ],
+ [
+  "Plan B",
+  "方案 B"
+ ],
+ [
+  "How the calculation works",
+  "计算方法与限制"
+ ],
+ [
+  "Monthly cost equals electricity use times the all-in rate, plus the fixed fee. Charging is included in the total. Convert tiered rates, time-of-use charges and taxes into an equivalent rate first.",
+  "月电费等于当月用电量乘以每度综合费率，再加固定费。充电用电包含在总量中。阶梯、分时费率及税费需要先折算。"
+ ],
+ [
+  "Calculations stay on this page. Refresh to clear entries. Shared links open the initial example.",
+  "计算在当前页面完成。刷新即可清空输入，分享网址只会打开初始示例。"
+ ],
+ [
+  "The PDF component could not load. Refresh or use the text-to-PDF option.",
+  "PDF 组件未载入。请刷新页面，或使用文字转 PDF。"
+ ],
+ [
+  "Clear",
+  "清空"
+ ],
+ [
+  "Download PDF",
+  "下载 PDF"
+ ],
+ [
+  "Drop PDFs here",
+  "把 PDF 拖到这里"
+ ],
+ [
+  "Add multiple files and change their order before merging.",
+  "可一次选择多个文件，添加后能调整顺序"
+ ],
+ [
+  "Add PDFs",
+  "添加 PDF"
+ ],
+ [
+  "Merge settings",
+  "合并设置"
+ ],
+ [
+  "Merge in list order and keep each page at its original size. Password-protected and unreadable files are skipped.",
+  "按列表从上到下合并，保留每份 PDF 的原始页面大小。设了打开密码或无法读取的文件会自动跳过。"
+ ],
+ [
+  "Print settings",
+  "打印设置"
+ ],
+ [
+  "Text size",
+  "正文字号"
+ ],
+ [
+  "Small",
+  "小"
+ ],
+ [
+  "Medium",
+  "中"
+ ],
+ [
+  "Large",
+  "大"
+ ],
+ [
+  "Print / Save as PDF",
+  "打印 / 存储为 PDF"
+ ],
+ [
+  "Computer",
+  "电脑"
+ ],
+ [
+  "Choose Save as PDF in the print dialog, turn off headers and footers, then save.",
+  "在打印窗口选择「另存为 PDF」或「存储为 PDF」，取消勾选「页眉和页脚」，然后保存。"
+ ],
+ [
+  "Spread two fingers on the print preview, tap Share and choose Save to Files.",
+  "在打印预览上用两指向外放大，点「分享」，再选「存储到文件」。"
+ ],
+ [
+  "Width (px)",
+  "宽度（px）"
+ ],
+ [
+  "Height (px)",
+  "高度（px）"
+ ],
+ [
+  "File limit (KB)",
+  "文件上限（KB）"
+ ],
+ [
+  "Download JPG",
+  "下载 JPG"
+ ],
+ [
+  "Batch processing",
+  "批量处理图片"
+ ],
+ [
+  "Choose JPG, PNG or WebP images. Process each image separately and keep the originals.",
+  "选择 JPG、PNG 或 WebP 图片。每张单独处理，原文件保持不变。"
+ ],
+ [
+  "Clear all",
+  "清除全部"
+ ],
+ [
+  "Compression settings",
+  "压缩设置"
+ ],
+ [
+  "Mode",
+  "设置方式"
+ ],
+ [
+  "Target width",
+  "按目标宽度"
+ ],
+ [
+  "Target file size",
+  "按目标文件大小"
+ ],
+ [
+  "Maximum width (px)",
+  "最大宽度（px）"
+ ],
+ [
+  "Keep proportions. Smaller images will not be enlarged.",
+  "保持原比例，小图不会被放大。"
+ ],
+ [
+  "Compress images",
+  "开始压缩"
+ ],
+ [
+  "JPG output is re-encoded on the canvas. Orientation is corrected, EXIF and location data are removed, and transparent areas become white. Keep the original if it is required.",
+  "输出 JPG。通过画布重新编码，自动校正 EXIF 方向并移除原照片的 EXIF 和定位信息，透明区域填白。通用压缩不适用于需要保留原始文件的场景。"
+ ],
+ [
+  "Taking and printing photos",
+  "拍摄与冲印说明"
+ ],
+ [
+  "Drag to reposition the photo and use the zoom slider to align the head and chin. Guides are for reference and will not print. Use a recent front-facing color photo taken within six months, without shadows or appearance filters.",
+  "拖动照片调整位置，滑动缩放条对齐头顶与下巴。辅助线只是参照，不会印出。请使用近半年、正面、无阴影的原始彩照，避免美颜或修改外貌。"
+ ],
+ [
+  "Print at actual size on 4 × 6 inch paper. Turn off cropping, enlargement and retouching. Measure before cutting along the fine lines. Digital file limits apply to individual pictures. If the image cannot meet a file limit, the tool will explain why.",
+  "在冲印店选择 4×6 英寸原尺寸、无额外裁剪，关闭自动放大及修图。先测量成品再沿细线裁切。电子版的容量限制不适用于整张排版。照片细节太少或过多时，工具会提示无法满足文件限制，不会填充无效数据。"
+ ],
+ [
+  "Official specifications and sources · 2026-12-13",
+  "官方规格与来源 · 2026-12-13"
+ ],
+ [
+  "The cited US passport and visa print specifications call for a 2 × 2 inch photo, head height of 1 to 1⅜ inches and a white or off-white background. Digital file limits do not apply to prints. For online passport renewal use the original color photo, crop it on the official site and check the 54 KB to 10 MB file range.",
+  "美国护照纸照和签证的纸照均为 2×2 英寸，头高 1 至 1⅜ 英寸，白色或近白色背景。纸照没有电子文件上限。网上续护照请使用原始彩照并在官网裁切，文件须为 54 KB 至 10 MB。"
+ ],
+ [
+  "US Department of State · Passports",
+  "美国国务院 · 护照"
+ ],
+ [
+  "Online renewal",
+  "网上续照"
+ ],
+ [
+  "US visa digital photos are square sRGB color JPEGs, 600 to 1200 pixels per side, up to 240 KB and a maximum compression ratio of 20 to 1. Head height is 50–69% of the photo and eyes are 56–69% from the bottom.",
+  "美国签证电子照为正方形，600 至 1200 px，彩色 sRGB JPEG，最多 240 KB，压缩比不超过 20∶1。头高为照片的 50% 至 69%，眼睛距底边 56% 至 69%。"
+ ],
+ [
+  "Visa file specifications",
+  "签证电子规格"
+ ],
+ [
+  "Visa photo composition",
+  "签证构图"
+ ],
+ [
+  "The listed Chinese visa photo size is 354 × 472 to 420 × 560 pixels, generally 40–120 KB JPEG on white or near-white. At 354 × 472 pixels, face width is 205 ± 14 pixels, the top margin is 10–70 pixels and eyes are at least 256 pixels above the bottom. Prints are 33 × 48 mm, with a head width of 15–22 mm, head height of 28–33 mm, 3–5 mm above the head and at least 7 mm below the chin.",
+  "中国签证电子照为 354×472 至 420×560 px，JPEG 通常为 40–120 KB，白色或近白色背景。按 354×472 px 计算，脸宽 205±14 px，头顶距上沿 10–70 px，眼睛距下沿至少 256 px。纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。"
+ ],
+ [
+  "Chinese Consulate in New York · Visa photo requirements",
+  "中国驻纽约总领事馆 · 中国签证申请相片规格要求"
+ ],
+ [
+  "(Checked December 13, 2026)",
+  "（核对日期 2026-12-13）"
+ ],
+ [
+  "For Chinese passport applications overseas the listed print has a white background and measures 33 × 48 mm. Head width is 15–22 mm and height is 28–33 mm. Leave 3–5 mm above the head and at least 7 mm below the chin. The Toronto consulate lists 30–80 KB for digital files. The references give no universal pixel size. The conversion here assumes 300 ppi. Check the receiving consulate and its app.",
+  "海外申请中国护照须用白底，纸照 33×48 mm，头宽 15–22 mm、头高 28–33 mm，顶部留 3–5 mm，下巴以下至少 7 mm。电子版参考多伦多总领馆的 30–80 KB 要求。所列领馆未指定统一像素，本页按 300 ppi 换算。请以受理领馆及「中国领事」应用提示为准。"
+ ],
+ [
+  "New York consulate · Passports",
+  "驻纽约总领馆 · 护照"
+ ],
+ [
+  "Toronto consulate · Digital files",
+  "驻多伦多总领馆 · 电子文件"
+ ],
+ [
+  "Follow the current official requirements. This tool cannot determine whether a photo will be accepted.",
+  "最终以官方要求为准。工具不判断证件照是否会被受理。"
+ ],
+ [
+  "Updated the reference for Chinese visa photos",
+  "更新中国签证照的核对来源"
+ ],
+ [
+  "Pittsburgh",
+  "匹兹堡"
+ ],
+ [
+  "A weekend on three rivers",
+  "三河周末"
+ ],
+ [
+  "Household electricity",
+  "家庭用电账本"
+ ],
+ [
+  "Charging cannot exceed total electricity use.",
+  "充电电量需小于或等于总用电量。"
+ ],
+ [
+  "Enter all values within the allowed ranges.",
+  "请在范围内填完所有项目。"
+ ],
+ [
+  "Plan B costs more.",
+  "方案 B 金额更高。"
+ ],
+ [
+  "The two plans cost the same.",
+  "两个方案相当。"
+ ],
+ [
+  "Roadbook navigation",
+  "主要导航"
+ ],
+ [
+  "Saved stops",
+  "行程收藏"
+ ],
+ [
+  "Roadbook home",
+  "南行手记首页"
+ ],
+ [
+  "Choose a departure date before exporting a calendar.",
+  "请先选出发日，再导出日历"
+ ],
+ [
+  "Departure date (optional)",
+  "选填出发日"
+ ],
+ [
+  "This sample route, lodging and costs are illustrative. No bookings have been made.",
+  "行程、费用与住宿均为示例，未预订"
+ ],
+ [
+  "Offline edition",
+  "离线随身版"
+ ],
+ [
+  "Photo tools",
+  "图片工具"
+ ],
+ [
+  "Drag the photo or use the arrow keys to reposition it.",
+  "照片取景框，可拖动照片或按方向键调整位置"
+ ],
+ [
+  "Select a photo",
+  "选择证件照片"
+ ],
+ [
+  "Preview the download",
+  "下载效果预览"
+ ],
+ [
+  "Choose multiple images",
+  "批量选择图片"
+ ],
+ [
+  "Breadcrumbs",
+  "当前位置"
+ ],
+ [
+  "Breadcrumb",
+  "页面位置"
+ ],
+ [
+  "Move earlier",
+  "前移"
+ ],
+ [
+  "Move later",
+  "后移"
+ ],
+ [
+  "Rotate 90° clockwise",
+  "顺时针旋转 90°"
+ ],
+ [
+  "Square",
+  "正方形"
+ ],
+ [
+  "Could not read this image. Try a JPG or PNG file.",
+  "图片无法读取，已跳过。请试试 JPG 或 PNG。"
+ ],
+ [
+  "Could not read this PDF. The file was skipped.",
+  "无法读取这份 PDF，已跳过"
+ ],
+ [
+  "Could not read the files. Try fewer files.",
+  "暂时无法读取文件。请减少文件数量后重试。"
+ ],
+ [
+  "Enter a title or some text first.",
+  "请先输入标题或正文。"
+ ],
+ [
+  "This browser cannot decode images. Update it or use the PDF merge or text tools.",
+  "当前浏览器无法解码图片。请更新浏览器，或使用合并 PDF 和文字转 PDF。"
+ ],
+ [
+  "This document has no pages to merge.",
+  "没有可合并的页面"
+ ],
+ [
+  "This PDF is password-protected and cannot be merged.",
+  "设了密码，无法合并"
+ ],
+ [
+  "Could not merge this PDF. The file was skipped.",
+  "无法合并这份 PDF，已跳过"
+ ],
+ [
+  "Could not process this image. The file was skipped.",
+  "图片处理失败，已跳过"
+ ],
+ [
+  "Choose a PDF tool",
+  "选择 PDF 工具"
+ ],
+ [
+  "Select images",
+  "选取图片文件"
+ ],
+ [
+  "Image order and preview",
+  "图片顺序与预览"
+ ],
+ [
+  "Select PDF files",
+  "选取 PDF 文件"
+ ],
+ [
+  "Merge order",
+  "合并顺序"
+ ],
+ [
+  "Enter a title (optional)",
+  "输入标题（选填）"
+ ],
+ [
+  "Type or paste text here. Line breaks are preserved.",
+  "在这里输入或粘贴文字，换行会保留。"
+ ],
+ [
+  "Opening Decision Lab…",
+  "正在打开 Decision Lab…"
+ ],
+ [
+  "Opening Life OS…",
+  "正在打开 Life OS…"
+ ],
+ [
+  "Fictional example · Records stay in this browser. Avoid personal information on shared devices.",
+  "虚构示例 · 记录保存在当前浏览器。请勿在共享设备录入个人信息。"
+ ],
+ [
+  "Could not generate the PDF. Try fewer or smaller files.",
+  "生成失败，请减少文件数量或大小后重试。"
+ ],
+ [
+  "No pages to export. Check the file list.",
+  "没有可生成的页面，请检查文件列表。"
+ ],
+ [
+  "Images to PDF",
+  "图片转 PDF"
+ ],
+ [
+  "ID photos and image sizing",
+  "证件照与图片尺寸"
+ ],
+ [
+  "Download",
+  "下载"
+ ],
+ [
+  "Create PDF",
+  "生成 PDF"
+ ],
+ [
+  "Move up",
+  "上移"
+ ],
+ [
+  "Move down",
+  "下移"
+ ],
+ [
+  "Text list with Chinese originals",
+  "文字版"
+ ],
+ [
+  "2027 · Guangdong, Hunan and Jiangxi",
+  "2027 · 广东、湖南、江西"
+ ],
+ [
+  "Summer guide · Text list with Chinese originals",
+  "一起过暑假 · 文字版"
+ ],
+ [
+  "47 listings · 2 with dates announced for 2027 · 45 past listings.",
+  "47 条线索 · 2 条 2027 已公布 · 45 条往届参考。"
+ ],
+ [
+  "Check the latest enrollment notices. Past listings include venues and contacts. Ask organizers about availability.",
+  "报名以主办方当期简章为准。 往届参考包括场馆及联系渠道，名额请另询。"
+ ],
+ [
+  "Use interactive filters",
+  "使用互动筛选"
+ ],
+ [
+  "Titles and summaries are bilingual. Expand a listing to see the original Chinese details, addresses, registration terms and sources.",
+  "活动名称与摘要可切换语言。展开后，主办方资料、地点、报名条件与来源保留中文原文。"
+ ],
+ [
+  "Open interactive guide",
+  "查看互动版"
+ ],
+ [
+  "Choose a city and take a question to a museum. Each stop links to the original program. Check current hours with the venue before visiting.",
+  "从地图选一座城，带着一个问题逛博物馆。每个地点都附有原活动线索，出发前请向场馆核实当期开放时间。"
+ ],
+ [
+  "N",
+  "北"
+ ],
+ [
+  "Foshan",
+  "佛山"
+ ],
+ [
+  "Nanchang",
+  "南昌"
+ ],
+ [
+  "Jingdezhen",
+  "景德镇"
+ ],
+ [
+  "The map shows city centers only and does not use your location. Coordinates from",
+  "仅标城市中心，未获取你的位置。经纬度来自"
+ ],
+ [
+  "are scaled to fit the map",
+  "，按图幅投影。"
+ ],
+ [
+  ". Curved lines are decorative.",
+  "。曲线为装饰。"
+ ],
+ [
+  "All activities on the map",
+  "打开全部活动地图"
+ ],
+ [
+  "Foshan · Past program",
+  "佛山 · 往届参考"
+ ],
+ [
+  "Junior guides at Daguan Museum",
+  "大观博物馆小小讲解员"
+ ],
+ [
+  "A group of 20 plays team games, stages a play and makes crafts. Five days together give children a chance to make friends.",
+  "20 人一起玩团队游戏、排舞台剧、做手工。连续五天见到同伴，适合喜欢边玩边交朋友的孩子。"
+ ],
+ [
+  "Choose one object. How would you describe it to a friend in one sentence?",
+  "挑一件器物，能用一句话向同伴介绍它吗？"
+ ],
+ [
+  "Activity and original source",
+  "活动与原始出处"
+ ],
+ [
+  "City map",
+  "同城活动地图"
+ ],
+ [
+  "Nanchang · Past program",
+  "南昌 · 往届参考"
+ ],
+ [
+  "Nanchang City Museum explorers",
+  "南昌市博物馆探秘小组"
+ ],
+ [
+  "In this half-day activity, ages 8–11 identify artifacts and try making pottery. Ages 12–15 solve puzzles in teams.",
+  "分年龄做小组任务。8–11 岁辨认文物、模拟制陶，12–15 岁合作解谜，适合短住时插入半天。"
+ ],
+ [
+  "Find two objects with a similar purpose. Why are they made from different materials?",
+  "找两件用途相似的东西，材料为什么不同？"
+ ],
+ [
+  "Jingdezhen · Past program",
+  "景德镇 · 往届参考"
+ ],
+ [
+  "Xiao Taoran pottery workshop in Jingdezhen",
+  "景德镇 · 小陶然陶艺体验"
+ ],
+ [
+  "Try throwing, painting or glazing pottery at the ceramics museum. Allow half a day and ask whether visitors can share a table.",
+  "在陶瓷博物馆试一次拉坯、素坯彩绘或上釉。适合作为旅途中半天的手工活动，能否拼桌认识同伴要问。"
+ ],
+ [
+  "Which step turns a lump of clay into the shape of a bowl?",
+  "从一块泥到一只碗，哪一步决定了形状？"
+ ],
+ [
+  "United States · Past trip",
+  "美国 · 往期路线"
+ ],
+ [
+  "How do two rivers become a third?",
+  "两条河怎样汇成第三条？"
+ ],
+ [
+  "Start on a market rooftop, walk through a glass conservatory and explore how Pittsburgh’s rivers shape the city.",
+  "沿匹兹堡的三河漫步，从市集的屋顶看起，走进玻璃温室，最后在河岸读懂城市的地形。"
+ ],
+ [
+  "Three rivers and venue websites",
+  "三河周末和场馆官网"
+ ],
+ [
+  "Based on the summer guide and the 2026 Pittsburgh review. The guide was checked on December 13, 2026. The river diagram is schematic and unsuitable for navigation.",
+  "资料来自本站公开暑期指南与 2026 年匹兹堡回顾。原指南核对日期为 2026-12-13。河流图仅表示汇流关系，不能用于导航。"
+ ],
+ [
+  "Added city maps and questions for families",
+  "新增城市浏览及亲子观察题"
+ ],
+ [
+  "Compare annual revenue under two scenarios by changing population, coverage and revenue per person.",
+  "把规模、覆盖比例和单位收入拆开，比较基准情景与变化后的年收入。"
+ ],
+ [
+  "Personal views based only on public information. These views do not represent any employer. All figures are hypothetical.",
+  "个人观点，仅基于公开资料，不代表雇主。所有数值均为假设。"
+ ],
+ [
+  "Target population",
+  "目标人群"
+ ],
+ [
+  "people",
+  "人"
+ ],
+ [
+  "Baseline coverage",
+  "基准覆盖比例"
+ ],
+ [
+  "Alternative coverage",
+  "比较覆盖比例"
+ ],
+ [
+  "Adoption rate",
+  "采用比例"
+ ],
+ [
+  "Annual revenue per person",
+  "年度单位收入"
+ ],
+ [
+  "Extra discount in the alternative",
+  "比较方案额外折让"
+ ],
+ [
+  "Annual revenue difference",
+  "年度收入相差"
+ ],
+ [
+  "Revenue equals population × coverage × adoption × net revenue per person. The alternative applies an extra discount. Both use the same population. All inputs are illustrative.",
+  "收入等于目标人数、覆盖比例、采用比例和单位净收入之积。比较方案另扣一项折让。所有数据均为演示值，两个比例采用相同人群口径。"
+ ],
+ [
+  "Illustrative parameters for a personal demonstration. No employer is represented.",
+  "个人演示，使用虚构参数，不代表雇主。"
+ ],
+ [
+  "These are sample values. Set a distance, pool length and target time to plan each length. Use either yards or meters for both distances.",
+  "预填数字为示例数据。用三个数字把目标成绩拆成每一趟的计划。距离和池长可同用码或米。 下方为示例数据。"
+ ],
+ [
+  "Target distance",
+  "目标距离"
+ ],
+ [
+  "yards or meters",
+  "码或米"
+ ],
+ [
+  "Pool length",
+  "泳池长度"
+ ],
+ [
+  "same unit",
+  "同一单位"
+ ],
+ [
+  "Target time",
+  "目标用时"
+ ],
+ [
+  "seconds",
+  "秒"
+ ],
+ [
+  "Share of time in the first half",
+  "前半程用时占比"
+ ],
+ [
+  "Average per length",
+  "平均每趟"
+ ],
+ [
+  "Distance",
+  "距离"
+ ],
+ [
+  "Length time",
+  "本趟"
+ ],
+ [
+  "Elapsed time",
+  "累计"
+ ],
+ [
+  "Split the distance into two halves. Allocate time to each half using the chosen percentage, then divide it evenly within each half. Starts, turns and pacing can affect actual times.",
+  "按距离将比赛分成两半，先把总时间按设定比例分给前后半程，再在每段内均分。实际成绩受起跳、转身和体力分配影响。"
+ ],
+ [
+  "Added splits and pace comparison",
+  "增加分段成绩和配速对照"
+ ],
+ [
+  "Catalog",
+  "目录"
+ ],
+ [
+  "Browse by category. Dates indicate when a link, page or public repository was checked. Ongoing studies list only the research question.",
+  "按分类浏览。核对日期指入口、页面或公开仓库信息的检查日期。进行中的课题只列研究问题。"
+ ],
+ [
+  "Personal views based only on public information. They do not represent an employer. Examples use fictional data.",
+  "个人观点，仅基于公开资料，不代表雇主。示例使用虚构数据。"
+ ],
+ [
+  "25 websites",
+  "网站 25"
+ ],
+ [
+  "79 studies",
+  "研究 79"
+ ],
+ [
+  "8 documents",
+  "文档 8"
+ ],
+ [
+  "7 code projects",
+  "代码 7"
+ ],
+ [
+  "Static preview",
+  "静态预览"
+ ],
+ [
+  "Roadbook",
+  "自驾路书"
+ ],
+ [
+  "Research outlines in progress",
+  "进行中的研究提纲"
+ ],
+ [
+  "Not listed",
+  "这页暂未收录"
+ ],
+ [
+  "This project is not available to the public",
+  "这个项目暂未公开展示"
+ ],
+ [
+  "This link may come from an earlier catalog. Some material is under review. Only public versions are shown.",
+  "这条链接可能来自早期目录。部分资料正在复核，当前只展示公开版本。"
+ ],
+ [
+  "Browse the catalog",
+  "浏览全部目录"
+ ],
+ [
+  "Chinese characters",
+  "汉字"
+ ],
+ [
+  "English words",
+  "英文单词"
+ ],
+ [
+  "Total characters",
+  "总字符"
+ ],
+ [
+  "Separate line endings from PDF line breaks",
+  "分开处理行尾和 PDF 断行"
+ ],
+ [
+  "Content and feature changes by New York date.",
+  "按纽约日期记录网站的内容与功能变化。"
+ ],
+ [
+  "Aligned navigation and contact links across languages, featured three cases, labeled research data sources and added English URLs with redirects. Travel guides now use examples.",
+  "统一中英文导航与联系入口，首页选取三个案例，研究卡片注明数据类型。阅读页使用英文地址，保留旧链接跳转。旅行指南改为通用示例。"
+ ],
+ [
+  "The Southbound roadbook moved here. It is available through Family, the catalog and existing shared links.",
+  "《一路向南 · 南行手记》迁入本站。家庭页、目录和旧分享链接现在都能直达路书。"
+ ],
+ [
+  "Added Southbound to family travel and the public catalog.",
+  "在家庭页的亲子旅行和公开目录中加入《一路向南 · 南行手记》。"
+ ],
+ [
+  "Consolidated duplicate family links. Added primary sources and figures to check to research notes. Reduced layout shifts in the weather and exchange rate tools.",
+  "家庭页合并中国足球、匹兹堡和中国数据地图的重复入口。阶段简报和研究笔记补列原始来源与待核数字，天气和汇率页减少加载时的布局跳动。"
+ ],
+ [
+  "Added security headers and a search shortcut on the error page. Added large text to family pages and tools, plus share posters for the summer guide and toolbox.",
+  "补充安全响应头和找不到页面时的搜索入口。家庭与工具页增加大字开关，暑期指南和工具箱提供微信海报。"
+ ],
+ [
+  "Show existing studies first and let visitors expand work in progress. Revised reading times and added link checks.",
+  "研究中心默认展示已有内容，进行中课题可展开查看。调整阅读时间并加入外链检查。"
+ ],
+ [
+  "Aligned bilingual branding, reorganized Research, About and the catalog, and added sharing for summer filters.",
+  "统一中英文标识，整理研究中心、个人介绍和目录，支持分享暑期筛选条件。"
+ ],
+ [
+  "Clarified exchange rate sources, updated photo references and preserved intentional line breaks in the text tool.",
+  "标明汇率折算来源，更新签证照依据，保留文字整理中的正常换行。"
+ ],
+ [
+  "Changed the weather refresh and storage process to avoid duplicate updates.",
+  "调整天气抓取与保存流程，避免重复更新。"
+ ],
+ [
+  "Combined weather requests and validated each city separately.",
+  "合并两地天气请求，逐城校验返回数据。"
+ ],
+ [
+  "Added weather diagnostics and checked redirects at the source.",
+  "完善天气更新诊断，检查数据源跳转。"
+ ],
+ [
+  "Recorded scheduled update outcomes to help identify failed refreshes.",
+  "补充定时更新结果记录，便于识别刷新失败。"
+ ],
+ [
+  "Distinguished response errors from formatting errors. Retained the last available data after a failed update.",
+  "区分数据源响应异常和数据格式错误，读取失败时保留可用数据。"
+ ],
+ [
+  "Added weather for New York and Guangzhou, reference exchange rates and trend charts.",
+  "上线纽约与广州天气、参考汇率及走势图。"
+ ],
+ [
+  "Added photo, world time, lunar calendar, text and sample size tools.",
+  "工具箱收录证件照、时间与农历、文字整理和样本量计算。"
+ ],
+ [
+  "Added PDF creation, merging and text printing in the browser.",
+  "加入本地 PDF 工具，支持图片、文档合并和文字打印。"
+ ],
+ [
+  "Added a Pittsburgh weekend review and travel links.",
+  "加入匹兹堡周末回顾及相关旅行入口。"
+ ],
+ [
+  "Revised activity listings and updated the text list and downloadable guide.",
+  "校订暑期活动条目，同步文字版和可下载指南。"
+ ],
+ [
+  "Organized work, methods and source notes. Added the summer guide.",
+  "整理作品、方法和来源笔记，加入暑期活动指南。"
+ ],
+ [
+  "Fixed redirects and return paths for restricted projects.",
+  "修正受限项目的跳转和返回路径。"
+ ],
+ [
+  "Added server-side access checks for restricted projects.",
+  "为受限项目启用服务器端访问校验。"
+ ],
+ [
+  "Organized the home page around Work and Family. Retained the text catalog.",
+  "首页分为工作与研究、家庭与生活两个入口，保留文字版目录。"
+ ],
+ [
+  "Added swim pacing, energy and benefits comparisons and interactive models.",
+  "接入游泳配速、家庭用电、福利方案比较和互动模型。"
+ ],
+ [
+  "Organized projects by category and added keyword search and bookmarks.",
+  "整理项目目录，加入分类、关键词搜索和收藏。"
+ ],
+ [
+  "Use a whole number of pool lengths, up to 100.",
+  "请用泳池长度的整数倍作为目标距离，最多 100 趟。"
+ ],
+ [
+  "Foshan, Nanchang and Jingdezhen, with approximate locations",
+  "佛山、南昌和景德镇三城位置示意图"
+ ],
+ [
+  "The Allegheny and Monongahela form the Ohio River. Not to scale.",
+  "Allegheny 与 Monongahela 汇入 Ohio 的示意图，不按比例"
+ ],
+ [
+  "Text cleanup options",
+  "整理方式"
+ ],
+ [
+  "Text editor",
+  "文字编辑"
+ ],
+ [
+  "Type here or paste text copied from a PDF",
+  "在这里输入文字，或粘贴从 PDF 复制的内容"
+ ],
+ [
+  "Cleaned text will appear here. You can also edit it directly.",
+  "整理后的文字会出现在这里，也可以直接编辑"
+ ],
+ [
+  "Activities in Foshan",
+  "看佛山的活动"
+ ],
+ [
+  "Activities in Nanchang",
+  "看南昌的活动"
+ ],
+ [
+  "Activities in Jingdezhen",
+  "看景德镇的活动"
+ ],
+ [
+  "Enable JavaScript to process files on your device.",
+  "请启用 JavaScript，在本机处理文件。"
+ ],
+ ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
+]
