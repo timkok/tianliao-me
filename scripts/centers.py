@@ -44,7 +44,7 @@ def home(R,m):
  directory=root.select_one('.v-directory')
  directory.h2.string='Selected cases'
  cases=[('D22','Finding earlier research','Ranking reports by their highest term frequency across versions brought the target into the top three for 19 of 20 searches, up from 13 with the latest version alone.'),
-        ('denominators','Reading a survey','The same 34 yes votes represent 68% of 50 invitees and 85% of 40 respondents, so the choice of denominator explains the gap.'),
+        ('denominators','Reading a survey','Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. That’s 68% of all 50 surveys or 85% of the 40 that answered this question.'),
         ('s3','The price of a discount','Dividing fixed costs by the contribution per sale shows why a price cut from $50 to $45 raises break-even volume from 50 to 67 units.')]
  cards=''.join(f'<a class="tl-case" data-case data-record="{key}" href="{R[key]["url"]}"><strong>{h(title)}</strong><p>{h(summary)}</p></a>' for key,title,summary in cases)
  directory.select_one('.v-stats').replace_with(html('<div class="tl-cases">'+cards+'</div>'))
@@ -52,7 +52,7 @@ def home(R,m):
  directory.select_one('div').append(html('<button type="button" data-open-library>Search all projects <kbd>Ctrl / ⌘ K</kbd></button>'))
  directory.append(directory.select_one('div').extract())
  directory.h3.name='h2'
- root.select_one('.v-me p').string='My first questions came from environmental consulting. Today I work in pharmaceutical analytics. As a father, I enjoy finding a museum to visit, a new city to explore or a better way to understand a swim split.'
+ root.select_one('.v-me p').string='I started in environmental consulting and now work in pharmaceutical analytics. As a dad, I like exploring new cities, finding museums to visit and figuring out what changes from one lap to the next in the pool.'
  return str(root)
 def notice():return '<aside class="v-note">I use public information and illustrative examples. These are my personal views and do not represent my employer.</aside>'
 def research(R):

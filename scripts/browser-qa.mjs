@@ -86,6 +86,82 @@ try{
    await el.locator('..').screenshot({path:screens+'/review-'+t+'-zh.png'});await toggle()
   }
  });
+ // Verify the translated output itself, including redraws. Nav changes alone are insufficient.
+ const cleanEnglish=async selector=>{
+  const texts=await page.locator(selector).allTextContents();
+  assert.ok(texts.length,selector);
+  assert.doesNotMatch(texts.join(' '),/\p{Script=Han}/u);
+ };
+ for(const width of [320,375,390,430,768,1024,1440,1920]){
+  await page.setViewportSize({width,height:width<=430?844:1000});
+  for(const slug of ['benefits','summer','live','time','work/sample-size']){
+   const key=slug.split('/').pop(),lang=key==='sample-size'?'zh':'en';
+   const name=key+'-'+lang+'-'+width;
+   await run(name,async()=>{
+    await visit('/'+slug+'/?lang='+lang);
+    if(key==='live')await page.locator('#pair [data-code=EUR]').waitFor();
+    await layout(name);
+    if(width!==320&&width!==390)return;
+    if(key==='benefits'){
+     await cleanEnglish('.tool, .tool + details');
+     const range=page.locator('.tool input[type=range]');
+     await range.focus();await range.press('End');
+     assert.match(await page.locator('.tool article').textContent(),/200%/);
+     await toggle();assert.equal(await range.inputValue(),'200');await toggle();
+     await cleanEnglish('.tool');
+    }else if(key==='summer'){
+     await cleanEnglish('#groups,#filters,.act-options,#cards,#city');
+     for(const group of ['care','exchange','play']){
+      await page.locator('[data-group='+group+']').click();
+      await cleanEnglish('#cards,#filters,#note,.act-options,#results');
+     }
+     await page.locator('#city').selectOption('佛山');
+     await page.locator('#cards [data-compare]').first().click();
+     assert.match(await page.locator('.act-views').textContent(),/Compare 1\/4/);
+     await toggle();assert.equal(await page.locator('#city').inputValue(),'佛山');await toggle();
+     await cleanEnglish('#cards,#filters,.act-options');
+     await page.locator('.act-options').scrollIntoViewIfNeeded();
+     await layout('filters-selected-'+width);
+    }else if(key==='live'){
+     await cleanEnglish('#cnySource,#ratesBody,#weatherBody');
+     await page.locator('#fromAmount').fill('123.45');
+     await page.locator('#pair [data-code=EUR]').click();
+     await page.locator('#fahrenheit').click();
+     await page.locator('#cursor').press('Home');
+     await cleanEnglish('#inverse,#values,#weatherBody,#picked');
+     assert.match(await page.locator('#plot').getAttribute('aria-label'),/EUR/);
+     assert.match(await page.locator('#cursor').getAttribute('aria-valuetext'),/rate date/);
+     await toggle();assert.equal(await page.locator('#fromAmount').inputValue(),'123.45');await toggle();
+    }else if(key==='time'){
+     await cleanEnglish('#dst,#dayLabel,#overlap,#moment');
+     assert.match(await page.locator('#dst').textContent(),/daylight saving/i);
+     await page.locator('#planDate').fill('2027-03-14');await page.locator('#when').fill('02:30');
+     assert.match(await page.locator('#dayLabel').textContent(),/23 hours/);
+     assert.match(await page.locator('#moment').textContent(),/skip this time/);
+     await page.locator('#planDate').fill('2027-11-07');await page.locator('#when').fill('01:30');
+     assert.match(await page.locator('#dayLabel').textContent(),/25 hours/);
+     assert.ok(await page.locator('#fold').isVisible());
+     await cleanEnglish('#hours,#moment,#overlap,#fold');
+    }else{
+     assert.match(await page.locator('#point').textContent(),/5 个百分点.*2,184/);
+     await page.locator('#scale').selectOption('rel');
+     assert.match(await page.locator('#point').textContent(),/相对变化/);
+     await page.locator('#meanTab').click();
+     assert.match(await page.locator('#chartBox svg').getAttribute('aria-label'),/均值差/);
+     await page.locator('#chartBox').scrollIntoViewIfNeeded();await layout('chart-zh-'+width);
+    }
+   });
+  }
+ }
+ await page.setViewportSize({width:390,height:844});
+ await run('survey, profile and family gate',async()=>{
+  await visit('/?lang=en');
+  assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');
+  assert.match(await page.locator('.v-me p').textContent(),/As a dad,/);
+  assert.match(await page.locator('.tl-cases').textContent(),/50 returned surveys/);
+  await visit('/methods/?lang=en');
+  assert.match(await page.locator('table').textContent(),/34 \/ 50.*68%.*34 \/ 40.*85%/s);
+ });
  const pages=JSON.parse(read('rendered/v3/map.json'));
  for(const {path:p} of pages)await run('language '+p,async()=>{
   await visit(p+'?lang=en');

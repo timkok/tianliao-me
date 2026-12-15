@@ -213,12 +213,16 @@ def sitepage(p):
   if any(t in tag[k] for t in ['summer.js','desk.js','interface.js','tools.js']):tag[k]=tag[k].split('?')[0]+'?v=tl3'
  if not head.select_one('link[rel=icon]'):head.append(fragment('<link rel="icon" href="/logo.svg">'))
  edition.add(s,p,R,rec,en,origin,'--quick' in sys.argv)
+ # Load translated labels before the summer catalog restores an English search URL.
+ if p=='/summer/':
+  locale=s.find('script',src='/v3/locale-summer.js')
+  s.find('script',src=re.compile(r'(?:^|/)summer\.js')).insert_before(locale.extract())
  if '--quick' not in sys.argv and p not in ['/summer/','/catalog/']:
   import qrcode
   qrcode.make(origin+p).save(f.parent/'qr.png')
  finishing.enhance(s,p,en,fragment)
  labels.add(s,p,R,rec,en)
- edition.alt_text(s,R,en)
+ edition.alt_text(s,R,en,p)
  if rec and p.startswith('/read/'):
   for tag in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
    tag['content']=routes.reader_copy(tag['content'])

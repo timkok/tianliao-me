@@ -12,6 +12,22 @@ origin='https://'+urlsplit(rows[0]['share']).netloc
 allow={urlsplit(l.text).path for l in ET.parse(root/'sitemap.xml').findall('.//{*}loc')}
 assert allow==seo.approved(rows)
 assert all((root/p.strip('/')/'index.html').is_file() for p in allow)
+# Exercise indexing as a pure function. Never change the real approval file during tests.
+assert seo.resolve(rows, [])==seo.LANDINGS
+assert seo.resolve(rows, ['denominators'])==seo.LANDINGS|{'/methods/'}
+for invalid in [*([k] for k in seo.HOUSEHOLD),['denominators']*2, ['s0'],['not-a-project'],[{}],None]:
+ try:seo.resolve(rows, invalid)
+ except ValueError:pass
+ else:raise AssertionError(('unreviewed or protected entry accepted', invalid))
+example=next(r for r in rows if r['id']=='denominators')
+for hidden in [{'visibility':'PRIVATE'},{'visibility':'UNLISTED'},{'topic':'生活'},{'url':'/family/'},{'reader':'/members/'}]:
+ assert not seo.eligible(dict(example,**hidden))
+home=BeautifulSoup((root/'index.html').read_text(),'html.parser')
+assert home.select_one('.v-gate.green p').get_text()=='暑期活动、亲子旅行与实用工具。'
+assert '50 returned surveys' in home.select_one('.tl-cases').get_text()
+assert '50 invitees' not in home.get_text()
+assert '34 / 50' in (root/'methods/index.html').read_text() and '34 / 40' in (root/'methods/index.html').read_text()
+assert '广州塔与珠江两岸的城市天际线' in (root/'summer/index.html').read_text()
 problems=[];names=collections.defaultdict(list);refs=collections.defaultdict(set);local=set();anchors=[];ids={}
 def check(value,source):
  if not value:return

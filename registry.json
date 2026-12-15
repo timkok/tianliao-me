@@ -5867,7 +5867,7 @@
   {
     "id": "denominators",
     "name": "One sample, two different rates",
-    "desc": "50 人中有 34 人回答是。是否计入未回答者，决定了分母。",
+    "desc": "收回 50 份问卷，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。",
     "kind": "文档",
     "topic": "工具",
     "url": "/methods/",
@@ -5878,8 +5878,8 @@
     "disclosure": true,
     "title_en": "One sample, two different rates",
     "title_zh": "同一样本，两种比例",
-    "description_en": "How the same 34 positive responses can yield 68% or 85%.",
-    "description_zh": "50 人中有 34 人回答是。是否计入未回答者，决定了分母。",
+    "description_en": "Why 34 yes answers out of 50 returned surveys can yield 68% or 85%.",
+    "description_zh": "收回 50 份问卷，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。",
     "category": "文档",
     "tags": [
       "工具",

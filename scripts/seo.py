@@ -6,15 +6,29 @@ import xml.etree.ElementTree as ET
 LANDINGS = {'/', '/work/', '/research/', '/about/'}
 DENY = 'noindex,nofollow,noarchive'
 
+# Keep household studies out even when they qualify as public research.
+HOUSEHOLD = frozenset({'fin','energy','travel','D11','D12','D17'})
+FAMILY_ROUTES = ('/family/','/summer/','/swim/','/pittsburgh/','/southbound/',
+                 '/energy/','/benefits/','/life/','/members/')
+
+def candidate(r):
+    return (r['visibility'] == 'PUBLIC' and r['status'] in ('Published','Research Note')
+            and (r['kind'] == '研究' or r['status'] == 'Research Note')
+            and r['reader'].startswith(('/read/','/work/','/methods/')))
+
+def eligible(r):
+    return (candidate(r) and r['topic'] != '生活' and r['id'] not in HOUSEHOLD
+            and not r['url'].startswith(FAMILY_ROUTES))
+
+def resolve(rows, ids):
+    allowed = {r['id']:r['reader'] for r in rows if eligible(r)}
+    if (not isinstance(ids, list) or any(not isinstance(i,str) or i not in allowed for i in ids)
+            or len(set(ids)) != len(ids)):
+        raise ValueError('Expected unique IDs of reviewed public, non-family research details')
+    return LANDINGS.union(allowed[i] for i in ids)
+
 def approved(rows):
-    approved_ids = json.loads(Path('search-approvals.json').read_text())
-    eligible = {r['id']: r['reader'] for r in rows
-                if r['visibility'] == 'PUBLIC' and r['status'] in ('Published','Research Note')
-                and (r['kind'] == '研究' or r['status'] == 'Research Note')
-                and r['reader'].startswith(('/read/','/work/','/methods/'))}
-    if not isinstance(approved_ids, list) or any(i not in eligible for i in approved_ids):
-        raise ValueError('Only explicitly reviewed public research details can be indexed')
-    return LANDINGS.union(eligible[i] for i in approved_ids)
+    return resolve(rows, json.loads(Path('search-approvals.json').read_text()))
 
 def emit(root, rows, origin):
     pages = approved(rows)

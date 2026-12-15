@@ -388,3 +388,22 @@ html[data-language=en] .tl-summary span{display:block;font-size:.86rem;margin-to
  .v-page .v-figure input[type=range]{max-width:100%;min-height:44px}
  .tl-cases,.v-columns,.ed-columns{min-width:0}
 }
+
+/* English labels can span more than one line. Preserve the Chinese layout. */
+html[data-language=en] body[data-record=s0] :is(.topline,.tools,#groups,.bar nav,.status,.act-do,.act-views){flex-wrap:wrap}
+html[data-language=en] body[data-record=s0] :is(#filters button,#groups button,.act-do button,.act-views button){
+  white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;min-height:44px;line-height:1.35
+}
+html[data-language=en] body[data-record=s0] #groups button{flex:1 1 7rem;padding:8px 2px}
+html[data-language=en] body[data-record=s0] #detail .facts{grid-template-columns:minmax(0,6rem) minmax(0,1fr)}
+html[data-language=en] body[data-record=s0] .act-geo svg text{font-size:9px}
+html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line,.act-state){min-width:0;overflow-wrap:break-word}
+@media(max-width:600px){
+  html[data-language=en] body[data-record=s0] #groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+  html[data-language=en] body[data-record=s0] #groups button{font-size:.875rem}
+  html[data-language=en] body[data-record=s0] .search{width:100%;min-width:0}
+  html[data-language=en] body[data-record=s0] .bar{flex-wrap:wrap;gap:6px}
+  html[data-language=en] body[data-record=s0] .select select{min-height:44px;max-width:100%}
+  html[data-language=en] body[data-record=s0] .scene>img{width:100%}
+  html[data-language=en] .forecast-row .condition{white-space:normal;line-height:1.25}
+}

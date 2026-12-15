@@ -51,6 +51,8 @@ def add(s,p,R,x,en,origin,quick):
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
  if contact.settings.get('email'):js('contact')
+ if p in ('/benefits/','/summer/','/live/','/time/','/work/sample-size/'):
+  js('locale-'+p.strip('/').split('/')[-1])
  js('ui')
  for t in s.select('link[rel=icon]'):t['href']='/v3/brand/tl.svg'
  s.head.append(html('<link rel="apple-touch-icon" href="/v3/brand/tl-180.png">'))
@@ -117,10 +119,11 @@ def add(s,p,R,x,en,origin,quick):
   for t in s.select('link[rel=canonical],meta[property="og:url"]'):t['href' if t.has_attr('href') else 'content']=origin+p
 
 
-def alt_text(s,R,en):
+def alt_text(s,R,en,page):
+ from urllib.parse import urljoin
  # Decorative brand variants are already named by the parent link.
  for el in s.select('img'):
-  url=el['src'].split('?')[0]
+  url=urljoin(page,el['src'].split('?')[0])
   if url.startswith(('/v3/thumbs/','/v3/brand/')) or url in ['/work.svg','/family.svg','/v3/ridge.svg','/v2/surface.svg']:
    el['alt']=''
    el['aria-hidden']='true'
@@ -129,7 +132,7 @@ def alt_text(s,R,en):
    '/v2/model.jpg':('At $45 per unit, 67 sales cover fixed costs','单价为 45 美元时，售出 67 件即可覆盖固定成本'),
    '/v2/summer.jpg':('Summer activity filters by city and program type','按城市和活动类型筛选暑期活动'),
    '/tools/share.png':('Scan to open the toolkit','微信扫一扫打开工具箱'),
-   'river.svg':('The rivers meet at the tip of the city','三河交汇示意图'),
+   '/summer/river.svg':('Canton Tower and the Guangzhou skyline along the Pearl River','广州塔与珠江两岸的城市天际线'),
    '/pdf/photos.svg':('Photos arranged on a PDF page','照片转成 PDF 的页面示意'),
    '/pdf/pages.svg':('PDF pages in merge order','合并多个 PDF 的页面顺序')}
   if url not in labels:raise ValueError(('Image needs review',url))

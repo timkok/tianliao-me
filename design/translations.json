@@ -12,16 +12,12 @@
   "探索工作"
  ],
  [
-  "Summer activities,",
-  "暑期活动、"
+  "Summer activities, family trips and everyday tools.",
+  "暑期活动、亲子旅行与实用工具。"
  ],
  [
   "family trips",
   "亲子旅行"
- ],
- [
-  "and everyday tools",
-  "与实用工具"
  ],
  [
   "Explore family life",
@@ -124,8 +120,8 @@
   "示例数据"
  ],
  [
-  "The same 34 yes votes represent 68% of 50 invitees and 85% of 40 respondents, so the choice of denominator explains the gap.",
-  "同样是 34 人赞同，分母选 50 名受邀者时占 68%，选 40 名答卷者时占 85%，差距完全来自分母。"
+  "Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. That’s 68% of all 50 surveys or 85% of the 40 that answered this question.",
+  "收到的 50 份问卷中，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。按全部问卷计算，赞同率为 68%。只看回答了这道题的 40 人，赞同率为 85%。"
  ],
  [
   "The price of a discount",
@@ -148,8 +144,8 @@
   "关于廖天"
  ],
  [
-  "My first questions came from environmental consulting. Today I work in pharmaceutical analytics. As a father, I enjoy finding a museum to visit, a new city to explore or a better way to understand a swim split.",
-  "我最初关心的问题来自环境咨询工作。现在我从事医药数据分析。做了爸爸以后，我也喜欢找一家博物馆逛逛、去一座陌生的城市走走，或是琢磨怎样读懂游泳分段成绩。"
+  "I started in environmental consulting and now work in pharmaceutical analytics. As a dad, I like exploring new cities, finding museums to visit and figuring out what changes from one lap to the next in the pool.",
+  "我从环境咨询做起，现在从事医药数据分析。做了爸爸以后，我喜欢逛陌生的城市，找有意思的博物馆，也爱琢磨游泳时前后两趟的用时为什么不同。"
  ],
  [
   "More about me",
@@ -476,8 +472,8 @@
   "研究方法 · 示例数据"
  ],
  [
-  "Thirty-four people said yes. Ten of the fifty surveyed skipped the question. Which denominator belongs in the headline?",
-  "50 名受访者中 34 人回答“是”，10 人跳过了问题。标题应使用哪个分母？"
+  "Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. Which denominator belongs in the headline?",
+  "收到的 50 份问卷中，34 人回答“是”，6 人回答“否”，10 人跳过了这道题。标题应使用哪个分母？"
  ],
  [
   "See the counts and uncertainty bounds",
@@ -488,8 +484,8 @@
   "分母包括谁？"
  ],
  [
-  "All 50 people · 68%",
-  "全部 50 人 · 68%"
+  "All 50 returned surveys · 68%",
+  "全部 50 份问卷 · 68%"
  ],
  [
   "40 who answered · 85%",
@@ -1684,8 +1680,8 @@
   "从人数开始"
  ],
  [
-  "Imagine 50 responses to a survey. Of those, 34 say yes, 6 say no, and 10 leave the question blank. A dashboard displays 68%. A second report displays 85%. Both used exactly the same data.",
-  "假设调查了 50 人。34 人回答是，6 人回答否，10 人未作答。"
+  "Imagine receiving 50 surveys back. On one question, 34 people say yes, 6 say no and 10 leave it blank. A dashboard displays 68%. A second report displays 85%. Both used exactly the same data.",
+  "假设收回 50 份问卷。其中一道题有 34 人回答“是”，6 人回答“否”，10 人留空。看板显示 68%，另一份报告显示 85%。两者用的是同一组数据。"
  ],
  [
   "Question",
@@ -2424,8 +2420,8 @@
   "当前筛选条件的二维码"
  ],
  [
-  "The rivers meet at the tip of the city",
-  "三河交汇示意图"
+  "Canton Tower and the Guangzhou skyline along the Pearl River",
+  "广州塔与珠江两岸的城市天际线"
  ],
  [
   "Photos arranged on a PDF page",
@@ -3310,5 +3306,13 @@
  [
   "No time saved.",
   "没有节省时间。"
+ ],
+ [
+  "Main",
+  "主导航"
+ ],
+ [
+  "Search projects (Ctrl / ⌘ K)",
+  "全站搜索 (Ctrl / ⌘ K)"
  ]
 ]

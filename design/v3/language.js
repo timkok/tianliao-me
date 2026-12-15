@@ -23,6 +23,8 @@
   const skip='#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
+    const local=window.tlToolText?.(k,lang);
+    if(local!=null)return text.replace(text.trim(),()=>local);
     let result=v.get(k);
     if(!result&&lang==='en'&&/^(?:取消收藏|收藏|加入对比|移除对比)\s+/.test(k)){
       const [,action,name]=k.match(/^(\S+)\s+(.+)$/);
@@ -78,11 +80,11 @@
     if(el.nodeType!==1||el.closest('[data-user-content],textarea,[contenteditable],script,style'))return;
     const tree=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     for(let n=tree.nextNode();n;n=tree.nextNode())textNode(n);
-    const nodes=[el,...el.querySelectorAll('[placeholder],[aria-label],[title],img[alt]')];
+    const nodes=[el,...el.querySelectorAll('[placeholder],[aria-valuetext],[aria-label],[title],img[alt]')];
     for(const target of nodes){
       if(target.closest('[data-lang-toggle],#tianv11lab,#tianv11life,[data-user-content]'))continue;
       let map=attrs.get(target)||{};
-      for(const key of ['placeholder','aria-label','title','alt']){
+      for(const key of ['placeholder','aria-label','aria-valuetext','title','alt']){
         if(!target.hasAttribute(key))continue;
         const now=target.getAttribute(key),last=map[key];
         const native=last&&last.output===now?last.native:now;
@@ -130,7 +132,7 @@
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
     }
     document.querySelectorAll('.v-family,.v-gate.green').forEach(n=>n.lang=html.lang);
-    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','alt','placeholder','title']});
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','aria-valuetext','alt','placeholder','title']});
   }
   button.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';apply(true)});
   window.addEventListener('pageshow',e=>{if(e.persisted)try{const explicit=new URL(location.href).searchParams.get('lang');const v=valid(explicit)?explicit:localStorage.getItem('tl-lang');if(valid(v)&&lang!==v){lang=v;apply(false)}}catch{}});
