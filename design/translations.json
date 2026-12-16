@@ -4266,5 +4266,6 @@
   ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"],
   ["The home page now shows the five newest site updates, read from the changelog, with a link to the full list.", "首页「网站更新」改为自动显示最近五条更新记录，并链接到完整的更新记录。"],
   ["Added popular tool links under the home page Tools card: weather and exchange rates, PDF, photo sizing and time zones.", "首页工具箱下方加入常用工具链接：两地天气与汇率、PDF、证件照和中美时间。"],
-  ["Home entry cards now title in the current language, the price model heading follows the slider, and the footer no longer lists Tools twice.", "首页三个入口的大标题跟随当前语言；价格模型的标题随滑块变化；页脚不再重复「工具箱」。"]
+  ["Home entry cards now title in the current language, the price model heading follows the slider, and the footer no longer lists Tools twice.", "首页三个入口的大标题跟随当前语言；价格模型的标题随滑块变化；页脚不再重复「工具箱」。"],
+  ["The home page now highlights research, tools and family life with consistent bilingual copy and a clearer mobile layout.", "首页突出研究、工具与家庭生活三个入口，统一双语文案并优化窄屏布局。"]
 ]

@@ -65,6 +65,7 @@ def add(s,p,R,x,en,origin,quick):
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
  if p=='/':
+  css('home')
   # Media queries on speculative preloads must be evaluated after the viewport declaration.
   s.select_one('meta[http-equiv="Content-Security-Policy"]').insert_after(
    s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/work.svg','media':'(max-width:760px)','fetchpriority':'high'}))

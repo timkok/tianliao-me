@@ -118,6 +118,8 @@ def filters():
 def sitepage(p):
  f=path(p);s=fragment(f.read_text());en=s.html.get('lang')=='en';head=s.head
  if p in special:en=not p.startswith('/family/') and p!='/changelog/';s.html['lang']='en' if en else 'zh-CN'
+ if p=='/':
+  for legacy_css in head.select('link[rel=stylesheet][href^="/portal.css"]'):legacy_css.decompose()
  if not s.select_one('meta[name=referrer]'):head.append(fragment('<meta name="referrer" content="no-referrer">'))
  csp=head.select_one('meta[http-equiv="Content-Security-Policy"]');assert csp,p
  if p=='/catalog/':
@@ -137,7 +139,8 @@ def sitepage(p):
   for m in s.select('meta[property="og:title"]'):m['content']=title
   for m in s.select('meta[property="og:image"]'):m['content']=origin+p+'share.png'
   if p in ['/','/about/']:
-   for m in s.select('meta[property="og:description"],meta[name=description]'):m['content']='Making better decisions with data and AI. 用数据理解世界，用 AI 改善生活。'
+   description='Decision analysis, completed public research, browser-based tools and family guides. 用数据理解世界，用 AI 改善生活。' if p=='/' else 'Making better decisions with data and AI. 用数据理解世界，用 AI 改善生活。'
+   for m in s.select('meta[property="og:description"],meta[name=description]'):m['content']=description
   r=dict(id={'/':'front','/work/':'professional','/family/':'family','/about/':'biography'}.get(p,'section-'+edition.tag(p)),title_en=title.split(' · ')[0] if p!='/' else 'Making better decisions with data and AI.',title_zh=title.split(' · ')[0],featured='family' if not en else False,language='en' if en else 'zh',topic='Work & Research' if en else '家庭与生活',share=origin+p,status='Tian Liao')
   if '--quick' not in sys.argv:
    art.sharepic(out,r);shutil.copy(out/'v2/og'/(r['id']+'.png'),f.parent/'share.png')

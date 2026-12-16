@@ -22,7 +22,7 @@
   // A ?lang= link is an explicit choice: keep it for the next page, as the toggle does.
   if(valid(params.get('lang'))&&params.get('lang')!==saved)try{localStorage.setItem('tl-lang',params.get('lang'))}catch{}
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
-  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  const skip='[data-source-text],[data-l10n-en][data-l10n-zh],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
     if(lang==='en'){
@@ -137,6 +137,18 @@
       }
       attrs.set(target,map)
     }
+    localizeExplicit(el);
+  }
+  function localizeExplicit(el){
+    const selector='[data-l10n-en][data-l10n-zh]';
+    const nodes=[...(el.matches(selector)?[el]:[]),...el.querySelectorAll(selector)];
+    for(const node of nodes){
+      const key=lang==='en'?'data-l10n-en':'data-l10n-zh';
+      const text=node.getAttribute(key);
+      if(text===null)continue;
+      if(node.textContent!==text)node.textContent=text;
+      node.lang=lang==='en'?'en':'zh-CN';
+    }
   }
   function syncDemo(){
     let el=document.querySelector('#tianv11lab [data-do=lang],#tianv11life [data-do=lang]');
@@ -197,17 +209,11 @@
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
     }
     document.querySelectorAll('.v-family').forEach(n=>n.lang=html.lang);
-    // Entry cards: the large title uses the page language, the small label the other one.
-    for(const title of document.querySelectorAll('.v-gate>strong[data-en]')){
-      const label=title.parentElement.querySelector(':scope>span:first-of-type'),other=lang==='en'?'zh':'en';
-      title.textContent=title.dataset[lang];title.lang=lang==='en'?'en':'zh-CN';
-      if(label){const text=[...label.childNodes].find(n=>n.nodeType===3&&n.data.trim());if(text)text.data=' '+title.dataset[other];label.lang=other==='en'?'en':'zh-CN'}
-    }
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','aria-valuetext','alt','placeholder','title']});
   }
   button.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';apply(true)});
   window.addEventListener('pageshow',e=>{if(e.persisted)try{const explicit=new URL(location.href).searchParams.get('lang');const v=valid(explicit)?explicit:localStorage.getItem('tl-lang');if(valid(v)&&lang!==v){lang=v;apply(false)}}catch{}});
-  if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',()=>apply(false),{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>apply(false),{once:true});
   else apply(false);
   window.addEventListener('load',syncDemo,{once:true});
 })();

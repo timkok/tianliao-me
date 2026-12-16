@@ -93,7 +93,7 @@ async function onPage(url,name,fn,deny=false){
   assert.equal(d.documentElement.lang,'en')
  },true);
  await onPage('/?lang=en','Full family sentence, approved profile and denominator counts',async({one,toggle})=>{
-  assert.equal(one('.v-gate.green p').textContent,'Summer activities, family trips and everyday tools.');
+  assert.equal(one('.v-gate[href="/family/"] p').textContent,'Family trips, swim tools and seasonal guides.');
   assert.equal(one('.v-me p').textContent,require('../approved-profile.json').en);
   assert.match(one('.tl-cases').textContent,/50 returned surveys, 34 said yes, 6 said no and 10 skipped/);
   toggle();await wait();assert.match(one('.tl-cases').textContent,/50 份问卷/);
