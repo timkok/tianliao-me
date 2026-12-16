@@ -330,7 +330,7 @@ try{
   assert.equal(tag.replaceAll(' ',''),expect);
   for(const lang of ['en','zh','en','zh']){
    assert.ok((await page.locator('html').getAttribute('lang')).startsWith(lang));
-   assert.deepEqual((await page.locator('#tl-nav a').allTextContents()).map(x=>x.trim()),lang==='en'?['Work','Research','Family','About','Private']:['工作','研究','家庭','关于','私人专区']);
+   assert.deepEqual((await page.locator('#tl-nav a').allTextContents()).map(x=>x.trim()),lang==='en'?['Work','Research','Tools','Family','About','Private']:['工作','研究','工具箱','家庭','关于','私人专区']);
    await toggle()
   }
   await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'en');
