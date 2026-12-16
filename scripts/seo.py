@@ -37,7 +37,7 @@ def emit(root, rows, origin):
         ET.SubElement(ET.SubElement(tree, 'url'), 'loc').text = origin + url
     ET.indent(tree)
     ET.ElementTree(tree).write(root/'sitemap.xml', encoding='utf-8', xml_declaration=True)
-    (root/'robots.txt').write_text('User-agent: *\nDisallow: /members/\n\nSitemap: '+origin+'/sitemap.xml\n')
+    (root/'robots.txt').write_text('# Source: https://github.com/timkok/tianliao-me\nUser-agent: *\nDisallow: /members/\n\nSitemap: '+origin+'/sitemap.xml\n')
     return pages
 
 def apply(doc, p, allowed, origin):
