@@ -511,3 +511,11 @@ html[data-theme=dark] .v-gate.tools{--gate:#3a2414;background:#3a2414;border-col
 html[data-theme=dark] .v-page .v-gate.tools>span:first-of-type{color:#ffc58f}
 html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
 @media(max-width:760px){.v-gate.tools img{width:95%}.v-gate.tools p{max-width:62%}.v-page .v-gate.tools{min-height:158px}}
+/* Home: the newest site updates, read from the changelog. */
+.tl-updates{list-style:none;margin:0;padding:0}
+.tl-updates li{display:flex;gap:18px;align-items:baseline;border-top:1px solid var(--edge);padding:11px 0;font-size:.98rem;line-height:1.5}
+.tl-updates li:first-child{border-top:0;padding-top:0}
+.tl-updates time{flex:none;color:var(--shade);font-size:.9rem;font-variant-numeric:tabular-nums}
+.tl-updates span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-directory .tl-updates+.v-link{margin-top:10px}
+@media(max-width:520px){.tl-updates li{gap:12px;font-size:.95rem}}
