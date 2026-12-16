@@ -44,4 +44,4 @@ Read AGENTS.md. Run the complete checks with
 
 For browser checks install playwright@1.60.0 alongside jsdom in the same npm command, run npx playwright install chromium and start npm run dev. In a second terminal run node scripts/browser-qa.mjs. Screenshots and logs are written to qa-preview/. The workflow builds a localhost preview and runs Chromium. It never deploys.
 
-每次从最新版开分支，提交 PR 给 @timkok 审核。合并只更新公开源码。上线由站主在原托管项目另行操作。只移植已批准的前端改动，保留线上后端、权限、定时任务与数据绑定。不要用此仓库整体覆盖生产项目。GitHub 回退请为 revert 提交开 PR，生产回退应保留当前旅行隐私处理。
+每次从最新版开分支，提交 PR 给 @timkok 审核。站主在对话中对某个 PR 明确说“上线”后，才可合并；合并到 main 后由私有部署流水线自动构建、测试、冒烟检查并发布。只移植已批准的前端改动，保留线上后端、权限、定时任务与数据绑定。不要用此仓库整体覆盖生产项目。GitHub 回退请为 revert 提交开 PR，生产回退应保留当前旅行隐私处理。
