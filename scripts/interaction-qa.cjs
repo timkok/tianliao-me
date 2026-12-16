@@ -83,6 +83,13 @@ async function onPage(url,name,fn,deny=false){
   input('[data-n0]','');assert.equal(one('[data-volume]').textContent,'Check inputs');
   toggle();assert.equal(one('[data-n0]').value,'');input('[data-n0]','1000');assert.match(one('[data-volume]').textContent,/^67/)
  });
+ for(const lang of ['en','zh'])await onPage('/family/?lang='+lang,'A ?lang= link is saved for the next page',async({w,d})=>{
+  assert.equal(w.localStorage.getItem('tl-lang'),lang);
+  assert.equal(d.documentElement.lang,lang==='en'?'en':'zh-CN')
+ });
+ await onPage('/family/?lang=en','A ?lang= link with storage disabled still renders',async({d})=>{
+  assert.equal(d.documentElement.lang,'en')
+ },true);
  await onPage('/?lang=en','Full family sentence, approved profile and denominator counts',async({one,toggle})=>{
   assert.equal(one('.v-gate.green p').textContent,'Summer activities, family trips and everyday tools.');
   assert.equal(one('.v-me p').textContent,require('../approved-profile.json').en);

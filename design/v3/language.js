@@ -19,6 +19,8 @@
   try{saved=localStorage.getItem('tl-lang')}catch{}
   const valid=s=>s==='en'||s==='zh';
   const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
+  // A ?lang= link is an explicit choice: keep it for the next page, as the toggle does.
+  if(valid(params.get('lang'))&&params.get('lang')!==saved)try{localStorage.setItem('tl-lang',params.get('lang'))}catch{}
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
   const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){

@@ -109,6 +109,13 @@ try{
   assert.equal(await page.locator('#tl-nav a:focus').count(),1);await layout('menu-320-'+lang);
   await page.keyboard.press('Escape');assert.equal(await page.locator('[data-menu]:focus').count(),1);
  });
+ // A ?lang= link must carry to the next page even when nothing was saved before.
+ for(const lang of ['zh','en'])for(const section of ['/work/','/family/'])await run('lang link carries '+lang+' '+section,async()=>{
+  await visit('/');await page.evaluate(()=>localStorage.removeItem('tl-lang'));
+  await visit('/?lang='+lang);
+  await Promise.all([page.waitForURL(origin+section),page.locator('main a[href="'+section+'"]').first().click()]);
+  assert.equal(await page.evaluate(()=>document.documentElement.lang),lang==='en'?'en':'zh-CN');
+ });
  await run('dark and large text',async()=>{
   await visit('/southbound/?lang=en');await page.locator('[data-dark]').click();
   const large=page.locator('[data-tl-large]');await large.click();
