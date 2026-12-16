@@ -4231,5 +4231,6 @@
 ,
  ["Homepage polish: a larger logo, even navigation spacing with hover and current-page states, clearer entry cards and a tighter first screen on phones.", "首页细节调整：标志放大，导航间距统一并加入悬停和当前页状态，两个入口卡片层级更清楚，手机首屏更紧凑。"],
   ["Links with ?lang= now remember the chosen language, so the Work and Family sections no longer switch back to their default.", "带 ?lang= 的链接会记住所选语言，进入工作或家庭栏目后不再切回默认语言。"],
-  ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"]
+  ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"],
+  ["The logo marks the homepage. Navigation keeps your language when storage is blocked, and empty contact fields are hidden.", "首页标志标明当前位置，禁用本地存储时主导航也能保留所选语言，未填写的联系方式不再显示。"]
 ]

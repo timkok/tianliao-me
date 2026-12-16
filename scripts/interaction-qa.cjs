@@ -90,6 +90,15 @@ async function onPage(url,name,fn,deny=false){
  await onPage('/family/?lang=en','A ?lang= link with storage disabled still renders',async({d})=>{
   assert.equal(d.documentElement.lang,'en')
  },true);
+ await onPage('/?lang=zh','Navigation carries the selected language without storage',async({one,toggle})=>{
+  for(const lang of ['zh','en']){
+   for(const link of ['.tl-logo','#tl-nav a[href^="/tools/"]','.v-gate','.v-gate.green','.v-gate.tools','.tl-end a']){
+    assert.equal(one(link).search,'?lang='+lang);
+   }
+   assert.equal(one('#tl-nav a[href="/members/"]').search,'');
+   toggle();await wait()
+  }
+ },true);
  await onPage('/?lang=en','Full family sentence, approved profile and denominator counts',async({one,toggle})=>{
   assert.equal(one('.v-gate.green p').textContent,'Summer activities, family trips and everyday tools.');
   assert.equal(one('.v-me p').textContent,require('../approved-profile.json').en);

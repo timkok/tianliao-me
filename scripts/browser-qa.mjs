@@ -93,7 +93,10 @@ try{
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
-    if(p==='/')await homeGrid(width,'zh');
+    if(p==='/'){
+     await homeGrid(width,'zh');
+     assert.equal(await page.locator('html').getAttribute('data-language'),'zh');
+    }
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){
@@ -102,6 +105,31 @@ try{
     }
    });
   }
+   for(const lang of ['zh','en'])await run('home actions '+width+' '+lang,async()=>{
+    await visit('/?lang='+lang);
+    assert.equal(await page.locator('html').getAttribute('data-language'),lang);
+    assert.equal(await page.locator('.tl-logo[aria-current="page"]').count(),1);
+    const gates=page.locator('.v-gate');
+    assert.equal(await gates.count(),3);
+    await gates.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+    const shot=theme=>page.screenshot({path:out+'/core/home-'+width+'-'+lang+'-'+theme+'.jpg',type:'jpeg',quality:90,animations:'disabled'});
+    await shot('light');
+    const theme=page.locator('[data-dark]').first();
+    await theme.click();
+    try{
+     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+     await layout('home-dark-'+width+'-'+lang,false);
+     await checkBrand('home-dark-'+width+'-'+lang);
+     await shot('dark');
+    }finally{await theme.click()}
+    for(const path of ['/work/','/family/','/tools/']){
+     await page.locator('.v-gate[href="'+path+'"] .ed-go').click();
+     await page.waitForURL(url=>url.pathname===path);
+     assert.equal(await page.locator('html').getAttribute('data-language'),lang);
+     assert.equal(await page.locator('#tl-nav a[aria-current]').first().evaluate(a=>a.pathname),path);
+     await visit('/?lang='+lang);
+    }
+   });
  }
  await page.setViewportSize({width:320,height:820});
  for(const lang of ['zh','en'])await run('navigation '+lang,async()=>{
@@ -109,8 +137,22 @@ try{
   assert.equal(await page.locator('#tl-nav a:focus').count(),1);await layout('menu-320-'+lang);
   await page.keyboard.press('Escape');assert.equal(await page.locator('[data-menu]:focus').count(),1);
  });
+ for(const width of [320,375,1024,1440])for(const lang of ['zh','en'])await run('tools navigation '+width+' '+lang,async()=>{
+  await page.setViewportSize({width,height:850});
+  await visit('/?lang='+lang);
+  if(width<=970)await page.locator('[data-menu]').click();
+  const tools=page.locator('#tl-nav a[href="/tools/"]');
+  assert.equal(await tools.innerText(),lang==='zh'?'工具箱':'Tools');
+  await tools.focus();await page.keyboard.press('Enter');await page.waitForURL(origin+'/tools/');
+  assert.equal(await page.locator('html').getAttribute('data-language'),lang);
+  assert.equal(await tools.getAttribute('aria-current'),'page');
+  await layout('tools-nav-'+width+'-'+lang,false);
+  await toggle();
+  assert.equal(await tools.textContent(),lang==='zh'?'Tools':'工具箱');
+ });
+ await page.setViewportSize({width:320,height:820});
  // A ?lang= link must carry to the next page even when nothing was saved before.
- for(const lang of ['zh','en'])for(const section of ['/work/','/family/'])await run('lang link carries '+lang+' '+section,async()=>{
+ for(const lang of ['zh','en'])for(const section of ['/work/','/family/','/tools/'])await run('lang link carries '+lang+' '+section,async()=>{
   await visit('/');await page.evaluate(()=>localStorage.removeItem('tl-lang'));
   await visit('/?lang='+lang);
   await Promise.all([page.waitForURL(origin+section),page.locator('main a[href="'+section+'"]').first().click()]);

@@ -7,6 +7,7 @@ from urllib.parse import urljoin,urlsplit,unquote
 from bs4 import BeautifulSoup
 os.chdir(Path(__file__).resolve().parents[1])
 root=Path('rendered')
+has_contact=any(json.loads(Path('contact.json').read_text()).values())
 rows=json.loads((root/'collection.json').read_text())
 origin='https://'+urlsplit(rows[0]['share']).netloc
 allow={urlsplit(l.text).path for l in ET.parse(root/'sitemap.xml').findall('.//{*}loc')}
@@ -74,7 +75,9 @@ for f in root.rglob('index.html'):
  assert not s.select('svg:not([aria-hidden=true]):not([aria-label]),canvas:not([aria-label])'),path
  assert s.select_one('meta[property="og:url"]')['content']==origin+path,path
  assert [t['content'] for t in s.select('meta[name=googlebot]')]==([] if path in allow else [seo.DENY]),path
- assert len(s.select('.tl-contact .tl-channels'))==1,path
+ assert len(s.select('.tl-contact .tl-channels'))==int(has_contact),path
+ assert not s.select('.tl-channels small'),path
+ if not has_contact:assert not s.select('.tl-contact,#contact,a[href="/about/#contact"]'),path
  assert [a['href'] for a in s.select('#tl-nav a')]==['/work/','/research/','/tools/','/family/','/about/','/members/'],path
  if path in ('/','/work/','/research/') or path.startswith('/research/'):
   for a in s.select('.tl-case,.ed-item'):
