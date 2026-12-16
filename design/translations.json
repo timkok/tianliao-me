@@ -24,6 +24,12 @@
   "走进家庭"
  ],
  [
+  "PDF, photos, time zones and calculators. Everything runs in your browser.",
+  "PDF、照片、时区和计算器，全部在浏览器里运行。"
+ ],
+ [
+  "Open tools",
+  "打开工具箱",
   "Site updates",
   "网站更新"
  ],
@@ -4231,5 +4237,6 @@
 ,
  ["Homepage polish: a larger logo, even navigation spacing with hover and current-page states, clearer entry cards and a tighter first screen on phones.", "首页细节调整：标志放大，导航间距统一并加入悬停和当前页状态，两个入口卡片层级更清楚，手机首屏更紧凑。"],
   ["Links with ?lang= now remember the chosen language, so the Work and Family sections no longer switch back to their default.", "带 ?lang= 的链接会记住所选语言，进入工作或家庭栏目后不再切回默认语言。"],
+  ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"],
   ["The home page now shows the five newest site updates, read from the changelog, with a link to the full list.", "首页「网站更新」改为自动显示最近五条更新记录，并链接到完整的更新记录。"]
 ]

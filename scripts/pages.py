@@ -16,14 +16,15 @@ icons={
 'calendar':'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 14h1m4 0h1m-6 3h1',
 'globe':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
 'close':'M5 5l14 14M5 19 19 5',
+'tools':'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',
 'share':'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0'}
 def icon(i):return f'<svg class="vi i-{i}" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{icons[i]}"/></svg>'
 def primary(en,member,active=''):
- names=('Work','Research','Family','About','Private') if en else ('工作','研究','家庭','关于','私人专区')
- urls=('/work/','/research/','/family/','/about/',member)
+ names=('Work','Research','Tools','Family','About','Private') if en else ('工作','研究','工具箱','家庭','关于','私人专区')
+ urls=('/work/','/research/','/tools/','/family/','/about/',member)
  return ''.join('<a href="'+url+'"'+(' aria-current="page"' if active==url else '')+'>'+label+'</a>' for url,label in zip(urls,names))
 def navigation(p,en,member):
- active='/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/swim/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else p
+ active='/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/swim/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else '/tools/' if p.startswith(('/tools/','/pdf/','/photo/','/text/','/live/','/time/','/energy/','/benefits/')) else p
  links=primary(en,member,active)
  search='Search projects' if en else '全站搜索'
  return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/" aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="34"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="34"></a>
@@ -54,7 +55,8 @@ def pages(R):
  def picks(k):return ''.join(link(x['id'],k=='research') for x in sorted(R.values(),key=lambda a:a.get('display_order',100)) if x['featured']==k)
  cards=f'''<div class="v-gates">
  <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span>{icon('analysis')} 工作与研究</span><strong>Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
- <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a></div>'''
+ <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a>
+ <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span>{icon('tools')} 工具箱</span><strong>Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a></div>'''
  model=f'''<section class="v-experiment" id="experiment"><div class="v-flex"><div class="v-label">{icon('sliders')} Interactive model</div><span>Illustrative Example</span></div>
  <div class="v-exp-grid"><div><h2>What happens when you cut the price by 10%?</h2>
  <p>Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.</p>

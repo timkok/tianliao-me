@@ -64,7 +64,7 @@ for p,r in sorted(responses.items()):
  hits=codes.findall(re.sub(r'https?://[^\s]+','',text))
  vis.append([p,len(hits),' '.join(set(hits)),'静态正文、标题、元数据、无障碍属性'])
  group=d.select_one('.tl-contact')
- assert group and len(d.select('#tl-nav a'))==5
+ assert group and len(d.select('#tl-nav a'))==6
  if not any(json.loads(Path('contact.json').read_text()).values()):assert len(group.select('small'))==2
  contact.append([p,group.get_text(' ',strip=True),group.a['href'],' | '.join(a.get_text(strip=True) for a in d.select('#tl-nav a'))])
  for t in d.select('.tl-data'):

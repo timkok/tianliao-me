@@ -154,7 +154,7 @@ def alt_text(s,R,en,page):
  # Decorative brand variants are already named by the parent link.
  for el in s.select('img'):
   url=urljoin(page,el['src'].split('?')[0])
-  if url.startswith(('/v3/thumbs/','/v3/brand/')) or url in ['/work.svg','/family.svg','/v3/ridge.svg','/v2/surface.svg']:
+  if url.startswith(('/v3/thumbs/','/v3/brand/')) or url in ['/work.svg','/family.svg','/tools.svg','/v3/ridge.svg','/v2/surface.svg']:
    el['alt']=''
    el['aria-hidden']='true'
    continue
