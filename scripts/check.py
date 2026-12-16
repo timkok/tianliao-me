@@ -23,7 +23,7 @@ example=next(r for r in rows if r['id']=='denominators')
 for hidden in [{'visibility':'PRIVATE'},{'visibility':'UNLISTED'},{'topic':'生活'},{'url':'/family/'},{'reader':'/members/'}]:
  assert not seo.eligible(dict(example,**hidden))
 home=BeautifulSoup((root/'index.html').read_text(),'html.parser')
-assert home.select_one('.v-gate.green p').get_text()=='暑期活动、亲子旅行与实用工具。'
+assert home.select_one('.v-gate.green p').get_text()=='Summer activities, family trips and everyday tools.'
 assert '50 returned surveys' in home.select_one('.tl-cases').get_text()
 assert '50 invitees' not in home.get_text()
 assert '34 / 50' in (root/'methods/index.html').read_text() and '34 / 40' in (root/'methods/index.html').read_text()

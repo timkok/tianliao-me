@@ -64,6 +64,18 @@
   "价格降低 10% 会怎样？"
  ],
  [
+  "What happens when the price falls below cost?",
+  "价格低于成本会怎样？"
+ ],
+ [
+  "What happens when the price only covers unit cost?",
+  "价格只够覆盖单件成本会怎样？"
+ ],
+ [
+  "What happens when the price stays at $50?",
+  "价格保持 50 美元会怎样？"
+ ],
+ [
   "Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.",
   "固定成本为 1,000 美元，每件成本 30 美元，售价 50 美元。拖动滑块，看看盈亏平衡点如何变化。"
  ],
@@ -4253,5 +4265,6 @@
   ["Links with ?lang= now remember the chosen language, so the Work and Family sections no longer switch back to their default.", "带 ?lang= 的链接会记住所选语言，进入工作或家庭栏目后不再切回默认语言。"],
   ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"],
   ["The home page now shows the five newest site updates, read from the changelog, with a link to the full list.", "首页「网站更新」改为自动显示最近五条更新记录，并链接到完整的更新记录。"],
-  ["Added popular tool links under the home page Tools card: weather and exchange rates, PDF, photo sizing and time zones.", "首页工具箱下方加入常用工具链接：两地天气与汇率、PDF、证件照和中美时间。"]
+  ["Added popular tool links under the home page Tools card: weather and exchange rates, PDF, photo sizing and time zones.", "首页工具箱下方加入常用工具链接：两地天气与汇率、PDF、证件照和中美时间。"],
+  ["Home entry cards now title in the current language, the price model heading follows the slider, and the footer no longer lists Tools twice.", "首页三个入口的大标题跟随当前语言；价格模型的标题随滑块变化；页脚不再重复「工具箱」。"]
 ]

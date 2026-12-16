@@ -90,6 +90,8 @@ function tlReviewText(t,lang) {
   const update=()=>{
    const p=Number(price.value),{count,contribution}=model(1000,p,30),gap=count-before;
    $('#v-dollar').textContent=$('#v-after').textContent='$'+p;
+   const change=Math.round(Math.abs(p-50)*2),title=$('.v-experiment h2');
+   if(title)title.textContent=p<30?'What happens when the price falls below cost?':p===30?'What happens when the price only covers unit cost?':p===50?'What happens when the price stays at $50?':'What happens when you '+(p<50?'cut':'raise')+' the price by '+change+'%?';
    $('#v-count').textContent=count??'None';
    $('#v3-delta').textContent=!count?'No break-even point':gap?Math.round(Math.abs(gap)*100/before)+'% '+(gap>0?'more':'fewer')+' sales required':'Same sales required';
    price.setAttribute('aria-valuetext',en()?'$'+p+' per unit':'每件 '+p+' 美元');

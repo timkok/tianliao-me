@@ -27,8 +27,10 @@ async function onPage(url,name,fn,deny=false){
  });
  csv('work-slider.csv',['t','total','net minutes saved','English','中文'],outputs);
  await onPage('/?lang=zh','Price sensitivity and no break-even boundary',async({one,input,toggle})=>{
+  const titles={45:['What happens when you cut the price by 10%?','价格降低 10% 会怎样？'],50:['What happens when the price stays at $50?','价格保持 50 美元会怎样？'],55:['What happens when you raise the price by 10%?','价格提高 10% 会怎样？'],30:['What happens when the price only covers unit cost?','价格只够覆盖单件成本会怎样？'],29:['What happens when the price falls below cost?','价格低于成本会怎样？']};
   for(const [p,n] of [[45,67],[50,50],[55,40],[30,null],[29,null]]){
    input('#v-slider',p);await wait();if(n)assert.equal(one('#v-count').textContent,''+n);
+   assert.equal(one('.v-experiment h2').textContent,titles[p][one('html').lang==='en'?0:1],'model title follows the price');
    toggle();await wait();assert.equal(one('#v-slider').value,''+p);
    if(!n)assert.match(one('#v-answer').textContent,/No break-even|无法达到盈亏平衡|无法实现盈亏平衡|无法盈亏平衡/)
   }

@@ -62,7 +62,7 @@
     if(k==='Research Note')return text.replace(k,lang==='zh'?'研究笔记':'Research Note');
     if(lang==='zh'){
       result=result.replace(/^([\d,]+) units?$/,'$1 件').replace(/^(\d+) available$/,'已发布 $1 项').replace(/(\d+) min$/,'约 $1 分钟')
-      .replace(/^(\d+)% more sales required$/,'销量需增加 $1%').replace(/^(\d+)% fewer sales required$/,'销量可减少 $1%')
+      .replace(/^What happens when you (cut|raise) the price by (\d+)%\?$/,(_,v,n)=>'价格'+(v==='cut'?'降低':'提高')+' '+n+'% 会怎样？').replace(/^(\d+)% more sales required$/,'销量需增加 $1%').replace(/^(\d+)% fewer sales required$/,'销量可减少 $1%')
       .replace(/^Each sale contributes \$(\d+)\. You need (\d+) (more|fewer) sales to cover the same fixed cost\.$/,(_,m,n,d)=>'每件边际贡献为 '+m+' 美元。要覆盖相同的固定成本，需'+(d==='more'?'多':'少')+'卖 '+n+' 件。')
       .replace(/^Each sale contributes \$(\d+)\. The break-even volume stays the same\.$/,'每件边际贡献为 $1 美元，盈亏平衡销量不变。')
       .replace(/^No break-even\. Each sale adds \$(\d+) to the loss\.$/,'每卖一件多亏 $1 美元，无法达到盈亏平衡。')
@@ -196,7 +196,13 @@
     for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
     }
-    document.querySelectorAll('.v-family,.v-gate.green').forEach(n=>n.lang=html.lang);
+    document.querySelectorAll('.v-family').forEach(n=>n.lang=html.lang);
+    // Entry cards: the large title uses the page language, the small label the other one.
+    for(const title of document.querySelectorAll('.v-gate>strong[data-en]')){
+      const label=title.parentElement.querySelector(':scope>span:first-of-type'),other=lang==='en'?'zh':'en';
+      title.textContent=title.dataset[lang];title.lang=lang==='en'?'en':'zh-CN';
+      if(label){const text=[...label.childNodes].find(n=>n.nodeType===3&&n.data.trim());if(text)text.data=' '+title.dataset[other];label.lang=other==='en'?'en':'zh-CN'}
+    }
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','aria-valuetext','alt','placeholder','title']});
   }
   button.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';apply(true)});

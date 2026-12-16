@@ -34,7 +34,7 @@ def navigation(p,en,member):
  <script defer src="/v3/lexicon.js"></script><script defer src="/v3/language.js"></script><dialog class="tl-search" aria-labelledby="tl-st"><div><b id="tl-st">{search}</b><button data-dismiss aria-label="{'Close' if en else '关闭'}">{icon('close')}</button></div><label>{icon('search')}<input type="search" maxlength="120" autofocus aria-label="{search}" placeholder="{'Search notes, tools and projects' if en else '搜索笔记、工具和活动'}"></label><div data-hits></div><a data-library href="/catalog/">{'All projects and filters' if en else '全部项目与筛选'}</a></dialog>'''
 disclosure='<aside class="v-note">These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.</aside>'
 def foot(en,member):
- return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/tools/">{'Tools' if en else '工具箱'}</a><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
+ return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
 def updates(n=5):
  # The newest site changes, in English; language.js switches them to Chinese.
  import json,finishing
@@ -54,9 +54,9 @@ def pages(R):
  latest=updates()
  def picks(k):return ''.join(link(x['id'],k=='research') for x in sorted(R.values(),key=lambda a:a.get('display_order',100)) if x['featured']==k)
  cards=f'''<div class="v-gates">
- <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span>{icon('analysis')} 工作与研究</span><strong>Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
- <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a>
- <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span>{icon('tools')} 工具箱</span><strong>Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a><p class="tl-quicktools"><span>Popular tools</span><a href="/live/">Weather and exchange rates</a><a href="/pdf/">PDF tools</a><a href="/photo/">Photo sizing</a><a href="/time/">Time zones</a></p></div>'''
+ <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span lang="zh-CN">{icon('analysis')} 工作与研究</span><strong data-en="Work &amp; Research" data-zh="工作与研究">Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
+ <a href="/family/" class="v-gate green"><img src="/family.svg" alt="" width="600" height="210"><span lang="zh-CN">{icon('home')} 家庭与生活</span><strong data-en="Family &amp; Life" data-zh="家庭与生活">Family &amp; Life</strong><p>Summer activities, family trips and everyday tools.</p></a>
+ <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span lang="zh-CN">{icon('tools')} 工具箱</span><strong data-en="Tools" data-zh="工具箱">Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a><p class="tl-quicktools"><span>Popular tools</span><a href="/live/">Weather and exchange rates</a><a href="/pdf/">PDF tools</a><a href="/photo/">Photo sizing</a><a href="/time/">Time zones</a></p></div>'''
  model=f'''<section class="v-experiment" id="experiment"><div class="v-flex"><div class="v-label">{icon('sliders')} Interactive model</div><span>Illustrative Example</span></div>
  <div class="v-exp-grid"><div><h2>What happens when you cut the price by 10%?</h2>
  <p>Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.</p>

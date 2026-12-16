@@ -21,7 +21,7 @@ test('the home page has a third entry card for Tools with decorative art',()=>{
  const card=home.match(/<a class="v-gate tools"[^>]*href="\/tools\/"[^>]*>(.*?)<\/a>/s);
  assert.ok(card,'tools card links to /tools/');
  assert.match(card[1],/<img[^>]*alt=""[^>]*src="\/tools\.svg"|<img[^>]*src="\/tools\.svg"[^>]*alt=""/);
- assert.match(card[1],/<strong>Tools<\/strong>/);
+ assert.match(card[1],/<strong\b[^>]*>Tools<\/strong>/);
  assert.match(card[1],/class="ed-go">Open tools</);
  const css=read('rendered/v3/edition.css','utf8');
  assert.match(css,/\.v-gate\.tools\{grid-column:1\/-1;/,'the tools card spans the full row under Work and Family');
