@@ -1,0 +1,23 @@
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip-path:none;background:var(--tl-bg);color:var(--tl);padding:8px;z-index:100}
+.v3-hero{padding:clamp(28px,3vw,46px) 0 clamp(26px,2.5vw,38px)}
+.v-page .v-gates{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.v-page .v-gate,.v-page .v-gate.tools{min-height:220px;padding:clamp(20px,2vw,28px);border-radius:16px}
+.v-page .v-gate.tools{grid-column:auto}
+.v-page .v-gate strong{font-size:clamp(1.45rem,1.8vw,1.8rem);line-height:1.2}
+.v-page .v-gate p{max-width:78%;text-wrap:pretty}
+.v-page .v-gate.tools p{max-width:78%}
+.v-page .v-gate .ed-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px}
+.v-page .v-gate-label{gap:9px}
+.v-page .v-gate-label>span{display:inline}
+.v-page .v-experiment{background:var(--paper2);border:1px solid var(--edge);border-radius:16px}
+@media(min-width:761px) and (max-width:1120px){
+ .v-page .v-gates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-page .v-gate.tools{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .v-page .v-gates{grid-template-columns:minmax(0,1fr)}
+ .v-page .v-gate.tools{grid-column:auto;min-height:158px}
+ .v-page .v-gate p,.v-page .v-gate.tools p{max-width:70%}
+ .v-page .v-experiment{border-radius:13px}
+}

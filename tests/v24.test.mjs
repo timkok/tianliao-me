@@ -62,5 +62,7 @@ test('Home header and entry cards keep a current-page state, reduced motion and 
  assert.ok(reserve>=4*44+24+4,'reserve '+reserve);
  assert.match(block,/html:lang\(zh\) \.v-page \.v-gate p\{word-break:keep-all;[^}]*text-wrap:pretty\}/,'Chinese card subtitles break at punctuation, not inside a word');
  const home=read('rendered/index.html','utf8');
- assert.equal(home.match(/class="v-gate[^"]*" href="\/(work|family)\/"/g)?.length,2,'both entries still link to /work/ and /family/');
+ assert.match(home,/class="v-gate" href="\/research\/"/,'the primary work entrance leads to completed research');
+ assert.match(home,/class="v-gate green" href="\/family\/"/,'the family entrance remains available');
+ assert.match(home,/href="\/work\/"/,'professional work remains reachable from the main navigation');
 });

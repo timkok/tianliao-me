@@ -24,18 +24,17 @@ def tile(r,en=True):
  if en and ' · '+title in sub:sub=h(r['title_zh'])
  return f'''<a class="ed-item" data-record="{r['id']}" href="{h(r['reader'] if r['url'].startswith('https:') else r['url'])}"><img width="96" height="64" src="{r['thumbnail']}" loading="lazy" alt=""><span><small>{h(r['status'] if en else r['access'])}{(' · '+str(r['read_minutes'])+(' min' if en else ' 分钟')) if r.get('read_minutes') else ''}</small><strong>{title}</strong><span>{sub}</span></span></a>'''
 def home(R,m):
- def picks(k):return ''.join(tile(x,k=='research') for x in sorted(R.values(),key=lambda r:r.get('display_order',90)) if x['featured']==k)
+ def picks(k):
+  rows=(x for x in sorted(R.values(),key=lambda r:r.get('display_order',90))
+        if x['featured']==k and (k!='research' or x['status'] not in ('In Progress','Archived')))
+  return ''.join(tile(x,k=='research') for x in rows)
  root=Soup(m,'html.parser')
  def html(t):return Soup(t,'html.parser')
  root.select_one('.v-intro').replace_with(html('''<section class="v3-hero">
  <div><h1><span lang="zh-CN">廖天</span> Tian Liao</h1>
- <p lang="zh-CN">用数据理解世界，用 AI 改善生活。</p>
- <p class="v3-motto">Making better decisions with <em>data and AI.</em></p>
- <p class="v3-intro">I explore how data, science and artificial intelligence can improve the decisions we make at work and in everyday life.</p></div>
+ <p class="v3-motto" lang="en" data-l10n-en="Making better decisions with data and AI." data-l10n-zh="用数据理解世界，用 AI 改善生活。">Making better decisions with data and AI.</p>
+ <p class="v3-intro" lang="en" data-l10n-en="I explore how data, science and artificial intelligence can improve decisions at work and in everyday life." data-l10n-zh="我关注如何用数据、科学与人工智能，改善工作和日常生活中的决策。">I explore how data, science and artificial intelligence can improve decisions at work and in everyday life.</p></div>
  <picture><source media="(max-width:760px)" srcset="/work.svg"><img src="/v3/ridge.svg" width="720" height="376" fetchpriority="high" alt=""></picture></section>'''))
- for el,label in zip(root.select('.v-gate'),['Explore work','走进家庭','Open tools']):
-  el.append(html('<span class="ed-go">'+label+'</span>'))
- root.select_one('.v-gate:not(.green) p').string='Market access, AI and decision models'
  root.select_one('.v-quick').decompose()
  root.select_one('.v-plot').insert(0,html('<output id="v3-delta" for="v-slider">34% more sales required</output>'))
  root.select_one('.v-columns').replace_with(html(f'''<div class="v-columns ed-columns">

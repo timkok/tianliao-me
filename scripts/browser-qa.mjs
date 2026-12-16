@@ -78,6 +78,37 @@ async function homeGrid(width,lang){
   assert.ok(Math.min(art.bottom,copy.bottom)-Math.max(art.top,copy.top)>.65*Math.min(copy.height,art.height),'Hero image must align with intro');
  }
 }
+async function homeLocale(lang){
+ const expected=lang==='en'?{
+  motto:'Making better decisions with data and AI.',
+  intro:'I explore how data, science and artificial intelligence can improve decisions at work and in everyday life.',
+  cards:[
+   ['/research/','Research','Research Center','Completed research, case studies and field notes.','Explore research'],
+   ['/family/','Family & Life','Family & Life','Family trips, swim tools and seasonal guides.','Explore family'],
+   ['/tools/','Tools','Tools','Private, browser-based tools for everyday tasks.','Open tools']
+  ]
+ }:{
+  motto:'用数据理解世界，用 AI 改善生活。',
+  intro:'我关注如何用数据、科学与人工智能，改善工作和日常生活中的决策。',
+  cards:[
+   ['/research/','研究中心','研究中心','已完成的研究、案例与方法笔记。','浏览研究'],
+   ['/family/','家庭与生活','家庭与生活','家庭出游、游泳工具与时令指南。','浏览家庭生活'],
+   ['/tools/','工具箱','工具箱','在浏览器本地处理日常事务的实用工具。','打开工具箱']
+  ]
+ };
+ assert.equal(await page.locator('.v3-motto').textContent(),expected.motto);
+ assert.equal(await page.locator('.v3-motto').getAttribute('lang'),lang==='en'?'en':'zh-CN');
+ assert.equal(await page.locator('.v3-intro').textContent(),expected.intro);
+ const cards=await page.locator('.v-gates>a.v-gate').evaluateAll(nodes=>nodes.map(node=>({
+  href:new URL(node.href).pathname,label:node.querySelector('.v-gate-label>span')?.textContent.trim(),
+  title:node.querySelector('strong')?.textContent.trim(),description:node.querySelector('p')?.textContent.trim(),
+  action:node.querySelector('.ed-go')?.textContent.trim(),language:node.querySelector('.v-gate-label>span')?.lang,
+  actionHeight:node.querySelector('.ed-go')?.getBoundingClientRect().height
+ })));
+ assert.deepEqual(cards,expected.cards.map(([href,label,title,description,action])=>({
+  href,label,title,description,action,language:lang==='en'?'en':'zh-CN',actionHeight:44
+ })));
+}
 const toggle=()=>page.locator('[data-lang-toggle]').first().click();
 try{
  for(const width of [320,375,390,430,768,1024,1440,1920]){
@@ -87,13 +118,14 @@ try{
    await run(name,async()=>{
     await visit(p+'?lang=en');await layout(name);await checkBrand(name);
     if(p==='/'){
+     await homeLocale('en');
      const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
      assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
      assert.ok(loaded.includes('/work.svg'));
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
-    if(p==='/')await homeGrid(width,'zh');
+    if(p==='/'){await homeLocale('zh');await homeGrid(width,'zh')}
     if(p==='/southbound/'&&width===320){
      assert.ok(await page.locator('[data-act=export]').isVisible());
      for(const loc of await page.locator('.navinner .tools :is(a,button)').all()){
@@ -110,10 +142,10 @@ try{
   await page.keyboard.press('Escape');assert.equal(await page.locator('[data-menu]:focus').count(),1);
  });
  // A ?lang= link must carry to the next page even when nothing was saved before.
- for(const lang of ['zh','en'])for(const section of ['/work/','/family/'])await run('lang link carries '+lang+' '+section,async()=>{
+ for(const lang of ['zh','en'])for(const section of ['/research/','/family/'])await run('lang link carries '+lang+' '+section,async()=>{
   await visit('/');await page.evaluate(()=>localStorage.removeItem('tl-lang'));
   await visit('/?lang='+lang);
-  await Promise.all([page.waitForURL(origin+section),page.locator('main a[href="'+section+'"]').first().click()]);
+  await Promise.all([page.waitForURL(url=>new URL(url).pathname===section),page.locator('main a[href="'+section+'"]').first().click()]);
   assert.equal(await page.evaluate(()=>document.documentElement.lang),lang==='en'?'en':'zh-CN');
  });
  await run('dark and large text',async()=>{
@@ -123,6 +155,28 @@ try{
    assert.equal(await large.getAttribute('aria-pressed'),'true');
    await layout('southbound-dark-320');
   }finally{await large.click();await page.locator('[data-dark]').click()}
+ });
+ await run('homepage live model follows the selected language',async()=>{
+  await visit('/?lang=en');
+  const delta=page.locator('#v3-delta'),slider=page.locator('#v-slider');
+  const initial=await delta.textContent();
+  await slider.evaluate(el=>{el.value='40';el.dispatchEvent(new Event('input',{bubbles:true}))});
+  await page.waitForFunction(()=>document.querySelector('#v3-delta')?.textContent!==null);
+  const english=await delta.textContent();
+  assert.notEqual(english,initial);
+  assert.doesNotMatch(english,/\p{Script=Han}/u);
+  await toggle();
+  const chinese=await delta.textContent();
+  assert.match(chinese,/\p{Script=Han}/u);
+  assert.doesNotMatch(chinese,/\b(?:more|fewer) sales required\b/i);
+ });
+ await page.setViewportSize({width:1440,height:1000});
+ await run('homepage dark mode screenshot',async()=>{
+  await visit('/?lang=en');await page.locator('[data-dark]').click();
+  try{
+   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+   await homeLocale('en');await layout('home-dark-1440');
+  }finally{await page.locator('[data-dark]').click()}
  });
  await page.setViewportSize({width:390,height:844});
  await run('review input and live region',async()=>{
@@ -239,7 +293,7 @@ try{
  await page.setViewportSize({width:390,height:844});
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
-  assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');
+  assert.equal(await page.locator('.v-gate[href="/family/"] p').textContent(),'Family trips, swim tools and seasonal guides.');
   const profile=JSON.parse(read('approved-profile.json'));
   assert.equal(await page.locator('.v-me p').textContent(),profile.en);
   await toggle();assert.equal(await page.locator('.v-me p').textContent(),profile.zh);await toggle();
