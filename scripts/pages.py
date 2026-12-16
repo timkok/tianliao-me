@@ -56,7 +56,7 @@ def pages(R):
  cards=f'''<div class="v-gates">
  <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span>{icon('analysis')} 工作与研究</span><strong>Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
  <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a>
- <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span>{icon('tools')} 工具箱</span><strong>Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a></div>'''
+ <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span>{icon('tools')} 工具箱</span><strong>Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a><p class="tl-quicktools"><span>Popular tools</span><a href="/live/">Weather and exchange rates</a><a href="/pdf/">PDF tools</a><a href="/photo/">Photo sizing</a><a href="/time/">Time zones</a></p></div>'''
  model=f'''<section class="v-experiment" id="experiment"><div class="v-flex"><div class="v-label">{icon('sliders')} Interactive model</div><span>Illustrative Example</span></div>
  <div class="v-exp-grid"><div><h2>What happens when you cut the price by 10%?</h2>
  <p>Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.</p>
