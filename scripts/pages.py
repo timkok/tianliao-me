@@ -34,15 +34,23 @@ def navigation(p,en,member):
 disclosure='<aside class="v-note">These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.</aside>'
 def foot(en,member):
  return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/tools/">{'Tools' if en else '工具箱'}</a><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
+def updates(n=5):
+ # The newest site changes, in English; language.js switches them to Chinese.
+ import json,finishing
+ from pathlib import Path
+ english={zh:en for en,zh in json.loads(Path('design/translations.json').read_text())}
+ items=[]
+ for day,text in list(reversed(finishing.changes))[:n]:
+  if text not in english:raise ValueError(('Changelog entry needs an English translation',text))
+  items.append(f'<li><time datetime="{day}">{day}</time><span>{h(english[text])}</span></li>')
+ return '<ol class="tl-updates">'+''.join(items)+'</ol><a href="/changelog/" class="v-link">All updates</a>'
 def pages(R):
  def link(i,english=True):
   r=R[i];lang='en' if english else 'zh';u=h(r['url'])+('?lang=en' if i=='s2' and english else '')
   return f'''<a href="{u}" class="v-row" data-record="{i}"><span><strong>{h(r['title_'+lang])}</strong><small>{h(r['description_'+lang])}</small></span><span class="v-kind">{h(r["status"] if english else r['access'])}</span></a>'''
- def recent(r):
-  return f'''<a class="v-row" href="{h(r['url'])}"><time>{r['updated_date']}</time><span>{h(r['title_zh'])}</span></a>'''
  groups=Counter(r['category'] for r in R.values())
  stats=''.join(f'<a href="/catalog/#{quote(k)}"><strong>{n}</strong> {k}</a>' for k,n in groups.items())
- latest=''.join(recent(r) for r in sorted([r for r in R.values() if r.get('updated_date')],key=lambda r:r['updated_date'],reverse=True)[:4])
+ latest=updates()
  def picks(k):return ''.join(link(x['id'],k=='research') for x in sorted(R.values(),key=lambda a:a.get('display_order',100)) if x['featured']==k)
  cards=f'''<div class="v-gates">
  <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span>{icon('analysis')} 工作与研究</span><strong>Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
@@ -63,7 +71,7 @@ def pages(R):
  {model}
  <div class="v-columns"><section><div class="v-label">Work &amp; Research</div><h2>Flagship research</h2><div class="v-picks">{picks('research')}</div><a class="v-link" href="/work/">Explore the research</a></section>
  <section class="v-family" lang="zh-CN"><div class="v-label">Family &amp; Life</div><h2>家庭精选</h2><div class="v-picks">{picks('family')}</div><a class="v-link" href="/family/">浏览家庭与生活</a></section></div>
- <section class="v-directory"><div><h2>Explore all projects</h2><div class="v-stats">{stats}</div><a href="/catalog/" class="v-link">Search the library · 全部目录</a></div><div><h3>Recently updated</h3>{latest}</div></section>
+ <section class="v-directory"><div><h2>Explore all projects</h2><div class="v-stats">{stats}</div><a href="/catalog/" class="v-link">Search the library · 全部目录</a></div><div><h3>Site updates</h3>{latest}</div></section>
  <section class="v-me"><h2>About Tian</h2><p>I started in environmental consulting. Now I build models for decisions in pharmaceutical commercial analytics. At home, I put the same habit of comparing options to work on summer plans and swim splits.</p><a class="v-link" href="/about/">More about me</a></section>'''
  def lead(k,title,desc,art='work'):
   return f'<section class="v-lead"><div><div class="v-label">{k}</div><h1>{title}</h1><p>{desc}</p></div><img src="/{art}.svg" width="600" height="210" alt=""></section>'

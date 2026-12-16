@@ -24,6 +24,14 @@
   "走进家庭"
  ],
  [
+  "Site updates",
+  "网站更新"
+ ],
+ [
+  "All updates",
+  "全部更新记录"
+ ],
+ [
   "Interactive model",
   "互动模型"
  ],
@@ -4222,5 +4230,6 @@
  ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
 ,
  ["Homepage polish: a larger logo, even navigation spacing with hover and current-page states, clearer entry cards and a tighter first screen on phones.", "首页细节调整：标志放大，导航间距统一并加入悬停和当前页状态，两个入口卡片层级更清楚，手机首屏更紧凑。"],
-  ["Links with ?lang= now remember the chosen language, so the Work and Family sections no longer switch back to their default.", "带 ?lang= 的链接会记住所选语言，进入工作或家庭栏目后不再切回默认语言。"]
+  ["Links with ?lang= now remember the chosen language, so the Work and Family sections no longer switch back to their default.", "带 ?lang= 的链接会记住所选语言，进入工作或家庭栏目后不再切回默认语言。"],
+  ["The home page now shows the five newest site updates, read from the changelog, with a link to the full list.", "首页「网站更新」改为自动显示最近五条更新记录，并链接到完整的更新记录。"]
 ]
