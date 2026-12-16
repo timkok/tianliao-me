@@ -526,3 +526,6 @@ html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
 .tl-quicktools a:hover{border-color:#b8521a;color:#b8521a}
 .tl-quicktools a:focus-visible{outline:2px solid #b8521a;outline-offset:2px}
 [data-theme=dark] .tl-quicktools a:hover{border-color:#ffc58f;color:#ffc58f}
+/* Entry card titles follow the page language, so the family title uses the same type as the others. */
+.v-page .v-gate.green strong{font:500 clamp(1.85rem,2.75vw,2.5rem)/1.2 var(--serif);letter-spacing:-.035em}
+@media(max-width:680px){.v-page .v-gate.green strong{font-size:1.78rem}}
