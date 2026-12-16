@@ -459,3 +459,42 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
 @media screen and (max-width:370px){
  html[data-tl-big]:lang(en) .act-options :is(.act-do,.act-views){grid-template-columns:1fr}
 }
+/* Home polish (2026-12-15). Larger header logo, even navigation spacing with hover and current-page states, clearer entry cards, tighter phone first screen. Text, links, artwork and colours unchanged. */
+/* Header logo 15% larger: 145-183px becomes 167-210px. Phones: 167px from 375px up; 320px only gains what the four 44px header controls leave. */
+.tl-bar .tl-logo img{width:clamp(167px,16.1vw,210px)}
+/* Navigation: equal steps between links and before the language toggle. Each link has a rounded hover area; the current page has indigo text and a short underline. */
+#tl-nav{gap:clamp(4px,.8vw,12px);letter-spacing:.01em}
+#tl-nav a{padding-inline:clamp(8px,.85vw,12px);border-radius:9px;transition:color .15s,background-color .15s}
+#tl-nav a:hover{background:color-mix(in srgb,var(--indigo) 9%,transparent);color:var(--indigo)}
+#tl-nav a[aria-current]{color:var(--indigo);font-weight:650}
+#tl-nav a[aria-current]:after{inset-inline:clamp(8px,.85vw,12px);bottom:8px;border-radius:2px}
+@media(min-width:971px){.tl-bar .tl-actions{margin-left:clamp(4px,.6vw,10px);padding-left:clamp(10px,1vw,16px);border-left:1px solid var(--edge)}}
+@media(max-width:970px){
+ #tl-nav a{padding-inline:12px}
+ #tl-nav a[aria-current]{background:color-mix(in srgb,var(--indigo) 10%,transparent)}
+ #tl-nav a[aria-current]:after{display:none}
+}
+/* Entry cards: quieter label, title first, button reads as an action with an arrow. Hover lifts the card slightly. */
+.v-page .v-gate{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.v-page .v-gate:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--tone) 55%,transparent);border-color:color-mix(in srgb,var(--tone) 30%,transparent)}
+.v-page .v-gate:active{transform:translateY(0)}
+.v-page .v-gate>span:first-of-type{font-size:.84rem;letter-spacing:.06em;opacity:.92}
+.v-page .v-gate strong{margin-top:.5rem}
+.v-page .v-gate p{margin-top:.3rem;line-height:1.5}
+html:lang(zh) .v-page .v-gate p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.v-page .v-gate .ed-go{gap:.55rem;font-weight:650;box-shadow:0 1px 2px #14274a14}
+.v-page .v-gate .ed-go:after{content:"";flex:none;width:.4em;height:.4em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s ease}
+.v-page .v-gate:hover .ed-go:after,.v-page .v-gate:focus-visible .ed-go:after{transform:translateX(3px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.v-page .v-gate,.v-page .v-gate:hover,.v-page .v-gate:hover img{transform:none}.v-page .v-gate:hover .ed-go:after{transform:rotate(45deg)}}
+/* Phone first screen: less space above and inside the hero so both entries start higher. */
+@media(max-width:760px){
+ .v3-hero{padding:20px 0 18px}
+ .v3-hero h1{margin-bottom:10px}
+ .v3-hero .v3-intro{margin-top:.55rem}
+ .v-page .v-gates{gap:12px}
+ .v-page .v-gate{min-height:158px;padding:17px 16px}
+ .v-page .v-gate strong{margin-top:.35rem}
+ .v-page .v-gate .ed-go{margin-top:11px}
+}
+@media(max-width:680px){.tl-bar .tl-logo img{width:clamp(152px,41vw,190px)}}
+@media(max-width:600px){.tl-bar .tl-row .tl-logo img{width:min(167px,calc(100vw - 206px))}}

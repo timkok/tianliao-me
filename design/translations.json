@@ -4220,4 +4220,6 @@
   "请启用 JavaScript，在本机处理文件。"
  ],
  ["Updated the Chinese wordmark and site icon. Fixed PDF filenames when switching languages and clearing dates in the sample road trip.", "启用新版「廖天」标志和网站图标，修复 PDF 文件名切换和路书日期清除。"]
+,
+ ["Homepage polish: a larger logo, even navigation spacing with hover and current-page states, clearer entry cards and a tighter first screen on phones.", "首页细节调整：标志放大，导航间距统一并加入悬停和当前页状态，两个入口卡片层级更清楚，手机首屏更紧凑。"]
 ]
