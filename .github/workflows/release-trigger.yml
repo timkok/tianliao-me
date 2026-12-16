@@ -1,0 +1,30 @@
+name: Start the release build
+# After a merge to main, ask the owner's release pipeline to build, test and
+# publish that commit right away instead of waiting for its hourly check.
+# The token can only start that one workflow; it lives in the "release"
+# environment, which only the main branch may use.
+on:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: release-trigger
+  cancel-in-progress: false
+jobs:
+  trigger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    environment: release
+    steps:
+      - name: Start the release pipeline
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TRIGGER_TOKEN }}
+          RELEASE_REPO: ${{ vars.RELEASE_REPO }}
+        run: |
+          set -eu
+          if [ -z "${GH_TOKEN:-}" ] || [ -z "${RELEASE_REPO:-}" ]; then
+            echo "::warning::Release trigger is not configured; the hourly check will pick up this commit."
+            exit 0
+          fi
+          gh workflow run prepare.yml -R "$RELEASE_REPO" --ref main
+          echo "Release build requested for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
