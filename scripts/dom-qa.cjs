@@ -54,7 +54,7 @@ function capture(o){
   fingerprint:hash([d.title,...nodes,...attrs].join('\n'))};
 }
 function testNav(s){
- return s.nav===(s.lang==='zh'?'工作|研究|家庭|关于|私人专区':'Work|Research|Family|About|Private')
+ return s.nav===(s.lang==='zh'?'工作|研究|工具箱|家庭|关于|私人专区':'Work|Research|Tools|Family|About|Private')
 }
 async function check(){
  let log=[],images=[],untranslated={},miss={},bad=0;

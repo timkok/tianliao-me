@@ -75,7 +75,7 @@ for f in root.rglob('index.html'):
  assert s.select_one('meta[property="og:url"]')['content']==origin+path,path
  assert [t['content'] for t in s.select('meta[name=googlebot]')]==([] if path in allow else [seo.DENY]),path
  assert len(s.select('.tl-contact .tl-channels'))==1,path
- assert [a['href'] for a in s.select('#tl-nav a')]==['/work/','/research/','/family/','/about/','/members/'],path
+ assert [a['href'] for a in s.select('#tl-nav a')]==['/work/','/research/','/tools/','/family/','/about/','/members/'],path
  if path in ('/','/work/','/research/') or path.startswith('/research/'):
   for a in s.select('.tl-case,.ed-item'):
    record=next(x for x in rows if x['id']==a.get('data-record'))

@@ -11,8 +11,8 @@
     vocab.en.set(clean(zh),en);vocab.zh.set(clean(en),zh);
   }
   const html=document.documentElement;
-  const navNames={en:['Work','Research','Family','About','Private'],zh:['工作','研究','家庭','关于','私人专区']};
-  for(let i=0;i<5;i++){vocab.zh.set(navNames.en[i],navNames.zh[i]);vocab.en.set(navNames.zh[i],navNames.en[i])}
+  const navNames={en:['Work','Research','Tools','Family','About','Private'],zh:['工作','研究','工具箱','家庭','关于','私人专区']};
+  for(let i=0;i<navNames.en.length;i++){vocab.zh.set(navNames.en[i],navNames.zh[i]);vocab.en.set(navNames.zh[i],navNames.en[i])}
   const originals=new WeakMap(),attrs=new WeakMap();
   const params=new URLSearchParams(location.search);
   let saved=null;
