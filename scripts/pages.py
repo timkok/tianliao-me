@@ -19,21 +19,23 @@ icons={
 'share':'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0'}
 def icon(i):return f'<svg class="vi i-{i}" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{icons[i]}"/></svg>'
 def primary(en,member,active=''):
- names=('Work','Research','Family','About','Private') if en else ('工作','研究','家庭','关于','私人专区')
- urls=('/work/','/research/','/family/','/about/',member)
+ names=('Work','Research','Tools','Family','About','Private') if en else ('工作','研究','工具箱','家庭','关于','私人专区')
+ urls=('/work/','/research/','/tools/','/family/','/about/',member)
  return ''.join('<a href="'+url+'"'+(' aria-current="page"' if active==url else '')+'>'+label+'</a>' for url,label in zip(urls,names))
 def navigation(p,en,member):
- active='/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/swim/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else p
+ tools=('/tools/','/pdf/','/photo/','/text/','/time/','/live/','/swim/','/energy/','/benefits/','/work/sample-size/')
+ active='/tools/' if p in tools else '/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else p
  links=primary(en,member,active)
+ current=' aria-current="page"' if p=="/" else ""
  search='Search projects' if en else '全站搜索'
- return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/" aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="34"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="34"></a>
+ return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/"{current} aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="34"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="34"></a>
  <nav id="tl-nav" aria-label="{'Main' if en else '主导航'}">{links}</nav>
  <div class="tl-actions"><button type="button" data-lang-toggle aria-label="{'切换到中文' if en else 'Switch to English'}">{'中文' if en else 'EN'}</button><button data-search aria-label="{search}" aria-keyshortcuts="Control+k Meta+k /" title="{search} (Ctrl / ⌘ K)">{icon('search')}</button><button data-dark aria-label="{'Dark mode' if en else '深色模式'}" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
  <button data-menu aria-label="{'Menu' if en else '菜单'}" aria-controls="tl-nav" aria-expanded="false">{icon('menu')}{icon('close')}</button></div></div></div>
  <script defer src="/v3/lexicon.js"></script><script defer src="/v3/language.js"></script><dialog class="tl-search" aria-labelledby="tl-st"><div><b id="tl-st">{search}</b><button data-dismiss aria-label="{'Close' if en else '关闭'}">{icon('close')}</button></div><label>{icon('search')}<input type="search" maxlength="120" autofocus aria-label="{search}" placeholder="{'Search notes, tools and projects' if en else '搜索笔记、工具和活动'}"></label><div data-hits></div><a data-library href="/catalog/">{'All projects and filters' if en else '全部项目与筛选'}</a></dialog>'''
 disclosure='<aside class="v-note">These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.</aside>'
 def foot(en,member):
- return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/tools/">{'Tools' if en else '工具箱'}</a><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
+ return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
 def pages(R):
  def link(i,english=True):
   r=R[i];lang='en' if english else 'zh';u=h(r['url'])+('?lang=en' if i=='s2' and english else '')

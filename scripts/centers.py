@@ -2,7 +2,7 @@
 from html import escape as h
 from urllib.parse import quote
 from bs4 import BeautifulSoup as Soup
-import re
+import re,contact
 topics={
  'healthcare':('Healthcare & Pharmaceutical Intelligence','医药与医疗政策','Which date determines when a policy applies?','Read the document, identify who it covers and separate publication from first use.','policy D04 D01'),
  'ai':('Artificial Intelligence & Technology','人工智能与技术','When does AI save work after review?','Measure the time spent finding evidence, checking outputs and recovering earlier findings.','D07 D22 D06'),
@@ -48,7 +48,7 @@ def home(R,m):
         ('s3','The price of a discount','Dividing fixed costs by the contribution per sale shows why a price cut from $50 to $45 raises break-even volume from 50 to 67 units.')]
  cards=''.join(f'<a class="tl-case" data-case data-record="{key}" href="{R[key]["url"]}"><strong>{h(title)}</strong><p>{h(summary)}</p></a>' for key,title,summary in cases)
  directory.select_one('.v-stats').replace_with(html('<div class="tl-cases">'+cards+'</div>'))
- root.select_one('.v-me').append(html('<a class="tl-connect" href="/about/#contact">Contact / LinkedIn</a>'))
+ if contact.channels(True):root.select_one('.v-me').append(html('<a class="tl-connect" href="/about/#contact">Contact</a>'))
  directory.select_one('div').append(html('<button type="button" data-open-library>Search all projects <kbd>Ctrl / ⌘ K</kbd></button>'))
  directory.append(directory.select_one('div').extract())
  directory.h3.name='h2'

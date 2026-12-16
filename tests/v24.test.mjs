@@ -8,15 +8,16 @@ test('Three variants per stable key, single-hop redirects, preserved queries and
  assert.equal(r.redirects,3*(r.articles+r.legacy));
  assert.equal(r.destinations,r.redirects);
 });
-test('Contact placeholders and homepage cases',async()=>{
+test('Configured contact channels and homepage cases',async()=>{
  const c=JSON.parse(read('contact.json'));
  const doc=(await request('/')).body.toString();
- assert.match(doc,/href="\/about\/#contact"/);
+ assert.equal(doc.includes('href="/about/#contact"'),Boolean(c.linkedin||c.email));
  assert.equal(doc.match(/class="tl-case"/g)?.length,3);
  const about=(await request('/about/')).body.toString();
- assert.match(about,/id="contact"/);
+ assert.equal(about.includes('id="contact"'),Boolean(c.linkedin||c.email));
+ assert.doesNotMatch(about+doc,/<small>(Pending|待提供)<\/small>/);
  if(!c.linkedin&&!c.email){
-  assert.equal(about.match(/<small>Pending<\/small>/g)?.length,4);
+  assert.doesNotMatch(about+doc,/class="tl-(contact|channels|connect)"/);
   assert.doesNotMatch(about,/href="(?:mailto:|https:\/\/(?:www\.)?linkedin\.com\/in\/)/i)
  }
 });

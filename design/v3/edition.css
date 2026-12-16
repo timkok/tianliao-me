@@ -498,3 +498,12 @@ html:lang(zh) .v-page .v-gate p{word-break:keep-all;overflow-wrap:anywhere;text-
 }
 @media(max-width:680px){.tl-bar .tl-logo img{width:clamp(152px,41vw,190px)}}
 @media(max-width:600px){.tl-bar .tl-row .tl-logo img{width:min(167px,calc(100vw - 206px))}}
+
+/* Keep the home marker outside the wordmark and leave room for the sixth link. */
+.tl-bar .tl-logo[aria-current]{position:relative}
+.tl-bar .tl-logo[aria-current]::after{content:"";position:absolute;left:0;bottom:-1px;width:22px;height:2px;border-radius:2px;background:var(--indigo)}
+@media(min-width:971px) and (max-width:1100px){
+ .tl-bar .tl-row{gap:8px}
+ #tl-nav{gap:4px}
+ #tl-nav a{padding-inline:7px}
+}

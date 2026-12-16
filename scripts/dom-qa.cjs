@@ -54,7 +54,7 @@ function capture(o){
   fingerprint:hash([d.title,...nodes,...attrs].join('\n'))};
 }
 function testNav(s){
- return s.nav===(s.lang==='zh'?'工作|研究|家庭|关于|私人专区':'Work|Research|Family|About|Private')
+ return s.nav===(s.lang==='zh'?'工作|研究|工具箱|家庭|关于|私人专区':'Work|Research|Tools|Family|About|Private')
 }
 async function check(){
  let log=[],images=[],untranslated={},miss={},bad=0;
@@ -95,7 +95,7 @@ async function check(){
   });
   original.close();w.close();
  }
- csv('language.csv',['路径','中文→English→中文','English→中文→English','五项导航','编码参数与锚点未变','英文标题','中文标题','英文模式汉字节点候选','中文模式英文短语候选','检查属性节点数','DOM异常','未执行依赖','离线DOM往返','真实浏览器','自然度与全文'],log);
+ csv('language.csv',['路径','中文→English→中文','English→中文→English','六项导航','编码参数与锚点未变','英文标题','中文标题','英文模式汉字节点候选','中文模式英文短语候选','检查属性节点数','DOM异常','未执行依赖','离线DOM往返','真实浏览器','自然度与全文'],log);
  csv('images-dom.csv',['页面','图片路径或元素','类型','来源','默认说明','中文模式说明','英文模式说明','aria-hidden','处理原因','DOM检查'],images);
  put(out+'/language-review.json',JSON.stringify(untranslated,null,1));
  put(out+'/frequent.json',JSON.stringify(Object.entries(miss).sort((a,b)=>b[1]-a[1]),null,1));

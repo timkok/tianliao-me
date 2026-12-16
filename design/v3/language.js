@@ -11,16 +11,19 @@
     vocab.en.set(clean(zh),en);vocab.zh.set(clean(en),zh);
   }
   const html=document.documentElement;
-  const navNames={en:['Work','Research','Family','About','Private'],zh:['工作','研究','家庭','关于','私人专区']};
-  for(let i=0;i<5;i++){vocab.zh.set(navNames.en[i],navNames.zh[i]);vocab.en.set(navNames.zh[i],navNames.en[i])}
+  const navNames={en:['Work','Research','Tools','Family','About','Private'],zh:['工作','研究','工具箱','家庭','关于','私人专区']};
+  for(let i=0;i<navNames.en.length;i++){vocab.zh.set(navNames.en[i],navNames.zh[i]);vocab.en.set(navNames.zh[i],navNames.en[i])}
   const originals=new WeakMap(),attrs=new WeakMap();
   const params=new URLSearchParams(location.search);
   let saved=null;
   try{saved=localStorage.getItem('tl-lang')}catch{}
   const valid=s=>s==='en'||s==='zh';
   const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
+  function remember(value){
+    try{localStorage.setItem('tl-lang',value);saved=value}catch{saved=null}
+  }
   // A ?lang= link is an explicit choice: keep it for the next page, as the toggle does.
-  if(valid(params.get('lang'))&&params.get('lang')!==saved)try{localStorage.setItem('tl-lang',params.get('lang'))}catch{}
+  if(valid(params.get('lang'))&&params.get('lang')!==saved)remember(params.get('lang'));
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
   const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
   function translate(text){
@@ -175,7 +178,7 @@
   function apply(save){
     observer.disconnect();
     if(save){
-      try{localStorage.setItem('tl-lang',lang)}catch{}
+      remember(lang);
       const u=new URL(location.href);
       if(u.searchParams.has('lang')){u.search=u.search.replace(/([?&]lang=)[^&]*/g,(_,key)=>key+lang);history.replaceState(history.state,'',u)}
     }
@@ -195,6 +198,15 @@
     }else document.title=roadTitle();
     for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
+    }
+    // If storage is blocked, carry explicit language choices on public navigation links.
+    if(!saved&&(preferred||save)){
+      for(const a of document.querySelectorAll('.tl-logo, #tl-nav a, .v-gate, .tl-end a')){
+        const url=new URL(a.href);
+        if(url.origin!==location.origin||url.pathname.startsWith('/members/'))continue;
+        url.searchParams.set('lang',lang);
+        a.href=url.pathname+url.search+url.hash;
+      }
     }
     document.querySelectorAll('.v-family,.v-gate.green').forEach(n=>n.lang=html.lang);
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['aria-label','aria-valuetext','alt','placeholder','title']});
