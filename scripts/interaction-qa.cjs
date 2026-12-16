@@ -92,7 +92,7 @@ async function onPage(url,name,fn,deny=false){
  },true);
  await onPage('/?lang=zh','Navigation carries the selected language without storage',async({one,toggle})=>{
   for(const lang of ['zh','en']){
-   for(const link of ['.tl-logo','#tl-nav a[href^="/tools/"]','.v-gate','.v-gate.green','.tl-end a']){
+   for(const link of ['.tl-logo','#tl-nav a[href^="/tools/"]','.v-gate','.v-gate.green','.v-gate.tools','.tl-end a']){
     assert.equal(one(link).search,'?lang='+lang);
    }
    assert.equal(one('#tl-nav a[href="/members/"]').search,'');

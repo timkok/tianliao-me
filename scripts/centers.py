@@ -33,7 +33,7 @@ def home(R,m):
  <p class="v3-motto">Making better decisions with <em>data and AI.</em></p>
  <p class="v3-intro">I explore how data, science and artificial intelligence can improve the decisions we make at work and in everyday life.</p></div>
  <picture><source media="(max-width:760px)" srcset="/work.svg"><img src="/v3/ridge.svg" width="720" height="376" fetchpriority="high" alt=""></picture></section>'''))
- for el,label in zip(root.select('.v-gate'),['Explore work','走进家庭']):
+ for el,label in zip(root.select('.v-gate'),['Explore work','走进家庭','Open tools']):
   el.append(html('<span class="ed-go">'+label+'</span>'))
  root.select_one('.v-gate:not(.green) p').string='Market access, AI and decision models'
  root.select_one('.v-quick').decompose()

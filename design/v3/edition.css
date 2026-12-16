@@ -498,6 +498,19 @@ html:lang(zh) .v-page .v-gate p{word-break:keep-all;overflow-wrap:anywhere;text-
 }
 @media(max-width:680px){.tl-bar .tl-logo img{width:clamp(152px,41vw,190px)}}
 @media(max-width:600px){.tl-bar .tl-row .tl-logo img{width:min(167px,calc(100vw - 206px))}}
+/* Tools entry: a full-width third card under Work and Family, warm orange. */
+.v-gate.tools{grid-column:1/-1;min-height:0;background:#fff3e6;border-color:#f6dcc2;--gate:#fff3e6;--tone:#b8521a}
+.v-gate.tools img{width:min(600px,58%);bottom:-1px;right:0}
+.v-gate.tools strong{color:#4a230d}
+.v-gate.tools p{color:#6b3a1c;max-width:44%}
+.v-page .v-gate.tools{min-height:0}
+.v-page .v-gate.tools>span:first-of-type{color:#a14a12}
+.v-page .v-gate.tools .ed-go{color:#9a4210;border-color:#e3a77455}
+.v-page .v-gate.tools:hover .ed-go{background:#b8521a;color:#fff}
+html[data-theme=dark] .v-gate.tools{--gate:#3a2414;background:#3a2414;border-color:#5d3a20;--tone:#ffc58f}
+html[data-theme=dark] .v-page .v-gate.tools>span:first-of-type{color:#ffc58f}
+html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
+@media(max-width:760px){.v-gate.tools img{width:95%}.v-gate.tools p{max-width:62%}.v-page .v-gate.tools{min-height:158px}}
 
 /* Keep the home marker outside the wordmark and leave room for the sixth link. */
 .tl-bar .tl-logo[aria-current]{position:relative}

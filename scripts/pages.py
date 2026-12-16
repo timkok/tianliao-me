@@ -12,6 +12,7 @@ icons={
 'home':'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10',
 'sliders':'M3 6h4m4 0h10M3 12h12m4 0h2M3 18h6m4 0h8M7 4h4v4H7zM15 10h4v4h-4zM9 16h4v4H9z',
 'reset':'M4 10a8 8 0 1 1 1.5 7M4 4v6h6',
+'tools':'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',
 'book':'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 6v15',
 'calendar':'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 14h1m4 0h1m-6 3h1',
 'globe':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
@@ -48,7 +49,8 @@ def pages(R):
  def picks(k):return ''.join(link(x['id'],k=='research') for x in sorted(R.values(),key=lambda a:a.get('display_order',100)) if x['featured']==k)
  cards=f'''<div class="v-gates">
  <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span>{icon('analysis')} 工作与研究</span><strong>Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
- <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a></div>'''
+ <a href="/family/" class="v-gate green" lang="zh-CN"><img src="/family.svg" alt="" width="600" height="210"><span>{icon('home')} Family &amp; Life</span><strong>家庭与生活</strong><p>暑期活动、亲子旅行与实用工具。</p></a>
+ <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span>{icon('tools')} 工具箱</span><strong>Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a></div>'''
  model=f'''<section class="v-experiment" id="experiment"><div class="v-flex"><div class="v-label">{icon('sliders')} Interactive model</div><span>Illustrative Example</span></div>
  <div class="v-exp-grid"><div><h2>What happens when you cut the price by 10%?</h2>
  <p>Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.</p>
