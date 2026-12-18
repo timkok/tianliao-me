@@ -98,7 +98,65 @@ def research(R):
   out[url]=(name+' · Tian Liao',details+notice())
  out['/research/']=('Research Intelligence Center · Tian Liao',intro+study_card+'<div class="ed-themes">'+''.join(parts)+'</div>'+drafts(queued)+archives(past)+''.join(preparing)+notice())
  return out
-def about():
+# About 2.0. Every claim reuses approved public wording or links to public work on this site.
+ABOUT_WORK=('D07','D22','D09','D04','s3')
+# Node centres for the wide (640x540) and narrow (360x620) map layouts, plus a two-line short label.
+ABOUT_MAP={'healthcare':((150,118),(88,92),'Healthcare','& policy'),'ai':((490,118),(272,92),'AI &','technology'),
+ 'decisions':((320,262),(180,262),'Decision','science'),'health':((150,406),(88,432),'Health &','longevity'),
+ 'society':((490,406),(272,432),'Society &','geography'),'learning':((320,470),(180,560),'Education','& family')}
+def about_links(R):
+ """Curated cross-references between public projects in different themes, read from registry.json.
+ The build later pads related_projects with similarity suggestions; those are not counted."""
+ import json
+ from collections import Counter
+ from pathlib import Path
+ curated={r['id']:r.get('related_projects') or [] for r in json.loads(Path('registry.json').read_text())}
+ c=Counter()
+ for r in R.values():
+  if r.get('visibility')!='PUBLIC' or r['field'] not in topics:continue
+  for o in curated.get(r['id'],[]):
+   x=R.get(o)
+   if x and x.get('visibility')=='PUBLIC' and x['field'] in topics and x['field']!=r['field']:
+    c[tuple(sorted((r['field'],x['field'])))]+=1
+ return c
+def about_graph(links,top,layout,box,centre):
+ edges=''
+ for (a,b),n in sorted(links.items()):
+  (x1,y1),(x2,y2)=ABOUT_MAP[a][layout],ABOUT_MAP[b][layout]
+  # Bow each line sideways, away from the centre, so no line runs through a third theme.
+  mx,my=(x1+x2)/2,(y1+y2)/2;dx,dy=x2-x1,y2-y1
+  near=any(abs((x-x1)*dy-(y-y1)*dx)/(dx*dx+dy*dy)**.5<70 and 0<(x-x1)*dx+(y-y1)*dy<dx*dx+dy*dy for k,v in ABOUT_MAP.items() if k not in (a,b) for x,y in [v[layout]])
+  bow=.38 if near else .16;nx,ny=-dy*bow,dx*bow
+  if (mx+nx-centre[0])**2+(my+ny-centre[1])**2<(mx-nx-centre[0])**2+(my-ny-centre[1])**2:nx,ny=-nx,-ny
+  cx,cy=mx+nx,my+ny
+  edges+=f'<path class="ab-edge e-{a} e-{b}" d="M{x1} {y1}Q{cx:.0f} {cy:.0f} {x2} {y2}" stroke-width="{1.5+5*n/top:.1f}"/>'
+ nodes=''
+ for k,v in ABOUT_MAP.items():
+  (x,y),l1,l2=v[layout],v[2],v[3]
+  nodes+=f'<a class="ab-node n-{k}" href="/research/{k}/" aria-label="{h(topics[k][0])}"><circle cx="{x}" cy="{y}" r="58"/><text x="{x}" y="{y-3}">{l1}</text><text x="{x}" y="{y+19}">{l2}</text></a>'
+ kind=('ab-wide','ab-narrow')[layout]
+ return f'<svg class="{kind}" viewBox="0 0 {box[0]} {box[1]}" role="group" aria-label="Research interest map"><g class="ab-edges" aria-hidden="true">{edges}</g>{nodes}</svg>'
+def about_map(R):
+ live={k:sum(1 for x in R.values() if x['field']==k and x['status'] not in ('In Progress','Archived') and (x['kind'] in ('研究','文档','代码') or x['id'] in topics[k][4].split())) for k in topics}
+ links=about_links(R);top=max(links.values(),default=1)
+ rows=''.join(f'<li><a href="/research/{k}/"><strong>{h(topics[k][0])}</strong><span>{h(topics[k][2])}</span><small>{str(live[k])+' available' if live[k] else 'In preparation'}</small></a></li>' for k in ABOUT_MAP)
+ # Only one layout is displayed; the other is display:none and leaves the tab order.
+ graphs=about_graph(links,top,0,(640,540),(320,290))+about_graph(links,top,1,(360,640),(180,300))
+ return f'''<section class="ab-section ab-map" id="map" aria-labelledby="ab-map-h"><div class="ab-head"><div class="v-label">Research map</div><h2 id="ab-map-h">Research interest map</h2>
+ <p>Six research themes. A line joins two themes when their projects reference each other. Thicker lines mean more cross-references. Select a theme to open it.</p></div>
+ <div class="ab-map-body"><figure>{graphs}<figcaption>Counted from the project registry that also feeds the library.</figcaption></figure><ul class="ab-themes">{rows}</ul></div></section>'''
+def about_art():
+ # Original decorative artwork: scattered observations resolve into one traced path.
+ dots=''.join(f'<circle cx="{40+i%10*38}" cy="{40+i//10*42}" r="{3.4 if (i*7)%5==0 else 2.3}"/>' for i in range(60))
+ return '''<svg class="ab-art" viewBox="0 0 420 300" aria-hidden="true" focusable="false"><g class="ab-dots">'''+dots+'''</g>
+ <path class="ab-trace" d="M40 250C110 236 120 180 176 172S250 120 278 96 352 60 384 46"/>
+ <g class="ab-stops"><circle cx="40" cy="250" r="7"/><circle cx="176" cy="172" r="7"/><circle cx="278" cy="96" r="7"/><circle class="ab-goal" cx="384" cy="46" r="11"/></g>
+ <circle class="ab-ring" cx="384" cy="46" r="26"/></svg>'''
+def about(R=None):
+ if R is None:
+  import json
+  from pathlib import Path
+  R={r['id']:r for r in json.loads(Path('registry.json').read_text())}
  path=[
  ('Environmental science','In environmental consulting, I learned to ask what a measurement captures and what it leaves out.','/methods/','How a denominator changes an answer'),
  ('Public affairs','My interest in public affairs centers on how a published policy becomes a practical decision.','/read/D04/','Three dates in a policy'),
@@ -108,10 +166,33 @@ def about():
  ('Artificial intelligence','An AI draft creates another job for a reader. I study how much verification takes and which errors remain.','/read/D07/','Evidence and review time'),
  ('Decision intelligence','My goal is to make it easy to see what would change a decision. I use comparisons at work and in the small choices of family life.','/lab/?lang=en','Open Decision Lab')]
  q=[('When is AI good enough?', '/read/D07/'),('What makes a good decision when the outcome is uncertain?','/lab/?lang=en'),('What happens when we optimize the wrong KPI?','/read/aP09/'),('How should we measure the value of innovation?','/read/H14/'),('Can AI reduce the cognitive burden of everyday life?','/read/D12/'),('Which past findings do we lose by searching only the latest report?','/read/D22/')]
- return '''<section class="ed-about"><div class="v-label">About me · 关于我</div><h1>Tian Liao <span lang="zh-CN">廖天</span></h1>
- <p>For about 13 years I’ve worked in analytics. My questions have moved from the environment to health policy and AI. I still start by asking where a number came from.</p></section>
+ practice=[
+ ('Data analysis','Trace a number to its population, its source and its denominator before comparing it.','/methods/','How a denominator changes an answer','<path d="M7 29V19M14 29V11M21 29V22M28 29V7"/>'),
+ ('Applied AI','Measure what AI output costs to verify: finding evidence, checking judgments and recovering earlier findings.','/read/D07/','Evidence and review time','<rect x="7" y="7" width="22" height="22" rx="4"/><path d="M13 18h10M18 13v10"/>'),
+ ('Decision science','Build models that let another person change an assumption and follow the consequences.','/portfolio/','Try the pricing model','<path d="M18 30V18L8 8M18 18 28 8"/><circle cx="18" cy="18" r="3"/>'),
+ ('Research methods','Plan comparisons with statistical power in mind and keep measured values apart from assumptions.','/work/sample-size/','Plan a sample size','<circle cx="15" cy="15" r="9"/><path d="M22 22l8 8"/>'),
+ ('Cross-disciplinary research','Carry questions across environmental science, public policy, pharmaceutical analytics and everyday decisions.','/research/','Research Intelligence Center','<circle cx="11" cy="18" r="6"/><circle cx="25" cy="18" r="6"/>')]
+ principles=[
+ ('Data sources','Use public information and illustrative examples. Link figures to their sources and note when they were checked.'),
+ ('Reproducibility','Keep methods, assumptions and version history visible so a reader can repeat the comparison.'),
+ ('Uncertainty','State the limits next to the result. Work in progress is labelled, and an outline is never presented as a finding.'),
+ ('Independent thinking','Separate what a source says from how it is read, and test whether a conclusion holds when the denominator changes.'),
+ ('AI-assisted research','AI can draft and search. A person checks the evidence against source records and reports how long the checking took.')]
+ cards=''.join(f'<li class="ab-cap"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">{icon}</svg><h3>{t}</h3><p>{s}</p><a href="{u}">{n}</a></li>' for t,s,u,n,icon in practice)
+ work=study_card+''.join(tile(R[i]) for i in ABOUT_WORK if i in R)
+ rules=''.join(f'<li><h3>{t}</h3><p>{s}</p></li>' for t,s in principles)
+ return ('''<section class="ed-about ab-hero"><div><div class="v-label">About me · 关于我</div><h1>Tian Liao <span lang="zh-CN">廖天</span></h1>
+ <p class="ab-motto" lang="zh-CN" data-source-text="">用数据理解世界，用 AI 改善生活。</p>
+ <p class="ab-motto-en" lang="en" data-source-text="">Understanding the world with data. Improving everyday life with AI.</p>
+ <ul class="ab-pillars"><li>Data</li><li>Research</li><li>AI</li><li>Decision Science</li></ul>
+ <p class="ab-intro">For about 13 years I’ve worked in analytics. My questions have moved from the environment to health policy and AI. I still start by asking where a number came from.</p>
+ <nav class="ab-jump" aria-label="On this page"><a href="#practice">Areas of practice</a><a href="#map">Research map</a><a href="#work">Selected work</a><a href="#principles">Research principles</a><a href="#contact">Contact</a></nav></div>'''+about_art()+'''</section>
+ <section class="ab-section" id="practice" aria-labelledby="ab-practice-h"><div class="ab-head"><div class="v-label">Practice</div><h2 id="ab-practice-h">Areas of practice</h2><p>Each area links to public work you can check.</p></div><ul class="ab-caps">'''+cards+'''</ul></section>
+ '''+about_map(R)+'''
+ <section class="ab-section" id="work" aria-labelledby="ab-work-h"><div class="ab-head"><div class="v-label">Projects</div><h2 id="ab-work-h">Selected work</h2><p>Previews come from the same project registry as the library, so each project is described in one place.</p></div><div class="ab-work">'''+work+'''</div><a class="v-link" href="/catalog/">Browse the library</a></section>
  <div class="ed-story"><section><h2>How my questions changed</h2><p>A path through my work and interests.</p></section><ol class="v-line">'''+''.join(f'<li><strong>{k}</strong><p>{s}</p><a href="{u}">{n}</a></li>'for k,s,u,n in path)+'''</ol></div>
+ <section class="ab-section" id="principles" aria-labelledby="ab-principles-h"><div class="ab-head"><div class="v-label">Method</div><h2 id="ab-principles-h">Research principles</h2><p>How evidence is handled across the projects on this site.</p></div><ol class="ab-rules">'''+rules+'''</ol></section>
  <div class="ed-story"><h2>Education &amp; continuous learning</h2><p>Environmental science gave me a starting point. I keep learning by building small tests, from <a href="/read/c13/">continual learning with rotated digits</a> to <a href="/work/sample-size/">statistical power</a>. I share the questions that remain open alongside the methods I use.</p></div>
  <div class="ed-story"><h2>Life away from work</h2><p>As a father I’m drawn to questions we can explore together. Which rivers meet at the point in Pittsburgh? What does a steady pace feel like after the first turn? Some of our favorite activities have grown into the <a href="/family/" lang="zh-CN">家庭与生活</a> guides.</p></div>
- <section class="ed-story"><h2>Questions I’m exploring</h2><div>'''+''.join(f'<a class="v-row" href="{u}">{s}</a>'for s,u in q)+'</div></section>'+notice()
+ <section class="ed-story"><h2>Questions I’m exploring</h2><div>'''+''.join(f'<a class="v-row" href="{u}">{s}</a>'for s,u in q)+'</div></section>')
 

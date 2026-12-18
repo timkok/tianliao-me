@@ -536,3 +536,78 @@ html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
 .study-card strong{font: bold 1.3rem/1.25 Georgia,serif;margin:.3em 0}
 .study-card:hover strong{text-decoration:underline}
 .study-card span{font-size:.93rem;line-height:1.5}
+/* About 2.0 (/about/ only). Colours come from the shared theme variables so light and dark stay in step. */
+.ed-about.ab-hero{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;margin:48px 0 28px}
+.ab-hero .ab-motto{font:600 clamp(1.45rem,2.6vw,2.05rem)/1.4 var(--serif);color:var(--tl);margin:0 0 6px;max-width:none}
+.ab-hero .ab-motto-en{font:italic 1.12rem/1.5 var(--serif);color:var(--shade);margin:0 0 18px}
+.ab-pillars{display:flex;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0;margin:0 0 22px;font-weight:650;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.ab-pillars li+li:before{content:"·";padding:0 .6em;color:var(--shade)}
+.ab-hero .ab-intro{color:var(--tl)}
+.ab-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.ab-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:999px;color:var(--tl);text-decoration:none;font-weight:600;font-size:.95rem;background:var(--tl-bg)}
+.ab-jump a:hover{border-color:var(--indigo);color:var(--indigo)}
+.ab-art{width:100%;height:auto;max-width:460px;justify-self:end;color:var(--indigo)}
+.ab-dots circle{fill:var(--shade);opacity:.32}
+.ab-trace{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linecap:round}
+.ab-stops circle{fill:var(--tl-bg);stroke:var(--indigo);stroke-width:3}
+.ab-stops .ab-goal{fill:var(--indigo)}
+.ab-ring{fill:none;stroke:var(--indigo);stroke-width:1.5;opacity:.5}
+.ab-section{border-top:1px solid var(--edge);padding:44px 0;scroll-margin-top:84px}
+.ab-head{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:6px 5%;align-items:end;margin-bottom:28px}
+.ab-head .v-label{grid-column:1/-1}
+.ab-head h2{font-size:clamp(1.7rem,2.62vw,2.25rem);margin:0}
+.ab-head p{margin:0;color:var(--shade);font-size:1.05rem;line-height:1.6;max-width:62ch}
+.ab-caps,.ab-rules,.ab-themes{list-style:none;padding:0;margin:0}
+.ab-caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ab-cap{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:12px;padding:20px;background:var(--paper2)}
+.ab-cap svg{width:36px;height:36px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ab-cap h3{font-size:1.12rem;margin:14px 0 6px;color:var(--tl)}
+.ab-cap p{margin:0 0 10px;color:var(--shade);line-height:1.55;flex:1}
+.ab-cap a,.ab-themes a{color:var(--tone,var(--indigo));font-weight:600}
+.ab-cap a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.ab-map-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ab-map figure{margin:0}
+.ab-map svg{display:block;width:100%;height:auto}
+.ab-map .ab-narrow{display:none}
+.ab-map figcaption{font-size:.9rem;color:var(--shade);margin-top:8px}
+.ab-edge{fill:none;stroke:var(--teal);stroke-linecap:round;opacity:.45;transition:opacity .2s,stroke .2s}
+.ab-node,.ab-map .ab-node:focus-visible{cursor:pointer;outline:none}
+.ab-node circle{fill:var(--tl-bg);stroke:var(--indigo);stroke-width:2.5;transition:fill .2s}
+.ab-node text{fill:var(--tl);font:600 18px/1 var(--tl-font);text-anchor:middle;pointer-events:none}
+.ab-node:is(:hover,:focus-visible) circle{fill:var(--indigo)}
+.ab-node:is(:hover,:focus-visible) text{fill:var(--tl-bg)}
+.ab-node:focus-visible circle{stroke:var(--tl);stroke-width:5}
+.ab-map svg:has(.ab-node:is(:hover,:focus-visible)) .ab-edge{opacity:.12}
+.ab-map svg:has(.n-healthcare:is(:hover,:focus-visible)) .e-healthcare,.ab-map svg:has(.n-ai:is(:hover,:focus-visible)) .e-ai,.ab-map svg:has(.n-decisions:is(:hover,:focus-visible)) .e-decisions,.ab-map svg:has(.n-health:is(:hover,:focus-visible)) .e-health,.ab-map svg:has(.n-society:is(:hover,:focus-visible)) .e-society,.ab-map svg:has(.n-learning:is(:hover,:focus-visible)) .e-learning{opacity:1;stroke:var(--indigo)}
+.ab-themes{display:grid;gap:10px}
+.ab-themes a{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--edge);border-radius:10px;text-decoration:none;min-height:44px}
+.ab-themes a:hover{border-color:var(--indigo)}
+.ab-themes strong{color:var(--tl);font-size:1rem}
+.ab-themes span{color:var(--shade);font-weight:400;font-size:.94rem;line-height:1.45}
+.ab-themes small{font-size:.82rem;color:var(--teal);font-weight:650}
+.ab-work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 36px}
+.ab-work .study-card{grid-column:1/-1;border-top:0}
+.ab-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;counter-reset:ab}
+.ab-rules li{counter-increment:ab;border-top:2px solid var(--teal);padding-top:14px}
+.ab-rules h3:before{content:counter(ab,decimal-leading-zero);color:var(--teal);margin-right:10px;font-variant-numeric:tabular-nums}
+.ab-rules h3{font-size:1.1rem;margin:0 0 6px;color:var(--tl)}
+.ab-rules p{margin:0;color:var(--shade);line-height:1.6}
+@media(prefers-reduced-motion:no-preference){
+ .ab-trace{stroke-dasharray:520;stroke-dashoffset:520;animation:ab-draw 1.6s .2s ease-out forwards}
+ .ab-ring{transform-origin:384px 46px;animation:ab-ring 2.4s 1.4s ease-out both}
+ @keyframes ab-draw{to{stroke-dashoffset:0}}
+ @keyframes ab-ring{from{opacity:0;transform:scale(.6)}to{opacity:.5;transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){.ab-edge,.ab-node circle{transition:none}}
+@media(max-width:970px){.ab-map-body{grid-template-columns:1fr}.ab-map figure{max-width:620px}}
+@media(max-width:760px){
+ .ed-about.ab-hero{grid-template-columns:1fr;margin-top:24px;gap:8px}
+ .ab-art{max-width:320px;justify-self:start;height:150px}
+ .ab-head{grid-template-columns:1fr}
+ .ab-section{padding:30px 0}
+ .ab-map .ab-wide{display:none}
+ .ab-map .ab-narrow{display:block;max-width:420px;margin-inline:auto}
+}
+@media(max-width:420px){.ab-jump a{padding:0 12px;font-size:.9rem}.ab-cap{padding:16px}}
+@media(forced-colors:active){.ab-node circle{stroke:CanvasText;fill:Canvas}.ab-node text{fill:CanvasText}.ab-edge{stroke:CanvasText}.ab-node:focus-visible circle{stroke:Highlight}}
+@media print{.ab-jump,.ab-art{display:none}.ed-about.ab-hero{grid-template-columns:1fr}}
