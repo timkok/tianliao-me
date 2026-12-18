@@ -315,7 +315,7 @@ try{
  const pages=JSON.parse(read('rendered/v3/map.json'));
  const sitemap=await context.request.get(origin+'/sitemap.xml'),robots=await context.request.get(origin+'/robots.txt');
  const listed=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
- const indexed=['/','/about/','/research/','/work/','/methods/','/work/review/','/work/source-notes/',
+ const indexed=['/','/research/homicide/','/about/','/research/','/work/','/methods/','/work/review/','/work/source-notes/',
   '/read/revenue-and-cost-definitions/','/read/comparing-time-spent-on-work/'].sort();
  assert.equal(sitemap.status(),200);assert.equal(robots.status(),200);
  assert.deepEqual(listed.sort(),indexed);assert.equal(await robots.text(),read('rendered/robots.txt','utf8'));
