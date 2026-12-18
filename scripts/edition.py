@@ -22,7 +22,7 @@ def atlas(camps):
  <p class="v-note">资料来自本站公开暑期指南与 2026 年匹兹堡回顾。原指南核对日期为 2026-12-13。河流图仅表示汇流关系，不能用于导航。</p>'''
 def templates(base,R,camps):
  base['/']=('廖天 | Tian Liao',home(R,base['/'][1]))
- base['/about/']=('About · 廖天 | Tian Liao',about()+contact.section())
+ base['/about/']=('About · 廖天 | Tian Liao',about(R)+contact.section()+notice())
  work=base['/work/'][1].replace('<a href="/about/">About Tian</a>','<a href="/research/">Research center</a><a href="/about/">About Tian</a>')
  work=work.replace('<h2>Flagship research</h2>','<h2>Flagship research</h2><p class="ed-kicker">Personal analysis of public information and illustrative examples. Views are my own and do not represent my employer.</p>')
  base['/work/']=(base['/work/'][0],work)
