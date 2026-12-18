@@ -65,6 +65,7 @@ const PdfEngine = (() => {
     const bitmap = await decode(file);
     try {
       const { width, height } = bitmap;
+      if (width * height > 32000000) return {file, error: '图片无法读取，已跳过。请试试 JPG 或 PNG。'};
       const thumb = canvas(width, height, 480);
       white(thumb).drawImage(bitmap, 0, 0, thumb.width, thumb.height);
       return { file, width, height, thumb, turns: 0 };

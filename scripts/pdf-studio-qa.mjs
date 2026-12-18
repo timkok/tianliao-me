@@ -13,6 +13,41 @@ export async function studioChecks({page,visit,toggle,run}) {
   const path=(process.env.TL_QA||'qa-preview')+'/core';
   mkdirSync(path,{recursive:true});
   try {
+   // Exercise all three photo decoders with generated solid-colour fixtures.
+   await page.evaluate(async()=>{
+    const c=document.createElement('canvas');
+    c.width=100;c.height=60;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#2472cb';ctx.fillRect(0,0,100,60);
+    const drop=new DataTransfer();
+    for(const ext of ['jpeg','png','webp']){
+     const blob=await new Promise(resolve=>c.toBlob(resolve,'image/'+ext));
+     drop.items.add(new File([blob],'sample.'+ext,{type:blob.type}));
+    }
+    document.querySelector('#images .stage').dispatchEvent(new DragEvent('drop',{dataTransfer:drop,cancelable:true}));
+   });
+   await $('#images .generate:enabled').waitFor();
+   assert.equal(await page.locator('#images .files li').count(),3);
+   await $('#gap').fill('9');
+   await click('#images .rotate');
+   await click('#images .later');
+   await click('#images .generate');
+   await $('#images .result a').waitFor();
+   await click('#reset-all');
+   await click('#merge-tab');
+   await page.evaluate(()=>{
+    const transfer=new DataTransfer();
+    const block=new Blob([new Uint8Array(1048576)]);
+    transfer.items.add(new File(Array(65).fill(block),'large.pdf',{type:'application/pdf'}));
+    document.querySelector('#merge .stage').dispatchEvent(new DragEvent('drop',{dataTransfer:transfer,cancelable:true}));
+   });
+   await $('#merge .status.error').waitFor();
+   assert.match(await $('#merge .status').textContent(),/64 MB/);
+   await page.evaluate(()=>{
+    document.querySelector('#demo').click();
+    document.querySelector('#merge .cancel').click();
+   });
+   await page.waitForFunction(()=>document.querySelector('#merge .status').textContent==='Cancelled');
    await click('#merge-tab');
    await click('#demo');
    await $('#merge .sheet').waitFor();
@@ -76,11 +111,15 @@ export async function studioChecks({page,visit,toggle,run}) {
    for(const quality of ['72','110','150']){
     await $('#quality').selectOption(quality);
     await pdf();
-    assert.match(await $('.delta').textContent(),/%/);
+    assert.match(await $('.size-change').textContent(),/%/);
    }
    await click('#reset-all');
    assert.equal(await page.locator('.sheet').count(),0);
    assert.deepEqual(requests,[]);
+   console.log('PDF Studio checks passed. HTTP requests during processing:',requests.length);
+  } catch(error) {
+   console.error('PDF Studio QA',error.message,await $('#merge .status').textContent());
+   throw error;
   } finally {page.off('request',watch)}
  });
 }

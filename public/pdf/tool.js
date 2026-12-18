@@ -103,7 +103,7 @@
       if (images) return;
       const title = byId(mode+'-tab').textContent;
       byId('operation').textContent = title;
-      make.textContent = title;
+      make.textContent = mode === 'edit' ? word('保存 PDF','Save PDF') : title;
       for (const box of root.querySelectorAll('[data-mode]')) box.hidden = box.dataset.mode !== mode;
     }
     root.addEventListener('operation', () => { resetResult(); configure(); render(); });
@@ -144,8 +144,10 @@
       find('.result p').replaceChildren(outputName, ' · ', output.pages + ' 页', ' · ', sizeOf(output.blob.size));
       if (!images && mode === 'compress') {
         const before = entries.reduce((sum,e)=>sum+(e.error?0:e.file.size),0);
+        const edited = entries.some(e=>!e.error && (e.range?.trim() || e.order?.some((p,i)=>p.index!==i) || (e.order && e.order.length!==e.pages)));
         const percent = (output.blob.size/before-1)*100;
-        find('.result p').append(el('span','delta',sizeOf(before)+' → '+sizeOf(output.blob.size)+' ('+(percent>0?'+':'')+percent.toFixed(2)+'%)'));
+        if (edited) find('.result p').append(el('span','delta',word('与完整原文件相比，包含选页或编辑的影响。','Compared with entire source files, including page edits or selection.')));
+        find('.result p').append(el('span','delta size-change',sizeOf(before)+' → '+sizeOf(output.blob.size)+' ('+(percent>0?'+':'')+percent.toFixed(2)+'%)'));
       }
     }
     document.addEventListener('tl:language', () => {
@@ -168,6 +170,7 @@
       if (value) cancelled = false;
       for (const tab of tabs) tab.disabled = value;
       byId('reset-all').disabled = value;
+      if (value) cancel.focus({preventScroll:true});
       if (!value) render();
     }
 
@@ -175,6 +178,8 @@
       const box = el('div','editor-grid');
       box.dataset.userContent = '';
       const range = el('input');
+      range.autocomplete = 'off';
+      range.maxLength = 1600;
       range.type = 'text';
       range.placeholder = word('全部页码','All pages');
       range.setAttribute('aria-label', word('页码 ','Pages ')+item.file.name);
@@ -277,7 +282,7 @@
         info.append(el('p','',paper + ' · ' + direction));
       } else {
         li.append(el('span','order',page));
-        info.append(el('p','',item.pages + ' 页 · ' + sizeOf(file.size)));
+        info.append(el('p','',(item.order?.length ?? item.pages) + ' 页 · ' + sizeOf(file.size)));
       }
       const action = (key, disabled, change) => {
         tools.append(actionButton(key, file.name, disabled, () => {
@@ -313,7 +318,7 @@
       const count = valid.length, skipped = entries.length - count;
       const hasFiles = entries.length > 0;
       const summary = images ? count + ' 张图片 · ' + count + ' 页'
-        : count + ' 个文件 · ' + valid.reduce((n, i) => n + i.pages, 0) + ' 页';
+        : count + ' 个文件 · ' + valid.reduce((n, i) => n + (i.order?.length ?? i.pages), 0) + ' 页';
       stage.classList.toggle('filled', hasFiles);
       find('.empty').hidden = hasFiles;
       find('.queue').hidden = !hasFiles;
@@ -334,6 +339,7 @@
         const batch = typeof files === 'function' ? await files() : files;
         if (batch.length+entries.length>40 || [...batch,...entries.map(e=>e.file)].reduce((n,f)=>n+f.size,0)>64*1048576) throw Error('memory');
         for (const [index, file] of batch.entries()) {
+          check();
           message('正在读取 ' + (index + 1) + ' / ' + batch.length);
           try {
             check();
@@ -341,7 +347,7 @@
             if (item.doc) {
               if (item.pages+entries.reduce((n,e)=>n+(e.pages||0),0)>300) throw Error('memory');
               try { item.order = await Studio.inspect(file,check); }
-              catch { check(); item.previewFailed = true; }
+              catch { check(); } // Page copying remains available without rendering.
               item.past = []; item.future = [];
             }
             check();
