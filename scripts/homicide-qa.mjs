@@ -4,7 +4,8 @@ import {readFileSync,mkdirSync} from 'node:fs';
 
 const browser=await chromium.launch();
 const page=await browser.newPage({reducedMotion:'reduce'});
-const origin='http://127.0.0.1:5173';
+const origin=new URL(process.env.TL_BASE||'http://127.0.0.1:5173').origin;
+assert.equal(new URL(origin).hostname,'127.0.0.1');
 const path='/research/homicide/';
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));

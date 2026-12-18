@@ -42,11 +42,7 @@ jobs:
       - name: Check Chromium at eight viewport widths
         run: |
           npx --no-install playwright install --with-deps chromium
-          node scripts/dev.mjs &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:5173/ -o /dev/null
-          node scripts/browser-qa.mjs
+          npm run verify:browser
       - uses: actions/upload-artifact@v4
         if: always()
         with:

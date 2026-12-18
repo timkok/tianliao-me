@@ -2,6 +2,11 @@
 
 Public frontend based on the December 15, 2026 release V24 (V24.1b). Start here to edit the homepage. The repository includes the public templates, original artwork, local libraries and a preview server. No Drive archive, Sites account, credentials or hosting setup required.
 
+## 统一开发入口 / Start here
+
+Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [RELEASE.md](RELEASE.md).
+所有客户端使用同一套检查。安装依赖后运行 `npm run doctor` 和 `npm run verify:all`。提交草稿 PR 并等待站主针对该 PR 的上线许可。
+
 ## 本地运行 / Local preview
 
 Use Node 22.12+ and Python 3.11+ on Linux or WSL. On Debian/Ubuntu install Noto first. On macOS set TL_FONT to the absolute path of NotoSansCJK-Regular.ttc and TL_FONT_INDEX to the Simplified Chinese face (default 2).
@@ -37,11 +42,11 @@ The summer guide uses the public export with selected contact addresses omitted.
 
 ## Review / 审核
 
-Read AGENTS.md. Run the complete checks with
+Read AGENTS.md. Run the build and non-browser checks with
 
     npm install --no-save --no-package-lock --ignore-scripts jsdom@27.4.0
     npm run verify
 
-For browser checks install playwright@1.60.0 alongside jsdom in the same npm command, run npx playwright install chromium and start npm run dev. In a second terminal run node scripts/browser-qa.mjs. Screenshots and logs are written to qa-preview/. The workflow builds a localhost preview and runs Chromium. It never deploys.
+For browser checks install playwright@1.60.0 alongside jsdom in the same npm command, run npx playwright install chromium and start npm run dev. In a second terminal run node scripts/browser-qa.mjs. Screenshots and logs are written to qa-preview/. The preview workflow never deploys. A separate workflow triggers publication on merge to main. Use npm run verify:all for both browser suites and all other checks.
 
 每次从最新版开分支，提交 PR 给 @timkok 审核。站主在对话中对某个 PR 明确说“上线”后，才可合并；合并到 main 后由私有部署流水线自动构建、测试、冒烟检查并发布。只移植已批准的前端改动，保留线上后端、权限、定时任务与数据绑定。不要用此仓库整体覆盖生产项目。GitHub 回退请为 revert 提交开 PR，生产回退应保留当前旅行隐私处理。

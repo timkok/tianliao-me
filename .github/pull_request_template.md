@@ -13,4 +13,12 @@ Include reproduction steps, limitations and sanitized screenshots when useful.
 
 ## Review / 审核
 
-Leave this request open for @timkok. Merging here only updates the public source.
+Leave this request open for @timkok.
+
+## Evidence / 验收记录
+
+- Client and execution environment, base SHA, branch and tested SHA
+- Changed sources and routes, exact commands, pass/fail totals and CI link
+- Untested environments, privacy impact and rollback plan
+
+Keep this PR in draft until review. Merging into main triggers production release. Follow RELEASE.md and obtain explicit owner approval for this PR. Close compatibility probes without merging.
