@@ -26,6 +26,7 @@ try{
   for(const width of [320,375,768,1440]){
    await page.setViewportSize({width,height:900});
    await page.screenshot({path:'qa-preview/study-'+lang+width+'.png',fullPage:true});
+   if(width===375||width===1440)await page.screenshot({path:'qa-preview/homicide-'+lang+'-'+width+'.png',fullPage:true});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+width);
   }
   await page.locator('#flow [data-i="0"]').press('Enter');
@@ -61,11 +62,119 @@ try{
   await page.screenshot({path:'qa-preview/theme-'+lang+'.png',fullPage:true});
   await page.click('[data-dark]');
  }
+ await page.goto(origin+path+'?region=us&year=2022&relation=other&metric=count&suspect=white&victim=black&lang=en');
+ assert.equal(await page.locator('#regional button.on').textContent(),'United States');
+ assert.equal(await page.inputValue('#year'),'2022');
+ assert.equal(await page.inputValue('#rel'),'0');
+ assert.equal(await page.locator('#modes button[aria-pressed=true]').textContent(),'Count');
+ assert.equal(await page.locator('#matrix button.active').getAttribute('data-key'),'10');
+ assert.match(await page.innerText('#calc'),/White suspects · Black Victim/);
+ assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).search,'');
+ await page.evaluate(()=>{
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+   writeText:async value=>{window.__copied=value}
+  }});
+ });
+ await page.locator('#copy-analysis').focus();
+ await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>document.querySelector('#share-status').textContent.includes('copied'));
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('region'),'us');
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('year'),'2022');
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('relation'),'other');
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('metric'),'count');
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('suspect'),'white');
+ assert.equal(new URL(await page.evaluate(()=>window.__copied)).searchParams.get('victim'),'black');
+
+ await page.locator('#regional button').nth(1).click();
+ await page.selectOption('#year','2024');
+ await page.selectOption('#rel','1');
+ await page.locator('#modes button').nth(1).click();
+ await page.locator('#matrix button[data-key="03"]').click();
+ const query=()=>new URL(page.url()).searchParams;
+ assert.equal(query().get('region'),'nyc');
+ assert.equal(query().get('year'),'2024');
+ assert.equal(query().get('relation'),'stranger');
+ assert.equal(query().get('metric'),'ratio');
+ assert.equal(query().get('suspect'),'black');
+ assert.equal(query().get('victim'),'asian');
+ assert.equal(query().get('lang'),'en');
+ assert.equal(await page.locator('#matrix button.active').getAttribute('data-key'),'03');
+ assert.match(await page.innerText('#calc'),/Black suspects · Asian Victim/);
+ assert.match(await page.innerText('#context'),/2024/);
+
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.locator('.analysis-actions button').evaluateAll(buttons=>buttons.every(button=>button.getBoundingClientRect().height>=44)));
+ await page.locator('#copy-analysis').click();
+ await page.waitForFunction(()=>document.querySelector('#share-status').textContent.includes('copied'));
+ assert.equal(await page.evaluate(()=>window.__copied),page.url());
+
+ await page.evaluate(()=>{
+  Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{window.__shared=value}});
+ });
+ await page.locator('#share-analysis').click();
+ await page.waitForFunction(()=>Boolean(window.__shared));
+ assert.equal(await page.evaluate(()=>window.__shared.url),page.url());
+ await page.evaluate(()=>delete navigator.share);
+ await page.locator('#share-analysis').click();
+ await page.waitForFunction(()=>document.querySelector('#share-status').textContent.includes('copied'));
+ assert.equal(await page.evaluate(()=>window.__copied),page.url());
+
+ await page.locator('[data-lang-toggle]').click();
+ await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');
+ assert.equal(query().get('lang'),'zh');
+ await page.reload();
+ assert.equal(await page.locator('#regional button.on').textContent(),'纽约市');
+ assert.equal(await page.inputValue('#year'),'2024');
+ assert.equal(await page.inputValue('#rel'),'1');
+ assert.equal(await page.locator('#modes button[aria-pressed=true]').textContent(),'行占比');
+ assert.equal(await page.locator('#matrix button.active').getAttribute('data-key'),'03');
+
+ await page.locator('#modes button').nth(2).click();
+ assert.equal(query().get('metric'),'multiple');
+ await page.goBack();
+ await page.waitForFunction(()=>new URL(location.href).searchParams.get('metric')==='ratio');
+ assert.equal(await page.locator('#modes button[aria-pressed=true]').textContent(),'行占比');
+ await page.goBack();
+ await page.waitForFunction(()=>document.documentElement.lang==='en');
+ assert.equal(new URL(page.url()).searchParams.get('lang'),'en');
+ await page.goForward();
+ await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');
+ assert.equal(await page.locator('#matrix button.active').getAttribute('data-key'),'03');
+
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(origin+path+'?region=bad&year=3000&relation=wrong&metric=oops&suspect=unknown&victim=bad&lang=invalid');
+ await page.waitForFunction(()=>new URL(location.href).searchParams.get('region')==='us');
+ assert.equal(new URL(page.url()).searchParams.get('year'),'all');
+ assert.equal(new URL(page.url()).searchParams.get('relation'),'all');
+ assert.equal(new URL(page.url()).searchParams.get('metric'),'multiple');
+ assert.equal(new URL(page.url()).searchParams.get('suspect'),'black');
+ assert.equal(new URL(page.url()).searchParams.get('victim'),'asian');
+ assert.equal(new URL(page.url()).searchParams.get('lang'),'en');
+ await page.locator('#regional button').nth(1).click();
+ await page.selectOption('#year','2023');
+ await page.goBack();
+ await page.waitForFunction(()=>new URL(location.href).searchParams.get('year')==='all');
+ assert.equal(await page.locator('#regional button.on').textContent(),'New York City');
+ await page.goForward();
+ await page.waitForFunction(()=>new URL(location.href).searchParams.get('year')==='2023');
+
+ await page.locator('#reset').click();
+ assert.equal(new URL(page.url()).searchParams.get('region'),'us');
+ assert.equal(new URL(page.url()).searchParams.get('year'),'all');
+ assert.equal(new URL(page.url()).searchParams.get('relation'),'all');
+ assert.equal(new URL(page.url()).searchParams.get('metric'),'multiple');
+ assert.equal(new URL(page.url()).searchParams.get('suspect'),'black');
+ assert.equal(new URL(page.url()).searchParams.get('victim'),'asian');
+ assert.equal(await page.locator('#matrix button.active').getAttribute('data-key'),'03');
+
  for(const f of ['data.js','study.py','cover.png','app.js','style.css']){
   const res=await page.request.get(origin+path+f);
   assert.equal(res.status(),200);
   assert.deepEqual(await res.body(),readFileSync('rendered'+path+f));
  }
+ const stateAsset=await page.request.get(origin+'/research/state.js');
+ assert.equal(stateAsset.status(),200);
+ assert.deepEqual(await stateAsset.body(),readFileSync('rendered/research/state.js'));
  assert.deepEqual(errors,[]);
- console.log('Study layouts, language, charts, 288 filter states, CSV and resources passed');
+ console.log('Study layouts, language, 288 filter states, share links, cell restore, history, CSV and resources passed');
 }finally{console.log(errors.slice(0,4));await browser.close()}

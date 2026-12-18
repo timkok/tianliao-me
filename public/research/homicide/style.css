@@ -684,6 +684,22 @@
   padding: 8px 12px;
   line-height: 1.45;
 }
+#study .analysis-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+#study .analysis-actions button {
+  min-height: 44px;
+}
+#study #share-status {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  color: #526977;
+  font-size: 13px;
+}
 #study .study-hero {
   border-top: 1px solid var(--line);
   padding-block: 32px;
@@ -708,6 +724,7 @@ html[data-theme=dark] #study .stats span {color:rgb(235 243 255)}
 #study .switch .on {background:rgb(23 57 87);color:rgb(255 255 255)}
 @media (max-width:600px) {
   #study .switch button {padding:8px;font-size:14px}
+  #study .analysis-actions {width:100%;margin-left:0}
   #study .nav {gap:4px}
   #study .nav nav {order:0}
   #study .study-hero {padding-top:18px}
