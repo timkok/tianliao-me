@@ -75,6 +75,16 @@ export async function studioChecks({page,visit,toggle,run}) {
      await page.evaluate(()=>window.scrollTo(0,0));
      await page.screenshot({path:path+'/pdf-'+width+'-'+lang+'.png',fullPage:true});
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
+     const contrast=await page.evaluate(()=>{
+      const luminance=rgb=>rgb.match(/[0-9.]+/g).slice(0,3).reduce((sum,c,i)=>{
+       const x=Number(c)/255;
+       return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+      },0);
+      const fg=luminance(getComputedStyle(document.querySelector('#merge .file-info p')).color);
+      const bg=luminance(getComputedStyle(document.querySelector('#merge li')).backgroundColor);
+      return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+     });
+     assert.ok(contrast>=4.5,'File details contrast '+contrast);
      await toggle();
      await click('[data-dark]');
     }
