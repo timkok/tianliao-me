@@ -352,4 +352,7 @@ try{
   assert.match(await page.locator('html').getAttribute('lang'),/^zh/);
  });
 }finally{write();await browser.close()}
-if(issues.length)process.exitCode=1;
+if(issues.length){
+ console.error('Browser QA issues',JSON.stringify(issues).slice(0,5000));
+ process.exitCode=1;
+}

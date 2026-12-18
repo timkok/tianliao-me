@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 export async function moduleChecks({page,visit,layout,run,toggle}){
  const $=s=>page.locator(s);
+ await (await import('./pdf-studio-qa.mjs')).studioChecks({page,visit,toggle,run});
  const download=async s=>{
   const pending=page.waitForEvent('download',{timeout:10000});await $(s).first().click();
   const f=await pending;return readFile(await f.path())
