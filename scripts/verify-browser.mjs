@@ -12,7 +12,7 @@ try {
   const response = await fetch(origin + '/');
   if (!response.ok) throw new Error('Preview HTTP ' + response.status);
   await response.body.cancel();
-  for (const suite of ['scripts/browser-qa.mjs', 'scripts/homicide-qa.mjs']) {
+  for (const suite of ['scripts/browser-qa.mjs', 'scripts/homicide-qa.mjs', 'scripts/library-qa.mjs']) {
     const child = spawn(process.execPath, [suite], {
       stdio: 'inherit', env: { ...process.env, TL_BASE: origin }
     });
