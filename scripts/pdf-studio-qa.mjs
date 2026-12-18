@@ -8,7 +8,19 @@ export async function studioChecks({page,visit,toggle,run}) {
   await visit('/pdf/?lang=en');
   const $=s=>page.locator(s).first(),click=s=>$(s).click();
   const requests=[];
-  const watch=r=>{if(/^https?:/.test(r.url()))requests.push(new URL(r.url()).pathname)};
+  const logos=[];
+  let resizing=false;
+  const watch=r=>{
+   if(!/^https?:/.test(r.url()))return;
+   // At mobile widths the header switches to the compact local mark.
+   // Accept only the static image during layout checks, never during file operations.
+   if(resizing && r.url()===new URL('/v3/brand/tl.svg',page.url()).href &&
+      r.method()==='GET' && r.resourceType()==='image' && !r.postData()){
+    logos.push('tl.svg');
+    return;
+   }
+   requests.push([r.method(),r.resourceType(),new URL(r.url()).pathname]);
+  };
   page.on('request',watch);
   const path=(process.env.TL_QA||'qa-preview')+'/core';
   mkdirSync(path,{recursive:true});
@@ -54,6 +66,8 @@ export async function studioChecks({page,visit,toggle,run}) {
    await $('#merge-tab').press('ArrowRight');
    assert.equal(await $('#split-tab').getAttribute('aria-selected'),'true');
    await click('#edit-tab');
+   assert.deepEqual(requests,[]);
+   resizing=true;
    for(const width of [1440,768,375,320]){
     await page.setViewportSize({width,height:940});
     for(let i=0;i<2;i++){
@@ -66,6 +80,9 @@ export async function studioChecks({page,visit,toggle,run}) {
     }
    }
    await page.setViewportSize({width:1440,height:960});
+   await page.waitForLoadState('networkidle');
+   resizing=false;
+   console.log('PDF Studio responsive header images',logos.length);
    await $('.sheet').dragTo(page.locator('.sheet').nth(1));
    await click('[aria-label="Rotate 1"]');
    await click('[aria-label="Duplicate 1"]');
