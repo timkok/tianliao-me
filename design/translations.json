@@ -1,4 +1,6 @@
 [
+ ["The Research Center adds bilingual search, field and status filters and sorting. Filters are kept in the link, so you can refresh, share and go back.", "研究中心加入中英文搜索、领域与状态筛选和排序，筛选条件保存在链接中，可刷新、分享和前进后退。"],
+ ["Search research", "检索研究"],
  ["A bilingual study compares U.S. and NYC homicide counts, shares and population benchmarks.", "新增中英文凶杀案研究，比较全美与纽约市的案件数、占比及人口基准。"],
  ["The Denominator Matters", "凶杀案中的分母"],
  ["Explore U.S. and NYC homicide data by count, share and population.", "按数量、占比与人口基准探索美国和纽约市凶杀案。"],

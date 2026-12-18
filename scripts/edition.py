@@ -81,6 +81,7 @@ def add(s,p,R,x,en,origin,quick):
  if p in ('/benefits/','/summer/','/live/','/time/','/work/sample-size/'):
   js('locale-'+p.strip('/').split('/')[-1])
  js('ui')
+ if p=='/research/':css('research');js('research')
  for t in s.select('link[rel=icon]'):t['href']='/v3/brand/tl.svg'
  s.head.append(html('<link rel="apple-touch-icon" href="/v3/brand/tl-180.png">'))
  if p=='/catalog/':
