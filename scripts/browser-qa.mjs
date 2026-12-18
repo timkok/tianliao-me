@@ -236,6 +236,66 @@ try{
    });
   }
  }
+ await run('Text studio widths, cleanup, workflow and regex guard',async()=>{
+  const posted=[];
+  const watch=request=>{if((request.postData()||'').includes('合成示例'))posted.push(request.url())};
+  page.on('request',watch);
+  try{
+   for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:width<=768?900:1000});
+    await visit('/text/?lang=zh');
+    await layout('text-'+width,false);
+    const box=await page.evaluate(()=>{
+     const source=document.querySelector('#source').getBoundingClientRect();
+     const output=document.querySelector('#output').getBoundingClientRect();
+     return {source,output};
+    });
+    if(width>=768)assert.ok(box.output.x>box.source.x+20,'side by side '+width);
+    else assert.ok(box.output.y>=box.source.y+box.source.height-8,'stacked '+width);
+   }
+   await page.setViewportSize({width:1440,height:1000});
+   await visit('/text/?lang=zh');
+   await page.locator('#sample').click();
+   await page.locator('#source').fill('合成示例\n\n\nHello\nHello\n');
+   const before=await page.locator('#source').inputValue();
+   await page.locator('[data-op="empty"]').click();
+   const output=await page.locator('#output').inputValue();
+   assert.notEqual(output,before);
+   assert.match(output,/合成示例/);
+   await page.locator('#undo').click();
+   assert.equal(await page.locator('#output').inputValue(),before);
+   await page.locator('#redo').click();
+   assert.equal(await page.locator('#output').inputValue(),output);
+   await page.locator('#tabFlow').click();
+   await page.locator('#addStep').click();
+   await page.locator('#flowSteps select').selectOption('dedupe');
+   await page.locator('#applyFlow').click();
+   assert.equal((await page.locator('#output').inputValue()).match(/Hello/g).length,1);
+   await page.locator('#presetName').fill('去重');
+   await page.locator('#savePreset').click();
+   const stored=await page.evaluate(()=>localStorage.getItem('tl-text-studio-presets'));
+   assert.ok(stored);
+   assert.equal(stored.includes('合成示例'),false);
+   assert.equal(stored.includes('Hello'),false);
+   await toggle();
+   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+   assert.doesNotMatch(await page.locator('#studioLead').textContent(),/\p{Script=Han}/u);
+   assert.equal(await page.locator('#source').inputValue(),before);
+   await page.locator('#tabFind').click();
+   await page.locator('#findText').fill('(');
+   await page.locator('#regexMode').click();
+   await page.locator('#runFind').click();
+   const invalid=await page.locator('#message').textContent();
+   assert.match(invalid,/invalid|regular expression/i);
+   assert.doesNotMatch(invalid,/\p{Script=Han}/u);
+   await page.locator('#findText').fill('(a+)+$');
+   await page.locator('#runFind').click();
+   const slow=await page.locator('#message').textContent();
+   assert.match(slow,/slow|simplif/i);
+   assert.doesNotMatch(slow,/\p{Script=Han}/u);
+   assert.deepEqual(posted,[]);
+  }finally{page.off('request',watch)}
+ });
  await page.setViewportSize({width:390,height:844});
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
