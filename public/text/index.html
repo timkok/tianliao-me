@@ -1,39 +1,424 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>文字整理 · Tian Liao</title><meta name="description" content="转换繁简和全半角，修复 PDF 断行，统计字数并复制结果。"><link rel="canonical" href="https://tianliao.me/text/">
-<meta property="og:title" content="文字整理 · Tian Liao"><meta property="og:description" content="转换繁简和全半角，修复 PDF 断行，统计字数并复制结果。"><meta property="og:image" content="https://tianliao.me/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/text/">
-<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css?v=6"><script src="/portal.js?v=6" defer></script><link rel="stylesheet" href="/utility.css"><link rel="stylesheet" href="/text/page.css"><script defer src="/utility.js"></script><script defer src="/text/page.js"></script></head>
-<body><div class="wrap"><a class="sr skip" href="#main">跳至内容</a><header class="head"><a class="logo" href="/"><img width="37" height="37" alt="" src="/logo.svg">Tian Liao</a><nav class="nav"><a href="/work/" class="mode" >Work</a><a href="/family/" class="mode" aria-current="page">家庭</a><a href="/catalog/" class="archive" >全部目录</a><a class="locklink" aria-label="密码专区" href="/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="/family/">家庭与生活</a><span>›</span><a href="/tools/">工具箱</a></nav><div class="kit-title"><h1>文字整理</h1><p class="local">只在浏览器里处理，不上传。</p></div><section class="panel stack actions" aria-label="整理方式">
-  <div class="action-row"><h2>中文转换</h2><div class="rail">
-    <button data-op="tw">简体转繁体（台湾）</button><button data-op="cn">繁体转简体</button>
-  </div></div>
-  <div class="action-row"><h2>整理格式</h2><div class="rail">
-    <button data-op="all" class="button">一键整理</button><button data-op="empty">去多余空行</button><button data-op="join">合并 PDF 断行</button><button data-op="trim">去首尾空格</button>
-  </div></div>
-  <div class="action-row"><h2>字符宽度</h2><div class="rail">
-    <button data-op="half">全角转半角</button><button data-op="full">半角转全角</button>
-  </div></div>
-</section>
-<p class="hint note">一键整理只去掉各行首尾空格和多余空行，保留正常换行。需要拼接断行时，请单独点「合并 PDF 断行」。可连续操作，每次都在上一次的结果上继续整理。</p>
-<section class="twins" aria-label="文字编辑">
-  <div class="panel stack">
-    <div class="bar"><h2><label for="source">原文</label></h2><button id="clear">清除</button></div>
-    <textarea id="source" rows="11" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入文字，或粘贴从 PDF 复制的内容"></textarea>
-    <div id="originalCounts" class="counts"></div>
+<title>Text Studio 文字整理 · Tian Liao</title>
+<meta name="description" content="在浏览器本地清洗、转换、比较文本，处理 JSON、CSV、TSV，并组合批量工作流。">
+<link rel="canonical" href="https://tianliao.me/text/">
+<meta property="og:title" content="Text Studio 文字整理 · Tian Liao">
+<meta property="og:description" content="在浏览器本地清洗、转换、比较文本，处理 JSON、CSV、TSV，并组合批量工作流。">
+<meta property="og:image" content="https://tianliao.me/share.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tianliao.me/text/">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/portal.css?v=6">
+<script src="/portal.js?v=6" defer></script>
+<link rel="stylesheet" href="/utility.css">
+<link rel="stylesheet" href="/text/page.css">
+<script defer src="/utility.js"></script>
+<script defer src="/text/locale.js"></script>
+<script defer src="/text/core.js"></script>
+<script defer src="/text/page.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="sr skip" href="#main">跳至内容</a>
+<header class="head">
+  <a class="logo" href="/"><img width="37" height="37" alt="" src="/logo.svg">Tian Liao</a>
+  <nav class="nav">
+    <a href="/work/" class="mode">Work</a>
+    <a href="/family/" class="mode" aria-current="page">家庭</a>
+    <a href="/catalog/" class="archive">全部目录</a>
+    <a class="locklink" aria-label="密码专区" href="/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a>
+    <a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a>
+  </nav>
+</header>
+<main class="content" id="main">
+<div class="kit" id="textStudio">
+  <nav class="trail"><a href="/family/">家庭与生活</a><span>›</span><a href="/tools/">工具箱</a></nav>
+  <div class="kit-title">
+    <div>
+      <h1>Text Studio</h1>
+      <p class="studio-subtitle">专业文本处理与数据清洗</p>
+    </div>
+    <p class="local">只在浏览器里处理，不上传。</p>
   </div>
-  <div class="panel stack">
-    <div class="bar"><h2><label for="output">整理结果</label></h2><div class="rail"><button id="restore">还原</button><button class="button" id="copy">复制结果</button></div></div>
-    <textarea id="output" rows="11" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="整理后的文字会出现在这里，也可以直接编辑"></textarea>
-    <div id="resultCounts" class="counts"></div>
+
+  <section class="twins studio-editors" aria-label="文字编辑">
+    <div class="panel stack drop-zone" id="sourcePanel">
+      <div class="bar">
+        <h2><label for="source">原文</label></h2>
+        <div class="rail">
+          <button type="button" id="chooseFile">打开文件</button>
+          <button type="button" id="clear">清除</button>
+        </div>
+      </div>
+      <input id="fileInput" type="file" accept=".txt,.csv,.json,.tsv,text/plain,text/csv,application/json,text/tab-separated-values" hidden>
+      <textarea id="source" rows="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入文字、粘贴 PDF 内容，或拖放 TXT、CSV、JSON、TSV 文件"></textarea>
+      <div class="file-meta">
+        <span>支持拖放文件，单个文件最多 10 MB。</span>
+        <span id="fileName" data-user-content></span>
+      </div>
+      <div id="originalCounts" class="counts"></div>
+    </div>
+
+    <div class="panel stack">
+      <div class="bar">
+        <h2><label for="output">整理结果</label></h2>
+        <div class="rail">
+          <button type="button" id="undo" disabled>撤销</button>
+          <button type="button" id="redo" disabled>重做</button>
+          <button type="button" id="restore">还原</button>
+          <button type="button" class="button" id="copy">复制结果</button>
+        </div>
+      </div>
+      <textarea id="output" rows="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="整理后的文字会出现在这里，也可以直接编辑"></textarea>
+      <div class="download-row">
+        <label>下载格式
+          <select id="downloadFormat">
+            <option value="txt">TXT</option>
+            <option value="csv">CSV</option>
+            <option value="json">JSON</option>
+            <option value="tsv">TSV</option>
+          </select>
+        </label>
+        <label>文件名
+          <input id="downloadName" type="text" value="text-studio-result" autocomplete="off">
+        </label>
+        <button type="button" id="download">下载结果</button>
+      </div>
+      <div id="resultCounts" class="counts"></div>
+    </div>
+  </section>
+
+  <section class="panel stats-panel" aria-labelledby="statsHeading">
+    <div class="bar">
+      <h2 id="statsHeading">实时统计</h2>
+      <span class="fine">统计对象：整理结果</span>
+    </div>
+    <div id="statsGrid" class="stats-grid"></div>
+    <div class="frequency">
+      <h3>高频词</h3>
+      <ol id="frequencyList" class="frequency-list"></ol>
+      <p id="frequencyEmpty" class="fine">输入文字后显示高频词。</p>
+    </div>
+  </section>
+
+  <div class="tabs studio-tabs" role="tablist" aria-label="工具分类">
+    <button type="button" role="tab" id="tab-clean" aria-controls="panel-clean" aria-selected="true">清洗</button>
+    <button type="button" role="tab" id="tab-format" aria-controls="panel-format" aria-selected="false" tabindex="-1">格式</button>
+    <button type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" tabindex="-1">查找替换</button>
+    <button type="button" role="tab" id="tab-diff" aria-controls="panel-diff" aria-selected="false" tabindex="-1">差异比较</button>
+    <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">数据格式</button>
+    <button type="button" role="tab" id="tab-workflow" aria-controls="panel-workflow" aria-selected="false" tabindex="-1">批量工作流</button>
   </div>
+
+  <section class="panel tool-panel" id="panel-clean" role="tabpanel" aria-labelledby="tab-clean">
+    <div class="action-row">
+      <h3>中文转换</h3>
+      <div class="rail">
+        <button type="button" data-op="tw">简体转繁体（台湾）</button>
+        <button type="button" data-op="cn">繁体转简体</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <h3>基础整理</h3>
+      <div class="rail">
+        <button type="button" data-op="all" class="button">一键整理</button>
+        <button type="button" data-op="collapseSpaces">删除多余空格</button>
+        <button type="button" data-op="empty">去多余空行</button>
+        <button type="button" data-op="removeEmptyLines">删除全部空行</button>
+        <button type="button" data-op="join">合并 PDF 断行</button>
+        <button type="button" data-op="mergeLines">合并全部换行</button>
+        <button type="button" data-op="trim">去首尾空格</button>
+        <button type="button" data-op="trimOverall">去除全文首尾空白</button>
+        <button type="button" data-op="dedupeLines">删除重复行</button>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="check"><input id="dedupeIgnoreCase" type="checkbox"> 去重时忽略大小写</label>
+      <label class="check"><input id="dedupeTrim" type="checkbox"> 去重时忽略行首尾空格</label>
+    </div>
+    <div class="action-row">
+      <h3>字符宽度</h3>
+      <div class="rail">
+        <button type="button" data-op="half">全角转半角</button>
+        <button type="button" data-op="full">半角转全角</button>
+        <button type="button" data-op="punctuationEn">中文标点转英文</button>
+        <button type="button" data-op="punctuationZh">英文标点转中文</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <h3>Unicode</h3>
+      <div class="rail">
+        <label>标准化形式
+          <select id="unicodeForm">
+            <option value="NFC">NFC</option>
+            <option value="NFD">NFD</option>
+            <option value="NFKC">NFKC</option>
+            <option value="NFKD">NFKD</option>
+          </select>
+        </label>
+        <button type="button" data-op="normalizeUnicode">Unicode 标准化</button>
+        <button type="button" data-op="removeInvisible">清理不可见字符</button>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label>指定字符
+        <input id="charSet" type="text" autocomplete="off" placeholder="例如 abc123，。">
+      </label>
+      <label class="check"><input id="preserveBreaks" type="checkbox" checked> 保留换行</label>
+      <div class="rail">
+        <button type="button" data-op="keepChars">只保留指定字符</button>
+        <button type="button" data-op="removeChars">删除指定字符</button>
+      </div>
+    </div>
+    <p class="hint note">一键整理只去掉各行首尾空格和多余空行，保留正常换行。需要拼接断行时，请单独点「合并 PDF 断行」。可连续操作，每次都在上一次的结果上继续整理。</p>
+  </section>
+
+  <section class="panel tool-panel" id="panel-format" role="tabpanel" aria-labelledby="tab-format" hidden>
+    <div class="action-row">
+      <h3>大小写</h3>
+      <div class="rail">
+        <button type="button" data-op="upper">全部大写</button>
+        <button type="button" data-op="lower">全部小写</button>
+        <button type="button" data-op="title">Title Case</button>
+        <button type="button" data-op="sentence">Sentence case</button>
+        <button type="button" data-op="camel">camelCase</button>
+        <button type="button" data-op="snake">snake_case</button>
+        <button type="button" data-op="kebab">kebab-case</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <h3>排序</h3>
+      <div class="rail">
+        <button type="button" data-op="sortLines">行排序（升序）</button>
+        <button type="button" data-op="sortLinesDesc">行排序（降序）</button>
+        <button type="button" data-op="sortCharacters">逐行字符排序</button>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label>原分隔符
+        <input id="delimiterFrom" type="text" value="," autocomplete="off">
+      </label>
+      <label>新分隔符
+        <input id="delimiterTo" type="text" value="; " autocomplete="off">
+      </label>
+      <div class="rail">
+        <button type="button" data-op="delimiterConvert">替换分隔符</button>
+      </div>
+      <label>行列分隔符
+        <input id="lineDelimiter" type="text" value=", " autocomplete="off">
+      </label>
+      <div class="rail">
+        <button type="button" data-op="linesToDelimiter">多行合并为一行</button>
+        <button type="button" data-op="delimiterToLines">一行拆为多行</button>
+      </div>
+      <label>表格分隔符
+        <input id="transposeDelimiter" type="text" value="\t" autocomplete="off">
+      </label>
+      <div class="rail">
+        <button type="button" data-op="transpose">行列转置</button>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label>每行前缀
+        <input id="linePrefix" type="text" autocomplete="off" placeholder="例如 - ">
+      </label>
+      <label>每行后缀
+        <input id="lineSuffix" type="text" autocomplete="off" placeholder="例如 ;">
+      </label>
+      <div class="rail">
+        <button type="button" data-op="prefixSuffix">批量添加前缀及后缀</button>
+      </div>
+      <label>编号起始值
+        <input id="numberStart" type="number" value="1" step="1">
+      </label>
+      <label>编号样式
+        <select id="numberStyle">
+          <option value="dot">1. </option>
+          <option value="paren">1) </option>
+          <option value="padded">01. </option>
+          <option value="bracket">[1] </option>
+        </select>
+      </label>
+      <div class="rail">
+        <button type="button" data-op="numberLines">自动编号</button>
+        <button type="button" data-op="removeNumbering">删除行首编号</button>
+      </div>
+    </div>
+    <p class="hint">分隔符可输入 \t、\n、\r 和 \\ 表示制表符、换行、回车和反斜杠。排序按中文区域规则并识别数字大小。</p>
+  </section>
+
+  <section class="panel tool-panel" id="panel-find" role="tabpanel" aria-labelledby="tab-find" hidden>
+    <div class="options-grid">
+      <label>查找
+        <input id="findQuery" type="text" autocomplete="off" placeholder="输入要查找的文字或正则表达式">
+      </label>
+      <label>替换为
+        <input id="replaceText" type="text" autocomplete="off" placeholder="正则模式可使用 $1、$&amp;">
+      </label>
+    </div>
+    <div class="options-grid">
+      <label class="check"><input id="findRegex" type="checkbox"> 正则表达式</label>
+      <label class="check"><input id="findCase" type="checkbox"> 区分大小写</label>
+      <label class="check"><input id="findWhole" type="checkbox"> 全词匹配（普通查找）</label>
+      <label class="check"><input id="findMultiline" type="checkbox"> 多行模式 ^ $</label>
+    </div>
+    <div class="rail">
+      <button type="button" id="findPreviewBtn">查找并预览</button>
+      <button type="button" class="button" id="replaceBtn">全部替换</button>
+      <span id="findCount" class="fine" role="status"></span>
+    </div>
+    <h3>匹配高亮与替换预览</h3>
+    <div id="findPreview" class="preview" tabindex="0" aria-label="匹配高亮与替换预览"></div>
+    <p class="hint">预览上方高亮当前匹配，下方显示替换后的文本；点击全部替换前不会修改结果。正则最长 500 个字符、文本最多 200,000 个字符，并会拒绝常见的嵌套重复回溯模式。</p>
+  </section>
+
+  <section class="panel tool-panel" id="panel-diff" role="tabpanel" aria-labelledby="tab-diff" hidden>
+    <div class="options-grid">
+      <label>差异粒度
+        <select id="diffGranularity">
+          <option value="line">行级差异</option>
+          <option value="word">字词级差异</option>
+        </select>
+      </label>
+      <label class="check"><input id="diffIgnoreWhitespace" type="checkbox"> 忽略空格</label>
+      <label class="check"><input id="diffIgnoreCase" type="checkbox"> 忽略大小写</label>
+      <div class="rail">
+        <button type="button" class="button" id="diffBtn">比较原文与结果</button>
+      </div>
+    </div>
+    <p id="diffStats" class="fine" role="status"></p>
+    <div class="diff-head" aria-hidden="true"><span>原文</span><span>整理结果</span></div>
+    <div id="diffView" class="diff-view" tabindex="0" aria-label="文本差异比较"></div>
+    <p class="hint">绿色为新增，红色为删除，黄色为修改。字词级模式会在修改行内继续标出变化的词。差异比较最多处理每侧 2,000 行。</p>
+  </section>
+
+  <section class="panel tool-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    <div class="action-row">
+      <h3>JSON</h3>
+      <div class="rail">
+        <label>缩进
+          <select id="jsonIndent">
+            <option value="2">2 空格</option>
+            <option value="4">4 空格</option>
+            <option value="tab">制表符</option>
+          </select>
+        </label>
+        <button type="button" data-op="jsonFormat">JSON 格式化</button>
+        <button type="button" id="jsonValidateBtn">JSON 校验</button>
+        <button type="button" data-op="jsonMinify">JSON 压缩</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <h3>表格</h3>
+      <div class="rail">
+        <button type="button" data-op="csvToJson">CSV 转 JSON</button>
+        <button type="button" data-op="jsonToCsv">JSON 转 CSV</button>
+        <button type="button" data-op="csvToTsv">CSV 转 TSV</button>
+        <button type="button" data-op="tsvToCsv">TSV 转 CSV</button>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="check"><input id="csvHeader" type="checkbox" checked> CSV 首行是表头</label>
+      <label class="check"><input id="csvInfer" type="checkbox"> CSV 转 JSON 时推断数字、布尔和 null</label>
+      <label class="check"><input id="formulaGuard" type="checkbox" checked> 导出 CSV/TSV 时防公式注入</label>
+    </div>
+    <div class="action-row">
+      <h3>编码</h3>
+      <div class="rail">
+        <label>URL 模式
+          <select id="urlMode">
+            <option value="component">组件编码</option>
+            <option value="full">完整 URL</option>
+          </select>
+        </label>
+        <button type="button" data-op="urlEncode">URL 编码</button>
+        <button type="button" data-op="urlDecode">URL 解码</button>
+        <button type="button" data-op="base64Encode">Base64 编码</button>
+        <button type="button" data-op="base64Decode">Base64 解码</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <h3>HTML 实体</h3>
+      <div class="rail">
+        <label class="check"><input id="htmlNonAscii" type="checkbox"> 非 ASCII 转数字实体</label>
+        <button type="button" data-op="htmlEncode">HTML 实体编码</button>
+        <button type="button" data-op="htmlDecode">HTML 实体解码</button>
+      </div>
+    </div>
+    <p class="hint">CSV 解析支持引号、双引号转义、字段内逗号和嵌套换行。防公式注入会给以 =、+、-、@、| 或 % 开头的导出单元格加单引号。</p>
+  </section>
+
+  <section class="panel tool-panel" id="panel-workflow" role="tabpanel" aria-labelledby="tab-workflow" hidden>
+    <div class="options-grid">
+      <label>选择操作
+        <select id="workflowOp"></select>
+      </label>
+      <div class="rail">
+        <button type="button" id="workflowAdd">添加到工作流</button>
+        <button type="button" id="workflowClear">清空步骤</button>
+      </div>
+    </div>
+    <p class="hint">添加步骤时会记录对应工具面板中当前的参数。例如先在清洗面板设置去重选项，或在查找面板填写查找与替换，再回来添加。</p>
+    <ol id="workflowList" class="workflow-list"></ol>
+    <p id="workflowEmpty" class="fine">尚未添加步骤。示例：去除空格 → 删除空行 → 去重 → 排序。</p>
+    <label>实时预览
+      <textarea id="workflowPreview" rows="7" readonly autocomplete="off" spellcheck="false" placeholder="工作流预览会出现在这里"></textarea>
+    </label>
+    <div class="rail">
+      <button type="button" class="button" id="workflowApply">应用工作流</button>
+      <button type="button" id="workflowRestore">一键恢复原始文本</button>
+    </div>
+    <div class="options-grid">
+      <label>规则名称
+        <input id="ruleName" type="text" autocomplete="off" placeholder="例如 每周数据清洗">
+      </label>
+      <div class="rail">
+        <button type="button" id="ruleSave">保存常用规则</button>
+        <button type="button" id="ruleExport">导出规则</button>
+        <button type="button" id="ruleImportBtn">导入规则</button>
+        <input id="ruleImport" type="file" accept=".json,application/json" hidden>
+      </div>
+      <label>已保存规则
+        <select id="savedRules"></select>
+      </label>
+      <div class="rail">
+        <button type="button" id="ruleLoad">载入规则</button>
+        <button type="button" id="ruleDelete">删除规则</button>
+      </div>
+    </div>
+    <p class="hint">只有你主动保存的规则会保存在当前浏览器；原文和整理结果不会持久化保存。规则参数可能包含你填写的查找词，请勿保存敏感内容。</p>
+  </section>
+
+  <p id="message" class="status" role="status"></p>
+
+  <details class="section">
+    <summary>转换、统计与隐私规则</summary>
+    <p>繁简转换首次使用时从本站读取 OpenCC 词典。台湾繁体会转换部分地区用词，专有名词请核对。修改原文会重置整理结果。刷新或关闭页面后不会保留输入。</p>
+    <p>合并 PDF 断行时，段落之间、句末标点之后和列表符号之前保留换行。其余断行处，连续的汉字直接拼接，英文单词之间补一个空格。全半角转换覆盖英文字母、数字、ASCII 标点和空格。全角转半角还会将常见中文句读转为对应的英文标点。</p>
+    <p>统计口径：总字符按 Unicode 码点计算并计入空格和换行；字素簇把组合字符和多数 Emoji 序列计为一个可见字符；不含空白字符排除全部 Unicode 空白；汉字按 Unicode Han 脚本统计；英文单词按连续英文字母计算，词内撇号和连字符不拆分；段落以空行分隔；预计阅读时间按汉字每分钟 400 个、英文单词每分钟 200 个估算。高频词统计英文词（忽略大小写和常见停用词）与中文双字组合。</p>
+    <p>所有处理都在当前浏览器本地完成，不上传用户内容，不调用外部 AI 或文本处理 API，不执行用户输入的 JavaScript。页面只保存你主动保存的工作流规则，不保存原文或结果。输出通过文本节点渲染以防 HTML 注入；CSV/TSV 导出默认防公式注入。</p>
+    <p>键盘快捷操作：Ctrl/⌘ + Z 撤销，Ctrl/⌘ + Shift + Z 或 Ctrl + Y 重做，Ctrl/⌘ + Enter 应用工作流，Ctrl/⌘ + S 下载结果。文件最大 10 MB；超过 2 MB 会提示大文件处理可能较慢。撤销历史最多保留 50 步并受总字符数限制。</p>
+    <a href="/text/vendor/MIT.txt">OpenCC-JS 1.4.2 · MIT</a><a href="/text/vendor/Apache-2.0.txt">词典 · Apache 2.0</a>
+  </details>
+</div>
+
+<section id="share" class="sharebar">
+  <div><div><h2>分享这一页</h2><p>https://tianliao.me/text/</p></div></div>
+  <div><button type="button" class="copy" hidden data-address="https://tianliao.me/text/">复制链接</button></div>
 </section>
-<p id="message" class="status" role="status"></p>
-<details class="section"><summary>转换和计数规则</summary>
-  <p>繁简转换首次使用时从本站读取 OpenCC 词典。台湾繁体会转换部分地区用词，专有名词请核对。修改原文会重置整理结果。刷新或关闭页面后不会保留输入。</p>
-  <p>合并 PDF 断行时，段落之间、句末标点之后和列表符号之前保留换行。其余断行处，连续的汉字直接拼接，英文单词之间补一个空格。全半角转换覆盖英文字母、数字、ASCII 标点和空格。全角转半角还会将常见中文句读转为对应的英文标点。</p>
-  <p>按 Unicode 码点计算字符，计入空格和换行。英文单词按连续英文字母计算，单词内部的撇号和连字符不拆分。</p>
-  <a href="/text/vendor/MIT.txt">OpenCC-JS 1.4.2 · MIT</a><a href="/text/vendor/Apache-2.0.txt">词典 · Apache 2.0</a>
-</details>
-</div><section id="share" class="sharebar"><div><div><h2>分享这一页</h2><p>https://tianliao.me/text/</p></div></div>
- <div><button type="button" class="copy" hidden data-address="https://tianliao.me/text/">复制链接</button></div></section><p class="tip tool-safety">最近核对日期 2026-12-13 · 请勿在公用电脑上处理含个人信息的文件</p></main><footer class="foot"><a href="/">Tian Liao</a><span><a href="/family/">家庭与生活</a><a href="/work/">Work &amp; Research</a><a href="/">首页</a></span></footer></div></body></html>
+<p class="tip tool-safety">最近核对日期 2026-12-18 · 请勿在公用电脑上处理含个人信息的文件</p>
+</main>
+<footer class="foot">
+  <a href="/">Tian Liao</a>
+  <span><a href="/family/">家庭与生活</a><a href="/work/">Work &amp; Research</a><a href="/">首页</a></span>
+</footer>
+</div>
+</body>
+</html>

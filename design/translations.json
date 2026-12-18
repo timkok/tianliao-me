@@ -4269,5 +4269,6 @@
   ["Added Tools to the navigation and a third home page entry for the PDF, photo, time zone and calculator tools.", "导航加入「工具箱」，首页增加第三个入口，直达 PDF、照片、时区和计算器等工具。"],
   ["The home page now shows the five newest site updates, read from the changelog, with a link to the full list.", "首页「网站更新」改为自动显示最近五条更新记录，并链接到完整的更新记录。"],
   ["Added popular tool links under the home page Tools card: weather and exchange rates, PDF, photo sizing and time zones.", "首页工具箱下方加入常用工具链接：两地天气与汇率、PDF、证件照和中美时间。"],
-  ["Home entry cards now title in the current language, the price model heading follows the slider, and the footer no longer lists Tools twice.", "首页三个入口的大标题跟随当前语言；价格模型的标题随滑块变化；页脚不再重复「工具箱」。"]
+  ["Home entry cards now title in the current language, the price model heading follows the slider, and the footer no longer lists Tools twice.", "首页三个入口的大标题跟随当前语言；价格模型的标题随滑块变化；页脚不再重复「工具箱」。"],
+  ["Text cleanup is now Text Studio, with statistics, cleaning, formatting, find and replace, diff, data formats and batch workflows.", "文字整理升级为 Text Studio，加入统计、清洗、格式转换、查找替换、差异比较、数据格式与批量工作流。"]
 ]
