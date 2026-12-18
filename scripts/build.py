@@ -96,6 +96,7 @@ idx=[[r['title_en'],r['title_zh'],r['url'],' '.join([i,*r['tags'],r['description
 write(out/'v2/index.js','window.tlIndex='+dump(idx+extras)+';')
 write(out/'collection.json',dump(list(R.values())))
 write(out/'catalog/records.js','window.tlCollection='+dump(list(R.values()))+';')
+import library;library.build(out,R)
 write(out/'links.json',dump([dict(title=r['name'],kind=r['kind'],url=(origin if r['url'].startswith('/') else '')+r['url'],page=r['share']) for r in R.values()]))
 write(out/'v2/updates.json',dump(sorted([{'id':r['id'],'date':r['updated_date'],'title':r['name'],'url':r['url']} for r in R.values() if r['updated_date']],key=lambda x:x['date'],reverse=True)))
 discoverable=seo.emit(out,R.values(),origin)
@@ -116,7 +117,7 @@ def filters():
  def dropdown(k,name,items):
   return '<label>'+name+'<select id="'+k+'V"><option value="">全部</option>'+''.join('<option value="'+a+'">'+b+'</option>' for a,b in items)+'</select></label>'
  def options(k):return [(v,v) for v in dict.fromkeys(x[k] for x in R.values())]
- return '<div class="v-filters">'+dropdown('type','内容类型',options('kind'))+dropdown('topic','主题',options('topic'))+dropdown('language','语言',[('zh','中文'),('en','English'),('bilingual','双语')])+dropdown('state','完成状态',list(zip(statuses,['已发布','互动工具','研究笔记','进行中','归档'])))+'''<div><button id="resetV">重置</button><button id="shareV">分享筛选</button></div></div><div class="v-local">收藏和最近访问只保存在这台设备上。<button id="forgetV">清除最近访问</button> <a href="/catalog/all/">文字版目录</a></div>'''
+ return '<div class="v-filters">'+dropdown('type','内容类型',options('kind'))+dropdown('topic','主题',options('topic'))+dropdown('language','语言',[('zh','中文'),('en','English'),('bilingual','双语')])+dropdown('state','完成状态',list(zip(statuses,['已发布','互动工具','研究笔记','进行中','归档'])))+'''<div><button id="resetV">重置</button><button id="shareV">分享筛选</button></div></div><div class="v-local">收藏和最近访问只保存在这台设备上。<button id="forgetV">清除最近访问</button> <a href="/library/">我的收藏</a> <a href="/catalog/all/">文字版目录</a></div>'''
 def sitepage(p):
  f=path(p);s=fragment(f.read_text());en=s.html.get('lang')=='en';head=s.head
  if p in special:en=not p.startswith('/family/') and p!='/changelog/';s.html['lang']='en' if en else 'zh-CN'
