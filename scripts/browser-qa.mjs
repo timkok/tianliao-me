@@ -286,6 +286,52 @@ try{
   assert.match(await dialog.locator('img').getAttribute('alt'),/扫码/);
   await page.keyboard.press('Escape');
  });
+ await run('Research discovery: keyboard, refresh, back and forward, dark mode and widths',async()=>{
+  const shown=()=>page.locator('#rc-list>li:not([hidden])').evaluateAll(l=>l.map(li=>li.dataset.id));
+  await page.setViewportSize({width:1440,height:1000});
+  await visit('/research/?lang=en');
+  const ready=await shown();
+  await page.locator('#rc-q').focus();
+  await page.keyboard.type('denominator');
+  await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='denominator');
+  const found=await shown();assert.ok(found.includes('homicide')&&found.length<ready.length);
+  // Keyboard: Tab from the search box reaches each filter in order; arrows change a native select.
+  for(const id of ['rc-field','rc-type','rc-status','rc-language','rc-sort']){
+   await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id)
+  }
+  await page.locator('#rc-field').focus();await page.locator('#rc-field').selectOption('decisions');
+  await page.waitForFunction(()=>location.search.includes('field=decisions'));
+  assert.ok((await page.locator('#rc-list>li:not([hidden])').evaluateAll(l=>l.map(li=>li.dataset.field))).every(f=>f==='decisions'));
+  const filtered=await shown();
+  await page.reload();await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('#rc-q').inputValue(),'denominator');assert.equal(await page.locator('#rc-field').inputValue(),'decisions');
+  assert.deepEqual(await shown(),filtered,'refresh restores the same results');
+  await page.goBack();await page.waitForFunction(()=>!location.search.includes('field='));
+  assert.equal(await page.locator('#rc-field').inputValue(),'');assert.deepEqual(await shown(),found);
+  await page.goForward();await page.waitForFunction(()=>location.search.includes('field=decisions'));
+  assert.deepEqual(await shown(),filtered);
+  await page.locator('#rc-q').focus();await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>!new URL(location.href).searchParams.has('q'));
+  await page.locator('#rc-q').fill('zzzz-no-such-study-000');
+  await page.locator('#rc-empty').waitFor();
+  await page.locator('[data-rc-reset]').focus();await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>document.activeElement?.id==='rc-q');
+  assert.deepEqual(await shown(),ready);
+  await page.locator('[data-dark]').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  const [ink,field,bg]=await page.evaluate(()=>[getComputedStyle(document.querySelector('#rc-count')).color,getComputedStyle(document.querySelector('#rc-q')).backgroundColor,getComputedStyle(document.querySelector('.rc-tools')).backgroundColor]);
+  assert.notEqual(ink,'rgb(20, 39, 74)');assert.notEqual(field,'rgb(255, 255, 255)');assert.notEqual(bg,'rgb(244, 247, 251)');
+  await page.locator('[data-dark]').click();
+  for(const width of [320,375,768,1440]){
+   await page.setViewportSize({width,height:width<=430?844:1000});
+   await visit('/research/?lang=en&field=ai&width='+width+'#find');
+   await layout('research-find-'+width);
+   const fit=await page.locator('.rc-tools :is(input,select,button)').evaluateAll(l=>l.filter(e=>e.checkVisibility()).every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.height>=44}));
+   assert.equal(await page.locator('#rc-field').isVisible(),true,'a linked filter opens the filter panel at '+width);
+   assert.equal(await page.locator('#rc-toggle').isVisible(),width<=760);
+   assert.ok(fit,'controls fit and stay 44px at '+width);
+  }
+ });
  await run('English swim and revenue calculations, form edits and labels',async()=>{
   for(const [path,amt] of [['/swim/','150'],['/sales/','12345']]){
    await visit(path+'?lang=en');

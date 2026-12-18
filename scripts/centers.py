@@ -61,9 +61,65 @@ def approved_profile():
  import json
  return json.loads(Path('approved-profile.json').read_text())
 
+# Research Center discovery. Lists only records the center already shows (live, pending
+# or archived folds) and the homicide study card. Filtering runs on the page; no data leaves it.
+FIND_STATUS={'Published':'published','Research Note':'note','Interactive Tool':'tool','In Progress':'progress','Archived':'archived'}
+FIND_KIND={'研究':'research','文档':'document','代码':'code','网站':'site'}
+FIND_BASELINE=('可核对的站内目录基线','V2 将已有页面纳入统一目录')
+def find_records(R):
+ seen={}
+ for k,(name,cn,q,desc,focus) in topics.items():
+  for x in R.values():
+   if x['field']==k and (x['kind'] in ('研究','文档','代码') or x['id'] in focus.split()):seen[x['id']]=x
+ return list(seen.values())
+def find_revised(x):
+ # A recorded content update or a listed revision. Site checks and inventory baselines never count.
+ dates=[v['date'] for v in x.get('history',[]) if v['note'] not in FIND_BASELINE]
+ return x.get('updated_date') or (max(dates) if dates else '')
+def find_section(R,study_revised='2026-12-18'):
+ en,zh,_=page_info()['/research/homicide/']
+ focus={i for v in topics.values() for i in v[4].split()}
+ rows=find_records(R)
+ def rank(x):
+  return (FIND_STATUS[x['status']] in ('progress','archived'),FIND_STATUS[x['status']]=='archived',x['featured']!='research',x['id'] not in focus,x.get('display_order',90),x['title_en'].lower())
+ rows.sort(key=rank)
+ def words(*xs):return ' '.join(str(v) for v in xs if v).lower()
+ def item(order,data,body):
+  attrs=''.join(f' data-{k}="{h(str(v))}"' for k,v in data.items())
+  return f'<li class="rc-row" data-rank="{order}"{attrs}>{body}</li>'
+ study=item(0,dict(id='homicide',field='decisions',type='research',status='published',language='bilingual',revised=study_revised,title_en=en,title_zh=zh,
+  text=words('homicide 凶杀案 FBI NYPD Census population denominator 分母 人口基准',en,zh,page_info()['/research/homicide/'][2],*topics['decisions'][:2])),
+  '<a class="rc-study" href="/research/homicide/"><img width="96" height="64" src="/research/homicide/cover.png" loading="lazy" alt=""><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>')
+ # In-progress outlines stay in the collapsed pending fold, as on the rest of the center.
+ entries=[(x,item(n+1,dict(id=x['id'],field=x['field'],type=FIND_KIND[x['kind']],status=FIND_STATUS[x['status']],language=x['language'],revised=find_revised(x),title_en=x['title_en'],title_zh=x['title_zh'],
+  text=words(x['id'],x['title_en'],x['title_zh'],x['description_en'],x['description_zh'],x.get('question'),' '.join(x['tags']),*topics[x['field']][:2],x['kind'],x['access'])),tile(x))) for n,x in enumerate(rows)]
+ body=study+''.join(t for x,t in entries if x['status']!='In Progress')
+ pending=[t for x,t in entries if x['status']=='In Progress']
+ fold=(f'<details class="ed-fold ed-pending rc-pending" id="rc-pending"><summary lang="zh-CN" id="rc-pending-label">另有 {len(pending)} 个课题进行中</summary><ol class="rc-list" id="rc-list-pending">'+''.join(pending)+'</ol></details>') if pending else ''
+ fields=''.join(f'<option value="{k}">{h(v[0])}</option>' for k,v in topics.items())
+ return f'''<section class="rc-find" id="find" aria-labelledby="rc-title">
+ <div class="rc-head" data-source-text><div class="v-label" data-rc-t="label">Search · 检索</div><h2 id="rc-title" data-rc-t="title">Find research</h2><p data-rc-t="intro">Search titles, summaries, keywords and fields in English or Chinese. Completed work is listed first.</p></div>
+ <form class="rc-tools" role="search" aria-labelledby="rc-title" data-rc-form data-source-text hidden>
+ <div class="rc-q"><label for="rc-q" data-rc-t="search">Search research</label><input id="rc-q" name="q" type="search" maxlength="120" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="rc-count" data-rc-a="placeholder"></div>
+ <button type="button" class="rc-toggle" id="rc-toggle" aria-expanded="true" aria-controls="rc-filters">Filters and sort</button>
+ <div class="rc-filters" id="rc-filters">
+ <div><label for="rc-field" data-rc-t="field">Field</label><select id="rc-field" name="field"><option value="" data-rc-t="field-all">All fields</option>{fields}</select></div>
+ <div><label for="rc-type" data-rc-t="type">Type</label><select id="rc-type" name="type"><option value="" data-rc-t="type-all">All types</option><option value="research" data-rc-t="type-research">Research</option><option value="document" data-rc-t="type-document">Document</option><option value="code" data-rc-t="type-code">Code</option></select></div>
+ <div><label for="rc-status" data-rc-t="status">Status</label><select id="rc-status" name="status"><option value="" data-rc-t="status-ready">Completed first</option><option value="published" data-rc-t="status-published">Published</option><option value="note" data-rc-t="status-note">Research note</option><option value="tool" data-rc-t="status-tool">Interactive</option><option value="progress" data-rc-t="status-progress">In progress</option></select></div>
+ <div><label for="rc-language" data-rc-t="language">Language</label><select id="rc-language" name="language"><option value="" data-rc-t="language-all">All languages</option><option value="zh" data-rc-t="language-zh">Chinese</option><option value="en" data-rc-t="language-en">English</option><option value="bilingual" data-rc-t="language-bilingual">Bilingual</option></select></div>
+ <div><label for="rc-sort" data-rc-t="sort">Sort</label><select id="rc-sort" name="sort"><option value="" data-rc-t="sort-rank">Recommended</option><option value="updated" data-rc-t="sort-updated">Recently updated</option><option value="title" data-rc-t="sort-title">Title A–Z</option></select></div>
+ </div>
+ <div class="rc-bar"><p id="rc-count" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" id="rc-clear" data-rc-t="clear" hidden>Clear all filters</button></div>
+ <p class="rc-hint" id="rc-hint" data-rc-t="hint" hidden>Projects without a recorded revision date are listed last.</p>
+ </form>
+ <ol class="rc-list" id="rc-list" aria-labelledby="rc-title">{body}</ol>
+ {fold}
+ <div class="rc-empty" id="rc-empty" data-source-text hidden><h3 data-rc-t="empty-title">No research matches</h3><p data-rc-t="empty-text">Try fewer or different words, another field, or include projects that are still in progress.</p>
+ <div class="rc-actions"><button type="button" data-rc-reset data-rc-t="empty-reset">Clear all filters</button><button type="button" data-rc-everything data-rc-t="empty-all">Include every status</button><a data-rc-library href="/catalog/" data-rc-t="empty-library">Search the whole library</a></div></div>
+ </section>'''
 def notice():return '<aside class="v-note">I use public information and illustrative examples. These are my personal views and do not represent my employer.</aside>'
 def research(R):
- intro='''<section class="ed-research"><div><div class="v-label">Research · 研究中心</div><h1>Research Intelligence Center</h1><p>Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.</p><div class="v-tabs"><a href="/catalog/?type=研究">Browse the library</a><a href="/lab/">Decision Lab</a><a href="/work/">Professional work</a></div></div><img src="/v2/surface.svg" width="610" height="350" alt=""></section>'''
+ intro='''<section class="ed-research"><div><div class="v-label">Research · 研究中心</div><h1>Research Intelligence Center</h1><p>Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.</p><div class="v-tabs"><a href="#find">Search research</a><a href="/catalog/?type=研究">Browse the library</a><a href="/lab/">Decision Lab</a><a href="/work/">Professional work</a></div></div><img src="/v2/surface.svg" width="610" height="350" alt=""></section>'''
  parts=[];out={};queued=[];preparing=[];past=[]
  def fold(records,title,kind):
   if not records:return ''
@@ -96,7 +152,9 @@ def research(R):
   details+=drafts(pending)+archives(old)
   details+=f'<div class="v-tabs"><a href="/catalog/?field={k}">All projects in this field</a><a href="/research/">All six themes</a></div>'
   out[url]=(name+' · Tian Liao',details+notice())
- out['/research/']=('Research Intelligence Center · Tian Liao',intro+study_card+'<div class="ed-themes">'+''.join(parts)+'</div>'+drafts(queued)+archives(past)+''.join(preparing)+notice())
+ # The discovery fold replaces the separate pending fold and must hold the same outlines.
+ assert sorted(x['id'] for x in find_records(R) if x['status']=='In Progress')==sorted({x['id'] for x in queued})
+ out['/research/']=('Research Intelligence Center · Tian Liao',intro+study_card+'<div class="ed-themes">'+''.join(parts)+'</div>'+find_section(R)+archives(past)+''.join(preparing)+notice())
  return out
 def about():
  path=[

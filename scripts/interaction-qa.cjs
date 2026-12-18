@@ -186,5 +186,91 @@ async function onPage(url,name,fn,deny=false){
   assert.match(d.title,/Pittsburgh/);assert.doesNotMatch(d.title,/匹兹堡/);
   toggle();await wait();assert.match(d.title,/匹兹堡/)
  });
+ await onPage('/research/?lang=en','Research discovery: bilingual search, combined filters, sorting, URL state and empty state',async({w,d,one,all,toggle,input})=>{
+  const shown=()=>all('#rc-list>li:not([hidden])');
+  const outlines=()=>all('#rc-list-pending>li:not([hidden])');
+  const ids=()=>shown().map(li=>li.dataset.id);
+  const select=(id,v)=>{const s=one('#'+id);s.value=v;s.dispatchEvent(new w.Event('change',{bubbles:true}))};
+  const params=()=>Object.fromEntries(new w.URLSearchParams(w.location.search));
+  const total=all('#rc-list>li,#rc-list-pending>li').length,fold=one('#rc-pending');
+  assert.equal(one('[data-rc-form]').hidden,false);
+  const ready=ids(),waiting=outlines().length;
+  assert.ok(ready.length>20&&waiting>20&&ready.length+waiting===total);
+  assert.ok(shown().every(li=>['published','note','tool'].includes(li.dataset.status)),'completed research in the main list');
+  assert.ok(outlines().every(li=>li.dataset.status==='progress'));
+  assert.equal(fold.open,false,'outlines stay folded by default');
+  assert.deepEqual(shown().map(li=>+li.dataset.rank),[...shown().map(li=>+li.dataset.rank)].sort((a,b)=>a-b));
+  assert.equal(one('#rc-count').textContent,ready.length+' completed · '+waiting+' in progress · '+total+' in the Research Center');
+  assert.equal(one('#rc-pending-label').textContent,waiting+' more projects in progress','summary follows the page language');
+  assert.equal(one('#rc-clear').hidden,true);
+  // English and Chinese queries reach titles, summaries, keywords and field names.
+  input('#rc-q','denominator');await wait();
+  assert.ok(ids().includes('homicide')&&ids().includes('denominators'));
+  assert.equal(params().q,'denominator');assert.equal(w.location.hash,'#find');
+  input('#rc-q','分母');await wait();
+  assert.ok(ids().includes('homicide')&&ids().includes('D01')&&shown().every(li=>li._text.includes('分母')),'Chinese title or keyword');
+  input('#rc-q','医药与医疗政策');await wait();
+  assert.ok(shown().length>0&&[...shown(),...outlines()].every(li=>li.dataset.field==='healthcare'),'Chinese field name');
+  input('#rc-q','Artificial Intelligence');await wait();
+  assert.ok(shown().length>0&&[...shown(),...outlines()].every(li=>li.dataset.field==='ai'),'English field name');
+  input('#rc-q','  REVIEW   time ');await wait();
+  for(const li of shown())assert.ok(li._text.includes(' review')&&li._text.includes(' time'),'every word must match '+li.dataset.id);
+  input('#rc-q','ai');await wait();
+  assert.ok(shown().length>0&&shown().every(li=>/(^|\s)ai/.test(li._text)),'Latin terms match from the start of a word');
+  // Combined filters: every visible row satisfies every condition.
+  input('#rc-q','');select('rc-field','ai');select('rc-type','research');select('rc-language','zh');await wait();
+  assert.equal(shown().length,13);assert.equal(outlines().length,3);
+  assert.ok([...shown(),...outlines()].every(li=>li.dataset.field==='ai'&&li.dataset.type==='research'&&li.dataset.language==='zh'));
+  assert.deepEqual(params(),{lang:'en',field:'ai',type:'research',language:'zh'});
+  assert.equal(one('#rc-clear').hidden,false);assert.match(one('#rc-toggle').textContent,/3 active$/);
+  select('rc-status','published');await wait();
+  assert.equal(shown().length,8);assert.equal(fold.hidden,true,'a completed status hides outlines');
+  assert.equal(one('#rc-count').textContent,'8 projects shown · '+total+' in the Research Center');
+  select('rc-status','progress');await wait();
+  assert.equal(shown().length,0);assert.equal(outlines().length,3);assert.equal(fold.open,true);assert.equal(one('#rc-empty').hidden,true);
+  assert.equal(one('#rc-count').textContent,'3 in progress · '+total+' in the Research Center');
+  select('rc-status','');select('rc-language','');select('rc-type','');await wait();
+  assert.equal(shown().length+outlines().length,all('#rc-list>li[data-field="ai"],#rc-list-pending>li[data-field="ai"]').length);
+  // Sorting follows the page language and puts unknown revision dates last.
+  select('rc-sort','title');await wait();
+  const titles=shown().map(li=>li.dataset.title_en);
+  assert.deepEqual(titles,[...titles].sort(new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare));
+  select('rc-sort','updated');await wait();
+  const dates=shown().map(li=>li.dataset.revised);
+  assert.deepEqual(dates,[...dates].sort().reverse());assert.equal(one('#rc-hint').hidden,false);
+  assert.deepEqual([...d.querySelectorAll('#rc-list>li')].slice(0,shown().length).map(li=>li.dataset.id),ids(),'DOM order equals visual order');
+  // Language toggle keeps the state and localizes the controls.
+  toggle();await wait();
+  assert.equal(one('label[for=rc-q]').textContent,'搜索研究');assert.equal(one('#rc-sort').selectedOptions[0].textContent,'最近更新');
+  assert.match(one('#rc-count').textContent,/^已完成 \d+ 个 · 进行中 \d+ 个 · 研究中心共 \d+ 个$/);
+  assert.equal(one('#rc-field').selectedOptions[0].textContent,'人工智能与技术');
+  assert.match(one('#rc-pending-label').textContent,/^另有 \d+ 个课题进行中$/);
+  select('rc-sort','title');await wait();
+  const zh=shown().map(li=>li.dataset.title_zh);
+  assert.deepEqual(zh,[...zh].sort(new Intl.Collator('zh-Hans-CN-u-co-pinyin',{numeric:true}).compare));
+  toggle();await wait();assert.equal(one('label[for=rc-q]').textContent,'Search research');
+  // Empty state with recovery.
+  input('#rc-q','zzzz-no-such-study-000');await wait();
+  assert.equal(shown().length+outlines().length,0);assert.equal(one('#rc-empty').hidden,false);assert.equal(one('#rc-list').hidden,true);assert.equal(fold.hidden,true);
+  assert.match(one('#rc-count').textContent,/^0 completed · 0 in progress · /);
+  assert.equal(one('[data-rc-library]').getAttribute('href'),'/catalog/?q=zzzz-no-such-study-000');
+  assert.equal(one('[data-rc-everything]').hidden,true,'already searching every status');
+  one('[data-rc-reset]').click();await wait();
+  assert.deepEqual(ids(),ready);assert.equal(outlines().length,waiting);assert.equal(one('#rc-empty').hidden,true);assert.equal(d.activeElement,one('#rc-q'));
+  assert.deepEqual(params(),{lang:'en'});
+  select('rc-status','tool');input('#rc-q','denominator');await wait();
+  assert.equal(shown().length,0);assert.equal(one('#rc-empty').hidden,false);assert.equal(one('[data-rc-everything]').hidden,false);
+  one('[data-rc-everything]').click();await wait();
+  assert.equal(one('#rc-status').value,'');assert.equal(one('#rc-q').value,'denominator');assert.ok(ids().includes('homicide'));
+  one('#rc-clear').click();await wait();assert.deepEqual(ids(),ready);assert.equal(one('#rc-q').value,'');
+ });
+ await onPage('/research/?lang=en&q=%E5%8C%BB%E4%BF%9D&field=healthcare&status=progress&type=bogus&language=fr&sort=title#find','Research discovery restores a shared link and ignores invalid values',async({one,all})=>{
+  assert.equal(one('#rc-q').value,'医保');assert.equal(one('#rc-field').value,'healthcare');
+  assert.equal(one('#rc-status').value,'progress');assert.equal(one('#rc-type').value,'');assert.equal(one('#rc-language').value,'');
+  assert.equal(one('#rc-sort').value,'title');
+  const rows=all('#rc-list-pending>li:not([hidden])');
+  assert.ok(rows.length>0&&rows.every(li=>li.dataset.field==='healthcare'&&li.dataset.status==='progress'&&li._text.includes('医保')));
+  assert.equal(all('#rc-list>li:not([hidden])').length,0);assert.equal(one('#rc-pending').open,true);
+ });
  csv('interactions.csv',['path','test','result','method / error'],cases);
 })().catch(e=>{console.error(e);process.exitCode=1});

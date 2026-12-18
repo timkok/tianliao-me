@@ -1,0 +1,59 @@
+/* Research Center discovery. Uses the shared brand tokens, so light and dark follow the site theme. */
+.rc-find{margin-top:clamp(36px,5vw,64px);padding-top:clamp(26px,3vw,40px);border-top:2px solid var(--tl);scroll-margin-top:84px;color:var(--tl)}
+.rc-head{display:grid;gap:6px;max-width:66ch}
+.rc-head h2{margin:4px 0 2px;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:560;letter-spacing:-.022em;line-height:1.15}
+.rc-head p{margin:0;color:var(--shade);font-size:1.02rem;line-height:1.55}
+.rc-tools{margin:22px 0 4px;padding:clamp(16px,2vw,24px);background:var(--paper2);border:1px solid var(--edge);border-radius:10px;display:grid;gap:16px}
+.rc-tools[hidden],.rc-row[hidden],.rc-empty[hidden],.rc-hint[hidden],#rc-clear[hidden],.rc-actions [hidden]{display:none}
+.rc-tools label{display:block;font:600 .86rem/1.35 var(--tl-font);color:var(--shade);margin-bottom:6px;letter-spacing:.01em}
+.rc-q input{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;font:400 1.08rem/1.4 var(--tl-font);color:var(--tl);background:var(--tl-bg);border:1.5px solid var(--edge);border-radius:8px}
+.rc-q input::placeholder{color:var(--shade);opacity:.8}
+.rc-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:12px 14px}
+.rc-filters select{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;font:500 .96rem/1.3 var(--tl-font);color:var(--tl);background:var(--tl-bg);border:1px solid var(--edge);border-radius:7px;cursor:pointer}
+.rc-q input:hover,.rc-filters select:hover{border-color:var(--shade)}
+.rc-q input:focus-visible,.rc-filters select:focus-visible,.rc-find button:focus-visible,.rc-find a:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-color:var(--indigo)}
+.rc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:44px}
+#rc-count{margin:0;font:600 .98rem/1.4 var(--tl-font);color:var(--tl);font-variant-numeric:tabular-nums}
+.rc-find button{min-height:44px;padding:8px 16px;font:500 .95rem/1.3 var(--tl-font);color:var(--indigo);background:var(--tl-bg);border:1px solid var(--edge);border-radius:7px;cursor:pointer}
+.rc-find button:hover{border-color:var(--indigo);text-decoration:underline}
+.rc-toggle{display:none}
+.rc-hint{margin:-6px 0 0;font-size:.88rem;color:var(--shade)}
+.rc-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.rc-list[hidden]{display:none}
+.rc-row{min-width:0}
+.rc-row .ed-item{height:100%;box-sizing:border-box}
+.rc-row .ed-item:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:4px}
+.rc-empty{margin:18px 0 6px;padding:clamp(22px,3vw,34px);border:1px dashed var(--edge);border-radius:10px;text-align:center}
+.rc-empty h3{margin:0 0 8px;font-size:1.3rem;color:var(--tl)}
+.rc-empty p{margin:0 auto 18px;max-width:52ch;color:var(--shade);line-height:1.55}
+.rc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.rc-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--indigo)}
+@media(max-width:760px){
+ .rc-list{grid-template-columns:minmax(0,1fr)}
+ .rc-tools{padding:14px;gap:14px;margin-inline:-2px}
+ .rc-filters{grid-template-columns:1fr 1fr;gap:10px}
+ .rc-filters>div:last-child:nth-child(odd){grid-column:1/-1}
+ .rc-bar{align-items:flex-start;flex-direction:column;min-height:0}
+ .rc-find .rc-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;color:var(--tl)}
+ .rc-toggle::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+ .rc-open .rc-toggle::after{transform:translateY(2px) rotate(-135deg)}
+ .rc-tools:not(.rc-open) .rc-filters{display:none}
+ .rc-bar button,.rc-actions button{width:100%}
+}
+@media(max-width:359px){.rc-filters{grid-template-columns:minmax(0,1fr)}.rc-filters>div:last-child:nth-child(odd){grid-column:auto}}
+@media(forced-colors:active){.rc-tools,.rc-q input,.rc-filters select,.rc-find button{border:1px solid CanvasText}}
+@media print{.rc-tools{display:none}}
+@media(prefers-reduced-motion:reduce){.rc-toggle::after{transition:none}}
+/* The homicide study is not a catalog record, so it gets its own row that matches .ed-item. */
+.rc-study{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:22px;padding:23px 0;border-top:1px solid var(--edge);color:inherit;text-decoration:none;height:100%;box-sizing:border-box}
+.rc-study img{width:clamp(74px,7vw,96px);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-top:4px;display:block}
+.rc-study span,.rc-study small,.rc-study strong{display:block}
+.rc-study small{font-size:.875rem;line-height:1.4;color:var(--tone);font-weight:590}
+.rc-study strong{font-size:1.14rem;line-height:1.34;color:var(--tl);margin:3px 0 5px;letter-spacing:-.015em}
+.rc-study span span{font-size:.97rem;color:var(--shade);line-height:1.5}
+.rc-study:hover strong{color:var(--tone)}
+.rc-study:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:4px}
+.rc-pending{margin-top:1.75rem}
+.rc-pending[hidden]{display:none}
+.rc-pending .rc-list{margin-top:0}
+@media(max-width:760px){.rc-study{gap:12px;padding:20px 0}.rc-study img{width:65px}}
