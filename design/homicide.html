@@ -1,0 +1,351 @@
+<div data-source-text="" id="study">
+  <div class="wrap nav">
+    <nav>
+      <a data-zh="交叉矩阵" href="#explore">Matrix</a
+      ><a data-zh="亚裔受害者" href="#compare">Asian victims</a
+      ><a data-zh="媒体与认知" href="#report">Media</a
+      ><a data-zh="研究方法" href="#methods">Methods</a>
+    </nav>
+    <button class="print" data-zh="打印研究" id="print-study">
+      Print study
+    </button>
+  </div>
+  <div class="wrap study-hero">
+    <div class="intro">
+      <div class="kicker">
+        <span data-zh="数据研究">Data study</span
+        ><span data-zh="美国凶杀案　 /　2021–2025"
+          >U.S. homicide / 2021–2025</span
+        >
+      </div>
+      <h1 data-zh="凶杀案中的分母">The Denominator Matters</h1>
+      <strong class="subtitle" data-zh="当分母改变，结论会变吗？"
+        >Understanding U.S. Homicide Data Beyond the Headlines</strong
+      >
+      <p
+        data-zh="同一批凶杀案，按人数、受害者占比、当地人口构成来读，可能讲出不同的故事。我们从纽约市和全美五年的警方记录中，追踪这些差异。"
+      >
+        How does a count change when we divide by the number of victims in a
+        group, then compare that share with the local population? Explore five
+        years of police records from the United States and New York City.
+      </p>
+      <div class="switch" id="places">
+        <button data-zh="全美国">United States</button
+        ><button data-zh="纽约市">New York City</button>
+      </div>
+    </div>
+    <figure>
+      <div class="figtitle">
+        <strong id="flowtitle"></strong
+        ><button data-zh="显示全部" id="reset">Show all</button>
+      </div>
+      <div id="flow"></div>
+      <figcaption id="hint"></figcaption>
+    </figure>
+  </div>
+  <div class="band"><div class="wrap stats" id="stats"></div></div>
+  <section class="wrap" id="explore">
+    <div class="kicker" data-zh="数据看板　 /　EXPLORER">01 / Explorer</div>
+    <h2 data-zh="谁涉及案件，谁受到伤害？">Who appears in the records?</h2>
+    <p
+      data-zh="先看每一行的总量，再读这一行的受害者构成。选择任一格，查看分母、人口基准和计算过程。"
+    >
+      Start with each suspect group’s total. Select a cell to see how the victim
+      share and population multiple are calculated.
+    </p>
+    <small
+      data-zh="仅限凶杀案。嫌疑人未经此数据确认定罪，统计关联不能证明动机、因果或群体态度。"
+      >Homicides only. Suspect records do not establish convictions.
+      Associations cannot prove motive, causation or group attitudes.</small
+    >
+    <div class="filters">
+      <div class="switch" id="regional">
+        <button data-zh="全美国">United States</button
+        ><button data-zh="纽约市">New York City</button>
+      </div>
+      <label
+        ><span data-zh="年份">Year</span
+        ><select id="year">
+          <option data-zh="五年合计" value="0">All five years</option>
+          <option>2021</option>
+          <option>2022</option>
+          <option>2023</option>
+          <option>2024</option>
+          <option>2025</option>
+        </select></label
+      ><label
+        ><span data-zh="双方关系">Relationship</span
+        ><select id="rel">
+          <option data-zh="全部关系" value="-1">All relationships</option>
+          <option data-zh="陌生人" value="1">Strangers</option>
+          <option data-zh="其他有记录关系" value="0">Other recorded</option>
+          <option data-zh="关系不明" value="2">Unknown</option>
+        </select></label
+      ><button class="download" data-zh="下载当前 CSV" id="csv">
+        Download CSV
+      </button>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <strong id="context"></strong>
+        <div class="switch" id="modes">
+          <button data-zh="人数">Count</button
+          ><button data-zh="行占比">Row %</button
+          ><button data-zh="人口倍数">Multiple</button>
+        </div>
+      </div>
+      <div class="pan" tabindex="0"><div id="matrix"></div></div>
+      <div aria-live="polite" id="calc"></div>
+      <small id="note"></small>
+    </div>
+    <h3 data-zh="与人口结构放在一起看">Population, suspects and victims</h3>
+    <div class="legend">
+      <i></i><span data-zh="人口占比">Population</span><i></i
+      ><span data-zh="嫌疑人占比">Suspects</span><i></i
+      ><span data-zh="受害者占比">Victims</span>
+    </div>
+    <div id="bars"></div>
+    <p
+      class="small"
+      data-zh="三组横条沿用上方筛选。人口比采用所选年份的人口估算，五年合计按人口人年加权。居民未必在居住地遇害，各组的年龄结构、居住区域和日常接触也不同。这里的倍数不能用作个人犯罪概率。"
+    >
+      These bars follow the filters above. Population estimates use the selected
+      year or pooled person-years. Where people live, their ages and whom they
+      meet vary. A population multiple cannot measure an individual’s likelihood
+      of committing a crime.
+    </p>
+    <h3 data-zh="按案件去重，嫌疑人构成如何？">
+      What changes when we count each incident once?
+    </h3>
+    <div id="summaryTable"></div>
+    <h3 data-zh="五年中，多少记录写明双方关系？">
+      How often was the relationship recorded?
+    </h3>
+    <div class="legend coverage">
+      <i></i><span data-zh="陌生人">Strangers</span><i></i
+      ><span data-zh="其他有记录关系">Other recorded</span><i></i
+      ><span data-zh="关系不明">Unknown</span>
+    </div>
+    <div id="trend"></div>
+    <p class="small" id="warning"></p>
+  </section>
+  <div class="blue">
+    <section class="wrap" id="compare">
+      <div class="kicker" data-zh="专题分析　 /　2021–2025">02 / 2021–2025</div>
+      <h2 data-zh="亚裔受害者占比，为什么会变？">
+        How does the share of Asian victims change?
+      </h2>
+      <p
+        data-zh="比较黑人嫌疑人组和白人、西班牙裔嫌疑人合并组。两组都不包含亚裔嫌疑人，以减少同族裔家庭案件对比较的影响。以下分析固定使用五年数据。"
+      >
+        Compare Black suspects with White and Hispanic suspects combined. Both
+        groups exclude Asian suspects to limit the influence of same-group
+        family cases. The following comparisons use all five years.
+      </p>
+      <div class="pair" id="intervals"></div>
+      <p
+        data-zh="全美样本中，限定陌生人后，两组的高低顺序反转。41 起和 24 起的差距还要考虑各组案件总数。双侧检验没有发现陌生人两组占比有明确差异。纽约市的区间更宽，尤其是对照组只有 4 名亚裔受害者。"
+      >
+        In the U.S. sample the ranking reverses among strangers. The counts of
+        41 and 24 have different denominators. The two-sided test finds no clear
+        difference between the stranger groups. NYC estimates are less precise,
+        with just four Asian victims in the comparison group.
+      </p>
+      <h3 data-zh="换成本地基准，观察值还偏高吗？">
+        Does the pairing exceed a local benchmark?
+      </h3>
+      <p
+        data-zh="把同一地区的陌生人案件放在一起，固定嫌疑人和受害者各自的族裔人数，假设双方随机配对。统计黑人嫌疑人与亚裔受害者这一组合会出现多少次，再和实际记录比较。"
+      >
+        Within local strata of stranger cases, keep the group totals for
+        suspects and victims fixed. Randomly pair the two sides. Compare the
+        expected count of Black suspects paired with Asian victims with the
+        observed count.
+      </p>
+      <div class="pair" id="local"></div>
+      <p
+        class="small"
+        data-zh="在两个样本中都没有发现这个组合显著偏高。当地凶杀案构成只能近似反映潜在接触机会。未检出偏高，仍可能存在个别仇恨犯罪，也不能据此判断任何群体的态度。"
+      >
+        Neither sample shows a statistically significant excess. Local homicide
+        patterns only approximate opportunities for contact. These results
+        cannot rule out individual hate crimes or establish any group’s
+        attitudes.
+      </p>
+    </section>
+  </div>
+  <section class="wrap" id="report">
+    <div class="kicker" data-zh="媒体与认知　 /　EVIDENCE">
+      03 / Media and perception
+    </div>
+    <h2 data-zh="一条新闻，多少次曝光？">One story, how many impressions?</h2>
+    <div class="pair">
+      <article>
+        <h3 data-zh="哪些案件进入新闻">Which cases make the news?</h3>
+        <p
+          data-zh="芝加哥的一项研究比较了凶杀记录与当地新闻。研究发现，不同社区受害者得到的报道篇幅和讲述个人生平的机会存在差异。只读新闻，很难还原全部案件的构成。"
+        >
+          Researchers matched Chicago homicide records to local coverage. Story
+          length and the attention given to victims’ lives varied across
+          neighborhoods. News alone gives an incomplete picture.
+        </p>
+        <a
+          data-zh="斯坦福大学 · 芝加哥报道研究"
+          href="https://news.stanford.edu/stories/2020/09/homicide-victims-black-hispanic-neighborhoods-devalued"
+          >Stanford · Chicago coverage study</a
+        >
+      </article>
+      <article>
+        <h3 data-zh="哪些标题吸引点击">Which headlines get clicks?</h3>
+        <p
+          data-zh="一项针对 Upworthy 标题的随机实验发现，负面措辞会提高点击率。实验测量的是标题对点击的影响，无法据此估计社交平台向华人用户推荐某类案件的频率。"
+        >
+          A randomized study of Upworthy headlines found that negative language
+          increased clicks. It cannot tell us how often platforms recommend
+          specific crimes to Chinese audiences.
+        </p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/36928780/"
+          >Nature Human Behaviour · 2023</a
+        >
+      </article>
+    </div>
+    <div class="demo">
+      <div>
+        <strong data-zh="模拟一下重复曝光">Simulate repeated exposure</strong>
+        <p
+          data-zh="假设 100 起案件中有 1 起成为热点，其他每起各获得一次曝光。拖动滑块，看看这起案件会占多少注意力。"
+        >
+          Imagine 100 incidents. One makes headlines while each of the other 99
+          gets one impression. Drag to change the share of attention the
+          headline receives.
+        </p>
+        <label for="repeat"
+          ><span data-zh="热点案件曝光">Featured story</span><b id="times"></b
+          ><span data-zh="次">impressions</span></label
+        ><input id="repeat" max="500" min="1" type="range" value="99" />
+      </div>
+      <div id="simulation"></div>
+    </div>
+    <small
+      data-zh="纯数学示例，未使用平台曝光数据。要验证放大效应，需要将报道与案件逐一匹配、对转载去重，再比较独立案件、报道量和实际曝光量。"
+      >This arithmetic example uses no platform data. Testing amplification
+      would require matching reports to cases, removing syndicated duplicates
+      and comparing unique incidents, coverage and impressions.</small
+    >
+  </section>
+  <section class="wrap" id="methods">
+    <div class="kicker" data-zh="复核与来源　 /　METHODS">
+      04 / Sources and methods
+    </div>
+    <h2 data-zh="哪些记录进入了研究？">Which records enter the study?</h2>
+    <details open="">
+      <summary data-zh="全美国 · FBI Supplementary Homicide Reports">
+        United States · FBI Supplementary Homicide Reports
+      </summary>
+      <p
+        data-zh="2021–2025 年逐年读取 SHR。排除关岛，保留 A 类、单一嫌疑人与单一受害者（情形 A），排除情形代码 80、81 的正当杀人。45,636 起中，40,237 起有双方种族，26,152 起同时有明确的西班牙裔身份。约 35% 的双方种族已知记录在最后一步被排除。各机构上报覆盖不同，未作全国推算。"
+      >
+        Annual 2021–2025 SHR files exclude Guam. We retain type A, one suspect
+        and one victim (situation A), excluding justifiable homicides (80 and
+        81). Of 45,636 cases, 40,237 have both races recorded. Requiring both
+        Hispanic origin fields leaves 26,152, excluding about 35% at this step.
+        Agency coverage varies. No national extrapolation was applied.
+      </p>
+      <div id="audit"></div>
+      <p
+        data-zh="关系码 ST 为陌生人，UN 为不明。全国样本含纽约市上报的部分记录，两地样本不能相加。嫌疑人记录不等于法院定罪。"
+      >
+        ST denotes strangers and UN unknown. Some NYC records overlap with the
+        U.S. sample. Do not add the samples. A suspect record does not establish
+        a conviction.
+      </p>
+      <a
+        data-zh="FBI 数据下载"
+        href="https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads"
+        >FBI downloads</a
+      >
+      ·
+      <a data-zh="SHR 数据说明" href="https://ucrbook.com/shr.html"
+        >SHR documentation</a
+      >
+      ·
+      <a
+        data-zh="全国人口表 NC-EST2025-SR11H"
+        href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html"
+        >National population · NC-EST2025-SR11H</a
+      >
+    </details>
+    <details>
+      <summary data-zh="纽约市 · NYPD 与五区人口">
+        New York City · NYPD and borough populations
+      </summary>
+      <p
+        data-zh="2,008 名受害者对应 1,940 起案件，其中 1,446 起第一嫌疑人族裔明确。流向图与矩阵按受害者统计，排除第一嫌疑人族裔缺失或未知的 502 条，保留 1,506 条，含 1 条受害者族裔不明。关系完整度图使用全部 2,008 条。陌生人仅取 STRANGER，空白与 UNKNOWN RELATIONSHIP 计入不明。两地的其他有记录关系包括亲属、朋友、伴侣及其他分类。"
+      >
+        2,008 victims correspond to 1,940 incidents. In 1,446 incidents the
+        first suspect’s group is known. The flow and matrix exclude 502 victim
+        records missing that group, retaining 1,506 including one unknown victim
+        group. Relationship coverage uses all 2,008. Only STRANGER counts as
+        stranger. Blanks and UNKNOWN RELATIONSHIP count as unknown. Other
+        recorded relationships include relatives, partners, friends and other
+        categories in both samples.
+      </p>
+      <p
+        data-zh="五区按 Bronx、Kings、New York、Queens、Richmond 五县汇总。西班牙裔合并 NYPD 的 Black Hispanic 与 White Hispanic，其余分组匹配非西班牙裔单一种族人口。亚裔合并太平洋岛裔，无法单列华人。原住民指美洲印第安人及阿拉斯加原住民。多种族计入人口总数，未设对应嫌疑人组。"
+      >
+        We sum Bronx, Kings, New York, Queens and Richmond counties. NYPD Black
+        Hispanic and White Hispanic are combined. Other groups use non-Hispanic
+        single-race populations. Asian includes Pacific Islanders and cannot
+        isolate Chinese people. Native denotes American Indian and Alaska
+        Native. Multiracial residents enter the total without a corresponding
+        suspect group.
+      </p>
+      <a
+        data-zh="NYPD 年度数据"
+        href="https://www.nyc.gov/site/nypd/stats/reports-analysis/homicide.page"
+        >NYPD annual files</a
+      >
+      ·
+      <a
+        data-zh="人口普查局县级估算"
+        href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-detail.html"
+        >Census county estimates</a
+      >
+    </details>
+    <details>
+      <summary data-zh="统计检验、样本偏差与动机边界">
+        Tests, selection and motive
+      </summary>
+      <p
+        data-zh="点线图显示 Wilson 95% 区间，双侧 Fisher 精确检验比较两组亚裔受害者比例，未做多重校正。纽约市同案多人可能相关，区间仅供描述。辖区分析采用分层超几何分布卷积，计算观察值及以上的单侧概率。全美按上报警局 ORI 跨五年分层，纽约按行政区和年份分层，排除层内仅一案的记录。纽约将 206 条陌生人记录按年份和案件编号合并为 200 案，有任一亚裔受害者即计入。两地分层均以至少两起为门槛。"
+      >
+        Points show proportions with Wilson 95% intervals. Two-sided Fisher
+        exact tests compare Asian victim shares without multiple-testing
+        correction. NYC victims in one incident may be correlated, so intervals
+        are descriptive. Convolution of stratified hypergeometric distributions
+        gives the one-sided probability of at least the observed count. Strata
+        use reporting agency (ORI) across five years nationally and borough by
+        year in NYC, with at least two incidents each. NYC’s 206 stranger
+        records collapse to 200 year–incident pairs, flagging any Asian victim.
+      </p>
+      <p
+        data-zh="样本缺失未必随机，未控制年龄、性别、经济环境或实际交往。不同族裔的案件配对无法证明偏见动机。认定仇恨犯罪需要案件层面的动机证据。"
+      >
+        Missingness may be systematic. Age, sex, socioeconomic conditions and
+        actual contact are uncontrolled. Pairings cannot establish bias or
+        causality. Hate crime classification requires case-specific evidence of
+        motive.
+      </p>
+      <a
+        data-zh="美国司法部 · 仇恨犯罪定义"
+        href="https://www.justice.gov/hatecrimes/learn-about-hate-crimes"
+        >U.S. Department of Justice · Hate crimes</a
+      >
+      ·
+      <a data-zh="下载复算脚本" download="" href="study.py"
+        >Reproduction script</a
+      >
+      · <a data-zh="下载汇总数据" download="" href="data.js">Aggregate data</a>
+    </details>
+  </section>
+</div>

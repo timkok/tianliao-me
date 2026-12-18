@@ -100,6 +100,8 @@ write(out/'links.json',dump([dict(title=r['name'],kind=r['kind'],url=(origin if 
 write(out/'v2/updates.json',dump(sorted([{'id':r['id'],'date':r['updated_date'],'title':r['name'],'url':r['url']} for r in R.values() if r['updated_date']],key=lambda x:x['date'],reverse=True)))
 discoverable=seo.emit(out,R.values(),origin)
 special=edition.templates(pages.pages(R),R,camps)
+study='/research/homicide/'
+special[study]=(edition.page_info()[study][0]+' · Tian Liao',Path('design/homicide.html').read_text())
 special['/changelog/']=finishing.notes()
 write(Path('not-found.generated.html'),finishing.missing())
 posters.generate(out)
@@ -228,6 +230,16 @@ def sitepage(p):
  if rec and p.startswith('/read/'):
   for tag in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
    tag['content']=routes.reader_copy(tag['content'])
+ if p==study:
+  head.append(fragment(f'<link rel="stylesheet" href="{study}style.css">'))
+  for asset in ('data','app'):
+   s.body.append(fragment(script('research/homicide/'+asset)))
+  for t in s.select('meta[property="og:image"],meta[name="twitter:image"]'):
+   t['content']=origin+study+'cover.png'
+  for t in s.select('meta[property="og:title"],meta[name="twitter:title"]'):
+   t['content']=s.title.string
+  import homicide_cover
+  homicide_cover.draw(f.parent)
  seo.apply(s,p,discoverable,origin)
  prose.tidy(s,p,rec)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)

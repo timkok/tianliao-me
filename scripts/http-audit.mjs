@@ -50,7 +50,7 @@ export async function audit(out){
    if(out)heads.push('GET '+old+'\n'+r.head+'\n\nGET '+to+'\n'+dest.head+'\n');
   }
  }
- const a=JSON.parse(read('search-approvals.json')),allowed=new Set(['/','/research/','/about/','/work/',...rows.filter(r=>a.includes(r.id)).map(r=>r.reader)]);
+ const a=JSON.parse(read('search-approvals.json')),allowed=new Set(['/','/research/','/research/homicide/','/about/','/work/',...rows.filter(r=>a.includes(r.id)).map(r=>r.reader)]);
  for(const {path:p} of map){
   const r=await request(p);stats.pages++;
   assert.equal(r.status,200,p);

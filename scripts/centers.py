@@ -17,8 +17,10 @@ notes={
  'D09':('案件增加时，每乘次发生率也会上升吗？','同一组湾区资料，两类案件合计件数上升，按乘次计算的比率却下降。','两类案件总数变化','每乘次发生率变化',6.42,-7.03,10,'%','图以零为基线，向左代表减少。案件类别和时间范围都影响结果。','原站所列湾区客流与警情月报'),
  'D20':('换一座城市，两个选项的排序会变吗？','比较密歇根与 NJIT 的计算机科学情景。切换居住地假设，观察净现值差额。','同城','旧金山与纽约',6222,-12409,15000,' 美元','中档消费篮子，假设工资不随城市改变。没有观测毕业生实际去向。','原站基于 BEA 地区价格指数的模拟')}
 def tag(p):return p.strip('/').replace('/','-') or 'home'
+study_card = '<a class="study-card" href="/research/homicide/"><img width="144" height="84" src="/research/homicide/cover.png" alt="" aria-hidden="true"><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>'
+
 def page_info():
- return {'/changelog/':('Changelog','更新记录','网站更新记录 · Site changes'),'/research/':('Research Intelligence Center','研究中心','knowledge library topics 研究主题'),**{'/research/'+k+'/':(v[0],v[1],v[2]) for k,v in topics.items()},'/family/explore/':('City walks and museums','城市与博物馆探索','亲子旅行 城市地图 博物馆')}
+ return {'/research/homicide/':('The Denominator Matters: Understanding U.S. Homicide Data Beyond the Headlines','凶杀案中的分母：当分母改变，结论会变吗？','Explore 2021–2025 U.S. and NYC homicide records by year, relationship and population baseline. 美国与纽约市凶杀案交互研究。'),'/changelog/':('Changelog','更新记录','网站更新记录 · Site changes'),'/research/':('Research Intelligence Center','研究中心','knowledge library topics 研究主题'),**{'/research/'+k+'/':(v[0],v[1],v[2]) for k,v in topics.items()},'/family/explore/':('City walks and museums','城市与博物馆探索','亲子旅行 城市地图 博物馆')}
 def tile(r,en=True):
  title=h(r['title_en' if en else 'title_zh']); sub=h(r['description_en' if en else 'description_zh'])
  if en and ' · '+title in sub:sub=h(r['title_zh'])
@@ -39,7 +41,7 @@ def home(R,m):
  root.select_one('.v-quick').decompose()
  root.select_one('.v-plot').insert(0,html('<output id="v3-delta" for="v-slider">34% more sales required</output>'))
  root.select_one('.v-columns').replace_with(html(f'''<div class="v-columns ed-columns">
- <section><div class="v-label">Research</div><h2>Featured research</h2><div class="v-picks">{picks('research')}</div><a class="v-link" href="/research/">Research Intelligence Center</a></section>
+ <section><div class="v-label">Research</div><h2>Featured research</h2><div class="v-picks">{study_card}{picks('research')}</div><a class="v-link" href="/research/">Research Intelligence Center</a></section>
  <section class="v-family" lang="zh-CN"><div class="v-label">Family &amp; Life</div><h2>家庭精选</h2><div class="v-picks">{picks('family')}</div><a class="v-link" href="/family/">浏览家庭与生活</a></section></div>'''))
  directory=root.select_one('.v-directory')
  directory.h2.string='Selected cases'
@@ -94,7 +96,7 @@ def research(R):
   details+=drafts(pending)+archives(old)
   details+=f'<div class="v-tabs"><a href="/catalog/?field={k}">All projects in this field</a><a href="/research/">All six themes</a></div>'
   out[url]=(name+' · Tian Liao',details+notice())
- out['/research/']=('Research Intelligence Center · Tian Liao',intro+'<div class="ed-themes">'+''.join(parts)+'</div>'+drafts(queued)+archives(past)+''.join(preparing)+notice())
+ out['/research/']=('Research Intelligence Center · Tian Liao',intro+study_card+'<div class="ed-themes">'+''.join(parts)+'</div>'+drafts(queued)+archives(past)+''.join(preparing)+notice())
  return out
 def about():
  path=[

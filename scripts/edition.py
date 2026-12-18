@@ -125,6 +125,7 @@ def add(s,p,R,x,en,origin,quick):
   elif p.startswith('/work/') and p!='/work/' or p in ['/methods/','/portfolio/']:links.append(('/work/','Work'))
   elif p=='/catalog/all/':links.append(('/catalog/','目录'))
   label=h((s.title.get_text().split(' · ')[0])[:64])
+  if p=='/research/homicide/':label='The Denominator Matters'
   crumb=''.join(f'<a href="{a}">{l}</a><span aria-hidden="true">/</span>'for a,l in links)
   (s.select_one('.tl-search') or s.select_one('.tl-bar')).insert_after(html('<nav class="ed-crumb" aria-label="'+('Breadcrumb' if en else '页面位置')+'">'+crumb+'<span aria-current="page">'+label+'</span></nav>'))
  if p not in ['/','/catalog/','/summer/'] and not s.select_one('.v-also') and x and not p.startswith('/read/'):
@@ -154,7 +155,7 @@ def alt_text(s,R,en,page):
  # Decorative brand variants are already named by the parent link.
  for el in s.select('img'):
   url=urljoin(page,el['src'].split('?')[0])
-  if url.startswith(('/v3/thumbs/','/v3/brand/')) or url in ['/work.svg','/family.svg','/tools.svg','/v3/ridge.svg','/v2/surface.svg']:
+  if url.startswith(('/v3/thumbs/','/v3/brand/')) or url in ['/research/homicide/cover.png','/work.svg','/family.svg','/tools.svg','/v3/ridge.svg','/v2/surface.svg']:
    el['alt']=''
    el['aria-hidden']='true'
    continue

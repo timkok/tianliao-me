@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-LANDINGS = {'/', '/work/', '/research/', '/about/'}
+LANDINGS = {'/', '/work/', '/research/','/research/homicide/', '/about/'}
 DENY = 'noindex,nofollow,noarchive'
 
 # Keep household studies out even when they qualify as public research.
