@@ -37,7 +37,7 @@
     <figure>
       <div class="figtitle">
         <strong id="flowtitle"></strong
-        ><button data-zh="显示全部" id="reset">Show all</button>
+        ><button class="print" data-zh="重置全部筛选" id="reset">Reset all filters</button>
       </div>
       <div id="flow"></div>
       <figcaption id="hint"></figcaption>
@@ -84,6 +84,15 @@
       ><button class="download" data-zh="下载当前 CSV" id="csv">
         Download CSV
       </button>
+      <div class="analysis-actions" role="group" aria-label="Share analysis">
+        <button class="print" data-zh="分享分析结果" id="share-analysis">
+          Share analysis
+        </button>
+        <button class="print" data-zh="复制分析链接" id="copy-analysis">
+          Copy analysis link
+        </button>
+        <span id="share-status" aria-live="polite"></span>
+      </div>
     </div>
     <div class="panel">
       <div class="row">

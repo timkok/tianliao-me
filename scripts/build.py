@@ -232,8 +232,8 @@ def sitepage(p):
    tag['content']=routes.reader_copy(tag['content'])
  if p==study:
   head.append(fragment(f'<link rel="stylesheet" href="{study}style.css">'))
-  for asset in ('data','app'):
-   s.body.append(fragment(script('research/homicide/'+asset)))
+  for asset in ('research/state','research/homicide/data','research/homicide/app'):
+   s.body.append(fragment(script(asset)))
   for t in s.select('meta[property="og:image"],meta[name="twitter:image"]'):
    t['content']=origin+study+'cover.png'
   for t in s.select('meta[property="og:title"],meta[name="twitter:title"]'):

@@ -69,7 +69,12 @@ async function check(){
   const [a,b,c,e]=snaps;
   const en=a.lang==='en'&&c.lang==='en'&&a.fingerprint===c.fingerprint;
   const zh=b.lang==='zh'&&e.lang==='zh'&&b.fingerprint===e.fingerprint;
-  const nav=snaps.every(testNav),query=w.location.href.endsWith('lang=zh&probe=a%2Bb%20c#main');
+  const nav=snaps.every(testNav),params=new URLSearchParams(w.location.search);
+  const query=params.get('lang')==='zh'&&params.get('probe')==='a+b c'&&(
+   url==='/research/homicide/'
+    ? ['region','year','relation','metric','suspect','victim'].every((key)=>params.has(key))
+    : w.location.href.endsWith('lang=zh&probe=a%2Bb%20c#main')
+  );
   const foreign=a.nodes.filter(x=>/[\u4e00-\u9fff]/.test(x)&&!['廖天','中文','廖天 | Tian Liao','研究','工作','关于','家庭'].includes(x));
   const other=b.nodes.filter(x=>/[a-z]{3,} [a-z]{3,}/i.test(x)&&!x.includes('Tian Liao'));
   untranslated[url]={en:[...new Set(foreign)],zh:[...new Set(other)]};

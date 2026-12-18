@@ -1,10 +1,57 @@
 (() => {
   const root = document.querySelector("#study");
+  const suspectKeys = ["black", "white", "hispanic", "asian", "native"];
+  const victimKeys = [...suspectKeys, "unknown"];
+  const metricKeys = ["count", "ratio", "multiple"];
+  const relationshipKeys = { "-1": "all", "1": "stranger", "0": "other", "2": "unknown" };
+  const query = window.tlQueryState.create({
+    fields: {
+      region: ["us", "nyc"],
+      year: ["all", "2021", "2022", "2023", "2024", "2025"],
+      relation: ["all", "stranger", "other", "unknown"],
+      metric: metricKeys,
+      suspect: suspectKeys,
+      victim: victimKeys,
+      lang: ["en", "zh"],
+    },
+    defaults: {
+      region: "us",
+      year: "all",
+      relation: "all",
+      metric: "multiple",
+      suspect: "black",
+      victim: "asian",
+      lang: document.documentElement.lang.startsWith("zh") ? "zh" : "en",
+    },
+  });
   let region = 0,
     mode = 2,
     selected = [0, 3],
     focusRow = -1,
-    download;
+    download,
+    restoring = false,
+    languageBeforeToggle = null;
+  document
+    .querySelector("[data-lang-toggle]")
+    .addEventListener(
+      "click",
+      () => {
+        languageBeforeToggle = location.href;
+      },
+      { capture: true },
+    );
+  const currentState = () => ({
+    region: region ? "nyc" : "us",
+    year: document.getElementById("year").value === "0"
+      ? "all"
+      : document.getElementById("year").value,
+    relation: relationshipKeys[document.getElementById("rel").value],
+    metric: metricKeys[mode],
+    suspect: suspectKeys[selected[0]],
+    victim: victimKeys[selected[1]],
+    lang: document.documentElement.lang.startsWith("zh") ? "zh" : "en",
+  });
+  const saveState = (replace = false) => query.write(currentState(), replace);
   const labels = [...root.querySelectorAll("[data-zh]")].map((el) => [
     el,
     el.textContent,
@@ -20,8 +67,26 @@
     }
   }
   function start() {
+    const saved = query.read();
+    if (saved.invalid) query.write(saved.state, true);
+    region = saved.state.region === "nyc" ? 1 : 0;
+    mode = metricKeys.indexOf(saved.state.metric);
+    selected = [
+      suspectKeys.indexOf(saved.state.suspect),
+      victimKeys.indexOf(saved.state.victim),
+    ];
+    document.getElementById("year").value =
+      saved.state.year === "all" ? "0" : saved.state.year;
+    document.getElementById("rel").value = Object.keys(relationshipKeys).find(
+      (key) => relationshipKeys[key] === saved.state.relation,
+    );
     const zh = document.documentElement.lang.startsWith("zh");
     for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
+    root.querySelector(".analysis-actions").setAttribute(
+      "aria-label",
+      zh ? "分享分析结果" : "Share analysis",
+    );
+    document.getElementById("share-status").textContent = "";
     document.title = zh
       ? "凶杀案中的分母：当分母改变，结论会变吗？ · 廖天"
       : document.querySelector('meta[property="og:title"]').content;
@@ -31,6 +96,52 @@
       pct = (n) => (isFinite(n) ? (100 * n).toFixed(2) + "%" : "—"),
       mult = (n) => (isFinite(n) ? n.toFixed(2) + "×" : "—"),
       sum = (a) => a.reduce((s, x) => s + x, 0);
+    function setStatus(message) {
+      $("share-status").textContent = message;
+    }
+    async function copyURL(url, fallback = false) {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {
+        const active = document.activeElement;
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        try {
+          copied =
+            typeof document.execCommand === "function" &&
+            document.execCommand("copy");
+        } catch {
+          copied = false;
+        } finally {
+          field.remove();
+          active?.focus({ preventScroll: true });
+        }
+      }
+      setStatus(
+        copied
+          ? fallback
+            ? zh
+              ? "暂不支持系统分享，分析链接已复制。"
+              : "Native sharing unavailable; link copied."
+            : zh
+              ? "分析链接已复制。"
+              : "Analysis link copied."
+          : zh
+            ? "复制失败，请检查浏览器权限。"
+            : "Could not copy the link. Check browser permissions.",
+      );
+      return copied;
+    }
+    function shareURL() {
+      return query.shareURL(currentState());
+    }
     const names = [
         zh ? "黑人" : "Black",
         zh ? "白人" : "White",
@@ -256,6 +367,7 @@
       sw("modes", mode, (i) => {
         mode = i;
         render();
+        saveState();
       });
       let html =
         (zh
@@ -342,6 +454,7 @@
             (b.onclick = () => {
               selected = b.dataset.key.split("").map(Number);
               render();
+              saveState();
               $("matrix")
                 .querySelector(".active")
                 .focus({ preventScroll: true });
@@ -449,7 +562,11 @@
     function setRegion(i) {
       region = i;
       focusRow = -1;
-      for (let id of ["places", "regional"]) sw(id, i, setRegion);
+      for (let id of ["places", "regional"])
+        sw(id, i, (next) => {
+          setRegion(next);
+          saveState();
+        });
       flow();
       render();
       summaryTable();
@@ -495,12 +612,39 @@
           : "Of 26,152 included U.S. cases, 6,540 relationships were unknown. Coverage and reporting agencies vary. This five-year chart ignores year and relationship filters.";
       paint();
     }
-    $("rel").onchange = render;
+    $("rel").onchange = () => {
+      render();
+      saveState();
+    };
     $("csv").onclick = () => download();
     $("reset").onclick = () => {
+      region = 0;
+      mode = 2;
+      selected = [0, 3];
       focusRow = -1;
-      flow();
+      $("year").value = "0";
+      $("rel").value = "-1";
+      setRegion(0);
+      saveState();
     };
+    $("share-analysis").onclick = async () => {
+      const url = shareURL();
+      if (typeof navigator.share !== "function") {
+        await copyURL(url, true);
+        return;
+      }
+      try {
+        await navigator.share({
+          title: document.title,
+          text: zh ? "分享我的凶杀案数据分析" : "My homicide data analysis",
+          url,
+        });
+        setStatus(zh ? "分享链接已准备好。" : "Analysis ready to share.");
+      } catch (error) {
+        if (error?.name !== "AbortError") await copyURL(url, true);
+      }
+    };
+    $("copy-analysis").onclick = () => copyURL(shareURL());
     setRegion(region);
     function ci(n, t) {
       let z = 1.95996,
@@ -728,10 +872,37 @@
     $("year").onchange = () => {
       render();
       summaryTable();
+      saveState();
     };
 
     paint();
   }
-  document.addEventListener("tl:language", () => queueMicrotask(start));
+  query.listen(({ state }) => {
+    restoring = true;
+    if (
+      state.lang !==
+      (document.documentElement.lang.startsWith("zh") ? "zh" : "en")
+    )
+      document.querySelector("[data-lang-toggle]").click();
+    else queueMicrotask(start);
+    restoring = false;
+  });
+  document.addEventListener("tl:language", () => {
+    if (restoring) {
+      languageBeforeToggle = null;
+    } else {
+      if (languageBeforeToggle) {
+        const previous = new URL(languageBeforeToggle);
+        history.replaceState(
+          history.state,
+          "",
+          previous.pathname + previous.search + previous.hash,
+        );
+        languageBeforeToggle = null;
+      }
+      saveState();
+    }
+    queueMicrotask(start);
+  });
   start();
 })();
