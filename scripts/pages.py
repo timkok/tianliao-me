@@ -13,6 +13,7 @@ icons={
 'sliders':'M3 6h4m4 0h10M3 12h12m4 0h2M3 18h6m4 0h8M7 4h4v4H7zM15 10h4v4h-4zM9 16h4v4H9z',
 'reset':'M4 10a8 8 0 1 1 1.5 7M4 4v6h6',
 'book':'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 6v15',
+'photo':'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M16 8a1.5 1.5 0 1 0 .01 0Z',
 'calendar':'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 14h1m4 0h1m-6 3h1',
 'globe':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
 'close':'M5 5l14 14M5 19 19 5',
@@ -104,6 +105,11 @@ def pages(R):
  <section class="v-profile"><h2>Research interests</h2><p>How reliable is a forecast when we use only the data available at the time? How much review does AI-assisted research need? Explore the <a href="/read/R02/">backtesting outline</a> and <a href="/work/review/">review-time example</a>.</p></section>
  <section class="v-profile"><h2>Personal interests</h2><p>Swimming, walking through cities and planning family trips. I share the tools we use in <a href="/family/">家庭与生活</a>.</p></section>'''+disclosure
  family=lead('Family &amp; Life','家庭与生活','暑假选什么活动，出门看什么，游一趟要多久？把家里常用的指南和工具放在一起。','family')
+ family+=f'''<section id="travel-guide" aria-labelledby="travel-heading">
+  <div><h2 id="travel-heading">家庭旅行</h2><p>{icon('lock')}<span>打开后请输入家庭访问码。</span></p></div>
+  <a href="https://journey-shelf-h7n5.tian-liao-4133.chatgpt.site/#guide" rel="noreferrer noopener nofollow">{icon('book')}<span><strong>互动路书</strong><small>查每天的路线和地图</small></span></a>
+  <a href="https://journey-shelf-h7n5.tian-liao-4133.chatgpt.site/#album" rel="noreferrer noopener nofollow">{icon('photo')}<span><strong>大字相册</strong><small>看照片，读景点故事</small></span></a>
+ </section>'''
  family+='''<section class="v-summer"><div><div class="v-label">暑期活动</div><h2>一起过暑假 · 2027</h2><p>先看已经公布日期的活动，再按城市、兴趣和年龄比较。往届资料单独标明。</p><div class="v-tabs"><a href="/summer/?f=dates">2027 已公布</a><a href="/summer/">浏览全部活动</a></div></div><a href="/summer/"><img loading="lazy" src="/v2/summer.jpg" width="1024" height="790" alt="打开暑期指南，按地点和活动类型筛选"></a></section>'''
  family+='<div class="v-columns family-groups">'
  pairs={

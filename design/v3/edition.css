@@ -109,6 +109,22 @@ html[data-theme=dark] .v3-hero h1 span,html[data-theme=dark] .ed-about h1 span{b
 .ed-story li a{display:inline-flex;align-items:center;min-height:44px}
 .ed-story .v-row{color:var(--tl)}
 .ed-story .v-row:hover{color:var(--indigo)}
+#travel-guide{scroll-margin-top:1rem;margin-bottom:clamp(24px,4vw,48px);padding-block:20px;border-block:1px solid var(--edge);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}
+#travel-guide h2{font-size:1.65rem;margin:0 0 8px}
+#travel-guide :is(p,a){display:flex;align-items:center;gap:9px}
+#travel-guide p{font-size:1rem}
+#travel-guide p .vi{width:17px;height:17px}
+#travel-guide a{align-self:stretch;padding:14px 18px;gap:14px;background:var(--paper2);color:var(--teal);border-radius:12px;text-decoration:none}
+#travel-guide a .vi{width:26px;height:26px}
+#travel-guide strong,#travel-guide small{display:block;line-height:1.5}
+#travel-guide strong{font-size:1.15rem}
+#travel-guide small{font-size:.97rem;color:var(--shade)}
+#travel-guide a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:960px){
+ #travel-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #travel-guide>div{grid-column:1/-1}
+}
+@media(max-width:620px){#travel-guide{grid-template-columns:minmax(0,1fr);gap:10px}}
 .ed-family,.ed-city{display:grid;grid-template-columns:1fr 1fr;gap:32px 6%;margin-block:44px}
 .ed-family>div,.ed-city article{border-top:1px solid var(--edge);padding:28px 0}
 .ed-city article:target{border-left:4px solid var(--v3-green);padding-left:1rem}
