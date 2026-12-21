@@ -44,6 +44,7 @@ def home(R,m):
  <section><div class="v-label">Research</div><h2>Featured research</h2><div class="v-picks">{study_card}{picks('research')}</div><a class="v-link" href="/research/">Research Intelligence Center</a></section>
  <section class="v-family" lang="zh-CN"><div class="v-label">Family &amp; Life</div><h2>家庭精选</h2><div class="v-picks">{picks('family')}</div><a class="v-link" href="/family/">浏览家庭与生活</a></section></div>'''))
  directory=root.select_one('.v-directory')
+ directory.insert_before(html('<section data-source-text lang="zh-CN"><div class="v-label" lang="en">Letters to the Future</div><h2><a class="v-link" href="/future/">写给未来</a></h2><a class="v-row" href="/future/2026-12-21/">2026.12.21　历史发生的时候，只是一个普通的星期一</a></section>'))
  directory.h2.string='Selected cases'
  cases=[('D22','Finding earlier research','Ranking reports by their highest term frequency across versions brought the target into the top three for 19 of 20 searches, up from 13 with the latest version alone.'),
         ('denominators','Reading a survey','Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. That’s 68% of all 50 surveys or 85% of the 40 that answered this question.'),
