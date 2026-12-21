@@ -1,0 +1,17 @@
+.future {
+  max-width: 37em;
+  margin: clamp(24px,6vw,80px) auto;
+  font: 400 clamp(17px,1.6vw,20px)/1.95 "Songti SC","Noto Serif CJK SC",SimSun,serif;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.future :is(h1,h2,p,blockquote) {color: inherit; font-family: inherit; max-width: none}
+.future h1 {font-size: clamp(26px,4vw,46px); line-height: 1.4; letter-spacing: 0; margin: .55em 0; text-wrap: balance}
+.future h2 {font-size: 1.32em; line-height: 1.55; margin: .6em 0}
+.future p {font-size: 1em; line-height: inherit; margin: 1.15em 0}
+.future small {font: 500 14px/1.6 system-ui,sans-serif; letter-spacing: .06em}
+.future hr {width: 3em; border: 0; border-top: 1px solid currentColor; margin: 2.6em auto; opacity: .55}
+.future a {color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px}
+.future a:focus-visible {outline: 2px solid currentColor; outline-offset: 4px}
+.future aside {border-top: 1px solid currentColor; margin: 3em 0 2em; padding-top: 1em}
+.future blockquote {font-size: 1.1em; margin: 1em 0; padding-inline-start: 1em; border-inline-start: 3px solid #b68349}

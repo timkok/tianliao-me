@@ -103,6 +103,13 @@ special=edition.templates(pages.pages(R),R,camps)
 study='/research/homicide/'
 special[study]=(edition.page_info()[study][0]+' · Tian Liao',Path('design/homicide.html').read_text())
 special['/changelog/']=finishing.notes()
+letters={
+ '/future/':('写给未来','future','廖天的随笔，写给多年以后回望今天的人。'),
+ '/future/2026-12-21/':('历史发生的时候，只是一个普通的星期一 · 写给未来','future-2026','可是，生活在历史里的人，没有这样的注释。'),
+}
+for url,(heading,source,description) in letters.items():
+ write(path(url),path('/work/').read_text())
+ special[url]=(heading+' · 廖天 | Tian Liao',Path('design/'+source+'.html').read_text())
 builder='/ai-builder/'
 write(path(builder),path('/work/').read_text())
 special[builder]=('AI Builder Portfolio · 廖天 | Tian Liao',Path('design/ai-builder.html').read_text())
@@ -122,7 +129,7 @@ def filters():
  return '<div class="v-filters">'+dropdown('type','内容类型',options('kind'))+dropdown('topic','主题',options('topic'))+dropdown('language','语言',[('zh','中文'),('en','English'),('bilingual','双语')])+dropdown('state','完成状态',list(zip(statuses,['已发布','互动工具','研究笔记','进行中','归档'])))+'''<div><button id="resetV">重置</button><button id="shareV">分享筛选</button></div></div><div class="v-local">收藏和最近访问只保存在这台设备上。<button id="forgetV">清除最近访问</button> <a href="/catalog/all/">文字版目录</a></div>'''
 def sitepage(p):
  f=path(p);s=fragment(f.read_text());en=s.html.get('lang')=='en';head=s.head
- if p in special:en=not p.startswith('/family/') and p!='/changelog/';s.html['lang']='en' if en else 'zh-CN'
+ if p in special:en=not p.startswith('/family/') and p!='/changelog/' and p not in letters;s.html['lang']='en' if en else 'zh-CN'
  if not s.select_one('meta[name=referrer]'):head.append(fragment('<meta name="referrer" content="no-referrer">'))
  csp=head.select_one('meta[http-equiv="Content-Security-Policy"]');assert csp,p
  if p=='/catalog/':
@@ -233,6 +240,12 @@ def sitepage(p):
  if rec and p.startswith('/read/'):
   for tag in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
    tag['content']=routes.reader_copy(tag['content'])
+ if p in letters:
+  head.append(fragment('<link rel="stylesheet" href="/v3/future.css">'))
+  for t in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
+   t['content']=letters[p][2]
+  for t in s.select('meta[name="twitter:image"]'):
+   t['content']=origin+p+'share.png'
  if p==builder:
   head.append(fragment('<link rel="stylesheet" href="/v3/ai-builder.css">'))
   s.body.append(fragment(script('v3/ai-builder')))
