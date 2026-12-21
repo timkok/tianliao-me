@@ -1,0 +1,36 @@
+<div id="ai-builder" data-source-text lang="en">
+<section>
+<div class=tag>Tian Liao &nbsp; / &nbsp; Selected work &nbsp; 2026</div><h1>AI Builder Portfolio</h1>
+<p class=lead>I build tools for checking AI work. I want to know who reviewed each proposal, what changed in a document, and whether a result holds up when the inputs change.</p>
+<div class=bar><a href="/">tianliao.me</a><a href="https://github.com/timkok">github.com/timkok</a><a href="https://x.com/liaotian621">X &nbsp; @liaotian621</a></div>
+<div class=tag>01 &nbsp; / &nbsp; AI evaluation &nbsp; · &nbsp; W5.2 Council</div>
+<h2>Can five agents review each other fairly?</h2>
+<p>I used a two-city travel planning challenge to test a review design. The design assigns one plan to each of five agents. I wanted each plan to face four independent peer reviews, with no self-review and no advantage from always appearing first.</p>
+<div class=ab-panel><div><small>Review order · illustrative</small><table aria-label="Rows are reviewers. Columns are proposals. Numbers show reading order."><thead><tr><th>↓</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody id=matrix><tr><th>A</th><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td></tr><tr><th>B</th><td class="sel">4</td><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td></tr><tr><th>C</th><td class="sel">3</td><td class="">4</td><td class="off">–</td><td class="">1</td><td class="">2</td></tr><tr><th>D</th><td class="sel">2</td><td class="">3</td><td class="">4</td><td class="off">–</td><td class="">1</td></tr><tr><th>E</th><td class="sel">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="off">–</td></tr></tbody></table></div>
+<div><small>5 proposals · 20 assignments</small><h3 id=heading>Proposal A</h3><p aria-live=polite id=order>Reviewer E reads it first. Reviewer B reads it last. Each position occurs once.</p><div class=controls id=buttons></div></div></div>
+<p class=note>Each row represents one reviewer. Each column represents a proposal. Numbers give the reading position. A dash excludes the author. This example recreates the rules with fictional labels.</p>
+<div class="grid line"><div><h3>Rules before scores</h3><p>I specified four questions and a minimum of three valid votes per question. Missing scores stay missing. If two plans lack enough common reviewers, the protocol withholds a full ranking.</p></div><div><h3>Testing the review process</h3><p>The validation run caught all eight deliberately flawed review packets, including a self-review, a missing proposal and an altered file. These checks tested the setup before live scoring.</p></div></div>
+<p class=note>Evidence &nbsp; / &nbsp; W5.2 Council v3.0 preregistration and validation log, December 2026. The checks establish assignment balance. Reviewers could still recognize a writing style.</p>
+</section>
+<section>
+<div class=tag>02 &nbsp; / &nbsp; Agent-assisted development &nbsp; · &nbsp; Open proposal</div>
+<h2>Text Studio</h2>
+<p class=lead>A line break copied from a PDF can split a sentence. Removing every break can erase the paragraph structure. I wanted readers to see the difference before accepting an edit.</p>
+<p>Grok Bot tracked a proposed upgrade to my bilingual text tool. The design keeps editing in the browser, shows changes side by side and lets users undo a sequence of edits or save it as a preset.</p>
+<div class=ab-panel><div><small>Sample PDF text</small><div class=sample id=src>Two agents checked
+the same claim.
+
+Only one cited
+a source.</div></div><div><small>Joined within paragraphs</small><div class=sample id=out aria-live=polite>Two agents checked the same claim.
+
+Only one cited a source.</div><button id=toggle>Undo join</button></div></div>
+<p class=note>Illustrative two-paragraph example. The proposed editor also handles mixed Chinese and English text, CSV quoting, invalid JSON and emoji.</p>
+<div class="grid line"><div><h3>What I asked the agent to test</h3><p>Can a user undo the edits? Does the tool preserve accented characters? Do any text scripts send the input over the network?</p></div><div><h3>What the run reported</h3><p>The project suite passed 43 of 43 Node tests. The site-wide DOM check recorded zero failures across 153 pages. The editor checks covered widths from 320 to 1440 pixels.</p></div></div>
+<p class=note>Source &nbsp; / &nbsp; Text Studio pull request #27, December 2026. The test counts cover the project. The proposed upgrade was still under review when I prepared this portfolio.</p>
+<div class="tag line">03 &nbsp; / &nbsp; Published projects &nbsp; · &nbsp; Open a live tool</div>
+<div class="row line"><a href="/research/homicide/">The Denominator Matters</a><p>Explore how the choice of comparison group changes the interpretation of homicide data.</p></div>
+<div class=ab-row><a href="/pdf/">PDF Tools</a><p>Work with PDF files directly in the browser.</p></div>
+<div class=ab-row><a href="/live/">Weather &amp; FX</a><p>Compare weather in two places and convert currencies in the same view.</p></div>
+<div class=end><div class=tag>Next experiment with Grok Bot</div><p>I plan to run the same review twice with the reading order reversed. I’ll count which recommendations change, check their citations and publish a reproducible example using synthetic inputs.</p></div>
+</section>
+</div>
