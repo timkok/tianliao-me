@@ -103,6 +103,9 @@ special=edition.templates(pages.pages(R),R,camps)
 study='/research/homicide/'
 special[study]=(edition.page_info()[study][0]+' · Tian Liao',Path('design/homicide.html').read_text())
 special['/changelog/']=finishing.notes()
+builder='/ai-builder/'
+write(path(builder),path('/work/').read_text())
+special[builder]=('AI Builder Portfolio · 廖天 | Tian Liao',Path('design/ai-builder.html').read_text())
 write(Path('not-found.generated.html'),finishing.missing())
 posters.generate(out)
 write(out/'v3/changes.json',dump([{'project':r['id'],'versions':r['history']} for r in R.values()]))
@@ -230,6 +233,13 @@ def sitepage(p):
  if rec and p.startswith('/read/'):
   for tag in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
    tag['content']=routes.reader_copy(tag['content'])
+ if p==builder:
+  head.append(fragment('<link rel="stylesheet" href="/v3/ai-builder.css">'))
+  s.body.append(fragment(script('v3/ai-builder')))
+  for t in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
+   t['content']='Explore peer review for AI agents, a local text editor and interactive projects by Tian Liao.'
+  for t in s.select('meta[name="twitter:image"]'):
+   t['content']=origin+builder+'share.png'
  if p==study:
   head.append(fragment(f'<link rel="stylesheet" href="{study}style.css">'))
   for asset in ('data','app'):
