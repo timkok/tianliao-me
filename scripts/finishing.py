@@ -1,9 +1,9 @@
-"""Only public release notes. Each release must append an entry in this file."""
+"""Only public release notes. Add new ones as files in changes/, not here."""
 from html import escape
 from pathlib import Path
-import pages
+import pages,fragments
 
-# Append in chronological order. Entries with the same date display together.
+# Earlier notes, in chronological order. Entries with the same date display together.
 changes=[
  ('2026-12-13','整理项目目录，加入分类、关键词搜索和收藏。'),
  ('2026-12-13','接入游泳配速、家庭用电、福利方案比较和互动模型。'),
@@ -45,6 +45,7 @@ changes=[
  ('2026-12-22','《写给未来》首篇新增附录《那一天，世界上发生了什么》，逐项核对两张图的时间和来源。'),
  ('2026-12-22','手机上的凶杀案研究页：页内链接更容易点按，交叉矩阵增加左右滑动提示，并先显示选中的一列。'),
 ]
+changes=sorted(changes+fragments.notes,key=lambda x:x[0])
 def notes():
  dates=list(dict.fromkeys(day for day,_ in changes))
  assert dates==sorted(dates)

@@ -38,9 +38,8 @@ def foot(en,member):
  return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
 def updates(n=5):
  # The newest site changes, in English; language.js switches them to Chinese.
- import json,finishing
- from pathlib import Path
- english={zh:en for en,zh in json.loads(Path('design/translations.json').read_text())}
+ import finishing,fragments
+ english={zh:en for en,zh in fragments.translations}
  items=[]
  for day,text in list(reversed(finishing.changes))[:n]:
   if text not in english:raise ValueError(('Changelog entry needs an English translation',text))
