@@ -651,10 +651,30 @@
     background: #fff;
     border-radius: 6px;
   }
-  #study nav a {
-    padding: 6px 3px;
+  .swipe {
+    display: none;
+  }
+  /* Selectors here are already relative to #study; repeating the id never matches. */
+  @media (max-width: 850px) {
+    nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 3px;
+    }
+  }
+  @media (max-width: 359px) {
+    nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+    }
   }
   @media (max-width: 600px) {
+    .swipe:not([hidden]) {
+      display: block;
+      margin-top: 10px;
+    }
     .stats b {
       font-size: 22px;
     }
@@ -718,5 +738,6 @@ html[data-theme=dark] #study .stats span {color:rgb(235 243 255)}
   #study #matrix {min-width:390px}
   #study #matrix span:first-child, #study #matrix span:nth-child(6n+1) {
     position:sticky;left:0;z-index:1;background:var(--faint);padding-block:10px;
+    align-self:stretch;align-content:center;
   }
 }

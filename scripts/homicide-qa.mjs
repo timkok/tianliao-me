@@ -28,6 +28,25 @@ try{
    await page.screenshot({path:'qa-preview/study-'+lang+width+'.png',fullPage:true});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+width);
   }
+  for(const width of [320,375,768,1280]){
+   await page.setViewportSize({width,height:900});
+   await page.goto(origin+path+'?lang='+lang);
+   const m=await page.evaluate(()=>{
+    const box=e=>e.getBoundingClientRect(),pan=document.querySelector('.pan'),hint=document.querySelector('.swipe');
+    const links=[...document.querySelectorAll('#study nav a')].map(box),cell=box(pan.querySelector('.active')),view=box(pan);
+    return {heights:links.map(r=>r.height),gaps:links.slice(1).map((r,i)=>r.top===links[i].top?r.left-links[i].right:99),
+     hint:hint.checkVisibility()&&hint.textContent,overflows:pan.scrollWidth>pan.clientWidth,
+     above:box(hint).bottom<=view.top,shown:cell.left>=view.left&&cell.right<=view.right};
+   });
+   assert.equal(m.overflows,width<=375,lang+width);
+   assert.equal(Boolean(m.hint),m.overflows,'swipe hint only when the matrix scrolls '+lang+width);
+   assert.ok(m.shown,'selected matrix cell in view '+lang+width);
+   if(m.hint){assert.match(m.hint,lang==='zh'?/左右滑动/:/Swipe/);assert.ok(m.above)}
+   if(width<=768){
+    assert.ok(m.heights.every(h=>h>=44),'section link height '+lang+width);
+    assert.ok(m.gaps.every(g=>g>=8),'section link spacing '+lang+width+m.gaps);
+   }
+  }
   await page.locator('#flow [data-i="0"]').press('Enter');
   assert.match(await page.innerText('#hint'),/高亮|Highlighting/);
   await page.click('#reset');
