@@ -124,6 +124,17 @@ try{
    await layout('southbound-dark-320');
   }finally{await large.click();await page.locator('[data-dark]').click()}
  });
+ for(const width of [320,360,375,390,766])for(const lang of ['zh','en'])await run('catalog search placeholder '+width+' '+lang,async()=>{
+  await page.setViewportSize({width,height:844});await visit('/catalog/?lang='+lang);await layout('catalog-'+width+'-'+lang);
+  const q=page.locator('#query'),en=lang==='en';
+  assert.equal(await q.getAttribute('placeholder'),en?'Project or ID':'搜索项目或编号');
+  assert.equal(await q.getAttribute('aria-label'),en?'Search projects, research IDs or brief text':'搜索项目、研究编号或简报正文');
+  const [need,room]=await q.evaluate(q=>{
+   const ctx=document.createElement('canvas').getContext('2d');ctx.font=getComputedStyle(q,'::placeholder').font;
+   return [ctx.measureText(q.placeholder).width,q.clientWidth];
+  });
+  assert.ok(need>0&&need<=room,'placeholder needs '+need+'px, has '+room+'px');
+ });
  await page.setViewportSize({width:390,height:844});
  await run('review input and live region',async()=>{
   await visit('/work/?lang=en');const el=page.locator('#v-min'),result=page.locator('#v-total');
