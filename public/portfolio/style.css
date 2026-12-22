@@ -92,3 +92,4 @@ body{margin:0 auto;max-width:1280px;padding:0 5%}
 #tianv11portfolio #about a{color:var(--main);text-underline-offset:4px}
 #tianv11portfolio section{scroll-margin-top:10px}
 @media(max-width:560px){#tianv11portfolio nav.flex{gap:18px}#tianv11portfolio header{row-gap:12px}#tianv11portfolio nav a{font-size:.95rem}}
+@container(max-width:570px){#tianv11portfolio .model-title nav{gap:12px 18px;flex-wrap:wrap;max-width:100%}#tianv11portfolio .model-title nav a{display:inline-flex;align-items:center;min-height:44px}}
