@@ -78,7 +78,7 @@ def add(s,p,R,x,en,origin,quick):
    for note in row.select('p')[1:]:
     note['lang']='zh-CN'
     note['data-source-text']=''
- if p in ('/benefits/','/summer/','/live/','/time/','/work/sample-size/'):
+ if p in ('/benefits/','/summer/','/live/','/time/','/work/sample-size/','/text/'):
   js('locale-'+p.strip('/').split('/')[-1])
  js('ui')
  for t in s.select('link[rel=icon]'):t['href']='/v3/brand/tl.svg'
