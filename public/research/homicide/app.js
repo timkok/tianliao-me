@@ -734,4 +734,17 @@
   }
   document.addEventListener("tl:language", () => queueMicrotask(start));
   start();
+  const pan = root.querySelector(".pan"),
+    swipe = root.querySelector(".swipe");
+  // Show the hint only while the table really overflows.
+  const hint = () => (swipe.hidden = pan.scrollWidth <= pan.clientWidth);
+  addEventListener("resize", hint);
+  addEventListener("load", () => {
+    hint();
+    // Start with the preselected cell in view on narrow screens. No-op when it fits.
+    pan.scrollLeft +=
+      pan.querySelector(".active").getBoundingClientRect().right -
+      pan.getBoundingClientRect().right +
+      6;
+  });
 })();
