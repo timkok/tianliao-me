@@ -87,6 +87,7 @@ for i,r in R.items():
  if '--quick' not in sys.argv:art.sharepic(out,r)
 extras=[['Research library','全部目录','/catalog/','catalog 项目索引'],['About Tian','关于 Tian','/about/','profile experience education 兴趣'],['Work & Research','工作与研究','/work/','market access 研究'],['Family & Life','家庭与生活','/family/','家庭出游'],['Projects and field notes','专业作品','/work/projects/','code GitHub'],['Text directory','文字版目录','/catalog/all/','清单'],['Summer list','暑期文字版','/summer/list/','camp'],['Tian Liao','首页','/','homepage']]
 extras.extend([[a,b,p,other] for p,(a,b,other) in edition.page_info().items() if p not in urls])
+extras.append(['Thirteen Years of Footprints','十三年的足迹','/footprint/','personal data location steps map 位置 步数 地图'])
 extras.append(['Swim splits','游泳分段成绩分析','/swim/#splits','每趟用时 游泳比赛 split analysis'])
 campdata=Path('public/summer/catalog.js').read_text()
 camps=json.loads(campdata.split('const camps = ')[1].strip()[:-1])
@@ -113,6 +114,9 @@ for url,(heading,source,description) in letters.items():
 builder='/ai-builder/'
 write(path(builder),path('/work/').read_text())
 special[builder]=('AI Builder Portfolio · 廖天 | Tian Liao',Path('design/ai-builder.html').read_text())
+footprint='/footprint/'
+write(path(footprint),path('/work/').read_text())
+special[footprint]=('Thirteen Years of Footprints · 廖天 | Tian Liao',Path('design/footprint.html').read_text())
 write(Path('not-found.generated.html'),finishing.missing())
 posters.generate(out)
 write(out/'v3/changes.json',dump([{'project':r['id'],'versions':r['history']} for r in R.values()]))
@@ -253,6 +257,12 @@ def sitepage(p):
    t['content']='Explore peer review for AI agents, a local text editor and interactive projects by Tian Liao.'
   for t in s.select('meta[name="twitter:image"]'):
    t['content']=origin+builder+'share.png'
+ if p==footprint:
+  head.append(fragment('<link rel="stylesheet" href="/v3/footprint.css">'))
+  for t in s.select('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'):
+   t['content']='A personal data study of places and steps, 2013–2026. 用十三年的位置和步数，看生活怎样变化。'
+  for t in s.select('meta[name="twitter:image"]'):
+   t['content']=origin+footprint+'share.png'
  if p==study:
   head.append(fragment(f'<link rel="stylesheet" href="{study}style.css">'))
   for asset in ('data','app'):
