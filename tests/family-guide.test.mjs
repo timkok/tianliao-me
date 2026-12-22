@@ -22,7 +22,7 @@ test('family guide has two private destinations without loading trip data', () =
     assert.ok(links[i].relList.contains('noreferrer') && links[i].relList.contains('nofollow'));
     assert.ok(!read('rendered/collection.json','utf8').includes(url.hostname));
   }
-  const translations = new Map(JSON.parse(read('design/translations.json','utf8')).map(([en,zh]) => [zh,en]));
+  const translations = new Map(JSON.parse(read('rendered/v3/lexicon.js','utf8').match(/^window\.tlLanguages=(.*);$/s)[1]).pairs.map(([en,zh]) => [zh,en]));
   for (const label of entry.querySelectorAll('h2,p span,strong,small')) {
     assert.ok(translations.has(label.textContent), label.textContent);
   }

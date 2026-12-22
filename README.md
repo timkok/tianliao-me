@@ -35,7 +35,7 @@ GitHub Actions 的 localhost-preview 下载包已构建。解压后在 package.j
 | 项目、正文与英文路径 | registry.json, public/collection.json, public/read/, scripts/routes.py |
 | 家庭工具及示例路书 | public/ 下对应目录，public/southbound/trip.js |
 | 联系方式与收录许可 | contact.json, search-approvals.json, scripts/seo.py |
-| 更新记录 | scripts/finishing.py |
+| 更新记录与新增译文 | changes/（每个 PR 一个文件，见 changes/README.md） |
 | 本地预览与路由 | scripts/dev.mjs, scripts/preview.mjs, worker/index.js |
 
 The summer guide uses the public export with selected contact addresses omitted. The public server only simulates routing. Production authentication, private files, databases, scheduled updates, deployment bindings and history stay outside this repo.

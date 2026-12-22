@@ -5,7 +5,7 @@ import {readFileSync as read} from 'node:fs';
 const text=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").trim();
 
 test('the home page lists the five newest changelog entries, newest first, in English',()=>{
- const english=new Map(JSON.parse(read('design/translations.json','utf8')).map(([en,zh])=>[zh,en]));
+ const english=new Map(JSON.parse(read('rendered/v3/lexicon.js','utf8').match(/^window\.tlLanguages=(.*);$/s)[1]).pairs.map(([en,zh])=>[zh,en]));
  const log=read('rendered/changelog/index.html','utf8');
  const expected=[];
  for(const [,day,items] of log.matchAll(/<time datetime="([\d-]+)">[\d-]+<\/time><\/h2><ul>(.*?)<\/ul>/gs))

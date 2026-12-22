@@ -6,7 +6,7 @@ from html import escape as h
 from datetime import date
 from collections import Counter
 import re,os,json,sys,shutil,math
-import labels,routes,seo,finishing,posters,pages,art,patch,graphics,edition
+import labels,routes,seo,finishing,fragments,posters,pages,art,patch,graphics,edition
 os.chdir(Path(__file__).resolve().parents[1])
 origin='https://tianliao.me'
 member='/members/'
@@ -70,7 +70,7 @@ def lexicon():
    a,b=r[k+'_en'],r[k+'_zh']
    if a and b and a!=b and (k=='title' or b!=r['title_zh']):pairs.append([a,b])
  for en,zh,*_ in edition.topics.values():pairs.append([en,zh])
- pairs.extend(load('design/translations.json'))
+ pairs.extend(fragments.translations)
  pairs.extend([[v,k] for k,v in labels.notes.items()])
  readers={r['id']:{'en':r['title_en'],'zh':r['title_zh']} for r in rows}
  write(out/'v3/lexicon.js','window.tlLanguages='+dump(dict(pairs=pairs,readers=readers))+';')
