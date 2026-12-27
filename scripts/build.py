@@ -3,7 +3,8 @@ from storage import file_key
 from bs4 import BeautifulSoup as Soup
 import reading
 from pathlib import Path
-from html import escape as h
+from html import escape as h,unescape
+from urllib.parse import urljoin,urlsplit
 from datetime import date
 from collections import Counter
 import re,os,json,sys,shutil,math
@@ -75,7 +76,21 @@ def lexicon():
  pairs.extend([[v,k] for k,v in labels.notes.items()])
  readers={r['id']:{'en':r['title_en'],'zh':r['title_zh']} for r in rows}
  write(out/'v3/lexicon.js','window.tlLanguages='+dump(dict(pairs=pairs,readers=readers))+';')
-lexicon()
+ return pairs
+all_labels=lexicon()
+entry_pages={'/','/about/','/work/','/research/'}
+entry_scripts={'/v2/index.js'}  # The search index is loaded only on demand.
+
+def entry_labels():
+ # One cacheable translation file for the four public entry pages. Keep both
+ # sides of a pair whenever either appears in rendered copy, attributes, the
+ # local search index or a client script. Preserve full dictionary order.
+ def clean(text):return ' '.join(unescape(text).split())
+ corpus=' '.join([clean(path(p).read_text()) for p in sorted(entry_pages)]+
+                 [clean((out/src.lstrip('/')).read_text()) for src in sorted(entry_scripts)])
+ pairs=[pair for pair in all_labels if any(clean(part) in corpus for part in pair)]
+ write(out/'v3/entry-labels.js','window.tlLanguages='+dump(dict(pairs=pairs,readers={}))+';')
+
 for i,r in R.items():
  rel=r['related_projects']
  assert all(y in R and y!=i for y in rel),i
@@ -294,6 +309,13 @@ def sitepage(p):
  if p in discoverable:seo.share_meta(s,p)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)
  if p.startswith('/read/'):reading.outline(s,fragment)
+ if p in entry_pages:
+  assert not s.body.get('data-record'),p
+  s.select_one('script[src="/v3/lexicon.js"]')['src']='/v3/entry-labels.js'
+  for script_tag in s.select('script[src]'):
+   uri=urlsplit(urljoin(p,script_tag['src']))
+   assert not uri.netloc and uri.path.startswith('/'),p
+   if uri.path!='/v3/entry-labels.js':entry_scripts.add(uri.path)
  f.write_text(routes.rewrite(str(s),aliases))
 if '--quick' not in sys.argv:
  import qrcode
@@ -303,6 +325,7 @@ mapping={i:x['reader'] for i,x in R.items() if x['reader']!='/read/'+i+'/'}
 portal=out/'portal.js'
 write(portal,portal.read_text().replace("location.replace('/read/'+requested+'/');","const aliases="+dump(mapping)+";location.replace(Object.hasOwn(aliases,requested)?aliases[requested]:'/read/'+requested+'/');"))
 for f in sorted(out.rglob('index.html')):sitepage('/'+str(f.relative_to(out))[:-10])
+entry_labels()
 print(len(R),'public records,',len(list(out.rglob('index.html'))),'pages')
 
 # Preserve the legacy palette in light mode and map it to contrast pairs in dark mode.

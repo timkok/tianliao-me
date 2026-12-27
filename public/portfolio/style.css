@@ -114,6 +114,7 @@ body.v-app #tianv11portfolio .flow>#work{padding:1rem 0 0}
 }
 #tianv11portfolio:lang(zh) :is(#work,#insights,#about) h2{font-family:var(--tl-font);font-weight:650;letter-spacing:0}
 #tianv11portfolio .pill{font-size:.9rem}
+#tianv11portfolio #work>.bar{background:transparent}
 #tianv11portfolio #work>p{max-width:80ch;margin-top:.5rem}
 #tianv11portfolio .pricing{
   display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);

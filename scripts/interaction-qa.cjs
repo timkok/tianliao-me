@@ -1,5 +1,5 @@
 /* Synthetic events in jsdom. Run browser-qa.mjs for real drag, keyboard and visual evidence. */
-const {open,wait,csv,file}=require('./dom-qa.cjs'),assert=require('node:assert/strict');
+const {open,wait,csv,file,capture}=require('./dom-qa.cjs'),assert=require('node:assert/strict');
 const cases=[];
 async function onPage(url,name,fn,deny=false){
  const obj=await open(url,deny),{one,d,w,errors}=obj;
@@ -12,6 +12,33 @@ async function onPage(url,name,fn,deny=false){
 }
 (async()=>{
  const outputs=[];
+ assert.ok(Buffer.byteLength(file('v3/entry-labels.js'))<Buffer.byteLength(file('v3/lexicon.js')));
+ for(const path of ['/','/work/','/about/','/research/']){
+  const url=path+'?lang=en';
+  await onPage(url,'Compact translations match full text, search and accessible names',async page=>{
+   assert.ok(page.one('script[src="/v3/entry-labels.js"]'));
+   const full=await open(url,false,{fullDictionary:true});
+   try{
+    for(const view of [page,full])view.w.eval(file('v2/index.js'));
+    for(const [lang,price,query] of [['en',45,'D22'],['zh',60,'AI'],['zh',30,'d22'],['en',50,'']]){
+     for(const view of [page,full]){
+      if(!view.d.documentElement.lang.startsWith(lang))view.toggle();
+      const set=(selector,value)=>{
+       const el=view.one(selector);el.value=value;
+       el.dispatchEvent(new view.w.Event('input',{bubbles:true}))
+      };
+      if(path==='/')set('#v-slider',price);
+      set('.tl-search input',query);
+     }
+     await wait();
+     const a=capture(page),b=capture(full);
+     assert.equal(a.lang,lang);assert.deepEqual(a.nodes,b.nodes);assert.deepEqual(a.attrs,b.attrs);
+     assert.equal(a.title,b.title);
+    }
+    assert.deepEqual(full.errors,[])
+   }finally{full.w.close()}
+  })
+ }
  await onPage('/work/?lang=en','Six assisted totals, live labels, language and history state',async({w,d,one,toggle,input})=>{
   assert.equal(one('#v-total').textContent,'+0 min · 50 min total. 10 min saved.');
   assert.equal(one('#v-total').getAttribute('aria-atomic'),'true');

@@ -11,7 +11,7 @@ const rows=JSON.parse(file('collection.json'));
 const wait=()=>new Promise(ok=>setTimeout(ok,4));
 const format=c=>'"'+String(c??'').replace(/"/g,'""').replaceAll('\n',' ')+'"';
 function csv(name,h,body){put(out+'/'+name,'\ufeff'+[h,...body].map(row=>row.map(format).join(',')).join('\n')+'\n')}
-async function open(url,deny=false){
+async function open(url,deny=false,{fullDictionary=false}={}){
  const errors=[],skipped=[],vc=new VirtualConsole();
  vc.on('jsdomError',e=>{if(!/CSS stylesheet/.test(e.message))errors.push(e.message)});
  const dom=new JSDOM(file(url.split(/[?#]/)[0]+'index.html'),{url:origin+url,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
@@ -30,7 +30,8 @@ async function open(url,deny=false){
  w.addEventListener('error',e=>errors.push(e.message));
  // Classic body scripts run before deferred head scripts. ES modules need a browser.
  for(const t of [...d.scripts].sort((a,b)=>Number(a.defer)-Number(b.defer))){
-  const p=new URL(t.src).pathname;
+  const src=new URL(t.src).pathname;
+  const p=fullDictionary&&src==='/v3/entry-labels.js'?'/v3/lexicon.js':src;
   if(t.type==='module'||p==='/photo/page.js'&&!w.CanvasRenderingContext2D){skipped.push(p);continue}
   if(/\/(pdf-lib|opencc)[^/]*\.js$/.test(p)){skipped.push(p);continue}
   try{require('node:vm').runInContext(file(p),dom.getInternalVMContext(),{filename:p})}catch(e){errors.push(p+' '+e.message)}
