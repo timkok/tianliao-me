@@ -1,7 +1,7 @@
 from storage import file_key
 """Generate the reviewed public tree. Protected material stays in the original server build."""
 from bs4 import BeautifulSoup as Soup
-import reading
+import reading,parallel_text
 from pathlib import Path
 from html import escape as h,unescape
 from urllib.parse import urljoin,urlsplit
@@ -312,7 +312,10 @@ def sitepage(p):
  finishing.tool_metadata(s,p,rec)
  if p in discoverable:seo.share_meta(s,p)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)
- if p.startswith('/read/'):reading.outline(s,fragment)
+ if p.startswith('/read/'):
+  parallel_text.normalize_sections(s)
+  reading.outline(s,fragment)
+  parallel_text.add(s,rec)
  if p in entry_pages:
   assert not s.body.get('data-record'),p
   s.select_one('script[src="/v3/lexicon.js"]')['src']='/v3/entry-labels.js'

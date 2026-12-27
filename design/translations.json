@@ -1,4 +1,5 @@
 [
+ ["Compare English and Chinese passages, section headings and source notes on 59 reading pages.", "59 篇阅读页可对照中英文正文、目录和出处说明。"],
  ["Page margins, menus and library panels now leave room for phone cutouts and gesture areas in either orientation.", "手机横竖屏下，页边、菜单和目录抽屉为屏幕缺口与手势区留出空间。"],
  ["After saving a project in the catalog, closing its details returns focus to the project or, if it left the list, to the results heading.", "在目录详情中收藏项目，关闭后键盘焦点回到原项目。若项目已移出列表，则回到结果标题。"],
  ["Home, Work, Research and About now share a smaller local dictionary to reduce the initial download.", "首页、工作、研究和关于页共用精简的本地双语词典，减少首次加载的数据量。"],
