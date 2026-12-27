@@ -40,10 +40,10 @@
   <div class="panel stack">
     <h2>农历生日转公历</h2>
     <div class="group"><label>农历月份<select id="month"></select></label><label>农历日期<select id="day"></select></label></div>
-    <label>闰月规则<select id="leap"><option value="normal">普通月生日</option><option value="strict">闰月生日 · 只过闰月</option><option value="fallback">闰月生日 · 无闰月改过同名普通月</option></select></label>
+    <label>闰月规则<select id="leap" aria-describedby="leapNote"><option value="normal">普通月生日</option><option value="strict">闰月生日 · 只过闰月</option><option value="fallback">无闰月时用普通月</option></select></label>
     <button class="button" id="find">查看今年和明年</button>
     <div id="answers" role="status"></div>
-    <p class="hint">按北京当前公历年和次年分别列出。只过闰月时，缺该闰月的年份会跳过。选择普通月替代时，仅在对应农历年没有该闰月才替代。没有三十的月份不提前过。</p>
+    <p class="hint" id="leapNote">按北京当前公历年和次年分别列出。只过闰月时，缺该闰月的年份会跳过。选择普通月替代时，仅在对应农历年没有该闰月才替代。没有三十的月份不提前过。</p>
     <label>称呼（选填，请勿填全名）<input type="text" maxlength="20" id="nickname" autocomplete="off" spellcheck="false" placeholder="仅保存时填写"></label>
     <button id="store">加入生日清单</button><p class="hint">称呼、农历月日与闰月规则只保存在这台设备上，可在生日清单里清除。</p>
     <p id="saved" role="status" class="status"></p>
