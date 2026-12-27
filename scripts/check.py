@@ -90,7 +90,12 @@ for f in root.rglob('index.html'):
  for a in prior.select('[id]'):
   if a['id'] not in ids[path] and a.name in ['section','h1','h2','h3','article','details','main']:problems.append(('lost anchor',path,a['id']))
  assert s.select_one('link[rel=canonical]')['href']==origin+path,path
- if path in allow:assert not s.select_one('meta[name=robots]'),path
+ if path in allow:
+  assert not s.select_one('meta[name=robots]'),path
+  assert s.select_one('meta[name="twitter:card"]')['content']=='summary_large_image',path
+  for key in ('title','description','image','image:alt'):
+   og=s.select_one(f'meta[property="og:{key}"]')['content']
+   assert og and [tag['content'] for tag in s.select(f'meta[name="twitter:{key}"]')]==[og],path
  else:assert set(s.select_one('[name=robots]')['content'].split(','))>={'noindex','nofollow','noarchive'},path
  assert s.select_one('[name=referrer]')['content']=='no-referrer',path
  assert s.select_one('[name=viewport]'),path

@@ -25,7 +25,13 @@ def templates(base,R,camps):
  base['/about/']=('About · 廖天 | Tian Liao',about()+contact.section())
  work=base['/work/'][1].replace('<a href="/about/">About Tian</a>','<a href="/research/">Research center</a><a href="/about/">About Tian</a>')
  work=work.replace('<h2>Flagship research</h2>','<h2>Flagship research</h2><p class="ed-kicker">Personal analysis of public information and illustrative examples. Views are my own and do not represent my employer.</p>')
- base['/work/']=(base['/work/'][0],work)
+ profile=Soup(work,'html.parser')
+ profile.select_one('.v-tabs').insert(1,Soup('<a href="/ai-builder/">AI Builder Portfolio</a>','html.parser'))
+ sections=[('policy-dates','Policy dates'),('search-history','Report search'),('ai-review','AI verification'),('surveys','Survey design'),('review-time','Review time')]
+ for article,(anchor,_) in zip(profile.select('.v-feature article'),sections,strict=True):article['id']=anchor
+ links=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in sections)
+ profile.select_one('.ed-kicker').insert_after(Soup(f'<nav class="tl-places" aria-label="Research examples">{links}</nav>','html.parser'))
+ base['/work/']=(base['/work/'][0],str(profile))
  f=base['/family/'][1].replace('<a href="/summer/">浏览全部活动</a>', '''<a href="/summer/?view=calendar">活动日历</a><a href="/summer/?view=map">看地图</a><a href="/summer/">全部活动</a>''')
  f=f.replace('<div class="v-columns family-groups">','''<section class="ed-family"><div><h2>周末去哪儿？</h2><p>先在地图上选一座城市，再选一个想问的问题。在博物馆找一件能讲给别人听的展品。</p><a class="v-link" href="/family/explore/">逛城市与博物馆</a></div><div><h2>后一半游得更快吗？</h2><p>赛前拆分目标时间，赛后输入每趟秒数。看哪一段超出计划，下一次下水就有了练习重点。</p><a class="v-link" href="/swim/#splits">游泳分段分析</a></div></section><div class="v-columns family-groups">''')
  base['/family/']=(base['/family/'][0],f)
@@ -64,6 +70,11 @@ def add(s,p,R,x,en,origin,quick):
  def css(k):s.head.append(html(f'<link rel="stylesheet" href="/v3/{k}.css">'))
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
+ if p in {'/','/research/','/about/','/work/','/tools/'}:css('fieldnotes')
+ if p=='/tools/':
+  s.select_one('.shelf').insert_after(html('''<aside class="tl-lab-link">
+   <a href="https://tianliao.dev/?lang=zh#/tools" rel="noreferrer noopener nofollow" referrerpolicy="no-referrer" data-tian-lab><span>在 Tian AI Lab 试用更多工具</span> <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+   <p>外部网站 · 仅打开公开目录，不传送本站的输入或文件。</p></aside>'''))
  if p=='/':
   # Media queries on speculative preloads must be evaluated after the viewport declaration.
   s.select_one('meta[http-equiv="Content-Security-Policy"]').insert_after(

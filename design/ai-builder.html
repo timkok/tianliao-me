@@ -1,36 +1,36 @@
 <div id="ai-builder" data-source-text lang="en">
 <section>
-<div class=tag>Tian Liao &nbsp; / &nbsp; Selected work &nbsp; 2026</div><h1>AI Builder Portfolio</h1>
-<p class=lead>I build tools for checking AI work. I want to know who reviewed each proposal, what changed in a document, and whether a result holds up when the inputs change.</p>
-<div class=bar><a href="/">tianliao.me</a><a href="https://github.com/timkok">github.com/timkok</a><a href="https://x.com/liaotian621">X &nbsp; @liaotian621</a></div>
-<div class=tag>01 &nbsp; / &nbsp; AI evaluation &nbsp; · &nbsp; W5.2 Council</div>
-<h2>Can five agents review each other fairly?</h2>
-<p>I used a two-city travel planning challenge to test a review design. The design assigns one plan to each of five agents. I wanted each plan to face four independent peer reviews, with no self-review and no advantage from always appearing first.</p>
-<div class=ab-panel><div><small>Review order · illustrative</small><table aria-label="Rows are reviewers. Columns are proposals. Numbers show reading order."><thead><tr><th>↓</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody id=matrix><tr><th>A</th><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td></tr><tr><th>B</th><td class="sel">4</td><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td></tr><tr><th>C</th><td class="sel">3</td><td class="">4</td><td class="off">–</td><td class="">1</td><td class="">2</td></tr><tr><th>D</th><td class="sel">2</td><td class="">3</td><td class="">4</td><td class="off">–</td><td class="">1</td></tr><tr><th>E</th><td class="sel">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="off">–</td></tr></tbody></table></div>
-<div><small>5 proposals · 20 assignments</small><h3 id=heading>Proposal A</h3><p aria-live=polite id=order>Reviewer E reads it first. Reviewer B reads it last. Each position occurs once.</p><div class=controls id=buttons></div></div></div>
-<p class=note>Each row represents one reviewer. Each column represents a proposal. Numbers give the reading position. A dash excludes the author. This example recreates the rules with fictional labels.</p>
-<div class="ab-grid line"><div><h3>Rules before scores</h3><p>I specified four questions and a minimum of three valid votes per question. Missing scores stay missing. If two plans lack enough common reviewers, the protocol withholds a full ranking.</p></div><div><h3>Testing the review process</h3><p>The validation run caught all eight deliberately flawed review packets, including a self-review, a missing proposal and an altered file. These checks tested the setup before live scoring.</p></div></div>
-<p class=note>Evidence &nbsp; / &nbsp; W5.2 Council v3.0 preregistration and validation log, December 2026. The checks establish assignment balance. Reviewers could still recognize a writing style.</p>
+<div class=tag data-zh="Tian Liao   /   精选作品   2026">Tian Liao &nbsp; / &nbsp; Selected work &nbsp; 2026</div><h1 data-zh="AI 作品集">AI Builder Portfolio</h1>
+<p class=lead data-zh="我做工具来检查 AI 的工作。每份提案由谁评审？文档改了哪些地方？输入变化时，结果还成立吗？">I build tools for checking AI work. I want to know who reviewed each proposal, what changed in a document, and whether a result holds up when the inputs change.</p>
+<div class=bar lang=en><a href="/">tianliao.me</a><a href="https://github.com/timkok">github.com/timkok</a><a href="https://x.com/liaotian621">X &nbsp; @liaotian621</a></div>
+<div class=tag data-zh="01   /   AI 评估   ·   W5.2 Council">01 &nbsp; / &nbsp; AI evaluation &nbsp; · &nbsp; W5.2 Council</div>
+<h2 data-zh="五个智能体能公平地相互评审吗？">Can five agents review each other fairly?</h2>
+<p data-zh="我用一次双城旅行规划挑战测试评审方案。五个智能体各写一份计划，每份由另外四个智能体独立评审。我希望避免自我评审，也避免某份提案总排在首位而占优。">I used a two-city travel planning challenge to test a review design. The design assigns one plan to each of five agents. I wanted each plan to face four independent peer reviews, with no self-review and no advantage from always appearing first.</p>
+<div class=ab-panel><div><small data-zh="阅读顺序 · 示例">Review order · illustrative</small><table aria-label="Rows are reviewers. Columns are proposals. Numbers show reading order."><thead><tr><th>↓</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody id=matrix><tr><th>A</th><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td></tr><tr><th>B</th><td class="sel">4</td><td class="off">–</td><td class="">1</td><td class="">2</td><td class="">3</td></tr><tr><th>C</th><td class="sel">3</td><td class="">4</td><td class="off">–</td><td class="">1</td><td class="">2</td></tr><tr><th>D</th><td class="sel">2</td><td class="">3</td><td class="">4</td><td class="off">–</td><td class="">1</td></tr><tr><th>E</th><td class="sel">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="off">–</td></tr></tbody></table></div>
+<div><small data-zh="5 份提案 · 20 次评审任务">5 proposals · 20 assignments</small><h3 id=heading>Proposal A</h3><p aria-live=polite id=order>Reviewer E reads it first. Reviewer B reads it last. Each position occurs once.</p><div class=controls id=buttons role=group aria-labelledby=heading></div></div></div>
+<p class=note data-zh="每行代表一位评审者，每列代表一份提案。数字表示阅读顺序，横线表示作者不参与自评。本例使用虚构代号还原评审规则。">Each row represents one reviewer. Each column represents a proposal. Numbers give the reading position. A dash excludes the author. This example recreates the rules with fictional labels.</p>
+<div class="ab-grid line"><div><h3 data-zh="先定规则，再评分">Rules before scores</h3><p data-zh="我设定了四个问题，每题至少需要三张有效票。缺失的分数保留为空。两份计划如果没有足够的共同评审者，就不做完整排名。">I specified four questions and a minimum of three valid votes per question. Missing scores stay missing. If two plans lack enough common reviewers, the protocol withholds a full ranking.</p></div><div><h3 data-zh="测试评审流程">Testing the review process</h3><p data-zh="验证时，系统识别出全部八份故意设置缺陷的评审材料，包括自评、缺少提案和文件被改动。这些检查在正式评分前进行，用来测试流程设置。">The validation run caught all eight deliberately flawed review packets, including a self-review, a missing proposal and an altered file. These checks tested the setup before live scoring.</p></div></div>
+<p class=note data-zh="依据   /   W5.2 Council v3.0 预注册与验证记录，2026 年 12 月。检查确认了任务分配均衡，评审者仍有可能认出写作风格。">Evidence &nbsp; / &nbsp; W5.2 Council v3.0 preregistration and validation log, December 2026. The checks establish assignment balance. Reviewers could still recognize a writing style.</p>
 </section>
 <section>
-<div class=tag>02 &nbsp; / &nbsp; Agent-assisted development &nbsp; · &nbsp; Open proposal</div>
-<h2>Text Studio</h2>
-<p class=lead>A line break copied from a PDF can split a sentence. Removing every break can erase the paragraph structure. I wanted readers to see the difference before accepting an edit.</p>
-<p>Grok Bot tracked a proposed upgrade to my bilingual text tool. The design keeps editing in the browser, shows changes side by side and lets users undo a sequence of edits or save it as a preset.</p>
-<div class=ab-panel><div><small>Sample PDF text</small><div class=sample id=src>Two agents checked
+<div class=tag data-zh="02   /   智能体辅助开发   ·   待审提案">02 &nbsp; / &nbsp; Agent-assisted development &nbsp; · &nbsp; Open proposal</div>
+<h2 data-zh="文本工作室">Text Studio</h2>
+<p class=lead data-zh="从 PDF 复制的换行符可能把一句话拆成两行。全部删除换行，又会破坏段落结构。我希望读者在接受修改前先看到区别。">A line break copied from a PDF can split a sentence. Removing every break can erase the paragraph structure. I wanted readers to see the difference before accepting an edit.</p>
+<p data-zh="Grok Bot 跟踪了我的双语文本工具升级提案。设计方案让用户在浏览器中编辑、并排对照修改，还可以撤销一系列编辑或将其保存为预设。">Grok Bot tracked a proposed upgrade to my bilingual text tool. The design keeps editing in the browser, shows changes side by side and lets users undo a sequence of edits or save it as a preset.</p>
+<div class=ab-panel><div><small data-zh="PDF 示例文本">Sample PDF text</small><div class=sample lang=en id=src>Two agents checked
 the same claim.
 
 Only one cited
-a source.</div></div><div><small>Joined within paragraphs</small><div class=sample id=out aria-live=polite>Two agents checked the same claim.
+a source.</div></div><div><small>Joined within paragraphs</small><div class=sample lang=en id=out aria-live=polite>Two agents checked the same claim.
 
 Only one cited a source.</div><button id=toggle>Undo join</button></div></div>
-<p class=note>Illustrative two-paragraph example. The proposed editor also handles mixed Chinese and English text, CSV quoting, invalid JSON and emoji.</p>
-<div class="ab-grid line"><div><h3>What I asked the agent to test</h3><p>Can a user undo the edits? Does the tool preserve accented characters? Do any text scripts send the input over the network?</p></div><div><h3>What the run reported</h3><p>The project suite passed 43 of 43 Node tests. The site-wide DOM check recorded zero failures across 153 pages. The editor checks covered widths from 320 to 1440 pixels.</p></div></div>
-<p class=note>Source &nbsp; / &nbsp; Text Studio pull request #27, December 2026. The test counts cover the project. The proposed upgrade was still under review when I prepared this portfolio.</p>
-<div class="tag line">03 &nbsp; / &nbsp; Published projects &nbsp; · &nbsp; Open a live tool</div>
-<div class="ab-row line"><a href="/research/homicide/">The Denominator Matters</a><p>Explore how the choice of comparison group changes the interpretation of homicide data.</p></div>
-<div class=ab-row><a href="/pdf/">PDF Tools</a><p>Work with PDF files directly in the browser.</p></div>
-<div class=ab-row><a href="/live/">Weather &amp; FX</a><p>Compare weather in two places and convert currencies in the same view.</p></div>
-<div class=end><div class=tag>Next experiment with Grok Bot</div><p>I plan to run the same review twice with the reading order reversed. I’ll count which recommendations change, check their citations and publish a reproducible example using synthetic inputs.</p></div>
+<p class=note data-zh="示例包含两个段落。提议中的编辑器还处理中文与英文混排、CSV 引号、无效 JSON 和表情符号。">Illustrative two-paragraph example. The proposed editor also handles mixed Chinese and English text, CSV quoting, invalid JSON and emoji.</p>
+<div class="ab-grid line"><div><h3 data-zh="我让智能体测试了什么">What I asked the agent to test</h3><p data-zh="用户可以撤销修改吗？工具会保留带变音符号的字符吗？文本处理脚本会通过网络发送输入吗？">Can a user undo the edits? Does the tool preserve accented characters? Do any text scripts send the input over the network?</p></div><div><h3 data-zh="当时的测试结果">What the run reported</h3><p data-zh="当时项目的 43 项 Node 测试全部通过。全站 DOM 检查覆盖 153 个页面，没有记录失败。编辑器检查覆盖了 320 至 1440 像素宽度。">The project suite passed 43 of 43 Node tests. The site-wide DOM check recorded zero failures across 153 pages. The editor checks covered widths from 320 to 1440 pixels.</p></div></div>
+<p class=note data-zh="来源   /   文本工作室拉取请求 #27，2026 年 12 月。这里的测试数是整个项目的记录。整理这份作品集时，升级提案仍在审核中。">Source &nbsp; / &nbsp; Text Studio pull request #27, December 2026. The test counts cover the project. The proposed upgrade was still under review when I prepared this portfolio.</p>
+<div class="tag line" data-zh="03   /   已发布项目   ·   打开工具">03 &nbsp; / &nbsp; Published projects &nbsp; · &nbsp; Open a live tool</div>
+<div class="ab-row line"><a href="/research/homicide/" data-zh="凶杀案中的分母">The Denominator Matters</a><p data-zh="看看选择不同的比较群体，如何改变对凶杀案数据的解读。">Explore how the choice of comparison group changes the interpretation of homicide data.</p></div>
+<div class=ab-row><a href="/pdf/" data-zh="PDF 工具">PDF Tools</a><p data-zh="直接在浏览器中处理 PDF 文件。">Work with PDF files directly in the browser.</p></div>
+<div class=ab-row><a href="/live/" data-zh="天气与汇率">Weather &amp; FX</a><p data-zh="在同一页面比较两地天气和换算货币。">Compare weather in two places and convert currencies in the same view.</p></div>
+<div class=end><div class=tag data-zh="与 Grok Bot 的下一项实验">Next experiment with Grok Bot</div><p data-zh="我计划把同一次评审做两遍，第二遍反转阅读顺序。我会统计哪些建议发生了变化，核对引用，并使用合成输入发布可复现的示例。">I plan to run the same review twice with the reading order reversed. I’ll count which recommendations change, check their citations and publish a reproducible example using synthetic inputs.</p></div>
 </section>
 </div>

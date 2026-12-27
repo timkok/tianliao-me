@@ -156,9 +156,9 @@ def sitepage(p):
   s.body.append(fragment('<a class="sr skip" href="#main">'+('Skip to content' if en else '跳至内容')+'</a>'+nav+'<main class="v-page" id="main">'+body+share(p,en)+'</main>'+pages.foot(en,member)))
   for m in s.select('meta[property="og:title"]'):m['content']=title
   for m in s.select('meta[property="og:image"]'):m['content']=origin+p+'share.png'
-  if p in ['/','/about/']:
-   for m in s.select('meta[property="og:description"],meta[name=description]'):m['content']='Making better decisions with data and AI. 用数据理解世界，用 AI 改善生活。'
   r=dict(id={'/':'front','/work/':'professional','/family/':'family','/about/':'biography'}.get(p,'section-'+edition.tag(p)),title_en=title.split(' · ')[0] if p!='/' else 'Making better decisions with data and AI.',title_zh=title.split(' · ')[0],featured='family' if not en else False,language='en' if en else 'zh',topic='Work & Research' if en else '家庭与生活',share=origin+p,status='Tian Liao')
+  if p in seo.LANDING_COPY:
+   r['topic'],r['title_en'],r['status']=seo.LANDING_COPY[p][:3]
   if '--quick' not in sys.argv:
    art.sharepic(out,r);shutil.copy(out/'v2/og'/(r['id']+'.png'),f.parent/'share.png')
  else:
@@ -279,6 +279,7 @@ def sitepage(p):
   homicide_cover.draw(f.parent)
  seo.apply(s,p,discoverable,origin)
  prose.tidy(s,p,rec)
+ if p in discoverable:seo.share_meta(s,p)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)
  f.write_text(routes.rewrite(str(s),aliases))
 if '--quick' not in sys.argv:

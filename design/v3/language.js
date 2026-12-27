@@ -22,7 +22,7 @@
   // A ?lang= link is an explicit choice: keep it for the next page, as the toggle does.
   if(valid(params.get('lang'))&&params.get('lang')!==saved)try{localStorage.setItem('tl-lang',params.get('lang'))}catch{}
   let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
-  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h3[data-en],.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
     if(lang==='en'){
@@ -201,6 +201,13 @@
     }else document.title=roadTitle();
     for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
+    }
+    for(const link of document.querySelectorAll('[data-tian-lab]')){
+      link.href='https://tianliao.dev/?lang='+lang+'#/tools';
+    }
+    for(const heading of document.querySelectorAll('.ed-topic h3[data-en]')){
+      heading.textContent=heading.dataset[lang];
+      heading.lang=html.lang;
     }
     document.querySelectorAll('.v-family').forEach(n=>n.lang=html.lang);
     // Entry cards: the large title uses the page language, the small label the other one.

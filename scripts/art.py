@@ -16,13 +16,23 @@ def surface(out):
   X=12+x*512+76*t
   Y=190+89*t-136*exp(-((x-.615+.23*t)/.172)**2-((t-.18)/.67)**2)-53*exp(-((x-.875)/.18)**2-((t-.85)/.45)**2)-34*cos(7*x+1.9*t-.32)+31*sin(9*x-4.3*t)
   return (X,Y)
- def path(a):return 'M'+' '.join('%.1f,%.1f'%p for p in a)
+ # Approximate each decorative contour with a few smooth cubic segments. Short,
+ # integer coordinates keep the mesh light without changing the sampled surface.
+ def path(f,n):
+  def xy(x,y):return f'{round(x)} {round(y)}'
+  start=f(0)
+  segments=['M'+xy(*start)+'C']
+  def control(t,side):
+   return xy(*(p+side*(b-a)/(6*n*.0001) for p,a,b in zip(f(t),f(t-.0001),f(t+.0001))))
+  for i in range(n):
+   segments.extend([control(i/n,1),control((i+1)/n,-1),xy(*f((i+1)/n))])
+  return ' '.join(segments)
  svg.append('<g mask="url(#edge)" stroke="url(#mesh)" stroke-width="1.15">')
- for i in range(56):
-  t=i/55
-  svg.append('<path opacity="%.2f" d="%s"/>'%(.86-t*.41,path([point(j/90,t) for j in range(91)])))
+ for i in range(40):
+  t=i/39
+  svg.append('<path opacity="%.2f" d="%s"/>'%(.86-t*.41,path(lambda x:point(x,t),10)))
  svg.append('</g><g mask="url(#edge)" stroke="#3c7aca" stroke-width=".6" opacity=".33">')
- for i in range(65):svg.append('<path d="'+path([point(i/64,j/28) for j in range(29)])+'"/>')
+ for i in range(42):svg.append('<path d="'+path(lambda t:point(i/41,t),5)+'"/>')
  svg.append('</g>')
  for x,t,c in [(.242,.61,'#4167ed'),(.56,.20,'#2947e6'),(.82,.79,'#008e85')]:
   a,b=point(x,t)

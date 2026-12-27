@@ -311,6 +311,68 @@ try{
   assert.match(await page.locator('#results').innerText(),/No matches/);
   await layout('catalog-no-results-en-375')
  });
+ await run('Homepage quick links have a visible focus sequence and respect reduced motion',async()=>{
+  await page.setViewportSize({width:390,height:844});
+  await visit('/?lang=zh');
+  const links=page.locator('.tl-find a,.tl-selected a,.v-gates a');
+  await links.first().focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.tl-search[open]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.tl-search[open]',{state:'hidden'});
+  for(const link of await links.all()){
+   const check=await link.evaluate(el=>{
+    const box=el.getBoundingClientRect(),arrow=el.querySelector('.ed-go');
+    return el===document.activeElement&&getComputedStyle(el).outlineStyle!=='none'&&box.height>=44&&
+      [...el.querySelectorAll('img,svg'),el].every(t=>getComputedStyle(t).transitionDuration==='0s')&&
+      (!arrow||getComputedStyle(arrow,'::after').transitionDuration==='0s')
+   });
+   assert.ok(check,await link.getAttribute('href'));
+   await page.keyboard.press('Tab')
+  }
+  assert.equal(await page.locator('#v-slider:focus').count(),1)
+ });
+ await run('Featured projects, research topics, bilingual examples and private outbound link',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/?lang=en');
+  const featured=page.locator('.tl-selected a');
+  assert.equal(await featured.count(),3);
+  assert.ok((await featured.first().boundingBox()).y<600,'research visible before the mobile fold');
+  await toggle();
+  assert.match(await featured.first().innerText(),/检索历史报告/);
+  await featured.first().click();
+  assert.ok(new URL(page.url()).pathname.startsWith('/read/'));
+  await page.waitForSelector('#evidence:target');
+  await visit('/work/?lang=en');
+  await page.locator('.tl-places a[href="#review-time"]').click();
+  await page.waitForSelector('#review-time:target input');
+  await visit('/research/?lang=zh');
+  const topic=page.locator('.ed-topic h3').first();
+  assert.match(await topic.innerText(),/[一-龥]/);
+  await toggle();
+  assert.match(await topic.innerText(),/Health/);
+  await visit('/about/?lang=zh');
+  await page.locator('.tl-places a[href="#questions"]').click();
+  await page.waitForSelector('#questions:target a');
+  await visit('/ai-builder/?lang=en');
+  await page.locator('#buttons button').nth(2).click();
+  await page.locator('#ai-builder #toggle').click();
+  const src=await page.locator('#ai-builder #src').textContent();
+  await toggle();
+  assert.equal(await page.locator('#ai-builder #heading').textContent(),'提案 C');
+  assert.equal(await page.locator('#ai-builder #out').textContent(),src);
+  await page.locator('#ai-builder #toggle').click();
+  assert.equal(await page.locator('#ai-builder #out').textContent(),'Two agents checked the same claim.\n\nOnly one cited a source.');
+  await toggle();
+  assert.equal(await page.locator('#ai-builder #heading').textContent(),'Proposal C');
+  await visit('/tools/?lang=en&example=synthetic');
+  const lab=page.locator('[data-tian-lab]');
+  assert.equal(await lab.getAttribute('href'),'https://tianliao.dev/?lang=en#/tools');
+  assert.equal(await lab.getAttribute('referrerpolicy'),'no-referrer');
+  assert.match(await lab.getAttribute('rel'),/noreferrer/);
+  await toggle();
+  assert.equal(await lab.getAttribute('href'),'https://tianliao.dev/?lang=zh#/tools')
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');

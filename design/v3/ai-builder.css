@@ -37,3 +37,11 @@
  #ai-builder :is(.ab-grid,.ab-panel,.ab-row) {grid-template-columns:1fr;gap:6px}
  #ai-builder {font-size:16px}
 }
+#ai-builder:lang(zh){font-family:var(--tl-font);line-height:1.76}
+#ai-builder:lang(zh) :is(h1,h2,h3){font-family:var(--tl-font);line-height:1.28;letter-spacing:0;font-weight:600;text-wrap:pretty}
+#ai-builder:lang(zh) .lead{line-height:1.65}
+#ai-builder .controls{display:flex;flex-wrap:wrap;gap:4px}
+#ai-builder .controls button{margin:0;min-width:44px}
+#ai-builder :is(.tag,small){font-size:14px}
+#ai-builder button:focus-visible{outline:3px solid #ffdb80;outline-offset:2px}
+@media(max-width:360px){#ai-builder .controls button{min-width:36px;padding-inline:5px}}
