@@ -581,3 +581,27 @@ html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
 .act-source-note{display:block;margin:.55rem 0;line-height:1.6;color:var(--shade)}
 .act-source-note code{display:block;white-space:normal;overflow-wrap:anywhere;font-size:.95em;margin:.32rem 0}
 .act-source-note a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.22em}
+
+/* Some embedded browsers still report exposed edges in a fitted viewport. */
+@supports (padding:env(safe-area-inset-top)) {
+ @media screen {
+  html {
+   --tl-safe-t:env(safe-area-inset-top,0px);
+   --tl-safe-r:env(safe-area-inset-right,0px);
+   --tl-safe-b:env(safe-area-inset-bottom,0px);
+   --tl-safe-l:env(safe-area-inset-left,0px);
+   padding:var(--tl-safe-t) var(--tl-safe-r) var(--tl-safe-b) var(--tl-safe-l)
+  }
+  body .skip:focus,.v-skip:focus{top:calc(8px + var(--tl-safe-t));left:calc(8px + var(--tl-safe-l))}
+  .tl-search{
+   --dialog-top:max(8vh,var(--tl-safe-t));
+   --dialog-height:85dvh;
+   margin-top:var(--dialog-top);
+   max-height:min(var(--dialog-height),100dvh - var(--dialog-top) - var(--tl-safe-b));
+   width:min(92%,580px,100% - 2 * max(var(--tl-safe-l),var(--tl-safe-r)))
+  }
+ }
+ @media screen and (max-width:520px){
+  .tl-search{--dialog-top:max(4dvh,var(--tl-safe-t));--dialog-height:90dvh}
+ }
+}

@@ -150,6 +150,9 @@ def filters():
 def sitepage(p):
  f=path(p);s=fragment(f.read_text());en=s.html.get('lang')=='en';head=s.head
  if p in special:en=not p.startswith('/family/') and p!='/changelog/' and p not in letters;s.html['lang']='en' if en else 'zh-CN'
+ # Public documents are not full-screen canvases. Let the browser fit its safe rectangle.
+ viewport=head.select_one('meta[name=viewport]')
+ viewport['content']=re.sub(r',\s*viewport-fit=cover\b','',viewport['content'])
  if not s.select_one('meta[name=referrer]'):head.append(fragment('<meta name="referrer" content="no-referrer">'))
  csp=head.select_one('meta[http-equiv="Content-Security-Policy"]');assert csp,p
  if p=='/catalog/':

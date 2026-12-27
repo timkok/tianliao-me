@@ -64,3 +64,19 @@
   .directory #pager{flex-wrap:wrap}
   .directory #pager button{min-width:38px;min-height:44px;font-size:.94rem}
 }
+
+/* Fixed panels and modal dialogs use the viewport, outside the document padding. */
+@supports (padding:env(safe-area-inset-top)) {
+ @media screen {
+  .directory{--catalog-bar:79px}
+  .directory #side,.directory .work header{top:calc(var(--catalog-bar) + var(--tl-safe-t))}
+  .directory #side{left:var(--tl-safe-l);bottom:var(--tl-safe-b)}
+  .directory #sheet{
+   margin:var(--tl-safe-t) var(--tl-safe-r) var(--tl-safe-b) auto;
+   max-width:calc(100% - var(--tl-safe-l) - var(--tl-safe-r));
+   max-height:calc(100dvh - var(--tl-safe-t) - var(--tl-safe-b))
+  }
+ }
+ @media screen and (max-width:1010px){.directory{--catalog-bar:0px}}
+ @media screen and (min-width:1011px){.directory .tl-bar{top:var(--tl-safe-t)}}
+}

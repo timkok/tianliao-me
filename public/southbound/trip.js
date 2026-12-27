@@ -1611,7 +1611,7 @@ async function offline(unified=false){
   selection.exportID=Date.now();selection.openWeave=unified;
   const app=encodeText('text/javascript','('+startSouthbound.toString()+')('+JSON.stringify(selection)+');');
   const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
    <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src data:; script-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
    <title>南行手记 · 离线随身版</title><link rel="stylesheet" id="trip-css" href="${stylesheet}">

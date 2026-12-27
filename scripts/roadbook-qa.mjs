@@ -206,6 +206,7 @@ export async function roadChecks({browser,page,visit,layout,run,toggle,out,origi
    assert.doesNotMatch(await dates.first().textContent(),/02\.28/);
    assert.ok(!page.url().includes(departure));
    const html=await download(combined?'woff':'offline');
+   assert.match(html,/<meta name="viewport" content="width=device-width,initial-scale=1">/);
    const encoded=html.match(/data:text\/javascript;charset=utf-8;base64,([\w/+]+=*)/);
    assert.ok(encoded);
    const js=Buffer.from(encoded[1],'base64').toString('utf8');

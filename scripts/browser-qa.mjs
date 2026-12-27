@@ -461,6 +461,52 @@ try{
   await page.locator('.tl-outline [href="#tl-ref"]').click();
   await page.waitForSelector('#tl-ref:target')
  });
+ await run('Safe edges around navigation, dialogs, the model and reader',async()=>{
+  // CDP overrides CSS env() values. It does not emulate a particular handset.
+  const session=await context.newCDPSession(page);
+  const expose=insets=>session.send('Emulation.setSafeAreaInsetsOverride',{insets});
+  try{
+   for(const [width,height,top,edge,bottom,lang] of [
+    [390,844,59,0,34,'zh'],[844,390,0,59,21,'en'],[932,430,0,59,21,'zh']
+   ]){
+    await page.setViewportSize({width,height});
+    await expose({top,right:edge,bottom,left:edge});
+    async function inside(...selectors){
+     for(const sel of selectors){
+      const el=page.locator(sel).first();
+      await el.waitFor({state:'visible'});
+      const box=await el.boundingBox();
+      assert.ok(box.x>=edge-.5&&box.x+box.width<=width-edge+.5&&
+        box.y>=top-.5&&box.y+box.height<=height-bottom+.5,width+' '+sel+' '+JSON.stringify(box));
+     }
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await visit('/?lang='+lang);
+    await inside('.tl-logo','[data-menu]');
+    await page.locator('[data-menu]').click();
+    await inside('#tl-nav a:first-child','#tl-nav a:last-child');
+    await page.keyboard.press('Escape');
+    await page.locator('button[data-open-library]').click();
+    await inside('.tl-search[open]','.tl-search [data-dismiss]');
+    await page.keyboard.press('Escape');
+    await visit('/catalog/?item=D22&lang='+lang);
+    await inside('#sheet[open]','#sheet [data-close]');
+    await page.locator('#sheet [data-close]').click();
+    await inside('#openmenu','#share');
+    await page.locator('#openmenu').click();
+    await inside('#side','#category-close');
+    await page.keyboard.press('Escape');
+    await visit('/portfolio/?lang='+lang);
+    await page.locator('[data-n1]').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+    await inside('[data-n1]');
+    await visit('/read/can-search-recover-earlier-findings/?lang='+lang);
+    await inside('h1');
+   }
+  }finally{
+   await expose({top:0,right:0,bottom:0,left:0});
+   await session.detach();
+  }
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');

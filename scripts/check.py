@@ -56,6 +56,10 @@ stable={'/read/'+x['id'] for x in rows}
 for f in root.rglob('index.html'):
  path='/'+str(f.relative_to(root))[:-10]
  s=BeautifulSoup(f.read_text(),'html.parser')
+ viewports=s.select('meta[name=viewport]')
+ assert len(viewports)==1,path
+ settings=set(re.sub(r'\s+','',viewports[0]['content'].lower()).split(','))
+ assert {'width=device-width','initial-scale=1'}<=settings and 'viewport-fit=cover' not in settings,path
  brand='廖天 | Tian Liao'
  assert s.title.text.count('Tian Liao')==1 and (s.title.text==brand if path=='/' else s.title.text.endswith(' · '+brand)),path
  if path.startswith('/read/'):
