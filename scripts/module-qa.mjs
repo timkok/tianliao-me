@@ -152,8 +152,14 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
    }
    const stored=()=>page.evaluate(()=>localStorage.getItem('public-demo-v1-life'));
    const before=await stored();
-   await $('[data-body] summary').first().click();
    const field=name=>$('[data-kind=entry] [name='+name+']');
+   const quick=$('[data-do=quick]');
+   await quick.press('Enter');
+   assert.ok(await focused(field('name')));
+   await field('name').fill('Coffee');
+   await quick.press('Space');
+   assert.ok(await focused(field('name')));
+   assert.equal(await field('name').inputValue(),'Coffee');
    for(const [key,val] of Object.entries({name:'Coffee',spent:'25',amount:'10',paid:'15'}))await field(key).fill(val);
    await $('[data-kind=entry] button').click();
    const error=$('#life-amount-error');
@@ -168,6 +174,19 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
    await field('paid').fill('6');
    assert.equal(await error.count(),0);
    assert.equal(await stored(),before);
+   await tabs.first().press('Enter');
+   for(const action of ['post','done']){
+    const list=$('[data-do='+action+']');
+    const neighbor=await list.nth(1).getAttribute('data-index');
+    await list.first().press('Enter');
+    assert.ok(await focused(list.first()));
+    assert.ok(await list.first().evaluate(node=>{
+     const r=node.getBoundingClientRect();
+     return r.top>=6&&r.bottom<=innerHeight-6;
+    }));
+    assert.equal(await list.first().getAttribute('data-index'),neighbor);
+    assert.match(await list.first().getAttribute('aria-describedby'),/^life-(entry|task)-/);
+   }
   }finally{await page.setViewportSize({width:390,height:844})}
  });
  await run('PDF examples, generated PDF download, re-import and merge',async()=>{

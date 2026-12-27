@@ -89,7 +89,38 @@ function paint(jump=false){
  }
  $('footer').hidden=false
  if(english)translate(root)
+ // Repeated actions need the row name as context for keyboard and screen-reader users.
+ for(const step of body.querySelectorAll('[data-do=done],[data-do=post],[data-do=undo]')){
+  const row=step.closest('.row'),title=row.querySelector('h3')
+  title.id=(step.dataset.do==='done'?'life-task-':'life-entry-')+step.dataset.index
+  for(const action of row.querySelectorAll('button[data-do]'))action.setAttribute('aria-describedby',title.id)
+ }
+ for(const step of body.querySelectorAll('[data-do=range]'))step.setAttribute('aria-pressed',String(Number(step.dataset.index)===interval))
  if(jump)window.scrollTo({top:0})
+}
+function reveal(field){
+ if(!field)return
+ field.focus({preventScroll:true})
+ // Native focus can leave the lower edge and focus ring outside the viewport.
+ const bounds=field.getBoundingClientRect()
+ if(field.tagName==='INPUT'||bounds.top<8||bounds.bottom>window.innerHeight-8)
+  field.scrollIntoView({block:'center',inline:'nearest'})
+}
+// Plan the return point before a redraw. The Today list removes completed rows,
+// while the detailed view keeps them and offers the inverse action in place.
+function returnPoint(what,i,el){
+ if(what==='editTask')return '[data-kind=task] [name=name]'
+ if(what==='editCard')return '[data-kind=card] [name=name]'
+ if(what==='decide'||what==='benefitDecision')return '[data-kind=decision] [name=subject]'
+ if(!p&&(what==='post'||what==='done')){
+  const rows=[...body.querySelectorAll('[data-do='+what+']')]
+  const at=rows.indexOf(el),neighbor=rows[at+1]||rows[at-1]
+  if(!neighbor)return what==='post'?'[data-do=quick]':'[data-do=range][aria-pressed=true]'
+  i=neighbor.dataset.index
+ }else if(what==='post'||what==='undo'){
+  what=what==='post'?'undo':'post'
+ }else if(!['done','range','snooze','archive'].includes(what))return ''
+ return '[data-do='+what+'][data-index="'+i+'"]'
 }
 async function listen(){
  db=store.read()||db
@@ -98,6 +129,15 @@ async function listen(){
   const el=e.target.closest('[data-do]');if(!el)return
   const what=el.dataset.do,i=Number(el.dataset.index),prev=JSON.stringify(db)
   if(what==='tab'&&nv.contains(el)&&p===i)return
+  if(what==='quick'){
+   // A second activation jumps back to this draft without clearing it.
+   if(p!==1){p=1;paint()}
+   const form=body.querySelector('[data-kind=entry]')
+   form.closest('details').open=true
+   reveal(form.elements.namedItem('name'))
+   return
+  }
+  const target=returnPoint(what,i,el)
   if(!store.problem)warn()
   if(what==='lang'){
    english=!english;document.documentElement.lang=english?'en':'zh-CN'
@@ -125,6 +165,7 @@ async function listen(){
   if(prev!==JSON.stringify(db))save()
   const pending=what==='lang'&&fieldIssue
   paint(['tab','compare','decide','benefitDecision','openProject','reset','addTask'].includes(what))
+  if(target)reveal(body.querySelector(target))
   if(pending){
    const form=[...body.querySelectorAll('form')].find(f=>f.dataset.kind===pending.kind&&f.dataset.index===pending.index)
    if(form)showIssue(form,pending.issue,false)
@@ -148,6 +189,11 @@ async function listen(){
   if(!validate(db)){db=JSON.parse(prev);warn(msg('格式有误，未保存。','Invalid data. Nothing saved.'));return}
   if(prev!==JSON.stringify(db))save()
   paint()
+  if(kind==='entry'||kind==='adjust'){
+   const row=kind==='entry'?db.entries.length-1:index
+   const verb=db.entries[row].paid===db.entries[row].amount?'undo':'post'
+   reveal(body.querySelector('[data-do='+verb+'][data-index="'+row+'"]'))
+  }
   if(kind==='decision')body.querySelector('.journalcard')?.scrollIntoView({block:'center'})
  })
  $('[data-restore]').onchange=async e=>{
@@ -220,7 +266,6 @@ function action(what,i){
  if(what==='editCard'){cardEdit=i;p=5}
  if(what==='archive')db.bills[i].archive=!db.bills[i].archive
  if(what==='range')interval=i
- if(what==='quick'){p=1;setTimeout(()=>{const d=body.querySelector('details');d.open=true;d.scrollIntoView()},0)}
 }
 let fieldIssue=null
 function clearIssue(){
