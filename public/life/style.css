@@ -111,6 +111,8 @@ body{margin:0}
 #tianv11life footer{font-size:.875rem;border-top:1px solid var(--rule);padding:15px 0 28px}
 #tianv11life footer button{font-size:.875rem;background:transparent;border-color:transparent;color:var(--soft);padding:5px 8px}
 #tianv11life [role=alert]{color:light-dark(#922d25,#ffc3b4);background:light-dark(#fff0ec,#442013);padding:15px;border-radius:10px;margin:12px 0}
+#tianv11life [aria-invalid=true]{border-color:light-dark(#922d25,#ffc3b4)}
+#tianv11life #life-amount-error{margin:8px 0 0;padding:10px 12px;font-size:1rem;line-height:1.5}
 #tianv11life .art{position:relative;overflow:hidden;background:#174f41;color:#fff;padding:28px;border-radius:18px}
 #tianv11life .art h1{z-index:1;position:relative;font-size:1.86rem}
 #tianv11life .art p{margin-top:8px;font-size:.956rem;color:#e1f4ea;position:relative;z-index:1}

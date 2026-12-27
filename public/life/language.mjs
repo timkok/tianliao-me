@@ -7,7 +7,12 @@ Object.assign(table,{
  '云杉 · 主卡':'Spruce · Primary','云杉 · 旅行':'Spruce · Travel','按消费日期归属':'Based on purchase date',
  '· 只扣已确认抵扣':'· Only posted credits deducted','· 已撤销':'· Reversed',
  '资格条件与共享范围':'Eligibility and sharing rules','全天':'All day',
- '未记录到账日':'Posting date not recorded','同时段冲突':'Scheduling conflict'
+ '未记录到账日':'Posting date not recorded','同时段冲突':'Scheduling conflict',
+ '到账不能高于预计抵扣。':'The posted credit cannot exceed the expected credit.',
+ '抵扣合计超过订阅原价，未计入。':'Total credits exceed the subscription price. Reduce this credit or choose another subscription.',
+ '消费额不能小于预计抵扣，预计抵扣须大于零。':'Enter a credit greater than zero and no more than the amount spent.',
+ '到账不能超过预计金额。':'The posted amount cannot exceed the expected credit.',
+ '抵扣合计超过订阅原价，未更新。':'The subscription price cannot be lower than the total credits.'
 })
 // Call only for fixed interface labels and verified sample fields.
 export const localLabel=value=>Object.hasOwn(table,value)?table[value]:value

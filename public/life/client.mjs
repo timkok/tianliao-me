@@ -30,7 +30,17 @@ root.innerHTML='<aside class="rail"><div class="logo">'+logo+(isLab?'Decision La
 const $=s=>root.querySelector(s),body=$('[data-body]'),nv=$('nav'),esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
 // Never run free text, source material or saved notes through the UI dictionary.
 const literal=value=>'<span data-raw>'+esc(value)+'</span>'
-const tabs=names=>{nv.innerHTML=names.map((n,i)=>'<button data-do="tab" data-index="'+i+'" class="'+(p===i?'chosen':'')+'" aria-pressed="'+(p===i)+'">'+icon(navIcons[i])+'<span>'+n+'</span></button>').join('')}
+// Keep the buttons mounted so Enter, Space and the next Tab stay in the same group.
+function tabs(names){
+ if(!nv.childElementCount)nv.innerHTML=names.map((name,i)=>
+  '<button data-do="tab" data-index="'+i+'">'+icon(navIcons[i])+'<span></span></button>').join('')
+ names.forEach((name,i)=>{
+  const button=nv.children[i],label=button.querySelector('span'),text=labelFor(name)
+  if(label.textContent!==text)label.textContent=text
+  button.classList.toggle('chosen',p===i)
+  button.setAttribute('aria-pressed',String(p===i))
+ })
+}
 const button=(label,action,i=0,primary=false)=>'<button type="button" data-do="'+action+'" data-index="'+i+'" class="'+(primary?'go':'')+'">'+label+'</button>'
 const metric=(caption,value)=>'<article class="metric">'+icon(({'研究项目':'folder','独立运行':'compare','尚未裁决':'clock','保守可用':'wallet','待报销':'clock','订阅本期净额':'cycle'})[caption]||'page')+'<small>'+esc(caption)+'</small><div class="num">'+esc(value)+'</div></article>'
 const tday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
@@ -60,6 +70,7 @@ function save(){
  }catch{status(msg('仅本页','This tab only'));warn(msg('此浏览器未能保存改动，离开前可导出。','Storage unavailable. Export before leaving.'))}
 }
 function paint(jump=false){
+ clearIssue()
  nv.setAttribute('aria-label',msg('工作区','Workspace'))
  render()
  const due=db.decisions.filter(d=>!d.history.length&&d.review<=tday()).length
@@ -82,6 +93,7 @@ async function listen(){
  root.addEventListener('click',async e=>{
   const el=e.target.closest('[data-do]');if(!el)return
   const what=el.dataset.do,i=Number(el.dataset.index),prev=JSON.stringify(db)
+  if(what==='tab'&&nv.contains(el)&&p===i)return
   if(!blocked)warn()
   if(what==='lang'){
    english=!english;document.documentElement.lang=english?'en':'zh-CN'
@@ -107,7 +119,12 @@ async function listen(){
   }
   else if(action(what,i)===false)return
   if(prev!==JSON.stringify(db))save()
+  const pending=what==='lang'&&fieldIssue
   paint(['tab','compare','decide','benefitDecision','openProject','reset','addTask'].includes(what))
+  if(pending){
+   const form=[...body.querySelectorAll('form')].find(f=>f.dataset.kind===pending.kind&&f.dataset.index===pending.index)
+   if(form)showIssue(form,pending.issue,false)
+  }
  })
  root.addEventListener('submit',async e=>{
   e.preventDefault()
@@ -117,7 +134,13 @@ async function listen(){
   if(Object.values(v).some(t=>typeof t==='string'&&/\d{12,}/.test(t.replace(/[ -]/g,''))&&!/^\d{4}-\d\d-\d\d/.test(t))){warn(msg('请勿输入卡号、证件号或敏感资料。','Please omit account numbers and personal IDs.'));return}
   if(!blocked)warn()
   const prev=JSON.stringify(db)
-  if(!common(kind,v,index))submit(kind,v,index)
+  clearIssue()
+  const issue=common(kind,v,index)?null:submit(kind,v,index)
+  if(issue){
+   // An invalid amount must not repaint the form or replace any saved record.
+   showIssue(form,issue,true)
+   return
+  }
   if(!validate(db)){db=JSON.parse(prev);warn(msg('格式有误，未保存。','Invalid data. Nothing saved.'));return}
   if(prev!==JSON.stringify(db))save()
   paint()
@@ -189,24 +212,56 @@ function action(what,i){
  if(what==='range')interval=i
  if(what==='quick'){p=1;setTimeout(()=>{const d=body.querySelector('details');d.open=true;d.scrollIntoView()},0)}
 }
-let warning=''
+let fieldIssue=null
+function clearIssue(){
+ if(!fieldIssue)return
+ const {field,message,form}=fieldIssue
+ form.removeEventListener('input',clearIssue)
+ field.removeAttribute('aria-invalid')
+ field.removeAttribute('aria-describedby')
+ message.remove()
+ fieldIssue=null
+}
+function showIssue(form,issue,move){
+ const field=form.elements.namedItem(issue.field),label=field.closest('label')
+ // Retain the label's parent during edits, or the first keystroke would blur the input.
+ let wrap=label.parentElement
+ if(!wrap.hasAttribute('data-error-slot')){
+  wrap=document.createElement('div')
+  wrap.setAttribute('data-error-slot','')
+  label.replaceWith(wrap)
+  wrap.append(label)
+ }
+ const message=document.createElement('div')
+ message.id='life-amount-error'
+ message.setAttribute('role','alert')
+ message.textContent=labelFor(issue.text)
+ wrap.append(message)
+ field.setAttribute('aria-invalid','true')
+ field.setAttribute('aria-describedby',message.id)
+ fieldIssue={field,message,form,kind:form.dataset.kind,index:form.dataset.index,issue}
+ form.addEventListener('input',clearIssue)
+ if(move){
+  field.focus({preventScroll:true})
+  wrap.scrollIntoView({block:'center',inline:'nearest'})
+ }
+}
 function submit(kind,v,index){
- warning=''
  if(kind==='entry'){
  const amount=c(v.amount),paid=c(v.paid),sub=Number(v.sub),pool=Number(v.pool)
- if(paid>amount){warning='到账不能高于预计抵扣。';return}
- if(sub>=0&&sum(db.entries.filter(x=>x.sub===sub),x=>x.amount)+amount>db.bills[sub].price){warning='抵扣合计超过订阅原价，未计入。';return}
- if(!amount||c(v.spent)<amount){warning='消费额不能小于预计抵扣，预计抵扣须大于零。';return}
+ if(paid>amount)return {field:'paid',text:'到账不能高于预计抵扣。'}
+ if(sub>=0&&sum(db.entries.filter(x=>x.sub===sub),x=>x.amount)+amount>db.bills[sub].price)return {field:'amount',text:'抵扣合计超过订阅原价，未计入。'}
+ if(!amount||c(v.spent)<amount)return {field:'amount',text:'消费额不能小于预计抵扣，预计抵扣须大于零。'}
  db.entries.push({name:v.name,amount,paid,sub,pool,date:v.date,spent:c(v.spent),posted:paid?v.posted:''})
  }
  if(kind==='adjust'){
  const e=db.entries[index],amt=c(v.paid)
- if(amt>e.amount){warning='到账不能超过预计金额。';return}
+ if(amt>e.amount)return {field:'paid',text:'到账不能超过预计金额。'}
  db.history.unshift(e.name+' · '+m(e.paid)+' → '+m(amt));e.paid=amt;e.posted=amt?v.posted:""
  }
  if(kind==='pool')db.pools.push({...v,limit:c(v.limit)})
  if(kind==='bill')db.bills.push({...v,price:c(v.price)})
- if(kind==='editBill'){const old=db.bills[index],price=c(v.price);if(sum(db.entries.filter(x=>x.sub===index),x=>x.amount)>price){warning='抵扣合计超过订阅原价，未更新。';return};db.history.unshift(tday()+' · '+old.name+' · '+m(old.price)+' / '+m(price));Object.assign(old,v,{price})}
+ if(kind==='editBill'){const old=db.bills[index],price=c(v.price);if(sum(db.entries.filter(x=>x.sub===index),x=>x.amount)>price)return {field:'price',text:'抵扣合计超过订阅原价，未更新。'};db.history.unshift(tday()+' · '+old.name+' · '+m(old.price)+' / '+m(price));Object.assign(old,v,{price})}
  if(kind==='task'){if(editing<0)db.tasks.push(v);else Object.assign(db.tasks[editing],v);editing=-1}
  if(kind==='card'){const card={...v,fee:c(v.fee),goal:c(v.goal),spent:c(v.spent)};if(cardEdit<0)db.cards.push(card);else Object.assign(db.cards[cardEdit],card);cardEdit=-1}
 }
@@ -246,7 +301,6 @@ function render(){
  const r=db.cards[cardEdit]||{}
  body.innerHTML='<div class="lead"><h1>卡片与年费</h1><h2>'+m(sum(db.cards,x=>x.fee))+' / '+msg('年','year')+'</h2></div><div class="duo">'+db.cards.map((x,i)=>'<article class="flow"><div class="bar"><h2 data-raw>'+esc(display('cards',i))+'</h2><span class="pill">'+esc(x.plan)+'</span></div><div class="num">'+m(x.fee)+'</div><p>'+msg('续卡日','Renewal')+' · '+esc(x.renew)+'</p><svg class="track" aria-hidden="true"><rect height="100%" width="'+Math.min(100,(x.goal?x.spent/x.goal:0)*100)+'%"/></svg><small>'+msg('开卡奖励','Welcome offer')+' · '+m(x.spent)+' / '+m(x.goal)+'</small>'+button('编辑','editCard',i)+'</article>').join('')+'</div><article class="flow"><h2>'+(cardEdit<0?'新增卡片':'编辑')+'</h2><form class="flow" data-kind="card"><div class="duo">'+input('name','别名',r.name||'')+input('fee','年费 USD',(r.fee||0)/100,'number')+input('renew','续卡日',r.renew||tday(),'date')+opt('plan','后续方案',['待决定','保留','降级','取消'].map(x=>[x,x]),r.plan)+input('goal','开卡门槛 USD',(r.goal||0)/100,'number')+input('spent','已完成 USD',(r.spent||0)/100,'number')+'</div><button class="go">保存卡片</button></form></article>'
  }
- if(warning){warn(warning);warning=''}
 }
 function billForm(b,i){
  return '<form data-kind="'+(i<0?'bill':'editBill')+'" data-index="'+i+'" class="flow"><div class="duo">'+input('name','订阅名称',b.name||'')+cycle(b.cycle)+input('price','每期 USD',i<0?'':b.price/100,'number')+input('next','下次扣费日',b.next||tday(),'date')+input('trial','试用结束',b.trial||'','date',false)+input('cancel','最晚取消',b.cancel||'','date',false)+input('expires','域名到期',b.expires||'','date',false)+'</div><button class="go">'+(i<0?'添加':'更新订阅')+'</button></form>'

@@ -1,6 +1,6 @@
 [
  ["Photo instructions and text cleanup feedback now follow the page language. A failed dictionary load can be retried.", "证件照规格与文字整理提示可切换中英文，词典加载失败可以重试。"],
- ["Chart labels are easier to tap. Research filters, sample projects and lunar birthday options fit smaller screens. Demo tabs stay in place when clicked.", "手机上更容易点选图表标签，研究筛选、示例项目和农历生日选项也可完整显示。示例工具的导航在点击时保持原位。"],
+ ["Chart labels are easier to tap. Research filters, sample projects and lunar birthday options fit smaller screens. Demo tabs stay in place and retain keyboard focus. You can correct a credit without retyping the form.", "手机上更容易点选图表标签，研究筛选、示例项目和农历生日选项也可完整显示。示例工具可连续使用键盘导航。报销金额有误时保留已填内容。"],
  ["The site follows your preferred English or Chinese on a first visit. The business calculator now identifies the higher annual revenue.", "首次访问沿用浏览器首选的中文或英文。商业情景会说明哪一项年度收入更高。"],
  ["Sort results", "排序"],
  ["Scenario A", "情景 A"],

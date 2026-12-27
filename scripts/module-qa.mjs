@@ -125,6 +125,51 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
    await page.setViewportSize({width:390,height:844});
   }
  });
+ await run('Demo keyboard order and correction of a draft credit',async()=>{
+  const tabs=$('.rail [data-do=tab]');
+  const focused=el=>el.evaluate(node=>document.activeElement===node);
+  await page.setViewportSize({width:375,height:812});
+  try{
+   for(const app of ['lab','life']){
+    await visit('/'+app+'/?lang=en');
+    await tabs.nth(2).press('Enter');
+    assert.ok(await focused(tabs.nth(2)));
+    await page.keyboard.press('Tab');
+    assert.ok(await focused(tabs.nth(3)));
+    await page.keyboard.press('Space');
+    assert.ok(await focused(tabs.nth(3)));
+    const draft=$(app==='lab'?'[name=heading]':'[data-kind=task] [name=name]');
+    await draft.fill('Draft 1');
+    await tabs.nth(3).press('Enter');
+    assert.equal(await draft.inputValue(),'Draft 1');
+    await tabs.nth(1).press('Enter');
+    if(app==='lab'){
+     const project=$('[data-proj]');
+     await project.focus();await project.selectOption('1');
+     assert.ok(await focused(project));
+     assert.equal(await project.inputValue(),'1');
+    }
+   }
+   const stored=()=>page.evaluate(()=>localStorage.getItem('public-demo-v1-life'));
+   const before=await stored();
+   await $('[data-body] summary').first().click();
+   const field=name=>$('[data-kind=entry] [name='+name+']');
+   for(const [key,val] of Object.entries({name:'Coffee',spent:'25',amount:'10',paid:'15'}))await field(key).fill(val);
+   await $('[data-kind=entry] button').click();
+   const error=$('#life-amount-error');
+   assert.equal(await field('paid').getAttribute('aria-invalid'),'true');
+   assert.equal(await field('paid').getAttribute('aria-describedby'),'life-amount-error');
+   assert.ok(await focused(field('paid')));
+   assert.match(await error.innerText(),/cannot exceed/);
+   await toggle();assert.match(await error.innerText(),/到账不能高于/);
+   await toggle();assert.equal(await field('name').inputValue(),'Coffee');
+   assert.equal(await field('amount').inputValue(),'10');
+   assert.equal(await field('paid').inputValue(),'15');
+   await field('paid').fill('6');
+   assert.equal(await error.count(),0);
+   assert.equal(await stored(),before);
+  }finally{await page.setViewportSize({width:390,height:844})}
+ });
  await run('PDF examples, generated PDF download, re-import and merge',async()=>{
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();

@@ -30,7 +30,17 @@ root.innerHTML='<aside class="rail"><div class="logo">'+logo+(isLab?'Decision La
 const $=s=>root.querySelector(s),body=$('[data-body]'),nv=$('nav'),esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
 // Never run free text, source material or saved notes through the UI dictionary.
 const literal=value=>'<span data-raw>'+esc(value)+'</span>'
-const tabs=names=>{nv.innerHTML=names.map((n,i)=>'<button data-do="tab" data-index="'+i+'" class="'+(p===i?'chosen':'')+'" aria-pressed="'+(p===i)+'">'+icon(navIcons[i])+'<span>'+n+'</span></button>').join('')}
+// Keep the buttons mounted so Enter, Space and the next Tab stay in the same group.
+function tabs(names){
+ if(!nv.childElementCount)nv.innerHTML=names.map((name,i)=>
+  '<button data-do="tab" data-index="'+i+'">'+icon(navIcons[i])+'<span></span></button>').join('')
+ names.forEach((name,i)=>{
+  const button=nv.children[i],label=button.querySelector('span'),text=labelFor(name)
+  if(label.textContent!==text)label.textContent=text
+  button.classList.toggle('chosen',p===i)
+  button.setAttribute('aria-pressed',String(p===i))
+ })
+}
 const button=(label,action,i=0,primary=false)=>'<button type="button" data-do="'+action+'" data-index="'+i+'" class="'+(primary?'go':'')+'">'+label+'</button>'
 const metric=(caption,value)=>'<article class="metric">'+icon(({'研究项目':'folder','独立运行':'compare','尚未裁决':'clock','保守可用':'wallet','待报销':'clock','订阅本期净额':'cycle'})[caption]||'page')+'<small>'+esc(caption)+'</small><div class="num">'+esc(value)+'</div></article>'
 const tday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
@@ -82,6 +92,7 @@ async function listen(){
  root.addEventListener('click',async e=>{
   const el=e.target.closest('[data-do]');if(!el)return
   const what=el.dataset.do,i=Number(el.dataset.index),prev=JSON.stringify(db)
+  if(what==='tab'&&nv.contains(el)&&p===i)return
   if(!blocked)warn()
   if(what==='lang'){
    english=!english;document.documentElement.lang=english?'en':'zh-CN'
@@ -181,6 +192,13 @@ function submit(k,v){
  if(k==='prompt')db.prompts.unshift({...v,date:tday()})
 }
 const runForm=()=>'<div class="duo">'+input('model','模型或运行名称')+input('claim','结论或数字')+input('basis','假设、单位和分母')+input('location','出处和位置')+'</div>'+input('evidence','原文或摘录')+methods()
+// Changing a project rebuilds the two reports. Preserve the active selector,
+// but do not move focus if a change was dispatched from somewhere else.
+function refreshChoice(field,selector){
+ const focused=document.activeElement===field
+ paint()
+ if(focused)$(selector)?.focus()
+}
 function render(){
  tabs(['研究总览','模型对比','决策日志','提示词','资料导入'])
  const proj=db.projects[selection]
@@ -191,11 +209,11 @@ function render(){
  if(p===1){
  body.innerHTML='<label>研究项目<select data-proj>'+db.projects.map((x,i)=>'<option data-raw '+(i===selection?'selected':'')+' value="'+i+'">'+esc(display(x,'name'))+'</option>').join('')+'</select></label><div class="banner"><h2 data-raw>'+esc(display(proj,'question'))+'</h2><p>'+(new Set(proj.runs.map(x=>x[2])).size>1?'存在口径或假设差异，请先对齐。':'仍需核对来源与统计期间。')+'</p></div>'+compareCards(proj)+'<article><details><summary>添加独立运行</summary><form class="flow" data-kind="run">'+runForm()+'<button class="go">添加运行</button></form></details></article><article class="flow"><h2>证据核查</h2><form data-kind="reviewClaim" class="flow"><label>判断<select name="state">'+reviewStates.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+input('why','审核理由与还缺的证据')+input('missing','如何解决分歧','','text',false)+'<div class="flex"><button class="go">保存裁决</button>'+button('记录决定','decide')+'</div></form>'+proj.reviews.map(x=>'<div class="row"><span class="pill">'+literal(reviewLabel(x.state))+'</span> '+literal(x.why)+'<p data-raw>'+esc(x.missing)+'</p><small>'+esc(x.stamp)+'</small></div>').join('')+'</article>'
  body.insertAdjacentHTML('beforeend',artifact(proj))
- $('[data-proj]').onchange=e=>{selection=Number(e.target.value);leftRun=0;rightRun=1;paint()}
+ $('[data-proj]').onchange=e=>{selection=Number(e.target.value);leftRun=0;rightRun=1;refreshChoice(e.target,'[data-proj]')}
  root.querySelectorAll('[data-side]').forEach(s=>s.onchange=()=>{
  const index=Number(s.value)
  if(s.dataset.side==='0'){if(rightRun===index)rightRun=leftRun;leftRun=index}else{if(leftRun===index)leftRun=rightRun;rightRun=index}
- paint()
+ refreshChoice(s,s.dataset.side==='0'?'[data-side="0"]':'[data-side="1"]')
  })
  }
  if(p===4)importView()
