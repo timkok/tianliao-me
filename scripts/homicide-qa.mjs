@@ -47,6 +47,22 @@ try{
     assert.ok(m.gaps.every(g=>g>=8),'section link spacing '+lang+width+m.gaps);
    }
   }
+  // Resizing a selected flow must not cause a ResizeObserver error or lose focus.
+  const flowReady=()=>page.waitForFunction(()=>{
+   const flow=document.querySelector('#flow');
+   return flow.querySelector('svg')?.viewBox.baseVal.width===(flow.clientWidth<480?flow.clientWidth:600);
+  });
+  await page.setViewportSize({width:320,height:640});
+  await flowReady();
+  const first=page.locator('#flow [data-i="0"]');
+  await first.click();
+  for(const width of [375,320,1440,375]){
+   await page.setViewportSize({width,height:812});
+   await flowReady();
+   assert.equal(await page.locator('#flow [data-i="0"][aria-pressed=true]:focus').count(),1);
+  }
+  await first.press('Space');
+  assert.equal(await first.getAttribute('aria-pressed'),'false');
   // Measure the painted SVG hit rectangles, not the bounding box of each group.
   for(const width of [320,375,390]){
    await page.setViewportSize({width,height:844});

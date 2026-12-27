@@ -752,7 +752,16 @@
   const hint = () => (swipe.hidden = pan.scrollWidth <= pan.clientWidth);
   addEventListener("resize", hint);
   if (window.ResizeObserver) {
-    new ResizeObserver(() => resizeFlow()).observe(root.querySelector("#flow"));
+    let frame;
+    new ResizeObserver(() => {
+      // The replacement SVG can change the observed height. Leave this
+      // notification cycle and measure the latest width once per frame.
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        resizeFlow();
+      });
+    }).observe(root.querySelector("#flow"));
   } else {
     addEventListener("resize", () => resizeFlow());
   }
