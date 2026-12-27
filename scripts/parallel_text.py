@@ -21,8 +21,13 @@ def normalize_sections(doc):
         return
     check = header.find_previous_sibling()
     result = header.find_next_sibling()
+    if not check or not result:
+        return
     overview = check.find_previous_sibling()
     # Match the complete imported fragment, never an author's later edit.
+    if (header.find(True) or not overview
+            or any(p.name != 'p' or p.find(True) for p in (overview, check, result))):
+        return
     if (overview.get_text(), check.get_text(), result.get_text()) != (
         '22 条真实队列记录，22 次子进程异常退出22 次未提交 WAL 写入后强制退出，重连时队列表摘要均与原始快照一致。',
         '每次重连检查 run 表排序后的 SHA256 与 SQLite 完整性。22',
@@ -74,6 +79,20 @@ def add(doc, record):
         'Some notes and source material are in Chinese.', 'Full source text follows in Chinese.'
     ):
         summary.span.decompose()
+    if summary:
+        # English now has the full reviewed text. Remove the obsolete language
+        # notice only here, without rewriting the original catalog description.
+        notice = ' Research brief in Chinese.'
+        for text in summary.find_all(string=True, recursive=False):
+            if text.rstrip().endswith(notice):
+                text.replace_with(text.rstrip().removesuffix(notice))
+        # Charts were inserted immediately after the lead, ahead of the summary.
+        # Put the summary and switch in the same place as other bilingual notes.
+        outline = main.select_one(':scope > .tl-outline')
+        chart = main.select_one(':scope > #evidence')
+        if (outline and chart and summary.find_previous_sibling() is chart
+                and chart.find_previous_sibling() is outline):
+            outline.insert_before(summary.extract())
     # In several imports the English title already appears as the lead and the entire abstract.
     # Only hide an exact repetition in English. Leave the original metadata and Chinese view alone.
     if record:

@@ -44,3 +44,22 @@ test('Ready-to-send bilingual examples stay in their original language',()=>{
   assert.match(prompts[0].textContent,/2027/)
   assert.ok(!prompts[0].querySelector('.tl-passage'))
 })
+
+test('All five illustrated briefs offer the parallel reading switch before their outline and chart',()=>{
+  for(const slug of [
+    'can-search-recover-earlier-findings',
+    'when-is-ai-good-enough',
+    'the-economics-of-personal-cognitive-load',
+    'united-states-higher-education-return-on-investment',
+    'from-actual-risk-to-perceived-risk'
+  ]){
+    const doc=open(slug)
+    const summary=doc.querySelector('.tl-summary')
+    assert.equal(summary.lang,'en')
+    assert.ok(summary.textContent.trim().length>=30)
+    assert.doesNotMatch(summary.textContent,/Research brief in Chinese\./)
+    assert.ok(doc.querySelector('.tl-summary + .tl-parallel + .tl-outline + #evidence'),slug)
+    assert.ok(doc.querySelector('.tl-outline a[href="#evidence"]'))
+    assert.ok(doc.querySelector('#evidence button[data-figure]'))
+  }
+})
