@@ -10,7 +10,16 @@ function calc(kind,values){
 let n=0;
 function check(kind,values,x,y){
  const text=calc(kind,values),cash=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})
- for(const m of ['<strong>'+cash(Math.abs(x-y))+'</strong>','方案 A<b>'+cash(x)+'</b>','方案 B<b>'+cash(y)+'</b>'])assert(text.includes(m),kind+' '+JSON.stringify(values)+' '+m+' '+text.slice(0,148))
+ const label=kind==='sales'?'情景':'方案'
+ const amounts=['<strong>'+cash(Math.abs(x-y))+'</strong>',label+' A<b>'+cash(x)+'</b>',label+' B<b>'+cash(y)+'</b>']
+ for(const m of amounts)assert(text.includes(m),kind+' '+JSON.stringify(values)+' '+m+' '+text.slice(0,148))
+ if(kind==='sales'){
+  const verdict=cash(x)===cash(y)?'两个情景的年度收入相同。':(x>y?'情景 A':'情景 B')+' 的年度收入更高。'
+  assert(text.includes('<p>'+verdict+'</p>'),JSON.stringify(values)+' '+verdict)
+  assert(text.includes('<small>年度收入相差</small>'))
+ }else{
+  assert(text.includes(kind==='energy'?'<small>月度电费相差</small>':'<small>年度净支出相差</small>'))
+ }
  n++
 }
 for(const k of [0,25,50,75,100,125,150,175,200])for(const i of [0,20,36,60,100]){
