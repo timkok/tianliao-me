@@ -46,7 +46,7 @@
   .directory #main .listing{margin-top:.8rem}
   .directory .item:not(.th){grid-template-columns:minmax(0,1fr) 44px;gap:.25rem}
   .directory .item .entry{gap:.65rem}
-  .directory .item .entry b{font-size:1rem}
+  .directory .item .entry b{font-size:1rem;text-wrap:balance}
   .directory .item .save{width:44px}
   .directory .item .mobilemeta{white-space:normal}
   .directory #facets{display:flex;flex-wrap:wrap;gap:.3rem;overflow:visible}

@@ -120,8 +120,14 @@ function eventCards(x,k=''){
  let result=x.news.filter(z=>matches(searchKey(JSON.stringify(z)),parts));
  $('evs').innerHTML=result.length?result.map((z,j)=>'<details class="event" '+(j===0?'open':'')+'><summary>'+e(z.title)+'</summary><div class="reader"><p>'+e(z.summary)+'</p>'+(z.before?'<h3>此前情况</h3><p>'+e(z.before)+'</p>':'')+(z.note?'<h3>解读与限制</h3><p>'+e(z.note)+'</p>':'')+'<h3>原始出处</h3>'+z.refs.map(([title,u])=>ext(u,e(title),'source')).join('')+'</div></details>').join(''):'<div class="empty">没有匹配记录，试试其他关键词。</div>'
 }
-function openPanel(id,push=false){
- if(!push)track=[];track.push(id);let x=now();
+let panelOrigin=null;
+function openPanel(id,push=false,opener=null){
+ if(!push){
+  track=[];
+  // Store identity, not a node. Saving a record rebuilds every result row.
+  panelOrigin=opener?{id,entry:opener.classList.contains('entry')}:null;
+ }
+ track.push(id);let x=now();
  const top='<div class="rowtop">'+(track.length>1?'<button class="back" data-back>返回上页</button>':e(x?[x.source,x.key||x.access].filter(Boolean).join(' · '):'Tian Liao'))+(x?star(x.id):'<span class="grow"></span>')+'<button class="exit" aria-label="关闭" data-close>'+ico('close')+'</button></div>';
  let content='';
  if(id==='share'){
@@ -175,7 +181,7 @@ document.addEventListener('click',async ev=>{
   ev.preventDefault();changeMode(d.mode);fixHash(mode);
   $('listname').focus({preventScroll:true})
  }
- if(d.open){openPanel(d.open,$('sheet').open);}
+ if(d.open){openPanel(d.open,$('sheet').open,b);}
  if(d.back!==undefined){track.pop();let id=track.pop();openPanel(id,true);}
  if(d.close!==undefined)$('sheet').close();
  if(d.star){
@@ -206,7 +212,18 @@ document.addEventListener('click',async ev=>{
   }
  }
 });
-$('sheet').addEventListener('close',()=>{track=[];fixHash(mode);$('panel').innerHTML=''});
+$('sheet').addEventListener('close',()=>{
+ if($('sheet').open)return; // A new panel may already own focus.
+ const origin=panelOrigin;
+ panelOrigin=null;track=[];fixHash(mode);$('panel').replaceChildren();
+ // A deep link has no opener. Respect native restoration and any later focus.
+ const current=document.activeElement;
+ if(!origin||(current&&current!==document.body&&current!==document.documentElement))return;
+ const matching=Array.from($('main').querySelectorAll('[data-open]')).filter(button=>
+  button.dataset.open===origin.id&&button.getClientRects().length);
+ const button=matching.find(b=>b.classList.contains('entry')===origin.entry);
+ (button||matching[0]||$('listname')).focus();
+});
 document.addEventListener('change',ev=>{if(ev.target.id==='sorting'){order=ev.target.value;page=0;render();$('sorting').focus({preventScroll:true})}});
 document.addEventListener('input',ev=>{if(ev.target.id==='query'){q=ev.target.value.trim();filter='';page=0;render();window.scrollTo(0,0)}if(ev.target.id==='eventsQ'){eventCards(now(),ev.target.value)}});
 document.addEventListener('keydown',ev=>{

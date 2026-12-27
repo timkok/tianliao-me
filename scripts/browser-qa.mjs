@@ -311,6 +311,33 @@ try{
   assert.match(await page.locator('#results').innerText(),/No matches/);
   await layout('catalog-no-results-en-375')
  });
+ await run('Catalog focus after saving, removing the opener and direct item links',async()=>{
+  await page.setViewportSize({width:375,height:812});
+  await visit('/catalog/?lang=zh&q=D22');
+  const entry=page.locator('#results .entry[data-open=D22]');
+  const star=page.locator('#sheet [data-star=D22]');
+  await entry.press('Enter');
+  await star.press('Space');
+  assert.equal(await star.getAttribute('aria-pressed'),'true');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#results .entry[data-open=D22]:focus');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#results .item:has([data-open=D22]) :focus').count(),1);
+  await visit('/catalog/?mode=saved&lang=en&q=D22');
+  await entry.press('Enter');
+  await star.press('Space');
+  await page.locator('#sheet [data-close]').press('Enter');
+  await page.waitForSelector('#listname:focus');
+  assert.equal(await entry.count(),0);
+  await visit('/catalog/?lang=zh&item=D22');
+  await page.waitForSelector('#sheet[open]');
+  await page.evaluate(()=>{
+   document.getElementById('sheet').close();
+   document.getElementById('query').focus()
+  });
+  await page.waitForSelector('#panel:empty',{state:'attached'});
+  assert.equal(await page.locator('#query:focus').count(),1)
+ });
  await run('Homepage quick links have a visible focus sequence and respect reduced motion',async()=>{
   await page.setViewportSize({width:390,height:844});
   await visit('/?lang=zh');
