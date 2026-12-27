@@ -63,3 +63,17 @@ test('All five illustrated briefs offer the parallel reading switch before their
     assert.ok(doc.querySelector('#evidence button[data-figure]'))
   }
 })
+
+test('English notes include unmatched records and do not infer a denominator for reported checks',()=>{
+  const text=slug=>open(slug).querySelector('main').textContent
+  assert.match(text('harmonizing-historical-codes'),/no match or more than one possible match/)
+  for(const [slug,count] of [
+    ['global-demography-and-economic-power-2050',31],
+    ['household-economic-optimization',35],
+    ['household-quality-of-life-united-states-and-china',45]
+  ]){
+    const content=clean(text(slug))
+    assert.match(content,new RegExp(count+' (?:analytical )?checks passed'))
+    assert.ok(!content.includes('All '+count+' '))
+  }
+})
