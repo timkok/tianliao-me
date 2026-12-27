@@ -1,3 +1,4 @@
+import {demoStore} from '../demo-store.mjs'
 import {balance,bill,shift,multiple,deadlines} from './ledger.mjs'
 import {app,validate} from './validation.mjs'
 import {translate,localLabel} from './language.mjs?v=2'
@@ -52,22 +53,28 @@ function common(kind,values,index){
  return false
 }
 
-let revision=0,blocked=false,q=Promise.resolve(),english=false,busy=0,doneText='',warningText=''
+let english=false,busy=0
 const msg=(s,en)=>english?en:s
 const labelFor=value=>english?localLabel(value):value
 function warn(s=''){const box=$('[role=alert]');box.hidden=!s;box.textContent=s}
 function status(s){$('[data-save]').textContent=s}
-const cacheKey='public-demo-v1-'+app
+const store=demoStore('public-demo-v1-'+app,validate)
+function storageNotice(){
+ const reason=store.problem
+ if(!reason){
+  status(store.hasRecord?msg('已保存到本机','Saved on device'):msg('示例数据','Sample data'))
+  return
+ }
+ status(msg('仅本页','This tab only'))
+ if(reason==='changed')warn(msg('本机记录已更改或被清除。请先导出本页改动，再刷新。','The saved copy changed or was cleared. Export your edits before reloading.'))
+ else if(reason==='unreadable')warn(msg('本机记录格式异常，原件已保留。本页改动请导出备份。','The saved copy could not be verified and is unchanged. Export edits from this tab.'))
+ else if(reason==='tabOnly')warn(msg('备份只在本页打开，本机原件已保留。离开前请导出改动。','Backup open in this tab only. The saved copy is unchanged. Export edits before leaving.'))
+ else if(reason==='invalid')warn(msg('记录未通过校验，未保存。','Invalid record. Changes were not saved.'))
+ else warn(msg('无法使用本机存储，离开前请导出备份。','Local storage unavailable. Export a backup before leaving.'))
+}
 function save(){
- if(!validate(db)){warn(msg('记录未通过校验，未保存。','Invalid record. Changes were not saved.'));return}
- try{
-  const prev=JSON.parse(localStorage.getItem(cacheKey)||'null')
-  if(prev && prev.revision!==revision) {
-   status(msg('仅本页','This tab only'));warn(msg('另一个页面有更新。请先导出本页改动，再刷新。','Another tab has changed the saved copy. Export changes before reloading.'));return
-  }
-  localStorage.setItem(cacheKey,JSON.stringify({revision:revision+1,records:db}))
-  revision++;status(msg('已保存到本机','Saved on device'))
- }catch{status(msg('仅本页','This tab only'));warn(msg('此浏览器未能保存改动，离开前可导出。','Storage unavailable. Export before leaving.'))}
+ if(store.write(db))warn()
+ storageNotice()
 }
 function paint(jump=false){
  clearIssue()
@@ -85,22 +92,19 @@ function paint(jump=false){
  if(jump)window.scrollTo({top:0})
 }
 async function listen(){
- try{
-  const state=JSON.parse(localStorage.getItem(cacheKey)||'null')
-  if(state){if(!validate(state.records))throw Error('invalid');db=state.records;revision=state.revision}
-  status(revision?'已保存到本机':'示例数据')
- }catch{status('仅本页');warn('此浏览器暂时无法读取已存记录，改动可导出。')}
+ db=store.read()||db
+ storageNotice()
  root.addEventListener('click',async e=>{
   const el=e.target.closest('[data-do]');if(!el)return
   const what=el.dataset.do,i=Number(el.dataset.index),prev=JSON.stringify(db)
   if(what==='tab'&&nv.contains(el)&&p===i)return
-  if(!blocked)warn()
+  if(!store.problem)warn()
   if(what==='lang'){
    english=!english;document.documentElement.lang=english?'en':'zh-CN'
    el.textContent=english?'中文':'EN'
    root.querySelector('.tiny').innerHTML=icon('grid')+(english?'<b>Demo</b> Sample data only':'<b>仅供演示</b> 请勿录入真实资料')
    root.querySelector('.person small').textContent=english?'Browser demo':'浏览器示例'
-   status(blocked?msg('仅本页','This tab only'):revision?msg('已保存','Saved'):msg('示例数据','Sample data'))
+   storageNotice()
    $('footer .bar>span').textContent=msg('改动只保存在此浏览器。可导出备份或重置示例。','Changes stay in this browser. Export a copy or reset the sample.')
    ;['备份 JSON','导出 CSV','恢复备份','重置示例'].forEach((s,i)=>root.querySelectorAll('footer button')[i].textContent=s)
   }
@@ -132,7 +136,7 @@ async function listen(){
   if(kind==='staging'||kind==='drive')return
   for(const [key,t] of Object.entries(v))if(typeof t==='string')v[key]=t.trim()
   if(Object.values(v).some(t=>typeof t==='string'&&/\d{12,}/.test(t.replace(/[ -]/g,''))&&!/^\d{4}-\d\d-\d\d/.test(t))){warn(msg('请勿输入卡号、证件号或敏感资料。','Please omit account numbers and personal IDs.'));return}
-  if(!blocked)warn()
+  if(!store.problem)warn()
   const prev=JSON.stringify(db)
   clearIssue()
   const issue=common(kind,v,index)?null:submit(kind,v,index)
@@ -151,8 +155,14 @@ async function listen(){
   try{
    if(file.size>1500000)throw Error('size')
    const data=await restore(await file.text())
-   if(!confirm(msg('备份校验通过。替换本站示例数据？','Valid backup. Replace this workspace?')))return
-   db=data;p=0;selection=0;clearContext();save();paint(true)
+   const question=store.problem?
+    msg('备份校验通过。仅在本页打开？本机原件会保留。','Valid backup. Open in this tab only and keep the saved copy?'):
+    msg('备份校验通过。替换本站示例数据？','Valid backup. Replace this workspace?')
+   if(!confirm(question))return
+   db=data;p=0;selection=0;clearContext()
+   if(store.problem){store.keepSavedCopy();storageNotice()}
+   else save()
+   paint(true)
   }catch{warn(msg('备份已损坏、过大或来自其他站点。现有记录未改动。','Invalid, oversized or incompatible backup. Nothing was changed.'))}
  }
  window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=true}})
