@@ -35,6 +35,13 @@ function draw(){
  }else{
   x=a*b*d*e/10000;y=a*c*d*e*(100-g)/1000000;note='两个情景下的预计使用人数分别为 '+num(a*b*d/10000)+' 和 '+num(a*c*d/10000)+'。'
  }
- out.innerHTML='<small>'+(kind==='energy'?'月度电费':kind==='sales'?'年度收入':'年度净支出')+'相差</small><strong>'+cash(Math.abs(x-y))+'</strong><p>'+(Math.abs(x-y)<.005?'两个方案相当。':(x>y?'方案 A':'方案 B')+' 金额更高。')+'</p>'+bar('方案 A',x,Math.max(1,x,y))+bar('方案 B',y,Math.max(1,x,y),1)+'<p>'+note+'</p>'
+ const revenue=kind==='sales';
+ const tied=Math.abs(x-y)<.005;
+ const verdict=revenue
+   ?(tied?'两个情景的年度收入相同。':x>y?'情景 A 的年度收入更高。':'情景 B 的年度收入更高。')
+   :(tied?'两个方案相当。':(x>y?'方案 A':'方案 B')+' 金额更高。');
+ const metric=kind==='energy'?'月度电费':revenue?'年度收入':'年度净支出';
+ out.innerHTML='<small>'+metric+'相差</small><strong>'+cash(Math.abs(x-y))+'</strong><p>'+verdict+'</p>'+
+   bar(revenue?'情景 A':'方案 A',x,Math.max(1,x,y))+bar(revenue?'情景 B':'方案 B',y,Math.max(1,x,y),1)+'<p>'+note+'</p>'
 }
 f.oninput=draw;f.onreset=()=>requestAnimationFrame(draw);f.onsubmit=e=>e.preventDefault();draw()

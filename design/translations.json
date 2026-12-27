@@ -1,4 +1,11 @@
 [
+ ["The site follows your preferred English or Chinese on a first visit. The business calculator now identifies the higher annual revenue.", "首次访问沿用浏览器首选的中文或英文。商业情景会说明哪一项年度收入更高。"],
+ ["Sort results", "排序"],
+ ["Scenario A", "情景 A"],
+ ["Scenario B", "情景 B"],
+ ["Scenario A generates more annual revenue.", "情景 A 的年度收入更高。"],
+ ["Scenario B generates more annual revenue.", "情景 B 的年度收入更高。"],
+ ["The two scenarios generate the same annual revenue.", "两个情景的年度收入相同。"],
  ["Compare English and Chinese passages, section headings and source notes on 59 reading pages.", "59 篇阅读页可对照中英文正文、目录和出处说明。"],
  ["Page margins, menus and library panels now leave room for phone cutouts and gesture areas in either orientation.", "手机横竖屏下，页边、菜单和目录抽屉为屏幕缺口与手势区留出空间。"],
  ["After saving a project in the catalog, closing its details returns focus to the project or, if it left the list, to the results heading.", "在目录详情中收藏项目，关闭后键盘焦点回到原项目。若项目已移出列表，则回到结果标题。"],

@@ -184,7 +184,10 @@ const PdfEngine = (() => {
       ctx.lineCap = 'round';
       ctx.stroke(new Path2D('M140 97q14-4 21 13 4-18 19-23M186 116q9-5 18 9 5-14 17-15'));
       const blob = await toBlob(c, 'image/png');
-      files.push(new File([blob], portrait ? '海岸灯塔.png' : '湖上帆船.png', { type: blob.type }));
+      const names = document.documentElement.lang.startsWith('en')
+        ? ['Lakeside sailboat.png', 'Coastal lighthouse.png']
+        : ['湖上帆船.png', '海岸灯塔.png'];
+      files.push(new File([blob], names[Number(portrait)], { type: blob.type }));
       c.width = c.height = 1;
     }
     return files;

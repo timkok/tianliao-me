@@ -222,6 +222,53 @@ async function onPage(url,name,fn,deny=false){
   const note=one('[data-source-text]'),original=note.textContent;
   rows[0].open=true;toggle();await wait();assert.equal(note.textContent,original);assert.equal(rows[0].open,true)
  });
+ await onPage('/tools/','A fresh English visit does not depend on the section source language',async({w,d})=>{
+  assert.ok(w.navigator.language.startsWith('en'));
+  assert.equal(d.documentElement.lang,'en');
+  assert.equal(w.localStorage.getItem('tl-lang'),null)
+ });
+ await onPage('/tools/?lang=zh&query=ignore%20me#main','Only the chosen language travels when storage is blocked',async({w,d,one})=>{
+  const link=one('#tl-nav a[href="/work/"]');
+  // Observe the link during default activation, canceling only the test navigation.
+  let target;
+  w.addEventListener('click',event=>{target=link.getAttribute('href');event.preventDefault()},{once:true});
+  link.click();
+  assert.equal(target,'/work/?lang=zh');
+  assert.equal(d.documentElement.lang,'zh-CN');
+  await wait();
+  assert.equal(link.getAttribute('href'),'/work/');
+  assert.ok(!one('[data-tian-lab]').href.includes('ignore'))
+ },true);
+ await onPage('/catalog/?lang=en','Sort control keeps a localized name when refreshed',async({w,one,toggle})=>{
+  const sort=()=>one('#sorting');
+  assert.equal(sort().getAttribute('aria-label'),'Sort results');
+  sort().value='abc';sort().dispatchEvent(new w.Event('change',{bubbles:true}));await wait();
+  assert.equal(sort().getAttribute('aria-label'),'Sort results');
+  toggle();await wait();
+  assert.equal(sort().getAttribute('aria-label'),'排序');
+  assert.equal(sort().value,'abc')
+ });
+ await onPage('/sales/?lang=en','Revenue differences use the correct measure in both languages',async({one,input,toggle})=>{
+  const body=()=>one('.tool article').textContent;
+  assert.match(body(),/Scenario B generates more annual revenue/);
+  const field=i=>'.tool form label:nth-of-type('+i+') input';
+  [1000,40,50,20,100,40].forEach((v,i)=>input(field(i+1),v));await wait();
+  assert.match(body(),/Scenario A generates more annual revenue/);
+  assert.match(body(),/\$2,000\.00/);assert.doesNotMatch(body(),/costs? more/);
+  toggle();await wait();
+  assert.match(body(),/情景 A 的年度收入更高/);
+  input(field(6),20);await wait();
+  assert.match(body(),/两个情景的年度收入相同/);
+  toggle();await wait();assert.match(body(),/same annual revenue/)
+ });
+ await onPage('/swim/?lang=en','The narrow splits column has a fully named heading',async({one,toggle})=>{
+  one('#laps-demo').click();await wait();
+  const title=()=>one('#laps-answer thead th');
+  assert.equal(title().getAttribute('aria-label'),'Length number');
+  assert.equal(title().textContent,'No.');
+  toggle();await wait();
+  assert.equal(title().textContent,'趟次')
+ });
  await onPage('/energy/?lang=en','Energy calculation and validation preserve charges',async({input,toggle,one})=>{
   const sel='.tool label:nth-of-type(3) input';
   input(sel,900);await wait();assert.match(one('.tool article').textContent,/cannot exceed/);
