@@ -144,9 +144,9 @@
               ? ""
               : 'role="button" tabindex="0" data-i="' +
                 i +
-                (zh ? '" aria-label="筛选' : '" aria-label="Highlight ') +
-                names[i] +
-                (zh ? '嫌疑人"' : ' Suspect"')) +
+                '" aria-pressed="' + (focusRow === i) +
+                '" aria-label="' + names[i] + ' ' + fmt(n) +
+                (zh ? ' · 高亮该嫌疑人组"' : ' · Highlight suspect group"')) +
             '><rect x="' +
             (b ? 490 : 103) +
             '" y="' +
@@ -166,10 +166,10 @@
             '" y="' +
             (cy - 2) +
             '" font-size="16" font-weight="600" fill="' +
-            (focusRow === i && !b ? "#c74d1b" : "#142c3b") +
+            (focusRow === i && !b ? "#ac3b17" : "#142c3b") +
             '">' +
             names[i] +
-            '</text><text text-anchor="' +
+            '</text> <text text-anchor="' +
             (b ? "start" : "end") +
             '" x="' +
             x +
@@ -209,6 +209,8 @@
             let i = +el.dataset.i;
             focusRow = focusRow === i ? -1 : i;
             flow();
+            // Rendering replaces the SVG. Keep keyboard focus on the same group.
+            $('flow').querySelector('[data-i="' + i + '"]')?.focus({preventScroll: true});
           };
           el.onkeydown = (e) => {
             if (["Enter", " "].includes(e.key)) {
@@ -313,24 +315,27 @@
               : mode === 2 && b > 1
                 ? "rgba(217,93,41," + (0.1 + 0.46 * z) + ")"
                 : "rgba(36,112,147," + (0.09 + 0.42 * z) + ")";
+          const primary = rows[i] ? v : "—";
+          const secondary = mode === 0 ? pct(f) : fmt(n);
+          const active = selected[0] === i && selected[1] === j;
           html +=
             '<button data-key="' +
             i +
             j +
-            '" aria-label="' +
+            '" aria-pressed="' + active +
+            '" aria-label="' + primary + " " + secondary + " · " +
             names[i] +
             (zh ? "嫌疑人，" : " suspects, ") +
             names[j] +
-            (zh ? "受害者 " : " Victim ") +
-            v +
+            (zh ? "受害者" : " victims") +
             '" data-paint="background:' +
             style +
             '" class="' +
-            (selected[0] === i && selected[1] === j ? "active" : "") +
+            (active ? "active" : "") +
             '">' +
-            (rows[i] ? v : "—") +
-            "<small>" +
-            (mode === 0 ? pct(f) : fmt(n)) +
+            primary +
+            " <small>" +
+            secondary +
             "</small></button>";
         });
       });

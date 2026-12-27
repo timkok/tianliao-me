@@ -1,6 +1,7 @@
 from storage import file_key
 """Generate the reviewed public tree. Protected material stays in the original server build."""
 from bs4 import BeautifulSoup as Soup
+import reading
 from pathlib import Path
 from html import escape as h
 from datetime import date
@@ -168,7 +169,13 @@ def sitepage(p):
   if p=='/portfolio/':
    s.select_one('.profile-contact').decompose()
    s.select_one('header').decompose();s.body['id']='home'
-   s.select_one('.hero').replace_with(fragment('<section class="model-title"><a href="/work/">Work &amp; Research</a><h1>Break-even model</h1><p>How much more would a team need to sell to absorb a price cut?</p><nav><a href="#work">Model</a><a href="#insights">Insights</a><a href="/about/">About Tian</a><a href="/work/projects/">Projects</a></nav><svg hidden="" data-surface="" aria-hidden="true"></svg></section>'))
+   s.select_one('#tianv11portfolio').name='main'
+   s.select_one('.hero').replace_with(fragment("""
+   <section class="model-title">
+   <h1>Break-even model</h1><p>How much more would a team need to sell to absorb a price cut?</p>
+   <nav aria-label="On this page"><a href="#work">Model</a><a href="#scenarios">Compare scenarios</a>
+   <a href="#insights">Insights</a><a href="/work/projects/">Projects</a><a href="/about/">About Tian</a></nav>
+   </section>"""))
    s.select_one('#work h2').string='Revenue and cost';s.select_one('#about h2').string='About this case';s.select_one('#about p').string='I use a single-period example so the effect of a price change is easy to isolate.'
   if p=='/work/projects/':
    for a in s.select('a'):
@@ -201,6 +208,9 @@ def sitepage(p):
    s.main['id']=s.main.get('id','main')
    s.body.insert(0,fragment('<a href="#'+s.main['id']+'" class="v-skip">'+('Skip to content' if en else '跳至内容')+'</a>'))
   s.body.insert(0,fragment(nav))
+  if p=='/portfolio/' or p.startswith('/read/'):
+   skip=s.select_one('a.skip[href^="#"],a.v-skip[href^="#"]')
+   if skip:s.body.insert(0,skip.extract())
   if p!='/catalog/':s.body.append(fragment(pages.foot(en,member)))
   if p=='/pittsburgh/':s.body['class']='v-trip'
   if p in ['/life/','/lab/','/portfolio/']:s.body['class']='v-app'
@@ -232,7 +242,8 @@ def sitepage(p):
   if a['href'] in urls:a['data-record']=next(x['id'] for x in R.values() if x['url']==a['href'])
  for tag in s.select('script[src],link[rel=stylesheet]'):
   k='src' if tag.name=='script' else 'href'
-  if any(t in tag[k] for t in ['summer.js','desk.js','interface.js','tools.js']):tag[k]=tag[k].split('?')[0]+'?v=tl3'
+  if any(t in tag[k] for t in ['summer.js','desk.js','interface.js','tools.js']):
+   tag[k]=tag[k].split('?')[0]+('?v=tl4' if p in ('/catalog/','/portfolio/') else '?v=tl3')
  if not head.select_one('link[rel=icon]'):head.append(fragment('<link rel="icon" href="/logo.svg">'))
  edition.add(s,p,R,rec,en,origin,'--quick' in sys.argv)
  # Load translated labels before the summer catalog restores an English search URL.
@@ -281,6 +292,7 @@ def sitepage(p):
  prose.tidy(s,p,rec)
  if p in discoverable:seo.share_meta(s,p)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)
+ if p.startswith('/read/'):reading.outline(s,fragment)
  f.write_text(routes.rewrite(str(s),aliases))
 if '--quick' not in sys.argv:
  import qrcode

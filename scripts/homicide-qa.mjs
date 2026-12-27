@@ -47,7 +47,14 @@ try{
     assert.ok(m.gaps.every(g=>g>=8),'section link spacing '+lang+width+m.gaps);
    }
   }
+  const namesMatch=async selector=>assert.ok(await page.locator(selector).evaluateAll(nodes=>
+   nodes.length>0&&nodes.every(n=>n.getAttribute('aria-label')?.includes(n.textContent.trim()))
+  ),'Visible data must be part of the accessible name: '+selector);
+  await namesMatch('#flow [data-i]');
+  await namesMatch('#matrix [data-key]');
   await page.locator('#flow [data-i="0"]').press('Enter');
+  assert.equal(await page.locator('#flow [data-i="0"][aria-pressed=true]:focus').count(),1);
+  await namesMatch('#flow [data-i]');
   assert.match(await page.innerText('#hint'),/高亮|Highlighting/);
   await page.click('#reset');
   for(const [i,total] of [[0,'26,152'],[1,'1,506']]){
@@ -67,6 +74,8 @@ try{
    }
   }
   await page.click('[data-key="03"]');
+  await namesMatch('#matrix [data-key]');
+  assert.equal(await page.locator('#matrix [data-key="03"][aria-pressed=true]:focus').count(),1);
   const pending=page.waitForEvent('download');
   await page.click('#csv');
   const csv=readFileSync(await (await pending).path(),'utf8');

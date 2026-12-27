@@ -1,4 +1,5 @@
 from storage import file_key
+import reading
 from centers import *
 import contact,pages
 def atlas(camps):
@@ -44,13 +45,6 @@ def history(x,en=False):
  if not items:return ''
  li=''.join('<li><time>'+v['date']+'</time> <span lang="zh-CN">'+h(v['note'])+'</span></li>' for v in items)
  return f'<details class="ed-history"><summary>{label}</summary><ol>{li}</ol></details>'
-def viz(i):
- q,story,a,b,l,r,limit,unit,warning,src=notes[i]
- options=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-figure="{v}" data-caption="{k}">{k}</button>' for j,(k,v) in enumerate([(a,l),(b,r)]))
- return f'''<section class="ed-viz" id="evidence" data-limit="{limit}" data-zero="{int(min(l,r)<0)}" data-unit="{unit}">
- <h2>{q}</h2><p>{story}</p><div role="group" aria-label="切换比较口径">{options}</div><output aria-live="polite"></output>
- <svg viewBox="0 0 500 28" preserveAspectRatio="none" aria-hidden="true"><rect width="500" height="28" rx="3"/><rect width="0" height="28" rx="3"/><path d="M250 0V28" opacity="{int(min(l,r)<0)}"/></svg>
- <p>{warning}</p><small>数据来源为{src}。原方法与限制见下文。</small></section>'''
 # Short English abstracts of the original method notes. Keep the underlying evidence intact.
 METHOD_ABSTRACTS={
  'D01':'Fix the observation window and identify the controlling group before aggregating. Compare the result with the earlier ownership structure.',
@@ -119,6 +113,7 @@ def add(s,p,R,x,en,origin,quick):
   s.select_one('.kit').append(html('''<section id="splits" class="ed-splits"><h2>分段成绩分析</h2><p>按顺序填入每趟实际秒数，用空格、逗号或换行分隔。上方的距离、池长和目标成绩会同步到这里。请勿输入姓名，刷新后清空。</p>
   <label for="laps">每趟用时（秒）</label><textarea id="laps" rows="2" autocomplete="off" placeholder="例如 22.5 23.5 24.2 25.8"></textarea><button id="laps-demo" type="button">试用示例数据</button><button id="laps-reset" type="button">清除</button><div role="status" id="laps-answer"></div></section>'''))
  if p.startswith('/read/') and x:
+  css('reading')
   for t in s.select('h1,h2,.lede,.read li a'):
    if t.string:t.string=re.sub(r'^(?:[DHRP]\d{2}|aP\d{2})\s*(?:[·/]\s*|\s+)','',str(t.string))
   s.h1.string=x['title_zh']
@@ -130,7 +125,7 @@ def add(s,p,R,x,en,origin,quick):
    lead.insert_after(html('<p class="tl-summary" lang="en">'+h(x['description_en'])+' <span>Full source text follows in Chinese.</span></p>'))
   s.title.string=x['title_zh']+' · 廖天 | Tian Liao'
   if s.select_one('meta[property="og:title"]'):s.select_one('meta[property="og:title"]')['content']=s.title.get_text()
-  if x['id'] in notes:(s.select_one('.lede') or s.h1).insert_after(html(viz(x['id'])))
+  if x['id'] in notes:(s.select_one('.lede') or s.h1).insert_after(html(reading.comparison(x['id'])))
   timing='<p class="ed-when">内容更新 '+x['updated_date']+'</p>' if x['updated_date'] else ''
   if timing or history(x):s.select_one('#share').insert_before(html(timing+history(x)))
   if x['field']=='healthcare' and '不代表雇主' not in s.get_text():s.h1.insert_after(html('<p class="disclosure">个人观点，仅依据公开资料，不代表雇主。</p>'))
@@ -152,6 +147,7 @@ def add(s,p,R,x,en,origin,quick):
   elif p=='/catalog/all/':links.append(('/catalog/','目录'))
   label=h((s.title.get_text().split(' · ')[0])[:64])
   if p=='/research/homicide/':label='The Denominator Matters'
+  if p=='/portfolio/':label='Break-even model'
   crumb=''.join(f'<a href="{a}">{l}</a><span aria-hidden="true">/</span>'for a,l in links)
   (s.select_one('.tl-search') or s.select_one('.tl-bar')).insert_after(html('<nav class="ed-crumb" aria-label="'+('Breadcrumb' if en else '页面位置')+'">'+crumb+'<span aria-current="page">'+label+'</span></nav>'))
  if p not in ['/','/catalog/','/summer/'] and not s.select_one('.v-also') and x and not p.startswith('/read/'):

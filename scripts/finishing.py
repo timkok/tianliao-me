@@ -48,6 +48,7 @@ changes=[
  ('2026-12-26','首页新增搜索和项目目录入口。打开搜索即可使用常用工具，输入关键词后可用上下键选择结果。'),
  ('2026-12-26','目录搜索优先匹配大小写一致的项目编号，修正直接打开详情、最近访问和分类菜单的键盘操作。'),
  ('2026-12-26','首页精选研究、AI 作品与定价模型，工作和研究页面可直接跳到案例，工具箱新增 Tian AI Lab 公开目录。'),
+ ('2026-12-26','定价模型可在本机比较情景并导出 CSV。阅读页新增目录、大字与双图对照，研究图表补全读屏说明。'),
 ]
 def notes():
  dates=list(dict.fromkeys(day for day,_ in changes))
@@ -61,7 +62,7 @@ def notes():
 large_pages={'/southbound/','/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
 
 def enhance(s,p,en,fragment):
- if p in large_pages:
+ if p in large_pages or p.startswith('/read/'):
   s.head.append(fragment('<link rel="stylesheet" href="/v3/large.css"><script defer src="/v3/large.js"></script>'))
   label='Large text' if en else '大字模式'
   s.select_one('.tl-actions').insert(0,fragment(f'<button type="button" data-tl-large aria-pressed="false" title="{label}" aria-label="大字 · {label}"><span lang="zh-CN">大字</span></button>'))

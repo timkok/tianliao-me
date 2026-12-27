@@ -17,9 +17,9 @@ notes={
  'D09':('案件增加时，每乘次发生率也会上升吗？','同一组湾区资料，两类案件合计件数上升，按乘次计算的比率却下降。','两类案件总数变化','每乘次发生率变化',6.42,-7.03,10,'%','图以零为基线，向左代表减少。案件类别和时间范围都影响结果。','原站所列湾区客流与警情月报'),
  'D20':('换一座城市，两个选项的排序会变吗？','比较密歇根与 NJIT 的计算机科学情景。切换居住地假设，观察净现值差额。','同城','旧金山与纽约',6222,-12409,15000,' 美元','中档消费篮子，假设工资不随城市改变。没有观测毕业生实际去向。','原站基于 BEA 地区价格指数的模拟')}
 def tag(p):return p.strip('/').replace('/','-') or 'home'
-study_card = '<a class="study-card" href="/research/homicide/"><img width="144" height="84" src="/research/homicide/cover.png" alt="" aria-hidden="true"><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>'
+study_card = '<a class="study-card study-link" href="/research/homicide/"><img width="144" height="84" src="/research/homicide/cover.png" alt="" aria-hidden="true"><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>'
 
-footprint_link = '''<a class="study-card" href="/footprint/">
+footprint_link = '''<a class="study-link" href="/footprint/">
  <svg aria-hidden="true" viewBox="0 0 144 84" fill="none">
   <rect width="144" height="84" rx="6" fill="#154857"/>
   <path d="M5 61Q34 43 31 18T87 13T139 53" stroke="#67aeaf" stroke-width="1.6" stroke-dasharray="4 6"/>

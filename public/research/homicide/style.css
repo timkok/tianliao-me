@@ -741,3 +741,7 @@ html[data-theme=dark] #study .stats span {color:rgb(235 243 255)}
     align-self:stretch;align-content:center;
   }
 }
+
+html:not([data-theme=dark]) #study .blue .kicker {color:#a53813}
+#study #flow [data-i]:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+#study #flow [aria-pressed=true] text:first-of-type {text-decoration:underline}

@@ -62,9 +62,9 @@ html[data-theme=dark] .sample-pricing{--accent:#ffc190}
 .v-page .ed-research .v-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:28rem}
 .v-page .ed-research .v-tabs a{justify-content:center;text-align:center;text-wrap:balance}
 .tl-studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;border-block:1px solid var(--edge)}
-.tl-studies .study-card{border:0;padding-block:1.45rem}
-.study-card svg{width:clamp(78px,24%,180px);height:auto;flex-shrink:0}
-.study-card small{line-height:1.48;font-size:.87rem}
+.tl-studies .study-link{border:0;padding-block:1.45rem}
+.study-link svg{width:clamp(78px,24%,180px);height:auto;flex-shrink:0}
+.study-link small{line-height:1.48;font-size:.87rem}
 .tl-studies+.tl-comparisons{margin-top:0;border-top:0}
 .tl-bio{margin-top:1rem}
 @media(min-width:761px){
@@ -77,8 +77,8 @@ html[data-theme=dark] .sample-pricing{--accent:#ffc190}
 }
 @media(max-width:980px){
   .tl-studies{grid-template-columns:minmax(0,1fr);gap:0}
-  .tl-studies .study-card+.study-card{border-top:1px solid var(--edge)}
-  .tl-studies .study-card{padding:1rem 0}
+  .tl-studies .study-link+.study-link{border-top:1px solid var(--edge)}
+  .tl-studies .study-link{padding:1rem 0}
   .v-page .ed-research .v-tabs a{padding:.55rem}
 }
 .v-page .v-tabs{gap:.55rem}

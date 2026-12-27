@@ -373,6 +373,67 @@ try{
   await toggle();
   assert.equal(await lab.getAttribute('href'),'https://tianliao.dev/?lang=zh#/tools')
  });
+ await run('Break-even reference, bilingual CSV, invalid and unprofitable scenarios',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/portfolio/?lang=en&price=45#work');
+  const field=page.locator('[data-n1]'),price=page.locator('[data-s1]');
+  const save=page.locator('[data-save]'),download=page.locator('[data-export]');
+  assert.equal(await page.locator('[data-volume]').innerText(),'67 units');
+  assert.match(await page.locator('[data-delta]').innerText(),/17 units more/);
+  await save.press('Enter');
+  assert.ok(await save.isDisabled());
+  assert.ok(await price.evaluate(n=>n===document.activeElement));
+  await field.fill('50');
+  assert.match(await page.locator('[data-delta]').innerText(),/17 units fewer/);
+  await toggle();
+  assert.equal(await field.inputValue(),'50');
+  const pending=page.waitForEvent('download');
+  await download.click();
+  const file=await pending;
+  assert.equal(file.suggestedFilename(),'break-even-scenarios.csv');
+  const csv=read(await file.path(),'utf8');
+  assert.match(csv,/对照,1000,45,30,15,67,5\r\n/);
+  assert.match(csv,/当前,1000,50,30,20,50,0\r\n/);
+  assert.equal(csv.trim().split('\n').length,3);
+  await field.fill('');
+  assert.equal(await field.getAttribute('aria-invalid'),'true');
+  assert.ok(await download.isDisabled());
+  assert.ok(await page.locator('[data-chart]').isHidden());
+  await page.locator('[data-restore]').click();
+  assert.equal(await field.inputValue(),'45');
+  await field.fill('30');
+  assert.equal(await page.locator('[data-chart] circle').count(),0);
+  assert.doesNotMatch(await page.locator('[data-table]').innerText(),/NaN|Infinity/);
+  await page.locator('[data-reset]').click();
+  assert.equal(await field.inputValue(),'50');
+  await price.press('ArrowLeft');
+  assert.equal(await field.inputValue(),'49');
+  assert.equal(new URL(page.url()).searchParams.get('price'),'45');
+  await page.reload();
+  assert.match(await page.locator('[data-table] tr:nth-child(5) td').first().innerText(),/^50/)
+ });
+ await run('Signed comparisons, keyboard activation and evidence navigation',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/read/from-actual-risk-to-perceived-risk/?lang=en#evidence');
+  const target=page.locator('[data-figure="-7.03"]');
+  const bars=await page.locator('.ed-viz svg rect+rect').evaluateAll(nodes=>
+   nodes.map(n=>[Number(n.getAttribute('x')),Number(n.getAttribute('width'))]));
+  assert.equal(bars.length,2);
+  assert.equal(bars[0][0],250);
+  assert.ok(Math.abs(bars[1][0]+bars[1][1]-250)<.02);
+  await target.press('Enter');
+  assert.match(await page.locator('.ed-viz output').innerText(),/7\.03%/);
+  await toggle();
+  assert.equal(await target.getAttribute('aria-pressed'),'true');
+  assert.match(await page.locator('.ed-viz output').innerText(),/7\.03%/);
+  await visit('/read/can-search-recover-earlier-findings/?lang=zh');
+  await page.locator('.tl-outline summary').click();
+  const link=page.locator('.tl-outline details a').first();
+  await link.click();
+  assert.equal(new URL(page.url()).hash,await link.getAttribute('href'));
+  await page.locator('.tl-outline [href="#tl-ref"]').click();
+  await page.waitForSelector('#tl-ref:target')
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');
