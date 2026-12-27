@@ -144,6 +144,10 @@ def sitepage(p):
   first=head.select_one('script')
   first.insert_before(fragment(script('v2/vendor/qr')+script('v2/qr-view')))
  head.append(fragment(script('v2/site')))
+ if p=='/catalog/':
+  # A deferred script's promise callbacks can run before the next deferred script.
+  # Deep links and recent visits need tlHistory even on a cold page load.
+  head.append(head.select_one('script[src*="desk.js"]').extract())
  head.append(fragment(css('site')+css('legacy')))
  nav=pages.navigation(p,en,member)
  if p in special:

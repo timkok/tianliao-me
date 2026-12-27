@@ -1,0 +1,66 @@
+/* Keep the first usable row near the search field on small screens. */
+.directory #home .goBack{display:none}
+.directory #listname{scroll-margin-block-start:11rem}
+.directory #catalog-filters{border-block:1px solid var(--edge);margin:1.25rem 0}
+.directory #catalog-filters summary{
+  cursor:pointer;min-height:44px;padding:.7rem .1rem;color:var(--indigo);
+  font:600 1rem/1.5 var(--tl-font);list-style-position:inside;
+}
+.directory #catalog-filters[open] summary{margin-bottom:.5rem}
+.directory #catalog-filters .explain{
+  padding:0;border:0;background:transparent;color:var(--shade);margin:.5rem 0 1.2rem;line-height:1.6
+}
+.directory #catalog-filters .v-local,.directory #catalog-filters .v-filters{margin:0}
+.directory #active-fields{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-block:1rem}
+.directory #active-fields .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.directory #active-fields:empty{display:none}
+.directory #active-fields button{
+  display:inline-flex;align-items:center;gap:.75rem;min-height:44px;
+  padding:.45rem .7rem;background:var(--paper2);color:var(--tl);border:1px solid var(--edge);
+  border-radius:8px;font-size:.95rem;overflow-wrap:anywhere;
+}
+.directory #active-fields button>svg{width:1.15rem;height:1.15rem;color:var(--indigo);flex:none}
+.directory #category-close{display:none}
+.directory #side .navbtn small,.directory .mobilemeta,.directory .entry .muted{font-size:.875rem}
+.directory .item:not(.th) .save{min-width:40px;min-height:44px}
+.directory .listtitle .titles{flex-wrap:wrap;min-width:0}
+.directory .item .entry>div{overflow-wrap:anywhere}
+.directory .item .entry .muted{white-space:normal}
+.directory .item .entry .v-meta,.directory .item .mobilemeta{line-height:1.45}
+.directory :is(#category-close,#listname,summary,.navbtn,.save,.chip,button,a):focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.directory #side .navbtn:focus-visible,.directory .item :focus-visible{outline-offset:-1px}
+.directory .work header .search input::placeholder{color:var(--shade);opacity:1}
+.directory #panel .mini b{white-space:normal;overflow-wrap:anywhere}
+.directory #panel .rowtop button{min-width:44px;min-height:44px}
+@media(max-width:1010px){
+  .directory #category-close{display:grid;place-items:center;width:44px;height:44px;position:absolute;right:8px;top:10px;color:var(--indigo)}
+  .directory #category-close svg{display:block;width:22px;height:22px}
+  .directory #side .brand{padding-right:42px;line-height:1.3}
+  .directory #listname{scroll-margin-block-start:6rem}
+  .directory #side{overscroll-behavior:contain}
+}
+@media(max-width:765px){
+  .directory #catalog-filters{margin:.7rem 0}
+  .directory #catalog-filters .v-filters label:last-of-type{grid-column:1/-1}
+  .directory #catalog-filters .v-local{margin-top:.85rem}
+  .directory #main .listing{margin-top:.8rem}
+  .directory .item:not(.th){grid-template-columns:minmax(0,1fr) 44px;gap:.25rem}
+  .directory .item .entry{gap:.65rem}
+  .directory .item .entry b{font-size:1rem}
+  .directory .item .save{width:44px}
+  .directory .item .mobilemeta{white-space:normal}
+  .directory #facets{display:flex;flex-wrap:wrap;gap:.3rem;overflow:visible}
+  .directory #facets .chip{font-size:.9rem;min-height:44px}
+  .directory #pending summary{padding:12px;font-size:.95rem}
+  .directory .listtitle{flex-wrap:wrap;gap:6px 10px}
+  .directory .listtitle select{max-width:100%;min-width:min(146px,100%)}
+  .directory .listing #facets .chip{padding-inline:7px}
+  .directory .listing #facets .chip small{margin-left:4px}
+  html:lang(zh) .directory .listing #facets .chip{padding-inline:6px}
+  html[data-theme=dark] .directory .work .listing{background:transparent!important}
+  .directory .work header{gap:.5rem;padding-inline:10px}
+  .directory #share,.directory #openmenu{min-height:44px;min-width:44px}
+  .directory .work header .search{padding-inline:.55rem;gap:.45rem;min-height:44px}
+  .directory #pager{flex-wrap:wrap}
+  .directory #pager button{min-width:38px;min-height:44px;font-size:.94rem}
+}

@@ -86,7 +86,22 @@ def add(s,p,R,x,en,origin,quick):
  if p=='/catalog/':
   fields='<label>研究方向<select id="fieldV"><option value="">全部方向</option>'+''.join(f'<option value="{k}">{v[1]}</option>'for k,v in topics.items())+'</select></label>'
   s.select_one('.v-filters>div').insert_before(html(fields))
-  s.select_one('kbd').string='Ctrl / ⌘ K'
+  css('catalog')
+  s.select_one('kbd').string='/'
+  s.select_one('#query')['aria-keyshortcuts']='/'
+  s.select_one('#query')['placeholder']='搜索项目'
+  s.select_one('#query')['aria-label']='搜索标题、编号或正文'
+  s.select_one('#openmenu')['aria-controls']='side'
+  s.select_one('#openmenu')['aria-label']='浏览目录分类'
+  s.select_one('#side').insert(0,html('<button type="button" id="category-close" aria-label="关闭目录分类">'+pages.icon('close')+'</button>'))
+  s.select_one('#listname')['tabindex']='-1'
+  s.select_one('#sum')['role']='status'
+  s.select_one('#sum')['aria-atomic']='true'
+  settings=html('<details id="catalog-filters"><summary>筛选项目</summary></details>').details
+  s.select_one('.v-filters').insert_before(settings)
+  for selector in ['.v-filters','.v-local','.explain']:
+   settings.append(s.select_one(selector).extract())
+  settings.insert_after(html('<div id="active-fields"></div>'))
   s.select_one('.work').append(html(pages.foot(en,'/members/')))
  if p=='/swim/':
   js('splits')

@@ -268,6 +268,49 @@ try{
   await page.keyboard.press('Escape');
   await page.waitForSelector('button[data-open-library]:focus');
  });
+ await run('Catalog deep link, visible results, URL filters, keyboard and language',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/catalog/?lang=en&item=d22');
+  await page.waitForSelector('#sheet[open] #drawername');
+  assert.match(await page.locator('#drawername').innerText(),/Managing a research collection/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#sheet',{state:'hidden'});
+  assert.ok(await page.locator('#results .entry').count(),'a cold item link must leave a working catalog behind it');
+  await visit('/catalog/?mode=recent&lang=en#main');
+  assert.equal(new URL(page.url()).searchParams.get('mode'),'recent');
+  assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),'d22');
+  await visit('/catalog/?lang=en');
+  assert.ok((await page.locator('#results .entry').first().boundingBox()).y<700,'first mobile result');
+  await page.locator('#openmenu').click();
+  await page.waitForSelector('#side .navbtn:focus');
+  assert.ok(await page.locator('#category-close svg').isVisible());
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#side :focus').count(),1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#openmenu:focus').count(),1);
+  await page.keyboard.press('/');
+  const query=page.locator('#query');
+  assert.ok(await query.evaluate(el=>el===document.activeElement));
+  for(const id of ['D22','d22']){
+   await query.fill(id);
+   assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),id)
+  }
+  await page.locator('#results [data-star=d22]').click();
+  assert.equal(await page.locator('#results [data-star=d22]:focus').count(),1);
+  await page.locator('#catalog-filters summary').click();
+  await page.locator('#fieldV').selectOption('ai');
+  await page.locator('#catalog-filters summary').click();
+  await toggle();
+  assert.equal(await query.inputValue(),'d22');
+  assert.equal(await page.locator('#fieldV').inputValue(),'ai');
+  await page.locator('#active-fields button').click();
+  assert.equal(await page.locator('#fieldV').inputValue(),'');
+  assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),'d22');
+  await toggle();
+  await query.fill('synthetic-missing-99183');
+  assert.match(await page.locator('#results').innerText(),/No matches/);
+  await layout('catalog-no-results-en-375')
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');

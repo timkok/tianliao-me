@@ -123,7 +123,7 @@
     for(let n=tree.nextNode();n;n=tree.nextNode())textNode(n);
     const nodes=[el,...el.querySelectorAll('[placeholder],[aria-valuetext],[aria-label],[title],img[alt]')];
     for(const target of nodes){
-      if(target.closest('[data-lang-toggle],#tianv11lab,#tianv11life,[data-user-content]'))continue;
+      if(target.closest('[data-lang-toggle],[data-tl-large],#tianv11lab,#tianv11life,[data-user-content]'))continue;
       let map=attrs.get(target)||{};
       for(const key of ['placeholder','aria-label','aria-valuetext','title','alt']){
         if(!target.hasAttribute(key))continue;
@@ -184,7 +184,13 @@
     html.dataset.language=lang;
     button.textContent=lang==='en'?'中文':'EN';
     button.lang=lang==='en'?'zh-CN':'en';
-    button.setAttribute('aria-label',lang==='en'?'切换到中文':'Switch to English');
+    button.setAttribute('aria-label',lang==='en'?'中文 · 切换到中文':'EN · Switch to English');
+    const large=document.querySelector('[data-tl-large]');
+    if(large){
+      large.querySelector('span').lang=html.lang;
+      large.title=lang==='en'?'Large text':'大字模式';
+      large.setAttribute('aria-label',lang==='en'?'A+ · Large text':'大字模式');
+    }
     document.dispatchEvent(new Event('tl:language'));
     localize(document.body);
     const row=readers[document.body.dataset.record];
