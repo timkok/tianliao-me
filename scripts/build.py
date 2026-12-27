@@ -243,9 +243,10 @@ def sitepage(p):
  for tag in s.select('script[src],link[rel=stylesheet]'):
   k='src' if tag.name=='script' else 'href'
   if any(t in tag[k] for t in ['summer.js','desk.js','interface.js','tools.js']):
-   tag[k]=tag[k].split('?')[0]+('?v=tl4' if p in ('/catalog/','/portfolio/') else '?v=tl3')
+   tag[k]=tag[k].split('?')[0]+('?v=tl4' if p in ('/catalog/','/portfolio/','/summer/') else '?v=tl3')
  if not head.select_one('link[rel=icon]'):head.append(fragment('<link rel="icon" href="/logo.svg">'))
  edition.add(s,p,R,rec,en,origin,'--quick' in sys.argv)
+ if p=='/summer/list/':edition.archived_sources(s,camps,fragment)
  # Load translated labels before the summer catalog restores an English search URL.
  if p=='/summer/':
   locale=s.find('script',src='/v3/locale-summer.js')

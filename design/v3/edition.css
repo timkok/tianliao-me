@@ -576,3 +576,8 @@ html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
  .tl-search [data-shortcuts]>div{grid-template-columns:1fr;gap:8px}
  .tl-search [data-shortcuts] a{padding:10px 12px}
 }
+
+/* Former PDF addresses remain legible on a phone and in print. */
+.act-source-note{display:block;margin:.55rem 0;line-height:1.6;color:var(--shade)}
+.act-source-note code{display:block;white-space:normal;overflow-wrap:anywhere;font-size:.95em;margin:.32rem 0}
+.act-source-note a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.22em}

@@ -2,6 +2,25 @@ from storage import file_key
 import reading
 from centers import *
 import contact,pages
+def archived_sources(doc,camps,fragment):
+ # The historical text-only list contains the original citation. Use the same
+ # notice and issuer as the interactive catalog without rewriting that archive.
+ from urllib.parse import urljoin,urlsplit
+ for camp in camps:
+  for key,label,*rest in camp['sources']:
+   if not rest:continue
+   info=rest[0]
+   item=doc.find('details',id=camp['id'])
+   source=item.find('a',string=label)
+   previous=source['href']
+   assert urlsplit(previous).path==info['path'] and previous.startswith('https://')
+   site=urljoin(previous,'/')
+   source.parent.insert_after(fragment(f"""
+   <div class="act-source-note"><span>{h(info['notice'])}</span>
+   <code>{h(previous)}</code>
+   <a class="inline" href="{h(site)}" rel="noopener noreferrer">{h(info['publisher'])}</a></div>"""))
+   source.unwrap()
+
 def atlas(camps):
  places=[('佛山','daguan','挑一件器物，能用一句话向同伴介绍它吗？', 113.13148,23.02677),('南昌','nanchang','找两件用途相似的东西，材料为什么不同？',115.85306,28.68396),('景德镇','clay','从一块泥到一只碗，哪一步决定了形状？',117.20789,29.2947)]
  m='';listings=''

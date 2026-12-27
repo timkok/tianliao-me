@@ -168,6 +168,25 @@ async function onPage(url,name,fn,deny=false){
   toggle();input('#q','No-matching-activity-000');await wait();assert.match(one('#cards').textContent,/No activities match/);
   input('#q','Pottery');await wait();assert.match(one('#cards').textContent,/Jingdezhen/);
  });
+ for(const [url,scope] of [['/summer/?lang=en#angel','#modal'],['/summer/list/?lang=en#angel','#angel']]){
+  await onPage(url,'Unavailable PDF keeps its citation and a working publisher link',async({one,w,toggle})=>{
+   const note=one(scope+' .act-source-note'),link=note.querySelector('a');
+   assert.equal(link.href,'https://jyj.gz.gov.cn/');
+   assert.ok(link.relList.contains('noreferrer'));
+   assert.match(note.textContent,/original PDF is unavailable/);
+   assert.match(note.querySelector('code').textContent,/10753408\.pdf$/);
+   assert.equal(one('a[href$="10753408.pdf"]'),null);
+   if(scope==='#modal'){
+    one('#modal').close();
+    one('[data-group=care]').click();await wait();
+    assert.match(w.eval('csvData(exportRows())'),/PDF unavailable. Publisher website https:\/\/jyj\.gz\.gov\.cn\//);
+    assert.ok(one('#act-print .act-source-note'));
+   }
+   toggle();await wait();
+   assert.match(note.textContent,/原 PDF 地址已失效/);
+   assert.equal(link.href,'https://jyj.gz.gov.cn/')
+  });
+ }
  await onPage('/summer/list/?lang=en','47 translated summaries and scoped Chinese sources',async({d,all,one,toggle})=>{
   const rows=all('main details');
   assert.equal(rows.length,47);

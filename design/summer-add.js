@@ -3,7 +3,7 @@ let view='list', current=[], comparison=new Set(), sharedIds=null;
 const viewNames={list:'活动列表',calendar:'日历',map:'地图',compare:'对比'};
 const reference=x=>x.scheduleStatus!=='announced';
 const statusOf=x=>reference(x)?'往届参考 · 2027 报名待公布':'2027 日期已公布 · 报名及名额待核实';
-const sourceRow=x=>'<span class="act-state">'+statusOf(x)+'</span><span>资料核对至 2026-12-13</span>'+x.sources.map(([k,t])=>openLink(links[k],t)).join(' ');
+const sourceRow=x=>'<span class="act-state">'+statusOf(x)+'</span><span>资料核对至 2026-12-13</span>'+x.sources.map(sourceLink).join(' ');
 const options=document.createElement('section');options.className='act-options';
 options.innerHTML='<div class="act-views" aria-label="查看方式" role="group">'+Object.entries(viewNames).map(([key,title])=>'<button data-view="'+key+'">'+title+'</button>').join('')+'</div><div class="act-do"><button id="shareView">分享当前筛选</button><button id="printView">打印 / 存为 PDF</button></div><p id="act-tip">收藏只保存在这台设备上。分享时可预览网址。打印时在目标打印机中选择「另存为 PDF」。</p>';
 $('cards').before(options);
