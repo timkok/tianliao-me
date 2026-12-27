@@ -74,6 +74,21 @@ def enhance(s,p,en,fragment):
   s.select_one('.sharebar>div:last-child').append(fragment('<a class="tl-poster" href="/tools/poster.png" download="工具箱.png">下载微信海报</a>'))
 
 
+def tool_metadata(doc, path, record):
+ """Fill gaps in public tool templates without changing index permissions or the release feed."""
+ if path not in ('/life/', '/lab/', '/sales/', '/portfolio/'):
+  return
+ assert record and record['url']==path and record['visibility']=='PUBLIC',path
+ existing=doc.head.find('meta',attrs={'name':'description'})
+ lang=doc.html['lang'].split('-')[0]
+ summary=existing['content'] if existing else record['description_'+lang]
+ for attr,key,value in [('name','description',summary),
+                        ('property','og:title',doc.title.string),
+                        ('property','og:description',summary)]:
+  if not doc.head.find('meta',attrs={attr:key}):
+   doc.head.append(doc.new_tag('meta',attrs={attr:key,'content':value}))
+
+
 def missing():
  # No path reflection, no indexable 200 route. Reuse the normal site search.
  return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">

@@ -309,6 +309,7 @@ def sitepage(p):
   homicide_cover.draw(f.parent)
  seo.apply(s,p,discoverable,origin)
  prose.tidy(s,p,rec)
+ finishing.tool_metadata(s,p,rec)
  if p in discoverable:seo.share_meta(s,p)
  if rec and rec['id'] in refs and p==rec['reader']:citations.add(s,rec,refs[rec['id']],fragment,en)
  if p.startswith('/read/'):reading.outline(s,fragment)

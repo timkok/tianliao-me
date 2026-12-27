@@ -60,6 +60,12 @@ for f in root.rglob('index.html'):
  assert len(viewports)==1,path
  settings=set(re.sub(r'\s+','',viewports[0]['content'].lower()).split(','))
  assert {'width=device-width','initial-scale=1'}<=settings and 'viewport-fit=cover' not in settings,path
+ for attr,key in [('name','description'),('property','og:title'),('property','og:description')]:
+  tags=s.find_all('meta',attrs={attr:key})
+  assert len(tags)==1 and tags[0].parent is s.head and tags[0].get('content','').strip(),(path,key)
+ if path in ('/life/','/lab/','/sales/','/portfolio/'):
+  assert s.head.select_one('meta[property="og:title"]')['content']==s.title.string,path
+  assert s.head.select_one('meta[property="og:description"]')['content']==s.head.select_one('meta[name=description]')['content'],path
  brand='廖天 | Tian Liao'
  assert s.title.text.count('Tian Liao')==1 and (s.title.text==brand if path=='/' else s.title.text.endswith(' · '+brand)),path
  if path.startswith('/read/'):
