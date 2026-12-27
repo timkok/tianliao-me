@@ -4,12 +4,35 @@ const table={
 }
 const short={'待确认':'pending','已到账':'posted','到账':'posted','预计':'expected','原价':'gross','已抵扣':'credited','下次续费':'next billing','实际净成本':'net cost','仅减到账':'after posted','再扣待确认':'after pending','可用':'available','额度':'limit','超额':'excess','季度':'quarterly','年度':'yearly','月度':'monthly','半年':'half-year','原始记录':'Initial record','当前依据':'Current evidence','预期':'Expected','纽约时间':'New York','项待办':'tasks','笔报销待确认':'pending credits','次运行':'runs','项决定待复盘':'decisions due','年化原价':'Annualized price','天':'days','到期':'due','撤销':'reverse','无':'none','试用结束':'Trial ends','最晚取消':'Cancel by','域名到期':'Domain expires'}
 Object.assign(table,{"市场准入 · 覆盖率预测": "Coverage rates", "两个覆盖率可以直接比较吗？": "Can these rates be compared directly?", "可评估人群": "Evaluable sample", "34 个符合条件的样本中，按 50 个可评估样本作分母，34 / 50 = 68%。": "34 qualifying observations out of 50 evaluable ones. 34 / 50 = 68%.", "样例 A · 表 2": "Example A · Table 2", "所有参保人": "All members", "52 个符合条件的样本中，按全部 100 个样本作分母，52 / 100 = 52%。": "52 qualifying observations out of 100 members. 52 / 100 = 52%.", "样例 B · 附录 1": "Example B · Appendix 1", "药品组合 · 收入情景": "Portfolio revenue scenarios", "两种净收入预测的假设差在哪里？": "Which assumption explains the difference in net revenue?", "折让 4%": "4% discount", "基数 $12.5M，按 4% 折让。": "Base revenue of $12.5M with a 4% discount.", "情景 A · §3": "Scenario A · §3", "折让 20%": "20% discount", "基数 $12.5M，按 20% 折让。": "Base revenue of $12.5M with a 20% discount.", "情景 B · §2": "Scenario B · §2", "AI 研究成本与完成率": "AI research costs and completion", "交付量不同，哪些项目还需要复查？": "Which tasks still require a manual check?", "25 个任务": "25 tasks", "21 项有回执，4 项未核实。": "21 confirmed. Four still require verification.", "清单 A · 第 5 行": "Checklist A · Row 5", "22 项有回执，3 项未核实。": "22 confirmed. Three still require verification.", "清单 B · 第 8 行": "Checklist B · Row 8", "商业决策 · 需求敏感性": "Demand sensitivity", "采用哪一档转化假设？": "Which conversion assumption fits the data?", "转化率 8%": "8% conversion", "样本基数 60,000，转化率 8%。": "60,000 people with an 8% conversion rate.", "模型 A · B2": "Model A · B2", "转化率 7%": "7% conversion", "样本基数 60,000，转化率 7%。": "60,000 people with a 7% conversion rate.", "模型 B · C2": "Model B · C2"})
+Object.assign(table,{
+ '只保存确认后的快照，未开启持续同步。':'Only confirmed snapshots are saved. Continuous sync is off.',
+ '两次独立运行各含一份清单和一份报告。可反复预览，验证重复识别及修订留档。':'Each of the two runs includes a manifest and a report. Preview again to check how duplicates and revisions are handled.',
+ '预览修订版':'Preview revision',
+ '支持 UTF-8 的 CSV、JSON、Markdown 和 TXT。每批至多 64 份、合计 500 KB。可选择电脑上已同步的示例文件夹。':'Choose UTF-8 CSV, JSON, Markdown or TXT files, including a sample folder synced to this computer. Select up to 64 files totalling 500 KB per batch.',
+ '备用运行名称（可选）':'Fallback run name (optional)',
+ '我选择的是不含隐私或工作资料的示例文件':'The selected sample files contain no private or work data.',
+ '如何解决分歧':'How to resolve disagreements',
+ '方法与运行记录':'Method and run details','研究方法':'Research method','证据截止日':'Evidence cutoff',
+ '声明的推理强度':'Reported reasoning effort','记录成本 USD':'Recorded cost, USD','耗时（分钟）':'Duration (minutes)',
+ '任务版本':'Task version','来源日期':'Source date','交付依据':'Delivery evidence',
+ '方法':'Method','推理强度（声明）':'Reported reasoning effort','成本 USD':'Cost, USD','分钟':'Minutes',
+ '平台观测模型 · Unknown':'Observed model · Unknown',
+ '覆盖率 · 导入演示':'Coverage · Sample import','没有待写入的变更。':'No changes to import.',
+ '请选择 1 至 64 份示例文件。':'Choose 1 to 64 sample files.',
+ '这一批文件超过 500 KB。请缩小范围。':'The batch exceeds 500 KB. Select fewer files.',
+ '需填写名称和计划。':'Enter a project name and a program.',
+ '不解析此格式':'Unsupported format','单文件超过 125 KB':'File exceeds 125 KB',
+ 'UTF-8 读取失败':'Cannot read as UTF-8','空文件':'Empty file',
+ '同一运行、路径和内容':'Identical run, path and contents','JSON 无法解析':'Invalid JSON'
+})
+// Call only for fixed interface labels and verified sample fields.
+export const localLabel=value=>Object.hasOwn(table,value)?table[value]:value
 const rx=new RegExp(Object.keys(short).join('|'),'g')
 export function translate(root){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
  while(w.nextNode()){
   const n=w.currentNode,s=n.textContent.trim()
-  if(!s||n.parentElement.closest('pre,textarea,[data-raw],script,style')&&!Object.hasOwn(table,s))continue
+  if(!s||n.parentElement.closest('pre,textarea,[data-raw],script,style'))continue
   const val=Object.hasOwn(table,s)?table[s]:/[0-9$·]/.test(s)?s.replace(rx,m=>short[m]):null
   if(n.parentElement.tagName==='OPTION'&&!n.parentElement.hasAttribute('value'))n.parentElement.value=s
   if(val)n.textContent=n.textContent.replace(s,val)

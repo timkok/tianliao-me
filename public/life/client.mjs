@@ -1,6 +1,6 @@
 import {balance,bill,shift,multiple,deadlines} from './ledger.mjs'
 import {app,validate} from './validation.mjs'
-import {translate} from './language.mjs'
+import {translate,localLabel} from './language.mjs?v=2'
 import {makeCSV,download,backup,restore} from './transfer.mjs'
 const isLab=app==='lab'
 const artPaths={
@@ -28,12 +28,14 @@ root.dataset.ready="1"
 root.innerHTML='<aside class="rail"><div class="logo">'+logo+(isLab?'Decision Lab':'Life OS')+'</div><small>'+(isLab?'RESEARCH':'PERSONAL')+'</small><nav aria-label="工作区"></nav><div class="person"><span class="avatar">TL</span><div><b>Tian Liao</b><small>浏览器示例</small></div></div></aside><div class="workspace"><header><div class="tiny">'+icon('grid')+'<b>仅供演示</b> 请勿录入真实资料</div><div class="flex"><span role="status" data-save>读取中…</span><button type="button" data-do="lang" aria-label="Switch language">EN</button></div></header><div role="alert" hidden></div><div data-body class="flow"><p>正在读取示例…</p></div><footer hidden><div class="bar"><span>改动只保存在此浏览器。可导出备份或重置示例。</span><div class="flex"><button data-do="export">备份 JSON</button><button data-do="csv">导出 CSV</button><button data-do="restore">恢复备份</button><button data-do="reset">重置示例</button></div></div><input type="file" data-restore hidden accept="application/json,.json"></footer></div>'
 
 const $=s=>root.querySelector(s),body=$('[data-body]'),nv=$('nav'),esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
+// Never run free text, source material or saved notes through the UI dictionary.
+const literal=value=>'<span data-raw>'+esc(value)+'</span>'
 const tabs=names=>{nv.innerHTML=names.map((n,i)=>'<button data-do="tab" data-index="'+i+'" class="'+(p===i?'chosen':'')+'" aria-pressed="'+(p===i)+'">'+icon(navIcons[i])+'<span>'+n+'</span></button>').join('')}
 const button=(label,action,i=0,primary=false)=>'<button type="button" data-do="'+action+'" data-index="'+i+'" class="'+(primary?'go':'')+'">'+label+'</button>'
 const metric=(caption,value)=>'<article class="metric">'+icon(({'研究项目':'folder','独立运行':'compare','尚未裁决':'clock','保守可用':'wallet','待报销':'clock','订阅本期净额':'cycle'})[caption]||'page')+'<small>'+esc(caption)+'</small><div class="num">'+esc(value)+'</div></article>'
 const tday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 const input=(name,label,val='',kind='text',required=true)=>'<label>'+esc(label)+'<input name="'+name+'" type="'+kind+'" value="'+esc(val)+'" '+(required?'required':'')+(kind==='number'?' min="0" max="9999999" step=".01"':' maxlength="500"')+'></label>'
-const journal=(subject='')=>'<article class="flow"><h2>记录决定</h2><form data-kind="decision" class="flow">'+input('subject','问题',subject)+input('choice','备选与当前选择')+input('reason','判断依据和未知因素')+'<div class="duo">'+input('expected','预期结果')+input('review','复盘日期',tday(),'date')+'</div><button class="go">保存决定</button></form></article>'+db.decisions.map((d,i)=>'<article class="flow journalcard"><div class="bar"><h2>'+esc(d.subject)+'</h2><span class="pill">'+(d.history.length?'已复盘':d.review<=tday()?'待复盘':esc(d.review))+'</span></div><b>'+esc(d.choice)+'</b><p>'+esc(d.reason)+'</p><p>预期 · '+esc(d.expected)+'</p><details><summary>当时的依据</summary><pre>'+esc(d.evidence)+'</pre></details>'+button('导出摘要','summary',i)+d.history.map(h=>'<div class="banner">'+esc(h.date)+' · '+esc(h.outcome)+'<p>'+esc(h.cause||"")+" "+esc(h.next)+'</p></div>').join('')+'<details><summary>记录复盘</summary><form class="flow" data-kind="review" data-index="'+i+'">'+input('outcome','实际结果与差距')+input('cause','原因与改进','', 'text',false)+input('next','下次行动')+'<button class="go">保存复盘</button></form></details></article>').join('')
+const journal=(subject='')=>'<article class="flow"><h2>记录决定</h2><form data-kind="decision" class="flow">'+input('subject','问题',subject)+input('choice','备选与当前选择')+input('reason','判断依据和未知因素')+'<div class="duo">'+input('expected','预期结果')+input('review','复盘日期',tday(),'date')+'</div><button class="go">保存决定</button></form></article>'+db.decisions.map((d,i)=>'<article class="flow journalcard"><div class="bar"><h2 data-raw>'+esc(d.subject)+'</h2><span class="pill">'+(d.history.length?'已复盘':d.review<=tday()?'待复盘':esc(d.review))+'</span></div><b data-raw>'+esc(d.choice)+'</b><p data-raw>'+esc(d.reason)+'</p><p>预期 · '+literal(d.expected)+'</p><details><summary>当时的依据</summary><pre>'+esc(d.evidence)+'</pre></details>'+button('导出摘要','summary',i)+d.history.map(h=>'<div class="banner" data-raw>'+esc(h.date)+' · '+esc(h.outcome)+'<p>'+esc(h.cause||"")+" "+esc(h.next)+'</p></div>').join('')+'<details><summary>记录复盘</summary><form class="flow" data-kind="review" data-index="'+i+'">'+input('outcome','实际结果与差距')+input('cause','原因与改进','', 'text',false)+input('next','下次行动')+'<button class="go">保存复盘</button></form></details></article>').join('')
 function common(kind,values,index){
  if(kind==='decision'){db.decisions.unshift({...values,created:new Date().toISOString(),evidence:context(),history:[]});return true}
  if(kind==='review'){db.decisions[index].history.push({...values,date:tday(),stamp:new Date().toISOString()});return true}
@@ -42,6 +44,7 @@ function common(kind,values,index){
 
 let revision=0,blocked=false,q=Promise.resolve(),english=false,busy=0,doneText='',warningText=''
 const msg=(s,en)=>english?en:s
+const labelFor=value=>english?localLabel(value):value
 function warn(s=''){const box=$('[role=alert]');box.hidden=!s;box.textContent=s}
 function status(s){$('[data-save]').textContent=s}
 const cacheKey='public-demo-v1-'+app
@@ -57,12 +60,13 @@ function save(){
  }catch{status(msg('仅本页','This tab only'));warn(msg('此浏览器未能保存改动，离开前可导出。','Storage unavailable. Export before leaving.'))}
 }
 function paint(jump=false){
+ nv.setAttribute('aria-label',msg('工作区','Workspace'))
  render()
  const due=db.decisions.filter(d=>!d.history.length&&d.review<=tday()).length
  if(!p&&due)body.insertAdjacentHTML('afterbegin','<div class="banner bar"><b>'+due+' 项决定待复盘</b>'+button('查看复盘','tab',isLab?2:4)+'</div>')
  const j=body.querySelector('form[data-kind="decision"]')
  if(j){
-  const input=document.createElement('input');input.placeholder='搜索决定和复盘';input.type='search';input.setAttribute('aria-label','搜索决定和复盘');input.oninput=()=>body.querySelectorAll('.journalcard').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(input.value.toLowerCase()))
+  const input=document.createElement('input');input.placeholder='搜索决定和复盘';input.type='search';input.setAttribute('aria-label',labelFor('搜索决定和复盘'));input.oninput=()=>body.querySelectorAll('.journalcard').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(input.value.toLowerCase()))
   if(db.decisions.length)j.closest('article').after(input)
  }
  $('footer').hidden=false
@@ -138,14 +142,26 @@ function initial(){return {cards:[{name:'云杉 · 主卡',fee:9000,renew:plus(4
  entries:[{date:tday(),name:'周末午餐',pool:0,amount:3000,paid:3000,sub:-1},{date:tday(),name:'晚餐抵扣',pool:0,amount:2500,paid:0,sub:-1},{date:tday(),name:'云端笔记',pool:1,amount:1000,paid:0,sub:0},{date:tday(),name:'城际交通',pool:2,amount:8500,paid:8500,sub:-1}],
  bills:[{name:'云端笔记',price:3000,cycle:'月度',next:plus(4),cancel:plus(3)},{name:'家庭影音',price:1600,cycle:'月度',next:plus(7)},{name:'orchard.example',price:1800,cycle:'年度',next:plus(25),expires:plus(28)}],tasks:[{name:'整理本周购物清单',date:tday(),time:'09:30'},{name:'确认周末日程',date:tday(),time:'16:30'},{name:'图书馆还书',date:plus(2),time:'14:00'}],decisions:[],history:[]}}
 const plus=n=>new Date(Date.parse(tday()+'T12:00Z')+n*86400000).toISOString().slice(0,10)
+const examples=initial()
+// Demo rows have stable positions. Do not translate a later entry just because a name matches.
+const identity={cards:['name','fee','goal','spent'],pools:['name','card','cycle','limit'],
+ entries:['name','pool','amount','sub'],tasks:['name','time'],bills:['name','cycle','price']}
+function display(group,i,key='name'){
+ const row=db[group][i],seed=examples[group][i]
+ const same=k=>k==='amount'&&row.reversed?row.original?.amount===seed[k]:row[k]===seed[k]
+ return english&&seed&&identity[group].every(same)?localLabel(row[key]):row[key]
+}
 let db=initial(),interval=7
 const m=n=>'$'+(n/100).toLocaleString('en-US',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2}),c=n=>Math.round(Number(n)*100),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0)
 let benefit=-1,editing=-1,cardEdit=-1
 function clearContext(){benefit=-1;editing=-1;cardEdit=-1;interval=7}
 const value=i=>balance(db,i,tday()),net=i=>bill(db,i)
-function context(){
- if(benefit>=0){const pool=db.pools[benefit],v=value(benefit);return [pool.name,pool.card,pool.cycle,tday(),m(pool.limit)+' 额度',m(v.paid)+' 已到账',m(v.pending)+' 待确认',m(v.available)+' 可用'].join(' · ')}
- const r=db.bills[selection],v=net(selection);return r.name+' · '+r.cycle+' · '+m(v.gross)+' 原价 · '+m(v.paid)+' 到账 · '+m(v.actual)+' 实际净成本 · '+r.next
+// Save original evidence verbatim. Only the current, unsaved preview uses display labels.
+function context(preview=false){
+ const title=(group,i,key='name')=>preview?literal(display(group,i,key)):db[group][i][key]
+ const cycle=row=>preview?esc(row.cycle):row.cycle
+ if(benefit>=0){const pool=db.pools[benefit],v=value(benefit);return [title('pools',benefit),title('pools',benefit,'card'),cycle(pool),tday(),m(pool.limit)+' 额度',m(v.paid)+' 已到账',m(v.pending)+' 待确认',m(v.available)+' 可用'].join(' · ')}
+ const r=db.bills[selection],v=net(selection);return title('bills',selection)+' · '+cycle(r)+' · '+m(v.gross)+' 原价 · '+m(v.paid)+' 到账 · '+m(v.actual)+' 实际净成本 · '+r.next
 }
 function action(what,i){
  if(what==='post'||what==='undo'){
@@ -196,18 +212,18 @@ function submit(kind,v,index){
 }
 function pool(x,i){
  const v=value(i),a=Math.min(100,100*v.paid/(x.limit||1)),b=Math.min(100-a,100*v.pending/(x.limit||1))
- return '<article class="flow"><div class="bar"><div><h3>'+esc(x.name)+'</h3><small>'+esc(x.card)+' · '+esc(x.cycle)+(x.end?' · '+esc(x.end):'')+'</small><small>'+esc(x.rule||'按消费日期归属')+'</small></div><span class="pill">可用 '+m(v.available)+'</span></div><svg class="track" aria-hidden="true"><rect height="100%" width="'+a+'%"/><rect height="100%" x="'+a+'%" width="'+b+'%"/></svg><div class="bar"><small>'+m(v.paid)+' 已到账 · '+m(v.pending)+' 待确认</small><small>额度 '+m(x.limit)+'</small></div><p>仅减到账 '+m(v.remaining)+' · 再扣待确认 '+m(v.available)+(v.excess?' · 超额 '+m(v.excess):'')+'</p>'+button('记录决定','benefitDecision',i)+'</article>'
+ return '<article class="flow"><div class="bar"><div><h3 data-raw>'+esc(display('pools',i))+'</h3><small>'+literal(display('pools',i,'card'))+' · '+esc(x.cycle)+(x.end?' · '+esc(x.end):'')+'</small><small>'+(x.rule?literal(x.rule):'按消费日期归属')+'</small></div><span class="pill">可用 '+m(v.available)+'</span></div><svg class="track" aria-hidden="true"><rect height="100%" width="'+a+'%"/><rect height="100%" x="'+a+'%" width="'+b+'%"/></svg><div class="bar"><small>'+m(v.paid)+' 已到账 · '+m(v.pending)+' 待确认</small><small>额度 '+m(x.limit)+'</small></div><p>仅减到账 '+m(v.remaining)+' · 再扣待确认 '+m(v.available)+(v.excess?' · 超额 '+m(v.excess):'')+'</p>'+button('记录决定','benefitDecision',i)+'</article>'
 }
 function entryRow(e,i){
- if(e.reversed)return '<p class="row">'+esc(e.name)+' · 已撤销</p>'
+ if(e.reversed)return '<p class="row">'+literal(display('entries',i))+' · 已撤销</p>'
  const left=e.amount-e.paid
- return '<div class="row"><div class="bar"><div class="grow"><h3>'+esc(e.name)+'</h3><small>'+esc(db.pools[e.pool].name)+' · '+esc(e.date)+' · 预计 '+m(e.amount)+' · 到账 '+m(e.paid)+'</small></div><b>'+m(left)+' 待确认</b>'+button(left?'确认到账':'撤销到账',left?'post':'undo',i,left>0)+'</div><details><summary>调整到账金额</summary><form class="flow" data-kind="adjust" data-index="'+i+'">'+input('paid','累计到账 USD',e.paid/100,'number')+input('posted','到账日期',e.posted||tday(),'date')+'<button>更新</button></form><p class="hint">消费 '+m(e.spent??e.amount)+' · '+esc(e.posted||'未记录到账日')+'</p>'+button('撤销消费','refund',i)+'</details></div>'
+ return '<div class="row"><div class="bar"><div class="grow"><h3 data-raw>'+esc(display('entries',i))+'</h3><small>'+literal(display('pools',e.pool))+' · '+esc(e.date)+' · 预计 '+m(e.amount)+' · 到账 '+m(e.paid)+'</small></div><b>'+m(left)+' 待确认</b>'+button(left?'确认到账':'撤销到账',left?'post':'undo',i,left>0)+'</div><details><summary>调整到账金额</summary><form class="flow" data-kind="adjust" data-index="'+i+'">'+input('paid','累计到账 USD',e.paid/100,'number')+input('posted','到账日期',e.posted||tday(),'date')+'<button>更新</button></form><p class="hint">'+msg('消费','Spent')+' '+m(e.spent??e.amount)+' · '+esc(e.posted||labelFor('未记录到账日'))+'</p>'+button('撤销消费','refund',i)+'</details></div>'
 }
-const opt=(name,label,options,current)=>'<label>'+label+'<select name="'+name+'">'+options.map(([v,l])=>'<option '+(v===current?'selected':'')+' value="'+esc(v)+'">'+esc(l)+'</option>').join('')+'</select></label>'
+const opt=(name,label,options,current)=>'<label>'+label+'<select name="'+name+'">'+options.map(([v,l])=>'<option '+((name==='pool'||name==='sub')&&v>=0?'data-raw ':'')+(v===current?'selected':'')+' value="'+esc(v)+'">'+esc(l)+'</option>').join('')+'</select></label>'
 const cycle=val=>opt('cycle','周期',['月度','季度','半年','年度'].map(k=>[k,k]),val)
 function schedule(limit){
  const list=db.tasks.map((r,i)=>({...r,i})).filter(r=>!limit||(!r.done&&r.date<=plus(interval-1))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
- return list.map(r=>'<div class="bar row"><div class="grow"><h3 class="'+(r.done?'completed':'')+'">'+esc(r.name)+'</h3><small>'+esc(r.date)+' · '+esc(r.time||'全天')+(r.time&&!r.done&&db.tasks.some((t,n)=>n!==r.i&&t.date===r.date&&t.time===r.time&&!t.done)?' · 同时段冲突':'')+'</small></div><div class="flex">'+(limit||r.done?'':button('编辑','editTask',r.i)+button('延期一天','snooze',r.i))+button(r.done?'恢复':'完成','done',r.i)+'</div>'+'</div>').join('')||'<p>暂无待办</p>'
+ return list.map(r=>'<div class="bar row"><div class="grow"><h3 data-raw class="'+(r.done?'completed':'')+'">'+esc(display('tasks',r.i))+'</h3><small>'+esc(r.date)+' · '+esc(r.time||labelFor('全天'))+(r.time&&!r.done&&db.tasks.some((t,n)=>n!==r.i&&t.date===r.date&&t.time===r.time&&!t.done)?' · '+labelFor('同时段冲突'):'')+'</small></div><div class="flex">'+(limit||r.done?'':button('编辑','editTask',r.i)+button('延期一天','snooze',r.i))+button(r.done?'恢复':'完成','done',r.i)+'</div>'+'</div>').join('')||'<p>暂无待办</p>'
 }
 function render(){
  tabs(['今日','福利与报销','订阅','日程','决策日志','卡片'])
@@ -216,19 +232,19 @@ function render(){
  const credits=db.entries.map((r,i)=>r.amount>r.paid?entryRow(r,i):'').join('')||'<p>全部已确认。</p>'
  if(!p)body.innerHTML='<div class="art"><time>'+tday()+' · 纽约时间</time>'+mountains()+'<h1>你好，Tian</h1><p>'+db.tasks.filter(x=>!x.done&&x.date<=tday()).length+' 项待办 · '+db.entries.filter(x=>x.amount>x.paid).length+' 笔报销待确认</p></div>'+head+'<article><div class="bar"><h2>待确认报销</h2><div class="flex">'+button('记录报销','quick',0,true)+button('查看全部','tab',1)+'</div></div>'+credits+'</article><article><div class="bar"><h2>日程与续费</h2><div class="flex">'+[1,7,30].map(n=>button(n===1?'今天':n+' 天','range',n,n===interval)).join('')+'</div></div>'+schedule(true)+upcoming()+'</article><h2 class="list-title">剩余额度</h2><div class="duo">'+db.pools.map(pool).join('')+'</div>'
  if(p===1){
- body.innerHTML='<div class="lead"><h1>福利明细</h1>'+button('记录报销','quick',0,true)+'</div>'+head+'<article class="flow"><details><summary>新增报销</summary><form data-kind="entry" class="flow">'+input('name','项目名称')+'<div class="duo">'+opt('pool','福利池',db.pools.map((x,i)=>[i,x.name]))+opt('sub','同一笔订阅抵扣',[[-1,'无'],...db.bills.map((x,i)=>[i,x.name])])+input('date','消费日期',tday(),'date')+input('spent','已消费 USD','','number')+input('posted','到账日期',tday(),'date')+input('amount','预计抵扣 USD','','number')+input('paid','实际到账 USD','0','number')+'</div><button class="go">保存报销</button></form></details><details><summary>新增福利</summary><form data-kind="pool" class="flow">'+input('name','名称')+input('card','示例卡别名，不含任何号码')+cycle()+input('limit','额度 USD','','number')+input('end','结束日期','','date',false)+input('rule','资格条件与共享范围','','text',false)+'<button class="go">保存福利</button></form></details></article><div class="duo">'+db.pools.map(pool).join('')+'</div><article><h2>本期报销明细</h2>'+db.entries.map(entryRow).join('')+'<details><summary>更改记录</summary>'+db.history.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details></article>'
+ body.innerHTML='<div class="lead"><h1>福利明细</h1>'+button('记录报销','quick',0,true)+'</div>'+head+'<article class="flow"><details><summary>新增报销</summary><form data-kind="entry" class="flow">'+input('name','项目名称')+'<div class="duo">'+opt('pool','福利池',db.pools.map((x,i)=>[i,display('pools',i)]))+opt('sub','同一笔订阅抵扣',[[-1,'无'],...db.bills.map((x,i)=>[i,display('bills',i)])])+input('date','消费日期',tday(),'date')+input('spent','已消费 USD','','number')+input('posted','到账日期',tday(),'date')+input('amount','预计抵扣 USD','','number')+input('paid','实际到账 USD','0','number')+'</div><button class="go">保存报销</button></form></details><details><summary>新增福利</summary><form data-kind="pool" class="flow">'+input('name','名称')+input('card','示例卡别名，不含任何号码')+cycle()+input('limit','额度 USD','','number')+input('end','结束日期','','date',false)+input('rule','资格条件与共享范围','','text',false)+'<button class="go">保存福利</button></form></details></article><div class="duo">'+db.pools.map(pool).join('')+'</div><article><h2>本期报销明细</h2>'+db.entries.map(entryRow).join('')+'<details><summary>更改记录</summary>'+db.history.map(x=>'<p data-raw>'+esc(x)+'</p>').join('')+'</details></article>'
  }
  if(p===2)body.innerHTML='<div class="lead"><h1>订阅与续费</h1></div><div class="banner">本期实际净成本 <b>'+m(total)+'</b> · 只扣已确认抵扣</div><article><details><summary>新增订阅</summary>'+billForm({},-1)+'</details></article>'+db.bills.map((r,i)=>{
  const v=net(i)
- return '<article class="flow"><div class="bar"><div><h2>'+esc(r.name)+'</h2><small>'+esc(r.cycle)+' · 下次续费 '+esc(r.next)+'</small></div>'+(r.archive?'<span class="pill">已归档</span>':'<div class="num">'+m(v.actual)+'</div>')+'</div><p>原价 '+m(v.gross)+' · 已抵扣 '+m(v.paid)+' · 待确认 '+m(v.pending)+' · 年化原价 '+m(r.price*multiple(r.cycle))+'</p><div class="flex">'+button('记录决定','decide',i,true)+button(r.archive?'恢复':'归档','archive',i)+'</div><details><summary>编辑</summary>'+billForm(r,i)+'</details></article>'}).join('')
+ return '<article class="flow"><div class="bar"><div><h2 data-raw>'+esc(display('bills',i))+'</h2><small>'+esc(r.cycle)+' · 下次续费 '+esc(r.next)+'</small></div>'+(r.archive?'<span class="pill">已归档</span>':'<div class="num">'+m(v.actual)+'</div>')+'</div><p>原价 '+m(v.gross)+' · 已抵扣 '+m(v.paid)+' · 待确认 '+m(v.pending)+' · 年化原价 '+m(r.price*multiple(r.cycle))+'</p><div class="flex">'+button('记录决定','decide',i,true)+button(r.archive?'恢复':'归档','archive',i)+'</div><details><summary>编辑</summary>'+billForm(r,i)+'</details></article>'}).join('')
  if(p===3){
  const r=db.tasks[editing]||{}
  body.innerHTML='<div class="lead"><h1>日程与待办</h1></div><article class="flow"><form data-kind="task" class="flow">'+input('name','示例事项',r.name||'')+'<div class="trio">'+input('date','日期',r.date||tday(),'date')+input('time','时间（纽约）',r.time||'','time',false)+opt('repeat','重复',['不重复','每天','每周'].map(t=>[t,t]),r.repeat)+'</div><button class="go">'+(editing<0?'新增':'修改日程')+'</button></form>'+schedule(false)+'</article>'
  }
- if(p===4)body.innerHTML='<div class="lead"><h1>记录与复盘</h1></div><div class="banner">'+esc(context())+'</div>'+journal(benefit>=0?db.pools[benefit].name+' 如何使用？':db.bills[selection].name+' 是否续费？')
+ if(p===4)body.innerHTML='<div class="lead"><h1>记录与复盘</h1></div><div class="banner">'+context(true)+'</div>'+journal(benefit>=0?display('pools',benefit)+msg(' 如何使用？',' · How to use this benefit?'):display('bills',selection)+msg(' 是否续费？',' · Renew?'))
  if(p===5){
  const r=db.cards[cardEdit]||{}
- body.innerHTML='<div class="lead"><h1>卡片与年费</h1><h2>'+m(sum(db.cards,x=>x.fee))+' / '+msg('年','year')+'</h2></div><div class="duo">'+db.cards.map((x,i)=>'<article class="flow"><div class="bar"><h2>'+esc(x.name)+'</h2><span class="pill">'+esc(x.plan)+'</span></div><div class="num">'+m(x.fee)+'</div><p>'+msg('续卡日','Renewal')+' · '+esc(x.renew)+'</p><svg class="track" aria-hidden="true"><rect height="100%" width="'+Math.min(100,(x.goal?x.spent/x.goal:0)*100)+'%"/></svg><small>'+msg('开卡奖励','Welcome offer')+' · '+m(x.spent)+' / '+m(x.goal)+'</small>'+button('编辑','editCard',i)+'</article>').join('')+'</div><article class="flow"><h2>'+(cardEdit<0?'新增卡片':'编辑')+'</h2><form class="flow" data-kind="card"><div class="duo">'+input('name','别名',r.name||'')+input('fee','年费 USD',(r.fee||0)/100,'number')+input('renew','续卡日',r.renew||tday(),'date')+opt('plan','后续方案',['待决定','保留','降级','取消'].map(x=>[x,x]),r.plan)+input('goal','开卡门槛 USD',(r.goal||0)/100,'number')+input('spent','已完成 USD',(r.spent||0)/100,'number')+'</div><button class="go">保存卡片</button></form></article>'
+ body.innerHTML='<div class="lead"><h1>卡片与年费</h1><h2>'+m(sum(db.cards,x=>x.fee))+' / '+msg('年','year')+'</h2></div><div class="duo">'+db.cards.map((x,i)=>'<article class="flow"><div class="bar"><h2 data-raw>'+esc(display('cards',i))+'</h2><span class="pill">'+esc(x.plan)+'</span></div><div class="num">'+m(x.fee)+'</div><p>'+msg('续卡日','Renewal')+' · '+esc(x.renew)+'</p><svg class="track" aria-hidden="true"><rect height="100%" width="'+Math.min(100,(x.goal?x.spent/x.goal:0)*100)+'%"/></svg><small>'+msg('开卡奖励','Welcome offer')+' · '+m(x.spent)+' / '+m(x.goal)+'</small>'+button('编辑','editCard',i)+'</article>').join('')+'</div><article class="flow"><h2>'+(cardEdit<0?'新增卡片':'编辑')+'</h2><form class="flow" data-kind="card"><div class="duo">'+input('name','别名',r.name||'')+input('fee','年费 USD',(r.fee||0)/100,'number')+input('renew','续卡日',r.renew||tday(),'date')+opt('plan','后续方案',['待决定','保留','降级','取消'].map(x=>[x,x]),r.plan)+input('goal','开卡门槛 USD',(r.goal||0)/100,'number')+input('spent','已完成 USD',(r.spent||0)/100,'number')+'</div><button class="go">保存卡片</button></form></article>'
  }
  if(warning){warn(warning);warning=''}
 }
@@ -236,7 +252,7 @@ function billForm(b,i){
  return '<form data-kind="'+(i<0?'bill':'editBill')+'" data-index="'+i+'" class="flow"><div class="duo">'+input('name','订阅名称',b.name||'')+cycle(b.cycle)+input('price','每期 USD',i<0?'':b.price/100,'number')+input('next','下次扣费日',b.next||tday(),'date')+input('trial','试用结束',b.trial||'','date',false)+input('cancel','最晚取消',b.cancel||'','date',false)+input('expires','域名到期',b.expires||'','date',false)+'</div><button class="go">'+(i<0?'添加':'更新订阅')+'</button></form>'
 }
 function upcoming(){
- return deadlines(db.bills,plus(interval-1)).map(d=>'<div class="bar row"><div class="grow"><b>'+esc(d.name)+'</b><small>'+esc(d.date)+' · '+esc(d.kind)+' · '+m(db.bills[d.i].price)+'</small></div>'+button('续费决策','decide',d.i)+'</div>').join('')+db.pools.map((pool,i)=>pool.end&&pool.end<=plus(interval-1)?'<div class="bar row"><b>'+esc(pool.name)+' · '+esc(pool.end)+' 到期</b>'+button('记录决定','benefitDecision',i)+'</div>':'').join('')+db.cards.map(r=>r.renew<=plus(interval-1)?'<div class="bar row"><b>'+esc(r.name)+' · '+esc(r.renew)+'</b>'+button('卡片','tab',5)+'</div>':'').join('')
+ return deadlines(db.bills,plus(interval-1)).map(d=>'<div class="bar row"><div class="grow"><b data-raw>'+esc(display('bills',d.i))+'</b><small>'+esc(d.date)+' · '+esc(d.kind)+' · '+m(db.bills[d.i].price)+'</small></div>'+button('续费决策','decide',d.i)+'</div>').join('')+db.pools.map((pool,i)=>pool.end&&pool.end<=plus(interval-1)?'<div class="bar row"><b>'+literal(display('pools',i))+' · '+esc(pool.end)+' 到期</b>'+button('记录决定','benefitDecision',i)+'</div>':'').join('')+db.cards.map((r,i)=>r.renew<=plus(interval-1)?'<div class="bar row"><b>'+literal(display('cards',i))+' · '+esc(r.renew)+'</b>'+button('卡片','tab',5)+'</div>':'').join('')
 }
 function mountains(){
  return '<svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="217" cy="64" r="39" fill="#ffdb8b"/><path d="M15 149 Q156 64 192 79 T365 36 V152Z" fill="#89bea1"/><path d="M0 148 Q157 85 211 96 T363 58V153H0" fill="#3b896f"/><path d="M45 154 Q170 116 261 105 T370 81V156" fill="#236753"/>'+Array.from({length:11},(_,n)=>'<path d="M14 '+(160-n*3)+'Q103 '+(92-n*5)+' 190 '+(129-n*4)+'T370 '+(104-n*2)+'" fill="none" stroke="#daebc5" stroke-opacity=".45"/>').join('')+'</svg>'

@@ -34,6 +34,83 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await field.fill('Example · 123');
   for(let i=0;i<2;i++){await toggle();assert.equal(await field.inputValue(),'Example · 123')}
  });
+ // Use only the synthetic local workspaces. Keep the prior suite's demo state intact.
+ const tab=i=>$('.rail [data-do=tab][data-index="'+i+'"]').click();
+ const fits=async selector=>{
+  const measurements=await $(selector).evaluateAll(items=>items.map(el=>{
+   const style=getComputedStyle(el),canvas=document.createElement('canvas').getContext('2d');
+   canvas.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+   const room=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+   const labels=el.options?[...el.options].map(opt=>opt.textContent):[el.placeholder];
+   return {room,needed:Math.ceil(Math.max(...labels.map(text=>canvas.measureText(text).width))),
+    height:el.getBoundingClientRect().height,font:parseFloat(style.fontSize)};
+  }));
+  assert.ok(measurements.length&&measurements.every(m=>m.room>=m.needed&&m.height>=44&&m.font>=16),JSON.stringify(measurements));
+ };
+ for(const width of [320,375])await run('Demo labels, filtering and original text at '+width,async()=>{
+  await page.setViewportSize({width,height:812});
+  await visit('/lab/?lang=en');
+  const keys=['public-demo-v1-lab','public-demo-v1-life'];
+  const saved=await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),keys);
+  try{
+   const filters=$('[data-filter]');
+   assert.deepEqual(await filters.evaluateAll(items=>items.map(el=>el.getAttribute('aria-label'))),['All programs','All reviews','All models']);
+   await fits('.filters select,.filters input');
+   assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   const picks=['Decision Science','待核实','Gemini'];
+   for(const [i,item] of picks.entries())await filters.nth(i).selectOption(item);
+   for(let i=0;i<2;i++){
+    await toggle();
+    assert.deepEqual(await filters.evaluateAll(items=>items.map(el=>el.value)),picks);
+    assert.equal(await $('[data-result]:visible').count(),1);
+    assert.match(await $('[data-body] [role=status]').innerText(),/Decision Science.*Gemini/);
+   }
+   await $('.filters').evaluate(el=>el.scrollIntoView({block:'center'}));
+   await layout('lab-filters-'+width);
+   for(const filter of await filters.all())await filter.selectOption('');
+   await $('[data-query]').fill('Coverage rates');
+   assert.equal(await $('[data-result]:visible').count(),1);
+   await $('[data-result]:visible [data-do=compare]').press('Enter');
+   await fits('[data-proj]');
+   assert.match(await $('main pre').first().textContent(),/34 qualifying/);
+   await tab(2);assert.match(await $('[data-body] .banner').first().innerText(),/Current evidence · Coverage rates/);
+   await tab(4);assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   await tab(3);
+   const note='餐饮福利';
+   await $('[name=heading]').fill('预计 1 · 额度');
+   await $('[name=text]').fill(note);
+   await $('[data-kind=prompt] button').click();
+   await toggle();await toggle();
+   assert.equal(await $('[data-body] pre').first().textContent(),note);
+   assert.match(await $('[data-body] h2').first().textContent(),/^预计 1 · 额度/);
+   const backup=JSON.parse((await download('[data-do=export]')).toString());
+   assert.equal(backup.records.prompts[0].text,note);
+   assert.equal(backup.records.projects[0].name,'市场准入 · 覆盖率预测');
+   await visit('/life/?lang=en');
+   assert.match(await $('[data-body]').innerText(),/Spruce · Primary/);
+   assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   await tab(1);
+   const pool=$('[data-kind=entry] [name=pool]');
+   await $('[data-body] summary').first().click();
+   await pool.selectOption('2');
+   await toggle();assert.equal(await pool.inputValue(),'2');
+   await toggle();assert.equal(await pool.inputValue(),'2');
+   assert.equal(await pool.locator('option:checked').innerText(),'Travel credit');
+   await tab(4);assert.match(await $('[data-body] .banner').first().innerText(),/^Cloud Notes/);
+   await tab(3);
+   await $('[data-kind=task] [name=name]').fill(note);
+   await $('[data-kind=task] button').click();
+   await toggle();await toggle();
+   assert.equal(await $('.row h3').filter({hasText:note}).count(),1);
+   await visit('/life/?lang=en');await tab(3);
+   assert.equal(await $('.row h3').filter({hasText:note}).count(),1);
+   await $('[data-kind=task]').evaluate(el=>el.scrollIntoView({block:'center'}));
+   await layout('life-labels-'+width);
+  }finally{
+   await page.evaluate(([keys,saved])=>keys.forEach((key,i)=>saved[i]===null?localStorage.removeItem(key):localStorage.setItem(key,saved[i])),[keys,saved]);
+   await page.setViewportSize({width:390,height:844});
+  }
+ });
  await run('PDF examples, generated PDF download, re-import and merge',async()=>{
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();

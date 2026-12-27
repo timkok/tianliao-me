@@ -66,6 +66,11 @@ def notes():
 large_pages={'/southbound/','/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
 
 def enhance(s,p,en,fragment):
+ # Keep the two local demos in step with their versioned translation modules.
+ if p in ('/lab/','/life/'):
+  s.head.find('script',src='client.mjs')['src']='client.mjs?v=2'
+  if p=='/lab/':
+   s.head.find('link',href='style.css')['href']='style.css?v=2'
  if p in large_pages or p.startswith('/read/'):
   s.head.append(fragment('<link rel="stylesheet" href="/v3/large.css"><script defer src="/v3/large.js"></script>'))
   label='Large text' if en else '大字模式'

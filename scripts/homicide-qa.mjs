@@ -47,6 +47,36 @@ try{
     assert.ok(m.gaps.every(g=>g>=8),'section link spacing '+lang+width+m.gaps);
    }
   }
+  // Measure the painted SVG hit rectangles, not the bounding box of each group.
+  for(const width of [320,375,390]){
+   await page.setViewportSize({width,height:844});
+   if(width===375)await page.click('[data-dark]');
+   for(const [region,year] of [[0,'2021'],[1,'2025']]){
+    await page.locator('#places button').nth(region).click();
+    await page.selectOption('#year',year);
+    const marks=await page.locator('#flow').evaluate(async flow=>{
+     flow.scrollIntoView({block:'center',behavior:'instant'});
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     return [...flow.querySelectorAll('[data-i]')].map(g=>{
+      const {top,bottom,left,right,width,height}=g.querySelector('rect[fill=transparent]').getBoundingClientRect();
+      const hit=[left+1,right-1].every(x=>[top+1,bottom-1].every(y=>g.contains(document.elementFromPoint(x,y))));
+      const size=Math.min(...[...g.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().a));
+      return {top,bottom,width,height,hit,size};
+     });
+    });
+    assert.ok(marks.length&&marks.every((m,i)=>m.hit&&m.size>=12&&m.width>=24&&m.height>=24&&(!i||marks[i-1].bottom<=m.top)),JSON.stringify(marks));
+    const last=page.locator('#flow [data-i]').last();
+    await last.click();
+    assert.equal(await last.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.inputValue('#year'),year);
+    await last.press('Space');
+    assert.equal(await last.getAttribute('aria-pressed'),'false');
+   }
+   if(width===375)await page.click('[data-dark]');
+  }
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('#places button').first().click();
+  await page.selectOption('#year','0');
   const namesMatch=async selector=>assert.ok(await page.locator(selector).evaluateAll(nodes=>
    nodes.length>0&&nodes.every(n=>n.getAttribute('aria-label')?.includes(n.textContent.trim()))
   ),'Visible data must be part of the accessible name: '+selector);
