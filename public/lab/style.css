@@ -50,7 +50,9 @@ body{margin:0}
 #tianv11lab .rail small{padding:0 10px 8px;letter-spacing:.08em;font:600 .76rem/1.6 ui-monospace,monospace}
 #tianv11lab nav{display:grid;gap:6px;padding:0}
 #tianv11lab nav button{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:12px 14px;line-height:1.2;border:0;color:var(--soft);font-size:1rem;font-weight:500;white-space:nowrap}
-#tianv11lab nav button:is(:hover,.chosen){color:var(--main);background:var(--hover);font-weight:650}
+#tianv11lab nav button:is(:hover,.chosen){color:var(--main);background:var(--hover)}
+/* Keep the hit area fixed when a label sits at the end of a row. */
+#tianv11lab nav button.chosen span{text-decoration:underline 2px;text-underline-offset:.24em}
 #tianv11lab nav svg, #tianv11lab .tiny svg{width:20px;height:20px;flex-shrink:0}
 #tianv11lab .person{margin-top:auto;border-top:1px solid var(--rule);padding:16px 6px 0;display:flex;align-items:center;gap:12px}
 #tianv11lab .avatar{display:grid;place-items:center;width:37px;height:37px;background:var(--hover);color:var(--main);border-radius:50%;font-weight:700}
@@ -167,7 +169,7 @@ body{margin:0}
 #tianv11lab .workspace{padding:0 13px}
 #tianv11lab .rail{padding:15px 13px 0}
 #tianv11lab .logo svg{width:29px}
-#tianv11lab nav button{font-size:.9rem;padding:7px;min-height:37px}
+#tianv11lab nav button{font-size:.9rem;padding:7px;min-height:44px}
 #tianv11lab nav svg{display:none}
 #tianv11lab button{min-height:40px;padding:8px 12px}
 #tianv11lab .row{gap:10px}

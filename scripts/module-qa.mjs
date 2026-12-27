@@ -35,14 +35,28 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   for(let i=0;i<2;i++){await toggle();assert.equal(await field.inputValue(),'Example · 123')}
  });
  // Use only the synthetic local workspaces. Keep the prior suite's demo state intact.
- const tab=i=>$('.rail [data-do=tab][data-index="'+i+'"]').click();
+ const tab=async i=>{
+  const target=$('.rail [data-do=tab][data-index="'+i+'"]');
+  // Changing weight on hover can move the last tab to a new row before mousedown.
+  const bounds=()=>$('.rail [data-do=tab]').evaluateAll(buttons=>buttons.map(b=>
+   [b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight]));
+  const before=await bounds();
+  await target.click();
+  assert.equal(await target.getAttribute('aria-pressed'),'true','Expected demo tab '+i);
+  assert.deepEqual(await bounds(),before,'Tabs moved during selection of '+i);
+ };
  const fits=async selector=>{
   const measurements=await $(selector).evaluateAll(items=>items.map(el=>{
    const style=getComputedStyle(el),canvas=document.createElement('canvas').getContext('2d');
-   canvas.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
    const room=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
    const labels=el.options?[...el.options].map(opt=>opt.textContent):[el.placeholder];
-   return {room,needed:Math.ceil(Math.max(...labels.map(text=>canvas.measureText(text).width))),
+   const families=[style.fontFamily];
+   if(el.matches('[data-proj]'))families.push('"DejaVu Sans",sans-serif');
+   const widths=families.flatMap(family=>{
+    canvas.font=[style.fontWeight,style.fontSize,family].join(' ');
+    return labels.map(text=>canvas.measureText(text).width);
+   });
+   return {room,needed:Math.ceil(Math.max(...widths)),
     height:el.getBoundingClientRect().height,font:parseFloat(style.fontSize)};
   }));
   assert.ok(measurements.length&&measurements.every(m=>m.room>=m.needed&&m.height>=44&&m.font>=16),JSON.stringify(measurements));
