@@ -28,6 +28,7 @@ def tile(r,en=True):
  if en and ' · '+title in sub:sub=h(r['title_zh'])
  return f'''<a class="ed-item" data-record="{r['id']}" href="{h(r['reader'] if r['url'].startswith('https:') else r['url'])}"><img width="96" height="64" src="{r['thumbnail']}" loading="lazy" alt=""><span><small>{h(r['status'] if en else r['access'])}{(' · '+str(r['read_minutes'])+(' min' if en else ' 分钟')) if r.get('read_minutes') else ''}</small><strong>{title}</strong><span>{sub}</span></span></a>'''
 def home(R,m):
+ from pages import icon
  def picks(k):return ''.join(tile(x,k=='research') for x in sorted(R.values(),key=lambda r:r.get('display_order',90)) if x['featured']==k)
  root=Soup(m,'html.parser')
  def html(t):return Soup(t,'html.parser')
@@ -37,6 +38,9 @@ def home(R,m):
  <p class="v3-motto">Making better decisions with <em>data and AI.</em></p>
  <p class="v3-intro">I explore how data, science and artificial intelligence can improve the decisions we make at work and in everyday life.</p></div>
  <picture><source media="(max-width:760px)" srcset="/work.svg"><img src="/v3/ridge.svg" width="720" height="376" fetchpriority="high" alt=""></picture></section>'''))
+ root.select_one('.v3-hero>div').append(html(f'''<div class="tl-find">
+ <a href="/catalog/" data-open-library aria-haspopup="dialog">{icon('search')}<span>Search this site</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></a>
+ <a href="/catalog/">All projects</a></div>'''))
  for el,label in zip(root.select('.v-gate'),['Explore work','走进家庭','Open tools']):
   el.append(html('<span class="ed-go">'+label+'</span>'))
  root.select_one('.v-gate:not(.green) p').string='Market access, AI and decision models'

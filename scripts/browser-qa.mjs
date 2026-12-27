@@ -237,6 +237,37 @@ try{
   }
  }
  await page.setViewportSize({width:390,height:844});
+ await run('Homepage search shortcuts, keyboard selection and case-sensitive project IDs',async()=>{
+  await visit('/?lang=zh');
+  const trigger=page.locator('.tl-find [data-open-library]'),q=page.locator('.tl-search input');
+  await trigger.click();
+  await q.press('Enter');
+  assert.ok(await q.isVisible(),'empty search must not open an unrelated result');
+  assert.equal(await page.locator('#tl-index').count(),0,'no index download for shortcuts');
+  const tools=page.locator('[data-shortcuts] a');
+  assert.deepEqual(await tools.evaluateAll(links=>links.map(a=>a.pathname)),['/live/','/pdf/','/photo/','/time/']);
+  await q.press('ArrowDown');
+  assert.equal(await page.locator('[data-shortcuts] a:focus').getAttribute('href'),'/live/');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await page.locator('.tl-search input:focus').count(),1);
+  for(const [id,slug] of [['D22','can-search-recover-earlier-findings'],['d22','managing-a-research-collection']]){
+   await q.fill(id);
+   const first=page.locator('[data-hits] a').first();
+   await first.waitFor();
+   assert.equal(await first.getAttribute('href'),'/read/'+slug+'/');
+   assert.ok(await tools.first().isHidden());
+  }
+  await q.press('ArrowDown');
+  assert.equal(await page.locator('[data-hits] a:focus').getAttribute('data-record'),'d22');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.tl-find [data-open-library]:focus');
+  await toggle();
+  await page.locator('button[data-open-library]').click();
+  await q.fill('');
+  assert.equal(await tools.first().innerText(),'Weather and exchange rates');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('button[data-open-library]:focus');
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');
