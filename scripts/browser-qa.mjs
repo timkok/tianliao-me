@@ -90,6 +90,14 @@ try{
      const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
      assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
      assert.ok(loaded.includes('/work.svg'));
+     const art=await page.evaluate(()=>{
+      const hint=document.querySelector('link[rel=preload][as=image]');
+      const image=getComputedStyle(document.querySelector('.v3-hero'),'::after').backgroundImage;
+      return {path:new URL(hint.href).pathname,active:matchMedia(hint.media).matches,
+       priority:hint.fetchPriority,river:image.includes('/v3/river.svg')};
+     });
+     assert.deepEqual(art,{path:'/v3/river.svg',active:width<=760,priority:'high',river:width<=760});
+     assert.equal(loaded.filter(path=>path===art.path).length,Number(width<=760),'mobile artwork request at '+width);
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');

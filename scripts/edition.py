@@ -90,8 +90,9 @@ def add(s,p,R,x,en,origin,quick):
    <p>外部网站 · 仅打开公开目录，不传送本站的输入或文件。</p></aside>'''))
  if p=='/':
   # Media queries on speculative preloads must be evaluated after the viewport declaration.
+  # Mirror the small-screen .v3-hero::after background in fieldnotes.css.
   s.select_one('meta[http-equiv="Content-Security-Policy"]').insert_after(
-   s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/work.svg','media':'(max-width:760px)','fetchpriority':'high'}))
+   s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/v3/river.svg','media':'(max-width:760px)','fetchpriority':'high'}))
   s.select_one('.v-gate img')['fetchpriority']='high'
  if contact.settings.get('email'):js('contact')
  if p=='/southbound/':js('locale-roadbook')
