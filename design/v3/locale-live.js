@@ -66,6 +66,8 @@
     "重新读取天气": "Retry weather",
     "选择报价货币": "Choose a currency",
     "温度单位": "Temperature units",
+    "已清除偏好，恢复为摄氏度。": "Preference cleared. Temperatures are back in Celsius.",
+    "当前浏览器未允许保存或清除偏好，本页仍可切换温度单位。": "This browser blocked preference changes. You can still switch units on this page.",
     "°C 摄氏度": "°C Celsius",
     "°F 华氏度": "°F Fahrenheit",
     "近 90 天汇率曲线": "Exchange rate over 90 days"

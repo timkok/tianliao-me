@@ -93,3 +93,104 @@ body{margin:0 auto;max-width:1280px;padding:0 5%}
 #tianv11portfolio section{scroll-margin-top:10px}
 @media(max-width:560px){#tianv11portfolio nav.flex{gap:18px}#tianv11portfolio header{row-gap:12px}#tianv11portfolio nav a{font-size:.95rem}}
 @container(max-width:570px){#tianv11portfolio .model-title nav{gap:12px 18px;flex-wrap:wrap;max-width:100%}#tianv11portfolio .model-title nav a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* The worked example and its editable reference share the site's text-size settings. */
+body.v-app{padding:0;max-width:none}
+body.v-app #tianv11portfolio{font-family:var(--tl-font);color:var(--tl);background:var(--tl-bg);overflow:visible}
+#tianv11portfolio section.model-title{padding:1.2rem 0 1.4rem}
+#tianv11portfolio .model-title nav{padding:0;gap:.18rem 1.4rem;margin:.65rem 0 .45rem}
+#tianv11portfolio .model-title nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--main)}
+#tianv11portfolio .model-title .ed-kicker{font-size:.96rem;margin:0!important}
+@container(min-width:900px){
+  #tianv11portfolio section.model-title{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 2.8rem;align-items:center}
+  #tianv11portfolio .model-title>p:first-of-type{grid-column:1;grid-row:2}
+  #tianv11portfolio .model-title nav{grid-column:2;grid-row:1;margin:0;column-gap:1.25rem}
+  #tianv11portfolio .model-title .ed-kicker{grid-column:2;grid-row:2}
+}
+body.v-app #tianv11portfolio .flow>#work{padding:1rem 0 0}
+#tianv11portfolio :is(#work,#scenarios,#insights,#about){scroll-margin-top:5rem}
+#tianv11portfolio #work h2,#tianv11portfolio #insights h2,#tianv11portfolio #about h2{
+  margin:0;font:500 clamp(1.55rem,3vw,2.1rem)/1.3 var(--serif);letter-spacing:-.02em
+}
+#tianv11portfolio:lang(zh) :is(#work,#insights,#about) h2{font-family:var(--tl-font);font-weight:650;letter-spacing:0}
+#tianv11portfolio .pill{font-size:.9rem}
+#tianv11portfolio #work>.bar{background:transparent}
+#tianv11portfolio #work>p{max-width:80ch;margin-top:.5rem}
+#tianv11portfolio .pricing{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:start;gap:clamp(1.6rem,4cqw,3rem);padding:clamp(1rem,2.35cqw,1.7rem);
+  margin-top:1.25rem;background:var(--paper2);border-color:var(--edge)
+}
+#tianv11portfolio .pricing :is(label,small){color:var(--shade)}
+#tianv11portfolio .pricing h3,#tianv11portfolio #scenarios h3{font-size:1.2rem;line-height:1.4;margin:0}
+#tianv11portfolio .pricing .input-row{
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(6rem,36%);
+  border-top:1px solid var(--edge);margin-top:.85rem;padding-top:.8rem;gap:0 .7rem
+}
+#tianv11portfolio .input-row label{font-weight:600;line-height:1.37;color:var(--tl);font-size:1rem}
+#tianv11portfolio .input-row input[type=number]{
+  margin:0;min-height:44px;border:1px solid var(--shade);font-size:1.08rem;padding:.55rem;text-align:right;
+  font-variant-numeric:tabular-nums
+}
+#tianv11portfolio .input-row input[aria-invalid=true]{border:2px solid var(--amber)}
+#tianv11portfolio .input-row input[type=range]{grid-column:1/-1;min-height:44px;margin:0}
+#tianv11portfolio .input-row small{font-size:.9rem;grid-column:1/-1;line-height:1.34}
+#tianv11portfolio .result{align-self:stretch;background:var(--tl-bg);border-radius:.5rem;padding:1.1rem 1.35rem}
+#tianv11portfolio .result .num{
+  color:var(--main);font:600 clamp(1.8rem,4cqw,2.45rem)/1.3 var(--tl-font);letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;margin:.24rem 0
+}
+html[data-tl-big] body #tianv11portfolio .pricing .result [data-volume]{font-size:clamp(2rem,4.5cqw,2.6rem)!important}
+#tianv11portfolio .pricing .keys{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:.75rem 0 .45rem}
+#tianv11portfolio .keys span{font-size:.96rem}
+#tianv11portfolio .keys span+span::before{height:0;background:transparent;border-top:3px dashed var(--amber)}
+#tianv11portfolio .pricing [data-chart]{height:auto;display:block}
+#tianv11portfolio .pricing :is([data-delta],[data-answer]){font-size:1rem;margin:0;color:var(--shade)}
+#tianv11portfolio .pricing [data-errors]{margin:.7rem 0 0;font-size:1rem;color:var(--tl);font-weight:600}
+#tianv11portfolio #scenarios{padding:1.5rem 0 1.25rem}
+#tianv11portfolio #scenarios p{font-size:1rem;max-width:80ch;margin:.6rem 0 .8rem}
+#tianv11portfolio .scenario-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+#tianv11portfolio .scenario-actions [data-export]:enabled{background:var(--main);color:var(--cta);border-color:transparent}
+#tianv11portfolio .scenario-actions [data-export]:enabled:hover{filter:brightness(.94)}
+#tianv11portfolio :is(button,summary){min-height:44px;font-size:1rem}
+#tianv11portfolio button:disabled{color:var(--shade);background:var(--paper2);cursor:default;border-style:dashed}
+#tianv11portfolio :is(button,input,summary):focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+#tianv11portfolio #scenarios table{
+  margin-top:1rem;width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.45;font-size:1rem;font-variant-numeric:tabular-nums
+}
+#tianv11portfolio #scenarios :is(th,td){padding:.7rem .85rem;border-bottom:1px solid var(--edge);text-align:end}
+#tianv11portfolio #scenarios :is(th,td):first-child{text-align:start;width:41%}
+#tianv11portfolio #scenarios thead{background:var(--paper2)}
+#tianv11portfolio #scenarios tbody th{font-weight:500}
+#tianv11portfolio #scenarios tbody td:last-child{font-weight:600;color:var(--main)}
+#tianv11portfolio #scenarios [data-notice]{color:var(--main)}
+#tianv11portfolio #scenarios [data-notice]:empty{display:none}
+#tianv11portfolio #work>details{padding:.55rem 0}
+@container(max-width:780px){
+  #tianv11portfolio .pricing{grid-template-columns:minmax(0,1fr);gap:1rem}
+  #tianv11portfolio .pricing .input-row{grid-template-columns:minmax(0,1fr) minmax(6rem,35%);gap:0 .55rem}
+  #tianv11portfolio .input-row small{grid-area:2/1}
+  #tianv11portfolio .input-row input[type=number]{grid-area:1/2/3/3}
+  #tianv11portfolio .input-row input[type=range]{grid-row:3}
+  #tianv11portfolio .pricing .input-row{margin-top:.32rem;padding-top:.55rem}
+  #tianv11portfolio .result{padding:.95rem}
+  #tianv11portfolio #scenarios :is(th,td){padding:.65rem .35rem}
+  #tianv11portfolio #scenarios :is(th,td):first-child{width:38%}
+  #tianv11portfolio .pricing h3{font-size:1.05rem}
+}
+@container(max-width:430px){
+  #tianv11portfolio section.model-title{padding:.35rem 0 1rem}
+  #tianv11portfolio .model-title nav{gap:.15rem .95rem}
+  #tianv11portfolio .pricing{background:var(--tl-bg);margin:1rem 0 0;gap:.5rem;padding:.8rem 0;border-inline:0;border-radius:0}
+  #tianv11portfolio .result{padding:.85rem .72rem;background:var(--paper2)}
+  #tianv11portfolio .scenario-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  #tianv11portfolio .scenario-actions button{padding:.5rem}
+  #tianv11portfolio .scenario-actions button:last-child{grid-column:1/-1}
+  #tianv11portfolio #scenarios table{font-size:.94rem}
+  #tianv11portfolio #scenarios :is(th,td){padding:.6rem .25rem}
+  #tianv11portfolio #scenarios thead th{font-size:.88rem}
+}
+@media print{
+  #tianv11portfolio :is(.scenario-actions,button,input[type=range],.model-title nav){display:none}
+  #tianv11portfolio .pricing,#tianv11portfolio #scenarios{break-inside:avoid}
+}

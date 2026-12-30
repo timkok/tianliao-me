@@ -50,7 +50,9 @@ body{margin:0}
 #tianv11life .rail small{padding:0 10px 8px;letter-spacing:.08em;font:600 .76rem/1.6 ui-monospace,monospace}
 #tianv11life nav{display:grid;gap:6px;padding:0}
 #tianv11life nav button{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:12px 14px;line-height:1.2;border:0;color:var(--soft);font-size:1rem;font-weight:500;white-space:nowrap}
-#tianv11life nav button:is(:hover,.chosen){color:var(--main);background:var(--hover);font-weight:650}
+#tianv11life nav button:is(:hover,.chosen){color:var(--main);background:var(--hover)}
+/* Keep the hit area fixed when a label sits at the end of a row. */
+#tianv11life nav button.chosen span{text-decoration:underline 2px;text-underline-offset:.24em}
 #tianv11life nav svg, #tianv11life .tiny svg{width:20px;height:20px;flex-shrink:0}
 #tianv11life .person{margin-top:auto;border-top:1px solid var(--rule);padding:16px 6px 0;display:flex;align-items:center;gap:12px}
 #tianv11life .avatar{display:grid;place-items:center;width:37px;height:37px;background:var(--hover);color:var(--main);border-radius:50%;font-weight:700}
@@ -109,6 +111,8 @@ body{margin:0}
 #tianv11life footer{font-size:.875rem;border-top:1px solid var(--rule);padding:15px 0 28px}
 #tianv11life footer button{font-size:.875rem;background:transparent;border-color:transparent;color:var(--soft);padding:5px 8px}
 #tianv11life [role=alert]{color:light-dark(#922d25,#ffc3b4);background:light-dark(#fff0ec,#442013);padding:15px;border-radius:10px;margin:12px 0}
+#tianv11life [aria-invalid=true]{border-color:light-dark(#922d25,#ffc3b4)}
+#tianv11life #life-amount-error{margin:8px 0 0;padding:10px 12px;font-size:1rem;line-height:1.5}
 #tianv11life .art{position:relative;overflow:hidden;background:#174f41;color:#fff;padding:28px;border-radius:18px}
 #tianv11life .art h1{z-index:1;position:relative;font-size:1.86rem}
 #tianv11life .art p{margin-top:8px;font-size:.956rem;color:#e1f4ea;position:relative;z-index:1}
@@ -166,7 +170,7 @@ body{margin:0}
 #tianv11life .workspace{padding:0 13px}
 #tianv11life .rail{padding:15px 13px 0}
 #tianv11life .logo svg{width:29px}
-#tianv11life nav button{font-size:.9rem;padding:7px;min-height:37px}
+#tianv11life nav button{font-size:.9rem;padding:7px;min-height:44px}
 #tianv11life nav svg{display:none}
 #tianv11life button{min-height:40px;padding:8px 12px}
 #tianv11life .row{gap:10px}

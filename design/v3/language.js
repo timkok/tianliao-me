@@ -19,10 +19,36 @@
   try{saved=localStorage.getItem('tl-lang')}catch{}
   const valid=s=>s==='en'||s==='zh';
   const preferred=valid(params.get('lang'))?params.get('lang'):valid(saved)?saved:null;
-  // A ?lang= link is an explicit choice: keep it for the next page, as the toggle does.
-  if(valid(params.get('lang'))&&params.get('lang')!==saved)try{localStorage.setItem('tl-lang',params.get('lang'))}catch{}
-  let lang=preferred||(html.lang.startsWith('zh')?'zh':'en');
-  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h2,.tl-cases [data-user-content]';
+  // The templates have different source languages. A first visit should use the same
+  // display language throughout the site, without saving an inferred preference.
+  const browserLanguage=[...(navigator.languages||[]),navigator.language]
+    .map(tag=>String(tag).toLowerCase().split('-')[0]).find(valid);
+  let lang=preferred||browserLanguage||'en';
+  let carry=false;
+  function remember(){
+    try{localStorage.setItem('tl-lang',lang);carry=localStorage.getItem('tl-lang')!==lang}
+    catch{carry=true}
+  }
+  if(valid(params.get('lang'))&&params.get('lang')!==saved)remember();
+  // When a browser declines storage, carry only the explicit choice on internal page links.
+  // Never copy search terms, fragments, filenames, or data from the current page.
+  function carryLanguage(event){
+    if(!carry||event.defaultPrevented)return;
+    const link=event.target.closest?.('a[href]:not([download])');
+    if(!link)return;
+    const raw=link.getAttribute('href');
+    if(!raw||raw.startsWith('#'))return;
+    let next;
+    try{next=new URL(raw,location.href)}catch{return}
+    if(next.origin!==location.origin||!next.pathname.endsWith('/')||next.pathname.startsWith('/members/')||
+       next.searchParams.has('lang')||next.pathname===location.pathname)return;
+    const target=next.pathname+(next.search?next.search+'&':'?')+'lang='+lang+next.hash;
+    link.setAttribute('href',target);
+    setTimeout(()=>{if(link.getAttribute('href')===target)link.setAttribute('href',raw)},0)
+  }
+  document.addEventListener('click',carryLanguage);
+  document.addEventListener('auxclick',carryLanguage);
+  const skip='[data-source-text],#v-total,script,style,noscript,textarea,input,pre,code,[contenteditable],.tl-logo,[data-lang-toggle],#tianv11lab,#tianv11life,#print-body,#print-title,#print-sheet,.file-info strong,.file-row b,.file-row strong,[data-user-content],.file-name,.pdf-name,.v3-hero h1,.v3-motto,.v3-hero>div>p[lang],.tl-sources cite,.tl-summary,.ed-topic small[lang],#contact h2,.v-gate>span:first-of-type,.v-gate>strong,.ed-topic h3[data-en],.tl-cases [data-user-content]';
   function translate(text){
     const k=clean(text),v=vocab[lang];
     if(lang==='en'){
@@ -123,7 +149,7 @@
     for(let n=tree.nextNode();n;n=tree.nextNode())textNode(n);
     const nodes=[el,...el.querySelectorAll('[placeholder],[aria-valuetext],[aria-label],[title],img[alt]')];
     for(const target of nodes){
-      if(target.closest('[data-lang-toggle],#tianv11lab,#tianv11life,[data-user-content]'))continue;
+      if(target.closest('[data-lang-toggle],[data-tl-large],#tianv11lab,#tianv11life,[data-user-content]'))continue;
       let map=attrs.get(target)||{};
       for(const key of ['placeholder','aria-label','aria-valuetext','title','alt']){
         if(!target.hasAttribute(key))continue;
@@ -175,16 +201,26 @@
   function apply(save){
     observer.disconnect();
     if(save){
-      try{localStorage.setItem('tl-lang',lang)}catch{}
+      remember();
       const u=new URL(location.href);
-      if(u.searchParams.has('lang')){u.search=u.search.replace(/([?&]lang=)[^&]*/g,(_,key)=>key+lang);history.replaceState(history.state,'',u)}
+      if(u.searchParams.has('lang')||carry){
+        u.search=u.searchParams.has('lang')?u.search.replace(/([?&]lang=)[^&]*/g,(_,key)=>key+lang)
+          :(u.search?u.search+'&':'?')+'lang='+lang;
+        history.replaceState(history.state,'',u)
+      }
     }
     syncDemo();
     html.lang=lang==='en'?'en':'zh-CN';
     html.dataset.language=lang;
     button.textContent=lang==='en'?'中文':'EN';
     button.lang=lang==='en'?'zh-CN':'en';
-    button.setAttribute('aria-label',lang==='en'?'切换到中文':'Switch to English');
+    button.setAttribute('aria-label',lang==='en'?'中文 · 切换到中文':'EN · Switch to English');
+    const large=document.querySelector('[data-tl-large]');
+    if(large){
+      large.querySelector('span').lang=html.lang;
+      large.title=lang==='en'?'Large text':'大字模式';
+      large.setAttribute('aria-label',lang==='en'?'A+ · Large text':'大字模式');
+    }
     document.dispatchEvent(new Event('tl:language'));
     localize(document.body);
     const row=readers[document.body.dataset.record];
@@ -195,6 +231,13 @@
     }else document.title=roadTitle();
     for(const a of document.querySelectorAll('a[href^="/lab/?lang="],a[href^="/life/?lang="]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash
+    }
+    for(const link of document.querySelectorAll('[data-tian-lab]')){
+      link.href='https://tianliao.dev/?lang='+lang+'#/tools';
+    }
+    for(const heading of document.querySelectorAll('.ed-topic h3[data-en]')){
+      heading.textContent=heading.dataset[lang];
+      heading.lang=html.lang;
     }
     document.querySelectorAll('.v-family').forEach(n=>n.lang=html.lang);
     // Entry cards: the large title uses the page language, the small label the other one.

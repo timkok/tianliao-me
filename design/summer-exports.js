@@ -6,10 +6,14 @@ const downloadLocal=(name,mime,text)=>{
 function exportRows(){return view==='compare'?[...comparison].map(i=>camps.find(x=>x.id===i)):current}
 const useEnglish=()=>document.documentElement.lang==='en';
 const exportLabel=s=>useEnglish()?(window.tlToolText?.(s,'en')??s):s;
+function exportSource([key,,archive]){
+ if(!archive)return links[key];
+ return (useEnglish()?'PDF unavailable. Publisher website ':'原 PDF 失效。发布机构网站 ')+links[key]
+}
 function csvData(rows){
  const cell=v=>{let s=String(v??'');if(/^\s*[+\-=@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  const header=useEnglish()?['Activity','City','Dates as listed','Registration status','Ages as listed','Last checked','Sources','Link']:['项目','城市','日期原文','报名状态','适合年龄','资料核对','活动出处','本页'];
- return '\ufeff'+[header,...rows.map(x=>[exportLabel(x.name),exportLabel(x.city),exportLabel(x.time),statusOf(x).split(' · ').map(exportLabel).join(' · '),x.age,'2026-12-13',x.sources.map(([key])=>links[key]).filter(Boolean).join(' '),location.origin+'/summer/#'+x.id])].map(r=>r.map(cell).join(',')).join('\r\n')
+ return '\ufeff'+[header,...rows.map(x=>[exportLabel(x.name),exportLabel(x.city),exportLabel(x.time),statusOf(x).split(' · ').map(exportLabel).join(' · '),x.age,'2026-12-13',x.sources.map(exportSource).filter(Boolean).join(' '),location.origin+'/summer/#'+x.id])].map(r=>r.map(cell).join(',')).join('\r\n')
 }
 function calendarFile(rows){
  const stamp=new Date().toISOString().replaceAll('-','').replaceAll(':','').slice(0,15)+'Z';

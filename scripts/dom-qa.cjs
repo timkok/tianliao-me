@@ -11,11 +11,12 @@ const rows=JSON.parse(file('collection.json'));
 const wait=()=>new Promise(ok=>setTimeout(ok,4));
 const format=c=>'"'+String(c??'').replace(/"/g,'""').replaceAll('\n',' ')+'"';
 function csv(name,h,body){put(out+'/'+name,'\ufeff'+[h,...body].map(row=>row.map(format).join(',')).join('\n')+'\n')}
-async function open(url,deny=false){
+async function open(url,deny=false,{fullDictionary=false,clockAt}={}){
  const errors=[],skipped=[],vc=new VirtualConsole();
  vc.on('jsdomError',e=>{if(!/CSS stylesheet/.test(e.message))errors.push(e.message)});
  const dom=new JSDOM(file(url.split(/[?#]/)[0]+'index.html'),{url:origin+url,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window;
+ if(clockAt!==undefined)w.Date.now=()=>clockAt;
  const d=w.document;
  w.matchMedia=()=>({matches:false,addEventListener(){},addListener(){}});
  w.HTMLElement.prototype.scrollIntoView=w.scrollTo=()=>{};
@@ -30,7 +31,8 @@ async function open(url,deny=false){
  w.addEventListener('error',e=>errors.push(e.message));
  // Classic body scripts run before deferred head scripts. ES modules need a browser.
  for(const t of [...d.scripts].sort((a,b)=>Number(a.defer)-Number(b.defer))){
-  const p=new URL(t.src).pathname;
+  const src=new URL(t.src).pathname;
+  const p=fullDictionary&&src==='/v3/entry-labels.js'?'/v3/lexicon.js':src;
   if(t.type==='module'||p==='/photo/page.js'&&!w.CanvasRenderingContext2D){skipped.push(p);continue}
   if(/\/(pdf-lib|opencc)[^/]*\.js$/.test(p)){skipped.push(p);continue}
   try{require('node:vm').runInContext(file(p),dom.getInternalVMContext(),{filename:p})}catch(e){errors.push(p+' '+e.message)}
@@ -56,11 +58,17 @@ function capture(o){
 function testNav(s){
  return s.nav===(s.lang==='zh'?'工作|研究|工具箱|家庭|关于|私人专区':'Work|Research|Tools|Family|About|Private')
 }
+// Compare both languages at the same instant. Live clocks can tick between captures.
+// Leave the default open() path and the actual /time/ tool on the real clock.
+function openForRoundTrip(url){
+ const clockAt=new URL(url,origin).pathname==='/time/'?Date.UTC(2026,0,15,15,59,59):undefined;
+ return open(url,false,{clockAt});
+}
 async function check(){
  let log=[],images=[],untranslated={},miss={},bad=0;
  const chosen=process.argv.slice(2);
  for(const url of (chosen.length?chosen:pages)){
-  const o=await open(url+'?lang=en&probe=a%2Bb%20c#main');
+  const o=await openForRoundTrip(url+'?lang=en&probe=a%2Bb%20c#main');
   const {one,d,w,errors,skipped,toggle}=o;
   const snaps=[];
   for(let i=0;i<4;i++){
@@ -104,4 +112,4 @@ async function check(){
  if(bad)process.exitCode=1
 }
 if(require.main===module)check().catch(e=>{console.error(e);process.exitCode=1});
-module.exports={open,wait,capture,csv,rows,file,pages};
+module.exports={open,openForRoundTrip,wait,capture,csv,rows,file,pages};

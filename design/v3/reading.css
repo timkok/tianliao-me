@@ -1,0 +1,98 @@
+/* A note keeps its authored sections. The index is part of the reading flow. */
+.read :is(h2[id],#evidence){scroll-margin-top:5rem}
+.read :is(h2[id],#evidence):target{border-inline-start:3px solid var(--indigo);padding-inline-start:.72rem}
+.read .tl-outline{
+  display:flex;align-items:start;flex-wrap:wrap;column-gap:1.2rem;
+  font:550 1rem/1.45 var(--tl-font);margin:1.1rem 0 1rem;border-block:1px solid var(--edge)
+}
+.read .tl-outline details,.read .tl-outline summary,.read .tl-outline a{
+  padding:0;margin:0;border:0;background:transparent;color:var(--indigo);
+  text-decoration:none;font:inherit;overflow-wrap:anywhere;min-height:44px
+}
+.read .tl-outline summary,.read .tl-outline a{padding:.7rem 0;display:inline-flex;gap:.6rem;align-items:center;cursor:pointer}
+.read .tl-outline summary::before{content:"";width:.43rem;height:.43rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.read .tl-outline summary::-webkit-details-marker{display:none}
+.read .tl-outline details[open]{flex-basis:100%}
+.read .tl-outline details[open] summary::before{transform:translateY(-.13rem) rotate(45deg)}
+.read .tl-outline details div{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;
+  background:var(--paper2);padding:.5rem 1rem;border-radius:.4rem;counter-reset:headings
+}
+.read .tl-outline details a::before{
+  counter-increment:headings;content:counter(headings,decimal-leading-zero);
+  flex:none;white-space:nowrap;align-self:flex-start;
+  font:500 .87rem/1.65 var(--tl-font);font-variant-numeric:tabular-nums;color:var(--shade)
+}
+.read .tl-outline :is(summary,a):hover{text-decoration:underline;text-underline-offset:.24em}
+.read .tl-outline+section.ed-viz{margin-top:1rem}
+.read .ed-viz{border-radius:0 0 .5rem .5rem;overflow-wrap:anywhere}
+.read .ed-viz [role=group]{display:grid;grid-template-columns:minmax(0,1fr);gap:.52rem;margin:1rem 0 .6rem}
+.read .ed-viz [data-figure]{
+  width:100%;padding:.7rem .85rem;border:2px solid var(--edge);background:var(--tl-bg);border-radius:.45rem;
+  color:var(--tl);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem;
+  text-align:left;line-height:1.45;font-size:1rem
+}
+.read .ed-viz [aria-pressed=true]{border-color:var(--indigo)}
+/* The generic legacy pressed-button fill has too little contrast with the numeric label. */
+html[data-theme=dark] .read .ed-viz [data-figure][aria-pressed=true]{background:var(--tl-bg);color:var(--tl)}
+.read .ed-viz [data-figure] b{font-size:1.1rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.read .ed-viz [data-figure][aria-pressed=true] b{color:var(--indigo)}
+.read .ed-viz [data-figure][aria-pressed=true] .figure-label{font-weight:650}
+.read .ed-viz [data-figure] svg{grid-column:1/-1;height:13px;display:block}
+.read .ed-viz [aria-pressed=false] svg rect+rect{fill:var(--shade)}
+.read .ed-viz output{
+  padding:.5rem 0 .5rem 1rem;border-inline-start:.22rem solid var(--indigo);line-height:1.65;
+  font-size:1rem;font-weight:550;margin:.9rem 0;color:var(--tl);white-space:normal
+}
+.read .ed-viz p{font-size:1rem;line-height:1.73}
+.read .ed-viz small{display:block;font-size:.94rem}
+.read :is(.tl-outline a,.tl-outline summary,.ed-viz button):focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.read .tl-sources .tl-ref-title{line-height:1.6}
+.read .tl-sources li{padding-bottom:.5rem}
+.read>p:not([class]){line-height:1.85;text-wrap:pretty}
+.read:lang(en)>p:not([class]){line-height:1.77}
+@media(max-width:580px){
+  .read .tl-outline{column-gap:.98rem}
+  .read .tl-outline details div{grid-template-columns:minmax(0,1fr)}
+  .read .ed-viz [data-figure]{gap:.45rem;padding:.6rem .7rem}
+  .read .ed-viz [data-figure] b{font-size:1rem}
+}
+html[data-tl-big] .read .ed-viz [data-figure] b{font-size:1.25rem}
+@media(max-width:400px){
+  html[data-tl-big] .read .ed-viz [data-figure]{grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active){
+  .read .ed-viz [data-figure][aria-pressed=true]{outline:2px solid Highlight}
+}
+@media print{
+  .read .tl-outline{display:none}
+  .read .ed-viz [data-figure]{display:grid!important;border:1pt solid currentColor}
+  .read .ed-viz [data-figure] svg{display:none}
+  .read .ed-viz{break-inside:avoid}
+}
+
+/* The original is the default before a language has been selected, including without scripts. */
+html[data-language=en] .read .tl-repeated-title,
+.read .tl-parallel,.read .tl-passage > [lang=en]{display:none}
+html[data-language=en] .read .tl-passage > [lang=zh-CN]{display:none}
+html[data-language=en] .read .tl-passage > [lang=en]{display:inline}
+.read .tl-passage{min-inline-size:0;overflow-wrap:anywhere}
+@supports selector(:has(input:checked)){
+  html[data-language=en] .read .tl-parallel{
+    display:flex;align-items:center;gap:.65rem;width:fit-content;max-width:100%;
+    font:550 .94rem/1.5 var(--tl-font);min-height:44px;margin:.8rem 0 1rem;
+    padding:.6rem .85rem;color:var(--indigo);background:var(--paper2);
+    border:1px solid var(--edge);border-radius:.45rem;cursor:pointer
+  }
+  .read .tl-parallel input{
+    box-sizing:border-box;flex:none;appearance:auto;accent-color:var(--indigo);
+    margin:0;padding:0;width:24px;height:24px;min-width:0;min-height:0
+  }
+  .read .tl-parallel:focus-within{outline:.18rem solid var(--indigo);outline-offset:3px}
+  html[data-language=en] .read:has(.tl-parallel input:checked) .tl-passage > [lang=zh-CN]{
+    display:block;margin-block:0 .35rem;padding-inline-start:.72rem;
+    border-inline-start:.16rem solid var(--indigo);color:var(--shade);
+    font-size:.94em;line-height:1.8
+  }
+}
+@media print{html[data-language=en] .read label.tl-parallel{display:none}}

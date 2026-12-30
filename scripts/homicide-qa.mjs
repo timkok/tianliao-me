@@ -47,7 +47,60 @@ try{
     assert.ok(m.gaps.every(g=>g>=8),'section link spacing '+lang+width+m.gaps);
    }
   }
+  // Resizing a selected flow must not cause a ResizeObserver error or lose focus.
+  const flowReady=()=>page.waitForFunction(()=>{
+   const flow=document.querySelector('#flow');
+   return flow.querySelector('svg')?.viewBox.baseVal.width===(flow.clientWidth<480?flow.clientWidth:600);
+  });
+  await page.setViewportSize({width:320,height:640});
+  await flowReady();
+  const first=page.locator('#flow [data-i="0"]');
+  await first.click();
+  for(const width of [375,320,1440,375]){
+   await page.setViewportSize({width,height:812});
+   await flowReady();
+   assert.equal(await page.locator('#flow [data-i="0"][aria-pressed=true]:focus').count(),1);
+  }
+  await first.press('Space');
+  assert.equal(await first.getAttribute('aria-pressed'),'false');
+  // Measure the painted SVG hit rectangles, not the bounding box of each group.
+  for(const width of [320,375,390]){
+   await page.setViewportSize({width,height:844});
+   if(width===375)await page.click('[data-dark]');
+   for(const [region,year] of [[0,'2021'],[1,'2025']]){
+    await page.locator('#places button').nth(region).click();
+    await page.selectOption('#year',year);
+    const marks=await page.locator('#flow').evaluate(async flow=>{
+     flow.scrollIntoView({block:'center',behavior:'instant'});
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     return [...flow.querySelectorAll('[data-i]')].map(g=>{
+      const {top,bottom,left,right,width,height}=g.querySelector('rect[fill=transparent]').getBoundingClientRect();
+      const hit=[left+1,right-1].every(x=>[top+1,bottom-1].every(y=>g.contains(document.elementFromPoint(x,y))));
+      const size=Math.min(...[...g.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().a));
+      return {top,bottom,width,height,hit,size};
+     });
+    });
+    assert.ok(marks.length&&marks.every((m,i)=>m.hit&&m.size>=12&&m.width>=24&&m.height>=24&&(!i||marks[i-1].bottom<=m.top)),JSON.stringify(marks));
+    const last=page.locator('#flow [data-i]').last();
+    await last.click();
+    assert.equal(await last.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.inputValue('#year'),year);
+    await last.press('Space');
+    assert.equal(await last.getAttribute('aria-pressed'),'false');
+   }
+   if(width===375)await page.click('[data-dark]');
+  }
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('#places button').first().click();
+  await page.selectOption('#year','0');
+  const namesMatch=async selector=>assert.ok(await page.locator(selector).evaluateAll(nodes=>
+   nodes.length>0&&nodes.every(n=>n.getAttribute('aria-label')?.includes(n.textContent.trim()))
+  ),'Visible data must be part of the accessible name: '+selector);
+  await namesMatch('#flow [data-i]');
+  await namesMatch('#matrix [data-key]');
   await page.locator('#flow [data-i="0"]').press('Enter');
+  assert.equal(await page.locator('#flow [data-i="0"][aria-pressed=true]:focus').count(),1);
+  await namesMatch('#flow [data-i]');
   assert.match(await page.innerText('#hint'),/高亮|Highlighting/);
   await page.click('#reset');
   for(const [i,total] of [[0,'26,152'],[1,'1,506']]){
@@ -67,6 +120,8 @@ try{
    }
   }
   await page.click('[data-key="03"]');
+  await namesMatch('#matrix [data-key]');
+  assert.equal(await page.locator('#matrix [data-key="03"][aria-pressed=true]:focus').count(),1);
   const pending=page.waitForEvent('download');
   await page.click('#csv');
   const csv=readFileSync(await (await pending).path(),'utf8');

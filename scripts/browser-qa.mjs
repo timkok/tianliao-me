@@ -90,6 +90,14 @@ try{
      const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname));
      assert.equal(loaded.includes('/v3/ridge.svg'),width>760,'desktop artwork request at '+width);
      assert.ok(loaded.includes('/work.svg'));
+     const art=await page.evaluate(()=>{
+      const hint=document.querySelector('link[rel=preload][as=image]');
+      const image=getComputedStyle(document.querySelector('.v3-hero'),'::after').backgroundImage;
+      return {path:new URL(hint.href).pathname,active:matchMedia(hint.media).matches,
+       priority:hint.fetchPriority,river:image.includes('/v3/river.svg')};
+     });
+     assert.deepEqual(art,{path:'/v3/river.svg',active:width<=760,priority:'high',river:width<=760});
+     assert.equal(loaded.filter(path=>path===art.path).length,Number(width<=760),'mobile artwork request at '+width);
      await homeGrid(width,'en');
     }
     await toggle();await layout(name+'-zh');await checkBrand(name+'-zh');
@@ -237,6 +245,276 @@ try{
   }
  }
  await page.setViewportSize({width:390,height:844});
+ await run('Homepage search shortcuts, keyboard selection and case-sensitive project IDs',async()=>{
+  await visit('/?lang=zh');
+  const trigger=page.locator('.tl-find [data-open-library]'),q=page.locator('.tl-search input');
+  await trigger.click();
+  await q.press('Enter');
+  assert.ok(await q.isVisible(),'empty search must not open an unrelated result');
+  assert.equal(await page.locator('#tl-index').count(),0,'no index download for shortcuts');
+  const tools=page.locator('[data-shortcuts] a');
+  assert.deepEqual(await tools.evaluateAll(links=>links.map(a=>a.pathname)),['/live/','/pdf/','/photo/','/time/']);
+  await q.press('ArrowDown');
+  assert.equal(await page.locator('[data-shortcuts] a:focus').getAttribute('href'),'/live/');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await page.locator('.tl-search input:focus').count(),1);
+  for(const [id,slug] of [['D22','can-search-recover-earlier-findings'],['d22','managing-a-research-collection']]){
+   await q.fill(id);
+   const first=page.locator('[data-hits] a').first();
+   await first.waitFor();
+   assert.equal(await first.getAttribute('href'),'/read/'+slug+'/');
+   assert.ok(await tools.first().isHidden());
+  }
+  await q.press('ArrowDown');
+  assert.equal(await page.locator('[data-hits] a:focus').getAttribute('data-record'),'d22');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.tl-find [data-open-library]:focus');
+  await toggle();
+  await page.locator('button[data-open-library]').click();
+  await q.fill('');
+  assert.equal(await tools.first().innerText(),'Weather and exchange rates');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('button[data-open-library]:focus');
+ });
+ await run('Catalog deep link, visible results, URL filters, keyboard and language',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/catalog/?lang=en&item=d22');
+  await page.waitForSelector('#sheet[open] #drawername');
+  assert.match(await page.locator('#drawername').innerText(),/Managing a research collection/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#sheet',{state:'hidden'});
+  assert.ok(await page.locator('#results .entry').count(),'a cold item link must leave a working catalog behind it');
+  await visit('/catalog/?mode=recent&lang=en#main');
+  assert.equal(new URL(page.url()).searchParams.get('mode'),'recent');
+  assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),'d22');
+  await visit('/catalog/?lang=en');
+  assert.ok((await page.locator('#results .entry').first().boundingBox()).y<700,'first mobile result');
+  await page.locator('#openmenu').click();
+  await page.waitForSelector('#side .navbtn:focus');
+  assert.ok(await page.locator('#category-close svg').isVisible());
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#side :focus').count(),1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#openmenu:focus').count(),1);
+  await page.keyboard.press('/');
+  const query=page.locator('#query');
+  assert.ok(await query.evaluate(el=>el===document.activeElement));
+  for(const id of ['D22','d22']){
+   await query.fill(id);
+   assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),id)
+  }
+  await page.locator('#results [data-star=d22]').click();
+  assert.equal(await page.locator('#results [data-star=d22]:focus').count(),1);
+  await page.locator('#catalog-filters summary').click();
+  await page.locator('#fieldV').selectOption('ai');
+  await page.locator('#catalog-filters summary').click();
+  await toggle();
+  assert.equal(await query.inputValue(),'d22');
+  assert.equal(await page.locator('#fieldV').inputValue(),'ai');
+  await page.locator('#active-fields button').click();
+  assert.equal(await page.locator('#fieldV').inputValue(),'');
+  assert.equal(await page.locator('#results .entry').first().getAttribute('data-open'),'d22');
+  await toggle();
+  await query.fill('synthetic-missing-99183');
+  assert.match(await page.locator('#results').innerText(),/No matches/);
+  await layout('catalog-no-results-en-375')
+ });
+ await run('Catalog focus after saving, removing the opener and direct item links',async()=>{
+  await page.setViewportSize({width:375,height:812});
+  await visit('/catalog/?lang=zh&q=D22');
+  const entry=page.locator('#results .entry[data-open=D22]');
+  const star=page.locator('#sheet [data-star=D22]');
+  await entry.press('Enter');
+  await star.press('Space');
+  assert.equal(await star.getAttribute('aria-pressed'),'true');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#results .entry[data-open=D22]:focus');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#results .item:has([data-open=D22]) :focus').count(),1);
+  await visit('/catalog/?mode=saved&lang=en&q=D22');
+  await entry.press('Enter');
+  await star.press('Space');
+  await page.locator('#sheet [data-close]').press('Enter');
+  await page.waitForSelector('#listname:focus');
+  assert.equal(await entry.count(),0);
+  await visit('/catalog/?lang=zh&item=D22');
+  await page.waitForSelector('#sheet[open]');
+  await page.evaluate(()=>{
+   document.getElementById('sheet').close();
+   document.getElementById('query').focus()
+  });
+  await page.waitForSelector('#panel:empty',{state:'attached'});
+  assert.equal(await page.locator('#query:focus').count(),1)
+ });
+ await run('Homepage quick links have a visible focus sequence and respect reduced motion',async()=>{
+  await page.setViewportSize({width:390,height:844});
+  await visit('/?lang=zh');
+  const links=page.locator('.tl-find a,.tl-selected a,.v-gates a');
+  await links.first().focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.tl-search[open]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.tl-search[open]',{state:'hidden'});
+  for(const link of await links.all()){
+   const check=await link.evaluate(el=>{
+    const box=el.getBoundingClientRect(),arrow=el.querySelector('.ed-go');
+    return el===document.activeElement&&getComputedStyle(el).outlineStyle!=='none'&&box.height>=44&&
+      [...el.querySelectorAll('img,svg'),el].every(t=>getComputedStyle(t).transitionDuration==='0s')&&
+      (!arrow||getComputedStyle(arrow,'::after').transitionDuration==='0s')
+   });
+   assert.ok(check,await link.getAttribute('href'));
+   await page.keyboard.press('Tab')
+  }
+  assert.equal(await page.locator('#v-slider:focus').count(),1)
+ });
+ await run('Featured projects, research topics, bilingual examples and private outbound link',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/?lang=en');
+  const featured=page.locator('.tl-selected a');
+  assert.equal(await featured.count(),3);
+  assert.ok((await featured.first().boundingBox()).y<600,'research visible before the mobile fold');
+  await toggle();
+  assert.match(await featured.first().innerText(),/检索历史报告/);
+  await featured.first().click();
+  assert.ok(new URL(page.url()).pathname.startsWith('/read/'));
+  await page.waitForSelector('#evidence:target');
+  await visit('/work/?lang=en');
+  await page.locator('.tl-places a[href="#review-time"]').click();
+  await page.waitForSelector('#review-time:target input');
+  await visit('/research/?lang=zh');
+  const topic=page.locator('.ed-topic h3').first();
+  assert.match(await topic.innerText(),/[一-龥]/);
+  await toggle();
+  assert.match(await topic.innerText(),/Health/);
+  await visit('/about/?lang=zh');
+  await page.locator('.tl-places a[href="#questions"]').click();
+  await page.waitForSelector('#questions:target a');
+  await visit('/ai-builder/?lang=en');
+  await page.locator('#buttons button').nth(2).click();
+  await page.locator('#ai-builder #toggle').click();
+  const src=await page.locator('#ai-builder #src').textContent();
+  await toggle();
+  assert.equal(await page.locator('#ai-builder #heading').textContent(),'提案 C');
+  assert.equal(await page.locator('#ai-builder #out').textContent(),src);
+  await page.locator('#ai-builder #toggle').click();
+  assert.equal(await page.locator('#ai-builder #out').textContent(),'Two agents checked the same claim.\n\nOnly one cited a source.');
+  await toggle();
+  assert.equal(await page.locator('#ai-builder #heading').textContent(),'Proposal C');
+  await visit('/tools/?lang=en&example=synthetic');
+  const lab=page.locator('[data-tian-lab]');
+  assert.equal(await lab.getAttribute('href'),'https://tianliao.dev/?lang=en#/tools');
+  assert.equal(await lab.getAttribute('referrerpolicy'),'no-referrer');
+  assert.match(await lab.getAttribute('rel'),/noreferrer/);
+  await toggle();
+  assert.equal(await lab.getAttribute('href'),'https://tianliao.dev/?lang=zh#/tools')
+ });
+ await run('Break-even reference, bilingual CSV, invalid and unprofitable scenarios',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/portfolio/?lang=en&price=45#work');
+  const field=page.locator('[data-n1]'),price=page.locator('[data-s1]');
+  const save=page.locator('[data-save]'),download=page.locator('[data-export]');
+  assert.equal(await page.locator('[data-volume]').innerText(),'67 units');
+  assert.match(await page.locator('[data-delta]').innerText(),/17 units more/);
+  await save.press('Enter');
+  assert.ok(await save.isDisabled());
+  assert.ok(await price.evaluate(n=>n===document.activeElement));
+  await field.fill('50');
+  assert.match(await page.locator('[data-delta]').innerText(),/17 units fewer/);
+  await toggle();
+  assert.equal(await field.inputValue(),'50');
+  const pending=page.waitForEvent('download');
+  await download.click();
+  const file=await pending;
+  assert.equal(file.suggestedFilename(),'break-even-scenarios.csv');
+  const csv=read(await file.path(),'utf8');
+  assert.match(csv,/对照,1000,45,30,15,67,5\r\n/);
+  assert.match(csv,/当前,1000,50,30,20,50,0\r\n/);
+  assert.equal(csv.trim().split('\n').length,3);
+  await field.fill('');
+  assert.equal(await field.getAttribute('aria-invalid'),'true');
+  assert.ok(await download.isDisabled());
+  assert.ok(await page.locator('[data-chart]').isHidden());
+  await page.locator('[data-restore]').click();
+  assert.equal(await field.inputValue(),'45');
+  await field.fill('30');
+  assert.equal(await page.locator('[data-chart] circle').count(),0);
+  assert.doesNotMatch(await page.locator('[data-table]').innerText(),/NaN|Infinity/);
+  await page.locator('[data-reset]').click();
+  assert.equal(await field.inputValue(),'50');
+  await price.press('ArrowLeft');
+  assert.equal(await field.inputValue(),'49');
+  assert.equal(new URL(page.url()).searchParams.get('price'),'45');
+  await page.reload();
+  assert.match(await page.locator('[data-table] tr:nth-child(5) td').first().innerText(),/^50/)
+ });
+ await run('Signed comparisons, keyboard activation and evidence navigation',async()=>{
+  await page.setViewportSize({width:375,height:844});
+  await visit('/read/from-actual-risk-to-perceived-risk/?lang=en#evidence');
+  const target=page.locator('[data-figure="-7.03"]');
+  const bars=await page.locator('.ed-viz svg rect+rect').evaluateAll(nodes=>
+   nodes.map(n=>[Number(n.getAttribute('x')),Number(n.getAttribute('width'))]));
+  assert.equal(bars.length,2);
+  assert.equal(bars[0][0],250);
+  assert.ok(Math.abs(bars[1][0]+bars[1][1]-250)<.02);
+  await target.press('Enter');
+  assert.match(await page.locator('.ed-viz output').innerText(),/7\.03%/);
+  await toggle();
+  assert.equal(await target.getAttribute('aria-pressed'),'true');
+  assert.match(await page.locator('.ed-viz output').innerText(),/7\.03%/);
+  await visit('/read/can-search-recover-earlier-findings/?lang=zh');
+  await page.locator('.tl-outline summary').click();
+  const link=page.locator('.tl-outline details a').first();
+  await link.click();
+  assert.equal(new URL(page.url()).hash,await link.getAttribute('href'));
+  await page.locator('.tl-outline [href="#tl-ref"]').click();
+  await page.waitForSelector('#tl-ref:target')
+ });
+ await run('Safe edges around navigation, dialogs, the model and reader',async()=>{
+  // CDP overrides CSS env() values. It does not emulate a particular handset.
+  const session=await context.newCDPSession(page);
+  const expose=insets=>session.send('Emulation.setSafeAreaInsetsOverride',{insets});
+  try{
+   for(const [width,height,top,edge,bottom,lang] of [
+    [390,844,59,0,34,'zh'],[844,390,0,59,21,'en'],[932,430,0,59,21,'zh']
+   ]){
+    await page.setViewportSize({width,height});
+    await expose({top,right:edge,bottom,left:edge});
+    async function inside(...selectors){
+     for(const sel of selectors){
+      const el=page.locator(sel).first();
+      await el.waitFor({state:'visible'});
+      const box=await el.boundingBox();
+      assert.ok(box.x>=edge-.5&&box.x+box.width<=width-edge+.5&&
+        box.y>=top-.5&&box.y+box.height<=height-bottom+.5,width+' '+sel+' '+JSON.stringify(box));
+     }
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await visit('/?lang='+lang);
+    await inside('.tl-logo','[data-menu]');
+    await page.locator('[data-menu]').click();
+    await inside('#tl-nav a:first-child','#tl-nav a:last-child');
+    await page.keyboard.press('Escape');
+    await page.locator('button[data-open-library]').click();
+    await inside('.tl-search[open]','.tl-search [data-dismiss]');
+    await page.keyboard.press('Escape');
+    await visit('/catalog/?item=D22&lang='+lang);
+    await inside('#sheet[open]','#sheet [data-close]');
+    await page.locator('#sheet [data-close]').click();
+    await inside('#openmenu','#share');
+    await page.locator('#openmenu').click();
+    await inside('#side','#category-close');
+    await page.keyboard.press('Escape');
+    await visit('/portfolio/?lang='+lang);
+    await page.locator('[data-n1]').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+    await inside('[data-n1]');
+    await visit('/read/can-search-recover-earlier-findings/?lang='+lang);
+    await inside('h1');
+   }
+  }finally{
+   await expose({top:0,right:0,bottom:0,left:0});
+   await session.detach();
+  }
+ });
  await run('survey, profile and family gate',async()=>{
   await visit('/?lang=en');
   assert.equal(await page.locator('.v-gate.green p').textContent(),'Summer activities, family trips and everyday tools.');

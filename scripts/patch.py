@@ -24,17 +24,16 @@ def patch(out):
  start=s.index("fetch('/collection.json'")
  s=s[:start]+"Promise.resolve(window.tlCollection)"+s[s.index(".then(begin)",start):]
  sub("['saved','本机收藏','star']","['saved','本机收藏','star'],['recent','最近访问','book']")
- sub("m==='home'||","m==='home'||m==='recent'&&recent().includes(x.id)||")
  sub("let flag=!!x.url","let flag=!!x.url&&!x.url.startsWith('/read/')&&!x.target")
  sub("e(note)+'</div>","e(note)+'</div><div class=\"v-meta\">'+e(({en:'English',zh:'中文',bilingual:'中英双语'})[x.language])+' · '+e(x.status)+(x.read_minutes?' · 约 '+x.read_minutes+' 分钟':'')+(x.updated_date?' · 内容更新 '+e(x.updated_date):'')+'</div>")
  sub("let base=q?items.filter(x=>matches(x.search,terms)):selection(mode);","let base=selection(mode).filter(x=>byValue(x)&&(!q||matches(x.search,terms)));")
  sub("const pending=found.filter(x=>x.access==='进行中')","const pending=$('stateV').value==='In Progress'||mode==='recent'||mode==='saved'||q?[]:found.filter(x=>x.access==='进行中')")
  sub("found=found.filter(x=>x.access!=='进行中')","found=found.filter(x=>!pending.includes(x))")
  sub("['abc','名称排序']","['new','最近内容更新'],['abc','名称排序']")
- sub("found.sort((a,b)=>order==='abc'","found.sort((a,b)=>order==='new'?(b.updated_date||'').localeCompare(a.updated_date||''):mode==='recent'&&!order?recent().indexOf(a.id)-recent().indexOf(b.id):order==='abc'")
+ sub("found.sort((a,b)=>order==='abc'","found.sort((a,b)=>order==='new'?(b.updated_date||'').localeCompare(a.updated_date||''):mode==='recent'&&!order?0:order==='abc'")
  sub("+(idlist.includes(x.id)?","+(x.featured?1800:0)+(idlist.includes(x.id)?")
 
- sub("}\nconst now=()=>"," sync($('sheet').open?track.at(-1):null);$('forgetV').hidden=!recent().length;\n}\nconst now=()=>")
+ sub("}\nconst now=()=>"," updateFields();sync($('sheet').open?track.at(-1):null);$('forgetV').hidden=!recent().length;\n}\nconst now=()=>")
  sub("const targetURL=id=>'https://tianliao.me/'+(id?'read/'+encodeURIComponent(id)+'/':'');","const targetURL=id=>id?location.origin+DB.get(id).reader:address();")
  start=s.index("  content='<h2",s.index("if(id==='share')"))
  s=s[:start]+"""  content='<h2 id="drawername">分享当前目录</h2><p class="detaildesc">网址包括搜索词与筛选条件。收藏和最近访问仅在这台设备上显示。</p><div class="ctl">'+copyBtn('','复制筛选链接')+'</div><p class="address">'+e(address())+'</p><div id="vqr"></div>';

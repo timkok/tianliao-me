@@ -43,7 +43,7 @@ const links = {
   "rar0": "https://www.rah.org.cn/content/5149",
   "rar5": "https://www.rah.org.cn/content/3730",
   "rong": "https://www.rah.org.cn/",
-  "xts": "https://jyj.gz.gov.cn/attachment/7/7997/7997213/10753408.pdf",
+  "xts": "https://jyj.gz.gov.cn/",
   "pju": "https://www.hp.gov.cn/gzhpclj/gkmlpt/content/10/10778/post_10778497.html",
   "gc": "https://volunteer.redcross.org.cn/app/opp/view.php?id=M16oiE5Bo8OiS",
   "rhou": "https://www.54cn.net/article/94435125312882689",
@@ -1494,7 +1494,12 @@ const camps = [
     "sources": [
       [
         "xts",
-        "广州市教育局 · 资源手册（印刷页码 21）"
+        "广州市教育局 · 资源手册（印刷页码 21）",
+        {
+          "path": "/attachment/7/7997/7997213/10753408.pdf",
+          "publisher": "广州市教育局网站",
+          "notice": "原 PDF 地址已失效，请向发布机构查询。"
+        }
       ]
     ],
     "group": "care",

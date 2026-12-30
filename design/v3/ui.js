@@ -24,15 +24,24 @@
   };dialog.showModal();close.focus()
  });
  document.querySelectorAll('.ed-viz').forEach(container=>{
-  const buttons=container.querySelectorAll('[data-figure]'), bar=container.querySelector('rect+rect'),d=container.dataset;
-  function select(btn){
-   const n=Number(btn.dataset.figure),half=Number(d.zero),scale=half?250:500,w=scale*Math.abs(n)/Number(d.limit);
-   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-   bar.setAttribute('width',w);
-   bar.setAttribute('x',half?(n<0?250-w:250):0);
-   container.querySelector('output').textContent=btn.dataset.caption+'　'+n.toLocaleString('en-US')+d.unit;
+  const buttons=container.querySelectorAll('[data-figure]');
+  const output=container.querySelector('output');
+  let active=buttons[0];
+  function update(){
+   const language=en()?'en':'zh-CN';
+   for(const button of buttons){
+    button.disabled=false;
+    button.setAttribute('aria-pressed',String(button===active));
+    const value=button.querySelector('[data-value-en]');
+    value.lang=language;
+    value.textContent=en()?value.dataset.valueEn:value.dataset.valueZh;
+   }
+   output.lang=language;
+   output.textContent=en()?active.dataset.explainEn:active.dataset.explainZh;
   }
-  buttons.forEach(b=>b.onclick=()=>select(b));select(buttons[0]);
+  buttons.forEach(button=>button.addEventListener('click',()=>{active=button;update()}));
+  document.addEventListener('tl:language',update);
+  update();
  });
  if($('.ed-city')){
   const update=()=>{document.querySelectorAll('[data-place]').forEach(t=>t.classList.toggle('located',t.getAttribute('href')===location.hash))};update();addEventListener('hashchange',update);

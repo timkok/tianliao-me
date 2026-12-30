@@ -112,12 +112,21 @@ function directory(){
  show('活动通讯录','<p class="sub">只列有公开联络方式的项目。未注明微信同号的手机仅作电话使用。</p><label class="search">'+icon('search')+'<input type="search" aria-label="搜索通讯录" placeholder="搜索机构、手机号或邮箱" id="addrq" value="'+E(bookQuery)+'"></label><div class="tabs">'+[['any','全部'],['wechat','微信入口'],['mailto:','邮箱'],['tel:','电话']].map(([v,l])=>'<button class="copy" data-book="'+v+'">'+l+'</button>').join('')+'</div><div id="listing"></div>');
  $('addrq').oninput=()=>{bookQuery=$('addrq').value.trim();drawDirectory()};drawDirectory()
 }
+// Preserve the original citation as text when its PDF no longer resolves.
+// Only link to the verified publisher, including in print and comparison views.
+function sourceLink([key,label,archive]){
+ const url=links[key];
+ if(!archive)return openLink(url,label);
+ return '<span lang="zh-CN" data-source-text>'+E(label)+'</span>'+
+  '<span class="act-source-note"><span>'+E(archive.notice)+'</span>'+
+  '<code>'+E(new URL(archive.path,url).href)+'</code>'+openLink(url,archive.publisher)+'</span>';
+}
 function detail(x,back=false){
  let fields=[['说明',x.state],['主办',x.org],['时间',x.time],['地点',x.place],['年龄',x.age]];
  fields[0][0]='机构';
  if(x.language)fields.push(['英语',x.language]);
  let contacts=contactData(x);
- show(x.name,(back?'<button id="backbook">返回通讯录</button>':'')+'<div class="row">'+tag(x)+mark(x)+'</div><dl class="facts">'+fields.map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v)+'</dd>').join('')+'</dl><p>'+E(x.detail)+'</p><p class="hint">'+E(x.tip)+'</p><h3>联系与报名</h3>'+(contacts.length?contacts.map(contactRow).join(''):'<p>暂未核到项目直联方式，请通过下方主办方原文查询。</p>')+'<h3>查看出处</h3><ul class="sources">'+x.sources.map(([key,name])=>'<li>'+openLink(links[key],name)+'</li>').join('')+'</ul><div class="actions"><button id="prepare" class="primary">生成咨询消息</button><button class="line" data-directory>查看通讯录</button><button class="line" data-copy="https://tianliao.me/summer/#'+E(x.id)+'">复制项目链接</button></div>');
+ show(x.name,(back?'<button id="backbook">返回通讯录</button>':'')+'<div class="row">'+tag(x)+mark(x)+'</div><dl class="facts">'+fields.map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v)+'</dd>').join('')+'</dl><p>'+E(x.detail)+'</p><p class="hint">'+E(x.tip)+'</p><h3>联系与报名</h3>'+(contacts.length?contacts.map(contactRow).join(''):'<p>暂未核到项目直联方式，请通过下方主办方原文查询。</p>')+'<h3>查看出处</h3><ul class="sources">'+x.sources.map(source=>'<li>'+sourceLink(source)+'</li>').join('')+'</ul><div class="actions"><button id="prepare" class="primary">生成咨询消息</button><button class="line" data-directory>查看通讯录</button><button class="line" data-copy="https://tianliao.me/summer/#'+E(x.id)+'">复制项目链接</button></div>');
  $('prepare').onclick=()=>inquiry(x,back);
  if(back)$('backbook').onclick=directory;
 }

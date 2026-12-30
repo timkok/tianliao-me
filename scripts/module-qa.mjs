@@ -34,6 +34,161 @@ export async function moduleChecks({page,visit,layout,run,toggle}){
   await field.fill('Example · 123');
   for(let i=0;i<2;i++){await toggle();assert.equal(await field.inputValue(),'Example · 123')}
  });
+ // Use only the synthetic local workspaces. Keep the prior suite's demo state intact.
+ const tab=async i=>{
+  const target=$('.rail [data-do=tab][data-index="'+i+'"]');
+  // Changing weight on hover can move the last tab to a new row before mousedown.
+  const bounds=()=>$('.rail [data-do=tab]').evaluateAll(buttons=>buttons.map(b=>
+   [b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight]));
+  const before=await bounds();
+  await target.click();
+  assert.equal(await target.getAttribute('aria-pressed'),'true','Expected demo tab '+i);
+  assert.deepEqual(await bounds(),before,'Tabs moved during selection of '+i);
+ };
+ const fits=async selector=>{
+  const measurements=await $(selector).evaluateAll(items=>items.map(el=>{
+   const style=getComputedStyle(el),canvas=document.createElement('canvas').getContext('2d');
+   const room=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+   const labels=el.options?[...el.options].map(opt=>opt.textContent):[el.placeholder];
+   const families=[style.fontFamily];
+   if(el.matches('[data-proj]'))families.push('"DejaVu Sans",sans-serif');
+   const widths=families.flatMap(family=>{
+    canvas.font=[style.fontWeight,style.fontSize,family].join(' ');
+    return labels.map(text=>canvas.measureText(text).width);
+   });
+   return {room,needed:Math.ceil(Math.max(...widths)),
+    height:el.getBoundingClientRect().height,font:parseFloat(style.fontSize)};
+  }));
+  assert.ok(measurements.length&&measurements.every(m=>m.room>=m.needed&&m.height>=44&&m.font>=16),JSON.stringify(measurements));
+ };
+ for(const width of [320,375])await run('Demo labels, filtering and original text at '+width,async()=>{
+  await page.setViewportSize({width,height:812});
+  await visit('/lab/?lang=en');
+  const keys=['public-demo-v1-lab','public-demo-v1-life'];
+  const saved=await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),keys);
+  try{
+   const filters=$('[data-filter]');
+   assert.deepEqual(await filters.evaluateAll(items=>items.map(el=>el.getAttribute('aria-label'))),['All programs','All reviews','All models']);
+   await fits('.filters select,.filters input');
+   assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   const picks=['Decision Science','待核实','Gemini'];
+   for(const [i,item] of picks.entries())await filters.nth(i).selectOption(item);
+   for(let i=0;i<2;i++){
+    await toggle();
+    assert.deepEqual(await filters.evaluateAll(items=>items.map(el=>el.value)),picks);
+    assert.equal(await $('[data-result]:visible').count(),1);
+    assert.match(await $('[data-body] [role=status]').innerText(),/Decision Science.*Gemini/);
+   }
+   await $('.filters').evaluate(el=>el.scrollIntoView({block:'center'}));
+   await layout('lab-filters-'+width);
+   for(const filter of await filters.all())await filter.selectOption('');
+   await $('[data-query]').fill('Coverage rates');
+   assert.equal(await $('[data-result]:visible').count(),1);
+   await $('[data-result]:visible [data-do=compare]').press('Enter');
+   await fits('[data-proj]');
+   assert.match(await $('main pre').first().textContent(),/34 qualifying/);
+   await tab(2);assert.match(await $('[data-body] .banner').first().innerText(),/Current evidence · Coverage rates/);
+   await tab(4);assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   await tab(3);
+   const note='餐饮福利';
+   await $('[name=heading]').fill('预计 1 · 额度');
+   await $('[name=text]').fill(note);
+   await $('[data-kind=prompt] button').click();
+   await toggle();await toggle();
+   assert.equal(await $('[data-body] pre').first().textContent(),note);
+   assert.match(await $('[data-body] h2').first().textContent(),/^预计 1 · 额度/);
+   const backup=JSON.parse((await download('[data-do=export]')).toString());
+   assert.equal(backup.records.prompts[0].text,note);
+   assert.equal(backup.records.projects[0].name,'市场准入 · 覆盖率预测');
+   await visit('/life/?lang=en');
+   assert.match(await $('[data-body]').innerText(),/Spruce · Primary/);
+   assert.doesNotMatch(await $('[data-body]').textContent(),/[\u4e00-\u9fff]/);
+   await tab(1);
+   const pool=$('[data-kind=entry] [name=pool]');
+   await $('[data-body] summary').first().click();
+   await pool.selectOption('2');
+   await toggle();assert.equal(await pool.inputValue(),'2');
+   await toggle();assert.equal(await pool.inputValue(),'2');
+   assert.equal(await pool.locator('option:checked').innerText(),'Travel credit');
+   await tab(4);assert.match(await $('[data-body] .banner').first().innerText(),/^Cloud Notes/);
+   await tab(3);
+   await $('[data-kind=task] [name=name]').fill(note);
+   await $('[data-kind=task] button').click();
+   await toggle();await toggle();
+   assert.equal(await $('.row h3').filter({hasText:note}).count(),1);
+   await visit('/life/?lang=en');await tab(3);
+   assert.equal(await $('.row h3').filter({hasText:note}).count(),1);
+   await $('[data-kind=task]').evaluate(el=>el.scrollIntoView({block:'center'}));
+   await layout('life-labels-'+width);
+  }finally{
+   await page.evaluate(([keys,saved])=>keys.forEach((key,i)=>saved[i]===null?localStorage.removeItem(key):localStorage.setItem(key,saved[i])),[keys,saved]);
+   await page.setViewportSize({width:390,height:844});
+  }
+ });
+ await run('Demo keyboard order and correction of a draft credit',async()=>{
+  const tabs=$('.rail [data-do=tab]');
+  const focused=el=>el.evaluate(node=>document.activeElement===node);
+  await page.setViewportSize({width:375,height:812});
+  try{
+   for(const app of ['lab','life']){
+    await visit('/'+app+'/?lang=en');
+    await tabs.nth(2).press('Enter');
+    assert.ok(await focused(tabs.nth(2)));
+    await page.keyboard.press('Tab');
+    assert.ok(await focused(tabs.nth(3)));
+    await page.keyboard.press('Space');
+    assert.ok(await focused(tabs.nth(3)));
+    const draft=$(app==='lab'?'[name=heading]':'[data-kind=task] [name=name]');
+    await draft.fill('Draft 1');
+    await tabs.nth(3).press('Enter');
+    assert.equal(await draft.inputValue(),'Draft 1');
+    await tabs.nth(1).press('Enter');
+    if(app==='lab'){
+     const project=$('[data-proj]');
+     await project.focus();await project.selectOption('1');
+     assert.ok(await focused(project));
+     assert.equal(await project.inputValue(),'1');
+    }
+   }
+   const stored=()=>page.evaluate(()=>localStorage.getItem('public-demo-v1-life'));
+   const before=await stored();
+   const field=name=>$('[data-kind=entry] [name='+name+']');
+   const quick=$('[data-do=quick]');
+   await quick.press('Enter');
+   assert.ok(await focused(field('name')));
+   await field('name').fill('Coffee');
+   await quick.press('Space');
+   assert.ok(await focused(field('name')));
+   assert.equal(await field('name').inputValue(),'Coffee');
+   for(const [key,val] of Object.entries({name:'Coffee',spent:'25',amount:'10',paid:'15'}))await field(key).fill(val);
+   await $('[data-kind=entry] button').click();
+   const error=$('#life-amount-error');
+   assert.equal(await field('paid').getAttribute('aria-invalid'),'true');
+   assert.equal(await field('paid').getAttribute('aria-describedby'),'life-amount-error');
+   assert.ok(await focused(field('paid')));
+   assert.match(await error.innerText(),/cannot exceed/);
+   await toggle();assert.match(await error.innerText(),/到账不能高于/);
+   await toggle();assert.equal(await field('name').inputValue(),'Coffee');
+   assert.equal(await field('amount').inputValue(),'10');
+   assert.equal(await field('paid').inputValue(),'15');
+   await field('paid').fill('6');
+   assert.equal(await error.count(),0);
+   assert.equal(await stored(),before);
+   await tabs.first().press('Enter');
+   for(const action of ['post','done']){
+    const list=$('[data-do='+action+']');
+    const neighbor=await list.nth(1).getAttribute('data-index');
+    await list.first().press('Enter');
+    assert.ok(await focused(list.first()));
+    assert.ok(await list.first().evaluate(node=>{
+     const r=node.getBoundingClientRect();
+     return r.top>=6&&r.bottom<=innerHeight-6;
+    }));
+    assert.equal(await list.first().getAttribute('data-index'),neighbor);
+    assert.match(await list.first().getAttribute('aria-describedby'),/^life-(entry|task)-/);
+   }
+  }finally{await page.setViewportSize({width:390,height:844})}
+ });
  await run('PDF examples, generated PDF download, re-import and merge',async()=>{
   await visit('/pdf/?lang=en');await $('#samples').click();
   await $('#images .generate:enabled').waitFor();const files=await $('#images .files > *').count();

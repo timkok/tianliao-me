@@ -11,12 +11,12 @@
 <section class="split" id="portrait" role="tabpanel" aria-labelledby="cropTab">
   <div class="panel soft stack studio">
     <div class="bar"><h2>构图预览</h2><button id="guide" aria-pressed="true">辅助线</button></div>
-    <div class="frame"><canvas tabindex="0" id="crop" width="700" height="700" aria-label="照片取景框，可拖动照片或按方向键调整位置"></canvas></div>
+    <div class="frame"><canvas tabindex="0" id="crop" aria-describedby="read" width="700" height="700" aria-label="照片取景框，可拖动照片或按方向键调整位置"></canvas></div>
     <p class="hint" id="guideNote">虚线从上到下依次为头顶、下巴，竖线为中线。对齐后可关闭辅助线。</p>
-    <div class="rail"><button class="button" id="pick">选择照片</button><button id="reset">重置构图</button><button id="clear">清除</button></div>
+    <div class="rail"><button class="button" id="pick" aria-describedby="read">选择照片</button><button id="reset">重置构图</button><button id="clear">清除</button></div>
     <input type="file" id="file" aria-label="选择证件照片" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden>
-    <label><span class="bar">缩放 <output id="zoomLabel">100%</output></span><input type="range" id="zoom" min="100" max="450" value="100"></label>
-    <p id="read" class="status" role="status"></p>
+    <label><span class="bar">缩放 <output id="zoomLabel">100%</output></span><input type="range" id="zoom" aria-describedby="zoomLabel" min="100" max="450" value="100"></label>
+    <p id="read" data-user-content class="status" role="status"></p>
   </div>
   <div class="panel stack">
     <h2>照片规格</h2>
@@ -28,13 +28,13 @@
       <option value="custom">自定义尺寸</option>
     </select></label>
     <div id="custom" hidden class="stack">
-      <div class="group"><label>宽度（px）<input id="cw" type="number" min="20" max="4000" value="600"></label><label>高度（px）<input id="ch" type="number" min="20" max="4000" value="800"></label></div>
-      <label>文件上限（KB）<input id="cap" type="number" min="5" max="20000" value="500"></label>
+      <div class="group"><label>宽度（px）<input id="cw" aria-describedby="result" type="number" min="20" max="4000" value="600"></label><label>高度（px）<input id="ch" aria-describedby="result" type="number" min="20" max="4000" value="800"></label></div>
+      <label>文件上限（KB）<input id="cap" aria-describedby="result" type="number" min="5" max="20000" value="500"></label>
     </div>
     <div class="specs"><p class="number" id="size"></p><p id="physical"></p><p id="fileRule"></p></div>
     <div><h3>构图要求</h3><p id="heads"></p><p class="hint" id="caution"></p></div>
     <p class="hint">请在白色或浅色墙前拍摄。这里只裁切和缩放，不抠图、不换背景。请自行核对面部比例、背景与光线。</p>
-    <div class="stack exports"><button class="button wide" id="single" disabled>生成单张 JPG</button><button class="wide" id="sheet" disabled>生成 4×6 英寸冲印照</button></div>
+    <div class="stack exports"><button class="button wide" id="single" aria-describedby="result" disabled>生成单张 JPG</button><button class="wide" id="sheet" aria-describedby="sheetNote result" disabled>生成 4×6 英寸冲印照</button></div>
     <p class="hint" id="sheetNote"></p>
     <p id="result" class="status" role="status"></p>
     <div id="ready" class="stack" hidden><canvas id="proof" aria-label="下载效果预览"></canvas><a class="button wide" download id="save">下载 JPG</a></div>
@@ -43,14 +43,14 @@
 <section class="split" role="tabpanel" id="batch" aria-labelledby="batchTab" hidden>
   <div class="panel soft stack">
     <h2>批量处理图片</h2><p>选择 JPG、PNG 或 WebP 图片。每张单独处理，原文件保持不变。</p>
-    <div class="rail"><button class="button" id="add">添加图片</button><button id="removeAll">清除全部</button></div>
+    <div class="rail"><button class="button" id="add" aria-describedby="batchStatus">添加图片</button><button id="removeAll">清除全部</button></div>
     <input type="file" id="many" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-label="批量选择图片" hidden>
-    <div id="list"></div>
+    <div id="list" data-user-content></div>
   </div>
   <div class="panel stack">
     <h2>压缩设置</h2>
     <label>设置方式<select id="mode"><option value="width">按目标宽度</option><option value="bytes">按目标文件大小</option></select></label>
-    <label><span id="unit">最大宽度（px）</span><input type="number" id="target" min="1" max="8000" value="1600"></label>
+    <label><span id="unit">最大宽度（px）</span><input type="number" id="target" aria-describedby="explain batchStatus" min="1" max="8000" value="1600"></label>
     <p id="explain" class="hint">保持原比例，小图不会被放大。</p>
     <button class="button wide" id="run">开始压缩</button>
     <p class="status" id="batchStatus" role="status"></p>

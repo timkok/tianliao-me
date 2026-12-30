@@ -8,15 +8,43 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
 <title>Tian Liao · Portfolio</title>
 <meta name="description" content="Tian Liao on pharmaceutical market access, commercial analytics and applied AI. Explore an interactive break-even model.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="tianv11portfolio"><header id="home" data-part="home"><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 2H30L24 8H16V23L10 30V8H0Z"/><path fill="currentColor" d="M19 12L25 8V24H32L26 30H19Z"/></svg>Tian Liao</strong><nav class="flex" aria-label="Portfolio sections"><a href="#work">Work</a><a href="#insights">Insights</a><a href="#about">About</a><a href="/work/projects/">Projects</a></nav></header>
 <div class="pad flow"><section class="hero"><div><small>Tian Liao · Commercial analytics</small><h1>Decisions behind<br>the <em>numbers</em></h1><p>I’ve spent about 13 years in analytics, moving from environmental consulting to pharmaceutical commercial analytics.</p><p>My focus is U.S. market access, decision analytics and applied AI.</p><p>I build models that make assumptions easy to test.</p><a class="go" href="#work">Explore the model</a></div><svg data-surface viewBox="0 0 550 435" aria-hidden="true"></svg></section>
 <section class="flow" id="work" data-part="work"><div class="bar"><h2>The break-even point</h2><span class="pill">Illustrative example</span></div>
-<p>How many units would a launch need to sell to cover its costs? Adjust the inputs to compare the revenue and total cost lines.</p>
-<article class="flow"><div class="bar"><h3>Assumptions · USD</h3><button data-reset>Reset</button></div><div class="trio" data-controls></div>
-<div class="bar"><div><small>Break-even volume</small><div class="num" data-volume aria-live="polite"></div></div><div class="keys"><span>Revenue</span><span>Total cost</span></div></div><svg data-chart role="img" width="100%" viewBox="0 0 500 260"></svg><p data-answer></p></article>
+<p data-model-live hidden>How many units would a launch need to sell to cover its costs? Adjust the inputs to compare the revenue and total cost lines.</p>
+<article class="pricing" data-model-live hidden>
+ <div class="assumptions">
+  <div class="bar"><h3>Assumptions · USD</h3><button type="button" data-reset>Reset</button></div>
+  <div data-controls></div>
+  <p data-errors id="model-errors" role="status" hidden></p>
+ </div>
+ <div class="result">
+  <small>Break-even volume</small>
+  <div class="num" data-volume aria-live="polite" data-source-text></div>
+  <p data-delta data-source-text></p>
+  <div class="keys"><span>Revenue</span><span>Total cost</span></div>
+  <svg data-chart data-source-text role="img" width="100%" viewBox="0 0 500 260"></svg>
+  <p data-answer data-source-text></p>
+ </div>
+</article>
+<section id="scenarios">
+ <h3>Compare scenarios</h3>
+ <p data-model-note>The default example needs 50 sales. A price of $45 raises the target to 67. Enable JavaScript to edit assumptions.</p>
+ <div data-model-live hidden>
+ <p>Use the current values as a reference, then change an input. The reference lasts until you reset or reload this page.</p>
+ <div class="scenario-actions">
+  <button type="button" data-save disabled>Set reference</button>
+  <button type="button" data-restore disabled>Restore reference</button>
+  <button type="button" data-export disabled>Download CSV</button>
+ </div>
+ <p data-notice data-source-text role="status"></p>
+ <table><thead><tr><th scope="col">Assumptions · USD</th><th scope="col">Reference</th><th scope="col">Current</th></tr></thead>
+ <tbody data-table data-source-text></tbody></table>
+ </div>
+</section>
 <details><summary>Calculation and limitations</summary><p>Subtract variable cost from unit revenue to get the amount each sale contributes to fixed cost. Divide fixed cost by that contribution and round up to a whole unit. The dot marks the exact intersection. This example assumes constant prices, no capacity constraint and one accounting period.</p></details></section>
 <p class="viewpoint">Personal views based only on public information. These views do not represent my employer. All model inputs are illustrative.</p><section id="insights" data-part="insights" class="flow"><h2>What would change the decision?</h2><p>With the starting assumptions, a launch needs 50 sales. A $5 cut in revenue per unit moves that target to 67. Before accepting the lower price, I would ask whether the team can reach an additional 17 sales in the same period.</p></section><section id="about" data-part="about" class="flow"><h2>About Tian</h2><p>I start with a practical question. In this example, how much more would a team need to sell to absorb a price cut?</p><p><a href="/work/projects/">Browse all projects and field notes</a></p><div class="profile-contact"><span>LinkedIn <small>Coming soon</small></span><span>Email <small>Coming soon</small></span></div></section><footer><a href="/work/">Tian Liao · Work &amp; Research</a> <a href="#home">Back to top</a></footer></div></div><script src="model.js"></script><script src="interface.js"></script>
 </body></html>

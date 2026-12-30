@@ -29,12 +29,36 @@ function tlReviewText(t,lang) {
  document.addEventListener('click',e=>{let a=e.target.closest('a[data-record]');if(a)remember(a.dataset.record)});
  if(search){
   const box=search.querySelector('input'), hits=$('[data-hits]'),link=$('[data-library]');
+  const shortcuts=search.querySelector('[data-shortcuts]'),status=search.querySelector('[role=status]');
+  const norm=t=>t.toLowerCase().normalize('NFKC').replace(/[\s·_.—-]+/g,'');
+  let failed=false;
   const refresh=()=>{
-   const q=box.value.trim(),norm=t=>t.toLowerCase().normalize('NFKC').replace(/[\s·_.—-]+/g,''),terms=q.split(/\s+/).map(norm);
-   link.href='/catalog/'+(q?'?q='+encodeURIComponent(q):'');
-   if(!window.tlIndex)return;
+   const q=box.value.trim(),key=norm(q);
    hits.replaceChildren();
-   for(const [title,zh,url,keys,id,labelEN,labelZH] of window.tlIndex.filter(a=>terms.every(t=>norm(a.join(' ')).includes(t))).sort((a,b)=>Number(norm(b[0]+b[1]).includes(norm(q)))-Number(norm(a[0]+a[1]).includes(norm(q)))).slice(0,7)){
+   status.textContent='';
+   shortcuts.hidden=!!key;
+   link.href='/catalog/'+(key?'?q='+encodeURIComponent(q):'');
+   if(!key)return;
+   if(!window.tlIndex){
+    if(failed){
+     hits.textContent=en()?'Search unavailable. Open the text directory below.':'搜索暂时不可用，请打开下方文字版目录。';
+     link.href='/catalog/all/';
+    }else if(!$('#tl-index')){
+     const sc=document.createElement('script');sc.src='/v2/index.js';sc.id='tl-index';sc.onload=refresh;
+     sc.onerror=()=>{failed=true;sc.remove();refresh()};document.head.append(sc)
+    }
+    if(!failed)hits.textContent=en()?'Searching…':'正在搜索…';
+    status.textContent=hits.textContent;
+    return;
+   }
+   const terms=q.split(/\s+/).map(norm);
+   // Saved IDs are case-sensitive. D22 and d22 refer to different projects.
+   const rank=a=>a[4]===q?3:[a[0],a[1]].some(t=>norm(t)===key)?2:Number(norm(a[0]+a[1]).includes(key));
+   const matches=window.tlIndex.filter(a=>{
+    const text=norm(a.join(' '));
+    return terms.every(t=>text.includes(t));
+   }).sort((a,b)=>rank(b)-rank(a)).slice(0,7);
+   for(const [title,zh,url,keys,id,labelEN,labelZH] of matches){
     const a=document.createElement('a');a.href=url;a.textContent=en()?title:zh;if(id)a.dataset.record=id;
     if(labelEN){
      const badge=document.createElement('span');badge.className='tl-data';
@@ -43,6 +67,7 @@ function tlReviewText(t,lang) {
     hits.append(a)
    }
    if(!hits.children.length)hits.textContent=en()?'No matching projects. Try a shorter phrase.':'没有匹配的项目，请换个关键词。';
+   status.textContent=hits.children.length?(en()?'Results shown: '+matches.length:'显示 '+matches.length+' 条结果'):hits.textContent;
   }
   document.addEventListener('tl:language',()=>{if(search.open)refresh()});
   let returnTo;
@@ -62,23 +87,35 @@ function tlReviewText(t,lang) {
   });
   search.addEventListener('close',restoreSearchFocus);
   const open=e=>{
+   if(e?.currentTarget?.matches('a')){
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!search.showModal)return;
+    e.preventDefault();
+   }
    if(search.open)return;
    returnTo=e?.currentTarget||document.activeElement;
    if(returnTo===document.body||returnTo===document.documentElement)returnTo=$('[data-search]');
-   fold(false);search.showModal();box.focus();
-   if(!window.tlIndex&&!$('#tl-index')){
-    const sc=document.createElement('script');sc.src='/v2/index.js';sc.id='tl-index';sc.onload=refresh;
-    sc.onerror=()=>{hits.textContent=en()?'Open the text directory.':'请打开文字版目录。';link.href='/catalog/all/';sc.remove()};document.head.append(sc)
-   }else refresh()
+   failed=false;fold(false);refresh();search.showModal();box.focus();
   };
   const missing=$('[data-missing-search]');
   if(missing)missing.onsubmit=e=>{
    e.preventDefault();
    box.value=missing.querySelector('input').value.trim();open()
   };
-  $('[data-search]').onclick=open; $('[data-open-library]')?.addEventListener('click',open);
+  $('[data-search]').onclick=open; $$('[data-open-library]').forEach(el=>el.addEventListener('click',open));
   $('[data-dismiss]').onclick=closeSearch;search.onclick=e=>{if(e.target===search)closeSearch()};
-  box.oninput=refresh;box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)(hits.querySelector('a')||link).click()};
+  box.oninput=refresh;
+  search.addEventListener('keydown',e=>{
+   if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   if(e.target===box&&e.key==='Enter'){
+    e.preventDefault();hits.querySelector('a')?.click();return;
+   }
+   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+   const items=[box,...(shortcuts.hidden?hits:shortcuts).querySelectorAll('a'),link];
+   const i=items.indexOf(e.target);
+   if(i<0)return;
+   e.preventDefault();
+   items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();
+  });
   document.addEventListener('keydown',e=>{
    if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!e.isComposing&&!$('dialog[open]')){e.preventDefault();open();return}
    if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){fold(false);menu.focus()}

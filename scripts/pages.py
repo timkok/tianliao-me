@@ -24,15 +24,27 @@ def primary(en,member,active=''):
  names=('Work','Research','Tools','Family','About','Private') if en else ('工作','研究','工具箱','家庭','关于','私人专区')
  urls=('/work/','/research/','/tools/','/family/','/about/',member)
  return ''.join('<a href="'+url+'"'+(' aria-current="page"' if active==url else '')+'>'+label+'</a>' for url,label in zip(urls,names))
+popular_tools=(
+ ('/live/','Weather and exchange rates','globe'),
+ ('/pdf/','PDF tools','book'),
+ ('/photo/','Photo sizing','photo'),
+ ('/time/','Time zones','calendar'),
+)
+def tool_links(with_icons=False):
+ return ''.join(f'<a href="{path}">{icon(symbol) if with_icons else ""}{name}</a>' for path,name,symbol in popular_tools)
+
 def navigation(p,en,member):
  active='/research/' if p.startswith(('/research/','/read/','/lab/')) else '/family/' if p.startswith(('/family/','/summer/','/swim/','/southbound/','/pittsburgh/','/life/')) else '/work/' if p.startswith(('/work/','/portfolio/','/methods/')) else '/tools/' if p.startswith(('/tools/','/pdf/','/photo/','/text/','/live/','/time/','/energy/','/benefits/')) else p
  links=primary(en,member,active)
  search='Search projects' if en else '全站搜索'
  return f'''<div class="tl-bar"><div class="tl-row"><a class="tl-logo" href="/" aria-label="廖天 | Tian Liao"><img class="brand-paper" src="/v3/brand/bilingual.svg" alt="廖天 | Tian Liao" width="174" height="34"><img class="brand-night" src="/v3/brand/bilingual-inverse.svg" alt="廖天 | Tian Liao" width="174" height="34"></a>
  <nav id="tl-nav" aria-label="{'Main' if en else '主导航'}">{links}</nav>
- <div class="tl-actions"><button type="button" data-lang-toggle aria-label="{'切换到中文' if en else 'Switch to English'}">{'中文' if en else 'EN'}</button><button data-search aria-label="{search}" aria-keyshortcuts="Control+k Meta+k /" title="{search} (Ctrl / ⌘ K)">{icon('search')}</button><button data-dark aria-label="{'Dark mode' if en else '深色模式'}" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
+ <div class="tl-actions"><button type="button" data-lang-toggle aria-label="{'中文 · 切换到中文' if en else 'EN · Switch to English'}">{'中文' if en else 'EN'}</button><button data-search aria-label="{search}" aria-keyshortcuts="Control+k Meta+k /" title="{search} (Ctrl / ⌘ K)">{icon('search')}</button><button data-dark aria-label="{'Dark mode' if en else '深色模式'}" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
  <button data-menu aria-label="{'Menu' if en else '菜单'}" aria-controls="tl-nav" aria-expanded="false">{icon('menu')}{icon('close')}</button></div></div></div>
- <script defer src="/v3/lexicon.js"></script><script defer src="/v3/language.js"></script><dialog class="tl-search" aria-labelledby="tl-st"><div><b id="tl-st">{search}</b><button data-dismiss aria-label="{'Close' if en else '关闭'}">{icon('close')}</button></div><label>{icon('search')}<input type="search" maxlength="120" autofocus aria-label="{search}" placeholder="{'Search notes, tools and projects' if en else '搜索笔记、工具和活动'}"></label><div data-hits></div><a data-library href="/catalog/">{'All projects and filters' if en else '全部项目与筛选'}</a></dialog>'''
+ <script defer src="/v3/lexicon.js"></script><script defer src="/v3/language.js"></script><dialog class="tl-search" aria-labelledby="tl-st"><div><b id="tl-st">{search}</b><button data-dismiss aria-label="{'Close' if en else '关闭'}">{icon('close')}</button></div><label>{icon('search')}<input type="search" maxlength="120" autofocus aria-label="{search}" placeholder="{'Search notes, tools and projects' if en else '搜索笔记、工具和活动'}"></label>
+ <div data-shortcuts><strong>Popular tools</strong><div>{tool_links(with_icons=True)}</div></div>
+ <div data-hits></div><span role="status" class="tl-search-status"></span>
+ <a data-library href="/catalog/">{'All projects and filters' if en else '全部项目与筛选'}</a></dialog>'''
 disclosure='<aside class="v-note">These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.</aside>'
 def foot(en,member):
  return f'''<footer class="tl-end"><a href="/">廖天 · Tian Liao</a><nav>{primary(en,member)}</nav><nav class="tl-utilities"><a href="/catalog/">{'Library' if en else '全部目录'}</a><a href="/changelog/">{'Changelog' if en else '更新记录'}</a></nav>{contact.footer(en)}</footer>'''
@@ -57,7 +69,7 @@ def pages(R):
  cards=f'''<div class="v-gates">
  <a href="/work/" class="v-gate"><img src="/work.svg" alt="" width="600" height="210"><span lang="zh-CN">{icon('analysis')} 工作与研究</span><strong data-en="Work &amp; Research" data-zh="工作与研究">Work &amp; Research</strong><p>Models, case studies and field notes</p></a>
  <a href="/family/" class="v-gate green"><img src="/family.svg" alt="" width="600" height="210"><span lang="zh-CN">{icon('home')} 家庭与生活</span><strong data-en="Family &amp; Life" data-zh="家庭与生活">Family &amp; Life</strong><p>Summer activities, family trips and everyday tools.</p></a>
- <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span lang="zh-CN">{icon('tools')} 工具箱</span><strong data-en="Tools" data-zh="工具箱">Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a><p class="tl-quicktools"><span>Popular tools</span><a href="/live/">Weather and exchange rates</a><a href="/pdf/">PDF tools</a><a href="/photo/">Photo sizing</a><a href="/time/">Time zones</a></p></div>'''
+ <a href="/tools/" class="v-gate tools"><img src="/tools.svg" alt="" width="600" height="210" loading="lazy"><span lang="zh-CN">{icon('tools')} 工具箱</span><strong data-en="Tools" data-zh="工具箱">Tools</strong><p>PDF, photos, time zones and calculators. Everything runs in your browser.</p></a><p class="tl-quicktools"><span>Popular tools</span>{tool_links()}</p></div>'''
  model=f'''<section class="v-experiment" id="experiment"><div class="v-flex"><div class="v-label">{icon('sliders')} Interactive model</div><span>Illustrative Example</span></div>
  <div class="v-exp-grid"><div><h2>What happens when you cut the price by 10%?</h2>
  <p>Fixed cost is $1,000. Each unit costs $30 to make and sells for $50. Try a different price.</p>

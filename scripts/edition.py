@@ -1,6 +1,26 @@
 from storage import file_key
+import reading
 from centers import *
 import contact,pages
+def archived_sources(doc,camps,fragment):
+ # The historical text-only list contains the original citation. Use the same
+ # notice and issuer as the interactive catalog without rewriting that archive.
+ from urllib.parse import urljoin,urlsplit
+ for camp in camps:
+  for key,label,*rest in camp['sources']:
+   if not rest:continue
+   info=rest[0]
+   item=doc.find('details',id=camp['id'])
+   source=item.find('a',string=label)
+   previous=source['href']
+   assert urlsplit(previous).path==info['path'] and previous.startswith('https://')
+   site=urljoin(previous,'/')
+   source.parent.insert_after(fragment(f"""
+   <div class="act-source-note"><span>{h(info['notice'])}</span>
+   <code>{h(previous)}</code>
+   <a class="inline" href="{h(site)}" rel="noopener noreferrer">{h(info['publisher'])}</a></div>"""))
+   source.unwrap()
+
 def atlas(camps):
  places=[('佛山','daguan','挑一件器物，能用一句话向同伴介绍它吗？', 113.13148,23.02677),('南昌','nanchang','找两件用途相似的东西，材料为什么不同？',115.85306,28.68396),('景德镇','clay','从一块泥到一只碗，哪一步决定了形状？',117.20789,29.2947)]
  m='';listings=''
@@ -25,7 +45,13 @@ def templates(base,R,camps):
  base['/about/']=('About · 廖天 | Tian Liao',about()+contact.section())
  work=base['/work/'][1].replace('<a href="/about/">About Tian</a>','<a href="/research/">Research center</a><a href="/about/">About Tian</a>')
  work=work.replace('<h2>Flagship research</h2>','<h2>Flagship research</h2><p class="ed-kicker">Personal analysis of public information and illustrative examples. Views are my own and do not represent my employer.</p>')
- base['/work/']=(base['/work/'][0],work)
+ profile=Soup(work,'html.parser')
+ profile.select_one('.v-tabs').insert(1,Soup('<a href="/ai-builder/">AI Builder Portfolio</a>','html.parser'))
+ sections=[('policy-dates','Policy dates'),('search-history','Report search'),('ai-review','AI verification'),('surveys','Survey design'),('review-time','Review time')]
+ for article,(anchor,_) in zip(profile.select('.v-feature article'),sections,strict=True):article['id']=anchor
+ links=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in sections)
+ profile.select_one('.ed-kicker').insert_after(Soup(f'<nav class="tl-places" aria-label="Research examples">{links}</nav>','html.parser'))
+ base['/work/']=(base['/work/'][0],str(profile))
  f=base['/family/'][1].replace('<a href="/summer/">浏览全部活动</a>', '''<a href="/summer/?view=calendar">活动日历</a><a href="/summer/?view=map">看地图</a><a href="/summer/">全部活动</a>''')
  f=f.replace('<div class="v-columns family-groups">','''<section class="ed-family"><div><h2>周末去哪儿？</h2><p>先在地图上选一座城市，再选一个想问的问题。在博物馆找一件能讲给别人听的展品。</p><a class="v-link" href="/family/explore/">逛城市与博物馆</a></div><div><h2>后一半游得更快吗？</h2><p>赛前拆分目标时间，赛后输入每趟秒数。看哪一段超出计划，下一次下水就有了练习重点。</p><a class="v-link" href="/swim/#splits">游泳分段分析</a></div></section><div class="v-columns family-groups">''')
  base['/family/']=(base['/family/'][0],f)
@@ -38,13 +64,6 @@ def history(x,en=False):
  if not items:return ''
  li=''.join('<li><time>'+v['date']+'</time> <span lang="zh-CN">'+h(v['note'])+'</span></li>' for v in items)
  return f'<details class="ed-history"><summary>{label}</summary><ol>{li}</ol></details>'
-def viz(i):
- q,story,a,b,l,r,limit,unit,warning,src=notes[i]
- options=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-figure="{v}" data-caption="{k}">{k}</button>' for j,(k,v) in enumerate([(a,l),(b,r)]))
- return f'''<section class="ed-viz" id="evidence" data-limit="{limit}" data-zero="{int(min(l,r)<0)}" data-unit="{unit}">
- <h2>{q}</h2><p>{story}</p><div role="group" aria-label="切换比较口径">{options}</div><output aria-live="polite"></output>
- <svg viewBox="0 0 500 28" preserveAspectRatio="none" aria-hidden="true"><rect width="500" height="28" rx="3"/><rect width="0" height="28" rx="3"/><path d="M250 0V28" opacity="{int(min(l,r)<0)}"/></svg>
- <p>{warning}</p><small>数据来源为{src}。原方法与限制见下文。</small></section>'''
 # Short English abstracts of the original method notes. Keep the underlying evidence intact.
 METHOD_ABSTRACTS={
  'D01':'Fix the observation window and identify the controlling group before aggregating. Compare the result with the earlier ownership structure.',
@@ -64,10 +83,16 @@ def add(s,p,R,x,en,origin,quick):
  def css(k):s.head.append(html(f'<link rel="stylesheet" href="/v3/{k}.css">'))
  def js(k):s.head.append(html(f'<script defer src="/v3/{k}.js"></script>'))
  css('edition')
+ if p in {'/','/research/','/about/','/work/','/tools/'}:css('fieldnotes')
+ if p=='/tools/':
+  s.select_one('.shelf').insert_after(html('''<aside class="tl-lab-link">
+   <a href="https://tianliao.dev/?lang=zh#/tools" rel="noreferrer noopener nofollow" referrerpolicy="no-referrer" data-tian-lab><span>在 Tian AI Lab 试用更多工具</span> <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+   <p>外部网站 · 仅打开公开目录，不传送本站的输入或文件。</p></aside>'''))
  if p=='/':
   # Media queries on speculative preloads must be evaluated after the viewport declaration.
+  # Mirror the small-screen .v3-hero::after background in fieldnotes.css.
   s.select_one('meta[http-equiv="Content-Security-Policy"]').insert_after(
-   s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/work.svg','media':'(max-width:760px)','fetchpriority':'high'}))
+   s.new_tag('link',attrs={'rel':'preload','as':'image','href':'/v3/river.svg','media':'(max-width:760px)','fetchpriority':'high'}))
   s.select_one('.v-gate img')['fetchpriority']='high'
  if contact.settings.get('email'):js('contact')
  if p=='/southbound/':js('locale-roadbook')
@@ -86,13 +111,29 @@ def add(s,p,R,x,en,origin,quick):
  if p=='/catalog/':
   fields='<label>研究方向<select id="fieldV"><option value="">全部方向</option>'+''.join(f'<option value="{k}">{v[1]}</option>'for k,v in topics.items())+'</select></label>'
   s.select_one('.v-filters>div').insert_before(html(fields))
-  s.select_one('kbd').string='Ctrl / ⌘ K'
+  css('catalog')
+  s.select_one('kbd').string='/'
+  s.select_one('#query')['aria-keyshortcuts']='/'
+  s.select_one('#query')['placeholder']='搜索项目'
+  s.select_one('#query')['aria-label']='搜索标题、编号或正文'
+  s.select_one('#openmenu')['aria-controls']='side'
+  s.select_one('#openmenu')['aria-label']='浏览目录分类'
+  s.select_one('#side').insert(0,html('<button type="button" id="category-close" aria-label="关闭目录分类">'+pages.icon('close')+'</button>'))
+  s.select_one('#listname')['tabindex']='-1'
+  s.select_one('#sum')['role']='status'
+  s.select_one('#sum')['aria-atomic']='true'
+  settings=html('<details id="catalog-filters"><summary>筛选项目</summary></details>').details
+  s.select_one('.v-filters').insert_before(settings)
+  for selector in ['.v-filters','.v-local','.explain']:
+   settings.append(s.select_one(selector).extract())
+  settings.insert_after(html('<div id="active-fields"></div>'))
   s.select_one('.work').append(html(pages.foot(en,'/members/')))
  if p=='/swim/':
   js('splits')
   s.select_one('.kit').append(html('''<section id="splits" class="ed-splits"><h2>分段成绩分析</h2><p>按顺序填入每趟实际秒数，用空格、逗号或换行分隔。上方的距离、池长和目标成绩会同步到这里。请勿输入姓名，刷新后清空。</p>
   <label for="laps">每趟用时（秒）</label><textarea id="laps" rows="2" autocomplete="off" placeholder="例如 22.5 23.5 24.2 25.8"></textarea><button id="laps-demo" type="button">试用示例数据</button><button id="laps-reset" type="button">清除</button><div role="status" id="laps-answer"></div></section>'''))
  if p.startswith('/read/') and x:
+  css('reading')
   for t in s.select('h1,h2,.lede,.read li a'):
    if t.string:t.string=re.sub(r'^(?:[DHRP]\d{2}|aP\d{2})\s*(?:[·/]\s*|\s+)','',str(t.string))
   s.h1.string=x['title_zh']
@@ -104,7 +145,7 @@ def add(s,p,R,x,en,origin,quick):
    lead.insert_after(html('<p class="tl-summary" lang="en">'+h(x['description_en'])+' <span>Full source text follows in Chinese.</span></p>'))
   s.title.string=x['title_zh']+' · 廖天 | Tian Liao'
   if s.select_one('meta[property="og:title"]'):s.select_one('meta[property="og:title"]')['content']=s.title.get_text()
-  if x['id'] in notes:(s.select_one('.lede') or s.h1).insert_after(html(viz(x['id'])))
+  if x['id'] in notes:(s.select_one('.lede') or s.h1).insert_after(html(reading.comparison(x['id'])))
   timing='<p class="ed-when">内容更新 '+x['updated_date']+'</p>' if x['updated_date'] else ''
   if timing or history(x):s.select_one('#share').insert_before(html(timing+history(x)))
   if x['field']=='healthcare' and '不代表雇主' not in s.get_text():s.h1.insert_after(html('<p class="disclosure">个人观点，仅依据公开资料，不代表雇主。</p>'))
@@ -126,6 +167,7 @@ def add(s,p,R,x,en,origin,quick):
   elif p=='/catalog/all/':links.append(('/catalog/','目录'))
   label=h((s.title.get_text().split(' · ')[0])[:64])
   if p=='/research/homicide/':label='The Denominator Matters'
+  if p=='/portfolio/':label='Break-even model'
   crumb=''.join(f'<a href="{a}">{l}</a><span aria-hidden="true">/</span>'for a,l in links)
   (s.select_one('.tl-search') or s.select_one('.tl-bar')).insert_after(html('<nav class="ed-crumb" aria-label="'+('Breadcrumb' if en else '页面位置')+'">'+crumb+'<span aria-current="page">'+label+'</span></nav>'))
  if p not in ['/','/catalog/','/summer/'] and not s.select_one('.v-also') and x and not p.startswith('/read/'):

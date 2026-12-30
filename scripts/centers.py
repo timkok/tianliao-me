@@ -17,9 +17,19 @@ notes={
  'D09':('案件增加时，每乘次发生率也会上升吗？','同一组湾区资料，两类案件合计件数上升，按乘次计算的比率却下降。','两类案件总数变化','每乘次发生率变化',6.42,-7.03,10,'%','图以零为基线，向左代表减少。案件类别和时间范围都影响结果。','原站所列湾区客流与警情月报'),
  'D20':('换一座城市，两个选项的排序会变吗？','比较密歇根与 NJIT 的计算机科学情景。切换居住地假设，观察净现值差额。','同城','旧金山与纽约',6222,-12409,15000,' 美元','中档消费篮子，假设工资不随城市改变。没有观测毕业生实际去向。','原站基于 BEA 地区价格指数的模拟')}
 def tag(p):return p.strip('/').replace('/','-') or 'home'
-study_card = '<a class="study-card" href="/research/homicide/"><img width="144" height="84" src="/research/homicide/cover.png" alt="" aria-hidden="true"><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>'
+study_card = '<a class="study-card study-link" href="/research/homicide/"><img width="144" height="84" src="/research/homicide/cover.png" alt="" aria-hidden="true"><span><small>FBI · NYPD · Census / 2021–2025</small><strong>The Denominator Matters</strong><span>Explore U.S. and NYC homicide data by count, share and population.</span></span></a>'
 
-footprint_link = '<a class="v-row" href="/footprint/"><span><strong>Thirteen Years of Footprints</strong><small>Personal data / 2013–2026</small></span></a>'
+footprint_link = '''<a class="study-link" href="/footprint/">
+ <svg aria-hidden="true" viewBox="0 0 144 84" fill="none">
+  <rect width="144" height="84" rx="6" fill="#154857"/>
+  <path d="M5 61Q34 43 31 18T87 13T139 53" stroke="#67aeaf" stroke-width="1.6" stroke-dasharray="4 6"/>
+  <g fill="#f4cb97" transform="translate(36 26) rotate(-15 14 26)">
+   <path d="M6 35C5 23-2 21 1 9S19-3 23 8S18 24 19 34Z M6 39h13v6Q19 51 12 51T6 45Z"/>
+  </g>
+  <g fill="#a9e1d6" transform="translate(76 8) rotate(16 14 26)">
+   <path d="M20 35C21 23 28 21 25 9S7-3 3 8S8 24 7 34Z M7 39h13v6Q20 51 13 51T7 45Z"/>
+  </g>
+ </svg><span><small>Personal data / 2013–2026</small><strong>Thirteen Years of Footprints</strong><span>Follow changes in places and daily steps over time.</span></span></a>'''
 
 def page_info():
  return {'/research/homicide/':('The Denominator Matters: Understanding U.S. Homicide Data Beyond the Headlines','凶杀案中的分母：当分母改变，结论会变吗？','Explore 2021–2025 U.S. and NYC homicide records by year, relationship and population baseline. 美国与纽约市凶杀案交互研究。'),'/changelog/':('Changelog','更新记录','网站更新记录 · Site changes'),'/research/':('Research Intelligence Center','研究中心','knowledge library topics 研究主题'),**{'/research/'+k+'/':(v[0],v[1],v[2]) for k,v in topics.items()},'/family/explore/':('City walks and museums','城市与博物馆探索','亲子旅行 城市地图 博物馆')}
@@ -27,7 +37,26 @@ def tile(r,en=True):
  title=h(r['title_en' if en else 'title_zh']); sub=h(r['description_en' if en else 'description_zh'])
  if en and ' · '+title in sub:sub=h(r['title_zh'])
  return f'''<a class="ed-item" data-record="{r['id']}" href="{h(r['reader'] if r['url'].startswith('https:') else r['url'])}"><img width="96" height="64" src="{r['thumbnail']}" loading="lazy" alt=""><span><small>{h(r['status'] if en else r['access'])}{(' · '+str(r['read_minutes'])+(' min' if en else ' 分钟')) if r.get('read_minutes') else ''}</small><strong>{title}</strong><span>{sub}</span></span></a>'''
+def selected_work():
+ """Small data marks repeat the adjacent example, each link goes straight to its controls."""
+ def panel(kind,href,art,label,title,summary):
+  return f"""<a class="sample-{kind}" href="{href}">
+  <svg viewBox="0 0 92 76" aria-hidden="true">{art}</svg>
+  <span><small>{h(label)}</small><strong>{h(title)}</strong><span>{h(summary)}</span></span>
+  <svg class="sample-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>"""
+ # D22 counts are shared with the interactive figure in the note.
+ current,historical,total=notes['D22'][4:7]
+ hits=''.join(f'<circle cx="{10+8*(i%10)}" cy="{13+12*(i//10)+36*j}" r="3.3" fill="currentColor" opacity="{1 if i<count else .18}"/>' for j,count in enumerate([current,historical]) for i in range(total))
+ matrix=''.join(f'<rect x="{14+13*i}" y="{7+13*j}" rx="2" width="10" height="10" fill="currentColor" opacity="{.12 if i==j else 1 if i==0 else .58}"/>' for i in range(5) for j in range(5))
+ prices='<path d="M8 66h76" stroke="currentColor" stroke-width="1.5"/><rect x="20" y="22.5" width="20" height="37.5" rx="2" fill="currentColor" opacity=".55"/><rect x="51" y="9.75" width="20" height="50.25" rx="2" fill="currentColor"/>'
+ return ('<section class="tl-selected" aria-labelledby="selected-work"><h2 id="selected-work">Selected work</h2><div>'+
+  panel('search','/read/D22/#evidence',hits,'Research Note','Searching past reports','Adding older reports raised top-three hits from 13 to 19 in 20 searches.')+
+  panel('review','/ai-builder/',matrix,'AI Builder Portfolio','Peer review for AI','Inspect the order of 20 reviews across five AI proposals.')+
+  panel('pricing','#experiment',prices,'Interactive model','The price of a discount','50 or 67 units to break even? Try changing the price.')+
+  '</div></section>')
+
 def home(R,m):
+ from pages import icon
  def picks(k):return ''.join(tile(x,k=='research') for x in sorted(R.values(),key=lambda r:r.get('display_order',90)) if x['featured']==k)
  root=Soup(m,'html.parser')
  def html(t):return Soup(t,'html.parser')
@@ -35,8 +64,12 @@ def home(R,m):
  <div><h1><span lang="zh-CN">廖天</span> Tian Liao</h1>
  <p lang="zh-CN">用数据理解世界，用 AI 改善生活。</p>
  <p class="v3-motto">Making better decisions with <em>data and AI.</em></p>
- <p class="v3-intro">I explore how data, science and artificial intelligence can improve the decisions we make at work and in everyday life.</p></div>
+ <p class="v3-intro">Pharmaceutical analytics · Decision science · Applied AI</p></div>
  <picture><source media="(max-width:760px)" srcset="/work.svg"><img src="/v3/ridge.svg" width="720" height="376" fetchpriority="high" alt=""></picture></section>'''))
+ root.select_one('.v3-hero>div').append(html(f'''<div class="tl-find">
+ <a href="/catalog/" data-open-library aria-haspopup="dialog">{icon('search')}<span>Search this site</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></a>
+ <a href="/catalog/"><span>All projects</span><span aria-hidden="true">→</span></a></div>'''))
+ root.select_one('.v3-hero').insert_after(html(selected_work()))
  for el,label in zip(root.select('.v-gate'),['Explore work','走进家庭','Open tools']):
   el.append(html('<span class="ed-go">'+label+'</span>'))
  root.select_one('.v-gate:not(.green) p').string='Market access, AI and decision models'
@@ -47,7 +80,7 @@ def home(R,m):
  <section class="v-family" lang="zh-CN"><div class="v-label">Family &amp; Life</div><h2>家庭精选</h2><div class="v-picks">{picks('family')}</div><a class="v-link" href="/family/">浏览家庭与生活</a></section></div>'''))
  directory=root.select_one('.v-directory')
  directory.insert_before(html('<section data-source-text lang="zh-CN"><div class="v-label" lang="en">Letters to the Future</div><h2><a class="v-link" href="/future/">写给未来</a></h2><a class="v-row" href="/future/2026-12-21/">2026.12.21　历史发生的时候，只是一个普通的星期一</a></section>'))
- directory.h2.string='Selected cases'
+ directory.h2.string='Case notes'
  cases=[('D22','Finding earlier research','Ranking reports by their highest term frequency across versions brought the target into the top three for 19 of 20 searches, up from 13 with the latest version alone.'),
         ('denominators','Reading a survey','Of 50 returned surveys, 34 said yes, 6 said no and 10 skipped the question. That’s 68% of all 50 surveys or 85% of the 40 that answered this question.'),
         ('s3','The price of a discount','Dividing fixed costs by the contribution per sale shows why a price cut from $50 to $45 raises break-even volume from 50 to 67 units.')]
@@ -66,7 +99,7 @@ def approved_profile():
 
 def notice():return '<aside class="v-note">I use public information and illustrative examples. These are my personal views and do not represent my employer.</aside>'
 def research(R):
- intro='''<section class="ed-research"><div><div class="v-label">Research · 研究中心</div><h1>Research Intelligence Center</h1><p>Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.</p><div class="v-tabs"><a href="/catalog/?type=研究">Browse the library</a><a href="/lab/">Decision Lab</a><a href="/work/">Professional work</a></div></div><img src="/v2/surface.svg" width="610" height="350" alt=""></section>'''
+ intro='''<section class="ed-research"><div><div class="v-label">Research · 研究中心</div><h1>Research Intelligence Center</h1><p>Start with a research note, a worked example or a reading guide. Follow the evidence back to the original question.</p><div class="v-tabs"><a href="#themes">Browse by topic</a><a href="/catalog/?type=研究">Browse the library</a><a href="/lab/">Decision Lab</a><a href="/work/">Professional work</a></div></div></section>'''
  parts=[];out={};queued=[];preparing=[];past=[]
  def fold(records,title,kind):
   if not records:return ''
@@ -83,9 +116,9 @@ def research(R):
   head=f'<img width="108" height="72" alt="" src="/v3/thumbs/{k}.svg">'
   queued.extend(pending);past.extend(old)
   if live:
-   parts.append(f'<a class="ed-topic" href="{url}">{head}<div><small lang="zh-CN">{cn}</small><h2 lang="en">{name}</h2><p>{q}</p><span>{len(live)} available</span></div></a>')
+   parts.append(f'<a class="ed-topic" href="{url}">{head}<div><h3 data-en="{h(name)}" data-zh="{h(cn)}">{name}</h3><p>{q}</p><span>{len(live)} available</span></div></a>')
   else:
-   preparing.append(f'<a class="ed-topic ed-prep" href="{url}"><div><small lang="zh-CN">筹备中 · {cn}</small><h2 lang="en">{name}</h2></div></a>')
+   preparing.append(f'<a class="ed-topic ed-prep" href="{url}">{head}<div><h3 data-en="{h(name)}" data-zh="{h(cn)}">{name}</h3><span>筹备中</span></div></a>')
   details=f'<section class="ed-field"><div>{head}<span lang="zh-CN">{cn}</span></div><h1>{name}</h1><h2>{q}</h2><p>{desc}</p></section>'
   featured=[R[i]for i in focus.split() if R[i] in live]
   def group(title,rows,expl=''):
@@ -99,7 +132,14 @@ def research(R):
   details+=drafts(pending)+archives(old)
   details+=f'<div class="v-tabs"><a href="/catalog/?field={k}">All projects in this field</a><a href="/research/">All six themes</a></div>'
   out[url]=(name+' · Tian Liao',details+notice())
- out['/research/']=('Research Intelligence Center · Tian Liao',intro+study_card+footprint_link+'<div class="ed-themes">'+''.join(parts)+'</div>'+drafts(queued)+archives(past)+''.join(preparing)+notice())
+ guides='<section class="tl-comparisons"><h2>Explore a comparison</h2><div>'+''.join(
+  f'<a href="/read/{key}/#evidence"><strong>{title}</strong><span>{summary}</span></a>' for key,title,summary in [
+   ('D22','Searching past reports','Latest report or all versions?'),
+   ('D07','Reviewing AI outputs','How much did agreement improve?'),
+   ('D09','Transit safety','Do counts and rates move together?')])+'</div></section>'
+ themes='<section id="themes"><h2>Research themes</h2><div class="ed-themes">'+''.join(parts+preparing)+'</div></section>'
+ features='<div class="tl-studies">'+study_card+footprint_link+'</div>'
+ out['/research/']=('Research Intelligence Center · Tian Liao',intro+features+guides+themes+drafts(queued)+archives(past)+notice())
  return out
 def about():
  path=[
@@ -111,10 +151,11 @@ def about():
  ('Artificial intelligence','An AI draft creates another job for a reader. I study how much verification takes and which errors remain.','/read/D07/','Evidence and review time'),
  ('Decision intelligence','My goal is to make it easy to see what would change a decision. I use comparisons at work and in the small choices of family life.','/lab/?lang=en','Open Decision Lab')]
  q=[('When is AI good enough?', '/read/D07/'),('What makes a good decision when the outcome is uncertain?','/lab/?lang=en'),('What happens when we optimize the wrong KPI?','/read/aP09/'),('How should we measure the value of innovation?','/read/H14/'),('Can AI reduce the cognitive burden of everyday life?','/read/D12/'),('Which past findings do we lose by searching only the latest report?','/read/D22/')]
- return '''<section class="ed-about"><div class="v-label">About me · 关于我</div><h1>Tian Liao <span lang="zh-CN">廖天</span></h1>
+ return '''<div class="tl-bio"><section class="ed-about"><div class="v-label">About me · 关于我</div><h1>Tian Liao <span lang="zh-CN">廖天</span></h1>
  <p>For about 13 years I’ve worked in analytics. My questions have moved from the environment to health policy and AI. I still start by asking where a number came from.</p></section>
- <div class="ed-story"><section><h2>How my questions changed</h2><p>A path through my work and interests.</p></section><ol class="v-line">'''+''.join(f'<li><strong>{k}</strong><p>{s}</p><a href="{u}">{n}</a></li>'for k,s,u,n in path)+'''</ol></div>
- <div class="ed-story"><h2>Education &amp; continuous learning</h2><p>Environmental science gave me a starting point. I keep learning by building small tests, from <a href="/read/c13/">continual learning with rotated digits</a> to <a href="/work/sample-size/">statistical power</a>. I share the questions that remain open alongside the methods I use.</p></div>
- <div class="ed-story"><h2>Life away from work</h2><p>As a father I’m drawn to questions we can explore together. Which rivers meet at the point in Pittsburgh? What does a steady pace feel like after the first turn? Some of our favorite activities have grown into the <a href="/family/" lang="zh-CN">家庭与生活</a> guides.</p></div>
- <section class="ed-story"><h2>Questions I’m exploring</h2><div>'''+''.join(f'<a class="v-row" href="{u}">{s}</a>'for s,u in q)+'</div></section>'+notice()
+ <nav class="tl-places" aria-label="On this page"><a href="#path">Career path</a><a href="#learning">Learning</a><a href="#interests">Personal interests</a><a href="#questions">Questions I’m exploring</a><a href="#contact">Contact</a></nav></div>
+ <div id="path" class="ed-story"><section><h2>How my questions changed</h2><p>A path through my work and interests.</p><a class="v-link" href="/work/">Professional work</a><a class="v-link" href="/ai-builder/">AI Builder Portfolio</a></section><ol class="v-line">'''+''.join(f'<li><strong>{k}</strong><p>{s}</p><a href="{u}">{n}</a></li>'for k,s,u,n in path)+'''</ol></div>
+ <div class="ed-story" id="learning"><h2>Education &amp; continuous learning</h2><p>Environmental science gave me a starting point. I keep learning by building small tests, from <a href="/read/c13/">continual learning with rotated digits</a> to <a href="/work/sample-size/">statistical power</a>. I share the questions that remain open alongside the methods I use.</p></div>
+ <div class="ed-story" id="interests"><h2>Life away from work</h2><p>As a father I’m drawn to questions we can explore together. Which rivers meet at the point in Pittsburgh? What does a steady pace feel like after the first turn? Some of our favorite activities have grown into the <a href="/family/" lang="zh-CN">家庭与生活</a> guides.</p></div>
+ <section class="ed-story" id="questions"><h2>Questions I’m exploring</h2><div>'''+''.join(f'<a class="v-row" href="{u}">{s}</a>'for s,u in q)+'</div></section>'+notice()
 

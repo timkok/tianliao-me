@@ -17,7 +17,7 @@
   const plan=i=>target*(Math.min(i/count*2,1)*split+Math.max(0,i/count*2-1)*(100-split))/100;
   const half=count%2?'奇数趟缺少中点的实测时间，暂不比较前后半程。':'后半程与前半程相比，'+diff(total-2*sum(count/2))+'。';
   const halfEn=count%2?'There is no measured midpoint for an odd number of lengths.':'The second half was '+diff(total-2*sum(count/2))+' compared with the first.';
-  const summary=english()?'<p><strong>Total time '+total.toFixed(2)+' seconds</strong>. Compared with the target, '+diff(delta)+'. '+halfEn+'</p><table><thead><tr><th>Length</th><th>Time (s)</th><th>Compared with plan</th></tr></thead><tbody>':'<p><strong>总用时 '+total.toFixed(2)+' 秒</strong>，与目标相比，'+diff(delta)+'。'+half+'</p><table><thead><tr><th>趟次</th><th>实际（秒）</th><th>与单趟计划相比</th></tr></thead><tbody>';
+  const summary=english()?'<p><strong>Total time '+total.toFixed(2)+' seconds</strong>. Compared with the target, '+diff(delta)+'. '+halfEn+'</p><table><thead><tr><th scope="col" aria-label="Length number">No.</th><th scope="col">Time (s)</th><th scope="col">Compared with plan</th></tr></thead><tbody>':'<p><strong>总用时 '+total.toFixed(2)+' 秒</strong>，与目标相比，'+diff(delta)+'。'+half+'</p><table><thead><tr><th>趟次</th><th>实际（秒）</th><th>与单趟计划相比</th></tr></thead><tbody>';
   out.innerHTML=summary+times.map((x,i)=>'<tr><th scope="row">'+(i+1)+'</th><td>'+x.toFixed(2)+'</td><td>'+diff(x-plan(i+1)+plan(i))+'</td></tr>').join('')+'</tbody></table>'
  }
  document.addEventListener('tl:language',analyze);

@@ -29,7 +29,7 @@
     "闰月规则": "Leap month rule",
     "普通月生日": "Regular month",
     "闰月生日 · 只过闰月": "Leap month only",
-    "闰月生日 · 无闰月改过同名普通月": "Use the regular month if the leap month is missing",
+    "无闰月时用普通月": "Regular if no leap",
     "查看今年和明年": "Show this year and next",
     "按北京当前公历年和次年分别列出。只过闰月时，缺该闰月的年份会跳过。选择普通月替代时，仅在对应农历年没有该闰月才替代。没有三十的月份不提前过。": "Dates are shown for the current and next Gregorian years in Beijing. A missing leap month is skipped unless you choose the regular month as a fallback. Day 30 is skipped in shorter months.",
     "称呼（选填，请勿填全名）": "Nickname (optional, avoid full names)",

@@ -28,13 +28,45 @@ function sync(id){
 function restore(){
  const p=new URLSearchParams(location.search);
  let hash='';try{hash=decodeURIComponent(location.hash.slice(1))}catch{}
- const m=hash||p.get('mode');
- mode=menu.some(a=>a[0]===m)||Object.hasOwn(topics,m)?m:'home';
+ // A skip link or project fragment must not erase an active category.
+ const isMode=v=>menu.some(a=>a[0]===v)||Object.hasOwn(topics,v);
+ const m=isMode(hash)?hash:p.get('mode');
+ mode=isMode(m)?m:'home';
  q=$('query').value=(p.get('q')||'').slice(0,120);filter=p.get('facet')||'';
- for(let k of fields)$(k).value=p.get(k.slice(0,-1))||'';
+ for(const k of fields){
+  const value=p.get(k.slice(0,-1));
+  $(k).value=Array.from($(k).options).some(o=>o.value===value)?value:'';
+ }
  order=['new','abc'].includes(p.get('sort'))?p.get('sort'):'';
  page=Math.max(0,Math.min(items.length,parseInt(p.get('page'),10)-1||0));
  render();const id=DB.has(hash)?hash:p.get('item');if(DB.has(id))openPanel(id)
+}
+const compact=matchMedia('(max-width: 765px)');
+$('catalog-filters').open=!compact.matches;
+matchMedia('(max-width: 1010px)').addEventListener?.('change',()=>toggleMenu(false));
+function updateFields(){
+ const active=$('active-fields');
+ active.replaceChildren();
+ // A field is always removable, even when the compact panel is closed.
+ for(const key of ['mode',...fields]){
+  const category=key==='mode';
+  if(category?mode==='home':!$(key).value)continue;
+  const remove=document.createElement('button');
+  remove.type='button';
+  const text=category?label(mode):$(key).selectedOptions[0].text;
+  const title=document.createElement('span');
+  title.textContent=text;
+  const action=document.createElement('span');
+  action.className='sr';action.textContent='移除此筛选';
+  remove.append(title,action);
+  remove.insertAdjacentHTML('beforeend',ico('close'));
+  remove.addEventListener('click',()=>{
+   if(category)mode='home';else $(key).value='';
+   page=0;filter='';render();
+   (active.firstElementChild||$('catalog-filters').querySelector('summary')).focus();
+  });
+  active.append(remove);
+ }
 }
 fields.forEach(k=>{$(k).onchange=()=>{filter='';page=0;render()}});
 $('resetV').onclick=()=>changeMode('home');

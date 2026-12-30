@@ -4,6 +4,7 @@
     mode = 2,
     selected = [0, 3],
     focusRow = -1,
+    resizeFlow,
     download;
   const labels = [...root.querySelectorAll("[data-zh]")].map((el) => [
     el,
@@ -72,14 +73,38 @@
       let total = ps.shift();
       return { a, rows, cols, N, p: ps.map((x) => x / total) };
     }
+    // The chart can be narrow even in a two-column desktop layout. Use the
+    // container width, keeping the original desktop coordinates when they fit.
+    const flowWidth = () => {
+      const width = $("flow").clientWidth;
+      return width && width < 480 ? width : 600;
+    };
+    let drawnWidth;
+    resizeFlow = () => {
+      if (flowWidth() === drawnWidth) return;
+      const active = document.activeElement?.closest("#flow [data-i]")?.dataset.i;
+      flow();
+      if (active !== undefined)
+        $("flow").querySelector(`[data-i="${active}"]`)?.focus({preventScroll: true});
+    };
     function flow() {
-      let { a, rows, cols, N } = get(),
-        scale = 275 / N;
+      const { a, rows, cols, N } = get();
+      const width = flowWidth(), compact = width < 600;
+      drawnWidth = width;
+      // Gap is independent of the count scale. Maintain room for two lines
+      // and a distinct transparent target even for the smallest groups.
+      const gap = compact ? 48 : 38, target = compact ? 45 : 38;
+      const inset = compact ? 78 : 110, bar = compact ? 5 : 7;
+      const label = inset - (compact ? 12 : 18), reach = compact ? inset : 100;
+      const top = compact ? 38 : 45, midpoint = width / 2;
+      const bands = 275 * width / 600, scale = bands / N;
+      const gaps = compact && !cols.at(-1) ? cols.length - 2 : cols.length - 1;
+      const height = top + bands + gaps * gap + (compact ? 26 : 32);
       function pos(arr) {
-        let h = 45;
+        let h = top;
         return arr.map((n) => {
           let t = h;
-          h += n * scale + 38;
+          h += n * scale + gap;
           return t;
         });
       }
@@ -87,9 +112,8 @@
         R = pos(cols),
         l = L.slice(),
         r = R.slice();
-      let svg = zh
-        ? '<svg viewBox="0 0 600 542" aria-label="按嫌疑人和受害者族裔显示的五年流向图"><g fill="#516974" font-size="15"><text x="92" y="21" text-anchor="end">嫌疑人</text><text x="508" y="21">受害者</text></g>'
-        : '<svg viewBox="0 0 600 542" aria-label="Five-year flows by suspect and victim group"><g fill="#516974" font-size="15"><text x="92" y="21" text-anchor="end"> Suspect</text><text x="508" y="21"> Victim</text></g>';
+      const description = zh ? "按嫌疑人和受害者族裔显示的五年流向图" : "Five-year flows by suspect and victim group";
+      let svg = `<svg viewBox="0 0 ${width} ${height}" aria-label="${description}"><g fill="#516974" font-size="${compact ? 13 : 15}"><text x="${label}" y="21" text-anchor="end">${zh ? "嫌疑人" : "Suspect"}</text><text x="${width-label}" y="21">${zh ? "受害者" : "Victim"}</text></g>`;
       for (let i = 0; i < 5; i++)
         for (let j = 0; j < 6; j++) {
           let v = a[i][j],
@@ -106,23 +130,8 @@
               : focusRow === i
                 ? 0.87
                 : 0.06) +
-            '" d="M110 ' +
-            l[i] +
-            "C288 " +
-            l[i] +
-            " 312 " +
-            r[j] +
-            " 490 " +
-            r[j] +
-            "v" +
-            h +
-            "C312 " +
-            (r[j] + h) +
-            " 288 " +
-            (l[i] + h) +
-            " 110 " +
-            (l[i] + h) +
-            'Z"><title>' +
+            `" d="M${inset} ${l[i]}C${midpoint-12} ${l[i]} ${midpoint+12} ${r[j]} ${width-inset} ${r[j]}` +
+            `v${h}C${midpoint+12} ${r[j]+h} ${midpoint-12} ${l[i]+h} ${inset} ${l[i]+h}Z"><title>` +
             names[i] +
             (zh ? "嫌疑人 / " : " Suspect / ") +
             names[j] +
@@ -137,45 +146,43 @@
           if (!n) return;
           let y = (b ? R : L)[i],
             cy = y + (n * scale) / 2,
-            x = b ? 508 : 92;
+            x = b ? width - label : label;
           svg +=
             "<g " +
             (b
               ? ""
               : 'role="button" tabindex="0" data-i="' +
                 i +
-                (zh ? '" aria-label="筛选' : '" aria-label="Highlight ') +
-                names[i] +
-                (zh ? '嫌疑人"' : ' Suspect"')) +
+                '" aria-pressed="' + (focusRow === i) +
+                '" aria-label="' + names[i] + ' ' + fmt(n) +
+                (zh ? ' · 高亮该嫌疑人组"' : ' · Highlight suspect group"')) +
             '><rect x="' +
-            (b ? 490 : 103) +
+            (b ? width - inset : inset - bar) +
             '" y="' +
             y +
-            '" width="7" height="' +
+            `" width="${bar}" height="` +
             Math.max(1, n * scale) +
             '" fill="' +
             colors[i] +
             '"/><rect x="' +
-            (b ? 500 : 0) +
-            '" y="' +
-            (cy - 20) +
-            '" width="100" height="40" fill="transparent"/><text text-anchor="' +
+            (b ? width - reach : 0) +
+            `" y="${cy-target/2}" width="${reach}" height="${target}" fill="transparent"/><text text-anchor="` +
             (b ? "start" : "end") +
             '" x="' +
             x +
             '" y="' +
             (cy - 2) +
-            '" font-size="16" font-weight="600" fill="' +
-            (focusRow === i && !b ? "#c74d1b" : "#142c3b") +
+            `" font-size="${compact ? 13 : 16}" font-weight="600" fill="` +
+            (focusRow === i && !b ? "#ac3b17" : "#142c3b") +
             '">' +
             names[i] +
-            '</text><text text-anchor="' +
+            '</text> <text text-anchor="' +
             (b ? "start" : "end") +
             '" x="' +
             x +
             '" y="' +
-            (cy + 17) +
-            '" fill="#466275" font-size="17">' +
+            (cy + (compact ? 14 : 17)) +
+            `" fill="#466275" font-size="${compact ? 13 : 17}">` +
             fmt(b && focusRow >= 0 ? a[focusRow][i] : n) +
             "</text></g>";
         }),
@@ -209,6 +216,8 @@
             let i = +el.dataset.i;
             focusRow = focusRow === i ? -1 : i;
             flow();
+            // Rendering replaces the SVG. Keep keyboard focus on the same group.
+            $('flow').querySelector('[data-i="' + i + '"]')?.focus({preventScroll: true});
           };
           el.onkeydown = (e) => {
             if (["Enter", " "].includes(e.key)) {
@@ -313,24 +322,27 @@
               : mode === 2 && b > 1
                 ? "rgba(217,93,41," + (0.1 + 0.46 * z) + ")"
                 : "rgba(36,112,147," + (0.09 + 0.42 * z) + ")";
+          const primary = rows[i] ? v : "—";
+          const secondary = mode === 0 ? pct(f) : fmt(n);
+          const active = selected[0] === i && selected[1] === j;
           html +=
             '<button data-key="' +
             i +
             j +
-            '" aria-label="' +
+            '" aria-pressed="' + active +
+            '" aria-label="' + primary + " " + secondary + " · " +
             names[i] +
             (zh ? "嫌疑人，" : " suspects, ") +
             names[j] +
-            (zh ? "受害者 " : " Victim ") +
-            v +
+            (zh ? "受害者" : " victims") +
             '" data-paint="background:' +
             style +
             '" class="' +
-            (selected[0] === i && selected[1] === j ? "active" : "") +
+            (active ? "active" : "") +
             '">' +
-            (rows[i] ? v : "—") +
-            "<small>" +
-            (mode === 0 ? pct(f) : fmt(n)) +
+            primary +
+            " <small>" +
+            secondary +
             "</small></button>";
         });
       });
@@ -739,6 +751,20 @@
   // Show the hint only while the table really overflows.
   const hint = () => (swipe.hidden = pan.scrollWidth <= pan.clientWidth);
   addEventListener("resize", hint);
+  if (window.ResizeObserver) {
+    let frame;
+    new ResizeObserver(() => {
+      // The replacement SVG can change the observed height. Leave this
+      // notification cycle and measure the latest width once per frame.
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        resizeFlow();
+      });
+    }).observe(root.querySelector("#flow"));
+  } else {
+    addEventListener("resize", () => resizeFlow());
+  }
   addEventListener("load", () => {
     hint();
     // Start with the preselected cell in view on narrow screens. No-op when it fits.

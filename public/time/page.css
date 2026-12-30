@@ -34,6 +34,7 @@
 @media(max-width:900px){.choices{grid-template-columns:1fr;gap:12px}.timeline{grid-template-columns:repeat(8,minmax(0,1fr))}.clocks{gap:10px}.clock{padding:16px}.clock .symbol{width:34px;height:34px}}
 @media(max-width:740px){.clock .symbol{width:23px;height:23px;top:13px;right:12px}.clock{padding:12px 10px}.clock h2{font-size:1rem}.clock time{font-size:clamp(1.55rem,6.9vw,2rem)}.clock p{font-size:.84rem}.kit .clock button{position:static;margin-top:8px;padding:7px 10px}.add-city>.rail{width:100%}.timeline{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.timeline .slot{font-size:.91rem}.slot sup{margin-left:0;font-size:.61rem}.kit .tabs button{padding-inline:0}.kit :is(input[type=time],input[type=date]){padding-inline:8px}.kit .group{gap:7px}}
 @media(max-width:360px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}.kit .tabs button{font-size:.9rem}}
+@media(max-width:360px){[data-tl-big] #calendar .group{grid-template-columns:minmax(0,1fr)}}
 .clock .symbol{text-align:center;font:52px/1.1 system-ui,sans-serif}
 @media(max-width:900px){.clock .symbol{font-size:30px}}
 @media(max-width:740px){.clock .symbol{font-size:21px}}

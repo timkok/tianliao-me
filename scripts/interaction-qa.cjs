@@ -1,5 +1,5 @@
 /* Synthetic events in jsdom. Run browser-qa.mjs for real drag, keyboard and visual evidence. */
-const {open,wait,csv,file}=require('./dom-qa.cjs'),assert=require('node:assert/strict');
+const {open,wait,csv,file,capture}=require('./dom-qa.cjs'),assert=require('node:assert/strict');
 const cases=[];
 async function onPage(url,name,fn,deny=false){
  const obj=await open(url,deny),{one,d,w,errors}=obj;
@@ -12,6 +12,33 @@ async function onPage(url,name,fn,deny=false){
 }
 (async()=>{
  const outputs=[];
+ assert.ok(Buffer.byteLength(file('v3/entry-labels.js'))<Buffer.byteLength(file('v3/lexicon.js')));
+ for(const path of ['/','/work/','/about/','/research/']){
+  const url=path+'?lang=en';
+  await onPage(url,'Compact translations match full text, search and accessible names',async page=>{
+   assert.ok(page.one('script[src="/v3/entry-labels.js"]'));
+   const full=await open(url,false,{fullDictionary:true});
+   try{
+    for(const view of [page,full])view.w.eval(file('v2/index.js'));
+    for(const [lang,price,query] of [['en',45,'D22'],['zh',60,'AI'],['zh',30,'d22'],['en',50,'']]){
+     for(const view of [page,full]){
+      if(!view.d.documentElement.lang.startsWith(lang))view.toggle();
+      const set=(selector,value)=>{
+       const el=view.one(selector);el.value=value;
+       el.dispatchEvent(new view.w.Event('input',{bubbles:true}))
+      };
+      if(path==='/')set('#v-slider',price);
+      set('.tl-search input',query);
+     }
+     await wait();
+     const a=capture(page),b=capture(full);
+     assert.equal(a.lang,lang);assert.deepEqual(a.nodes,b.nodes);assert.deepEqual(a.attrs,b.attrs);
+     assert.equal(a.title,b.title);
+    }
+    assert.deepEqual(full.errors,[])
+   }finally{full.w.close()}
+  })
+ }
  await onPage('/work/?lang=en','Six assisted totals, live labels, language and history state',async({w,d,one,toggle,input})=>{
   assert.equal(one('#v-total').textContent,'+0 min · 50 min total. 10 min saved.');
   assert.equal(one('#v-total').getAttribute('aria-atomic'),'true');
@@ -168,6 +195,25 @@ async function onPage(url,name,fn,deny=false){
   toggle();input('#q','No-matching-activity-000');await wait();assert.match(one('#cards').textContent,/No activities match/);
   input('#q','Pottery');await wait();assert.match(one('#cards').textContent,/Jingdezhen/);
  });
+ for(const [url,scope] of [['/summer/?lang=en#angel','#modal'],['/summer/list/?lang=en#angel','#angel']]){
+  await onPage(url,'Unavailable PDF keeps its citation and a working publisher link',async({one,w,toggle})=>{
+   const note=one(scope+' .act-source-note'),link=note.querySelector('a');
+   assert.equal(link.href,'https://jyj.gz.gov.cn/');
+   assert.ok(link.relList.contains('noreferrer'));
+   assert.match(note.textContent,/original PDF is unavailable/);
+   assert.match(note.querySelector('code').textContent,/10753408\.pdf$/);
+   assert.equal(one('a[href$="10753408.pdf"]'),null);
+   if(scope==='#modal'){
+    one('#modal').close();
+    one('[data-group=care]').click();await wait();
+    assert.match(w.eval('csvData(exportRows())'),/PDF unavailable. Publisher website https:\/\/jyj\.gz\.gov\.cn\//);
+    assert.ok(one('#act-print .act-source-note'));
+   }
+   toggle();await wait();
+   assert.match(note.textContent,/原 PDF 地址已失效/);
+   assert.equal(link.href,'https://jyj.gz.gov.cn/')
+  });
+ }
  await onPage('/summer/list/?lang=en','47 translated summaries and scoped Chinese sources',async({d,all,one,toggle})=>{
   const rows=all('main details');
   assert.equal(rows.length,47);
@@ -175,6 +221,53 @@ async function onPage(url,name,fn,deny=false){
   assert.doesNotMatch(all('main summary').map(e=>e.textContent).join(' '),/\p{Script=Han}/u);
   const note=one('[data-source-text]'),original=note.textContent;
   rows[0].open=true;toggle();await wait();assert.equal(note.textContent,original);assert.equal(rows[0].open,true)
+ });
+ await onPage('/tools/','A fresh English visit does not depend on the section source language',async({w,d})=>{
+  assert.ok(w.navigator.language.startsWith('en'));
+  assert.equal(d.documentElement.lang,'en');
+  assert.equal(w.localStorage.getItem('tl-lang'),null)
+ });
+ await onPage('/tools/?lang=zh&query=ignore%20me#main','Only the chosen language travels when storage is blocked',async({w,d,one})=>{
+  const link=one('#tl-nav a[href="/work/"]');
+  // Observe the link during default activation, canceling only the test navigation.
+  let target;
+  w.addEventListener('click',event=>{target=link.getAttribute('href');event.preventDefault()},{once:true});
+  link.click();
+  assert.equal(target,'/work/?lang=zh');
+  assert.equal(d.documentElement.lang,'zh-CN');
+  await wait();
+  assert.equal(link.getAttribute('href'),'/work/');
+  assert.ok(!one('[data-tian-lab]').href.includes('ignore'))
+ },true);
+ await onPage('/catalog/?lang=en','Sort control keeps a localized name when refreshed',async({w,one,toggle})=>{
+  const sort=()=>one('#sorting');
+  assert.equal(sort().getAttribute('aria-label'),'Sort results');
+  sort().value='abc';sort().dispatchEvent(new w.Event('change',{bubbles:true}));await wait();
+  assert.equal(sort().getAttribute('aria-label'),'Sort results');
+  toggle();await wait();
+  assert.equal(sort().getAttribute('aria-label'),'排序');
+  assert.equal(sort().value,'abc')
+ });
+ await onPage('/sales/?lang=en','Revenue differences use the correct measure in both languages',async({one,input,toggle})=>{
+  const body=()=>one('.tool article').textContent;
+  assert.match(body(),/Scenario B generates more annual revenue/);
+  const field=i=>'.tool form label:nth-of-type('+i+') input';
+  [1000,40,50,20,100,40].forEach((v,i)=>input(field(i+1),v));await wait();
+  assert.match(body(),/Scenario A generates more annual revenue/);
+  assert.match(body(),/\$2,000\.00/);assert.doesNotMatch(body(),/costs? more/);
+  toggle();await wait();
+  assert.match(body(),/情景 A 的年度收入更高/);
+  input(field(6),20);await wait();
+  assert.match(body(),/两个情景的年度收入相同/);
+  toggle();await wait();assert.match(body(),/same annual revenue/)
+ });
+ await onPage('/swim/?lang=en','The narrow splits column has a fully named heading',async({one,toggle})=>{
+  one('#laps-demo').click();await wait();
+  const title=()=>one('#laps-answer thead th');
+  assert.equal(title().getAttribute('aria-label'),'Length number');
+  assert.equal(title().textContent,'No.');
+  toggle();await wait();
+  assert.equal(title().textContent,'趟次')
  });
  await onPage('/energy/?lang=en','Energy calculation and validation preserve charges',async({input,toggle,one})=>{
   const sel='.tool label:nth-of-type(3) input';

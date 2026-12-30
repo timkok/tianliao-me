@@ -56,6 +56,16 @@ stable={'/read/'+x['id'] for x in rows}
 for f in root.rglob('index.html'):
  path='/'+str(f.relative_to(root))[:-10]
  s=BeautifulSoup(f.read_text(),'html.parser')
+ viewports=s.select('meta[name=viewport]')
+ assert len(viewports)==1,path
+ settings=set(re.sub(r'\s+','',viewports[0]['content'].lower()).split(','))
+ assert {'width=device-width','initial-scale=1'}<=settings and 'viewport-fit=cover' not in settings,path
+ for attr,key in [('name','description'),('property','og:title'),('property','og:description')]:
+  tags=s.find_all('meta',attrs={attr:key})
+  assert len(tags)==1 and tags[0].parent is s.head and tags[0].get('content','').strip(),(path,key)
+ if path in ('/life/','/lab/','/sales/','/portfolio/'):
+  assert s.head.select_one('meta[property="og:title"]')['content']==s.title.string,path
+  assert s.head.select_one('meta[property="og:description"]')['content']==s.head.select_one('meta[name=description]')['content'],path
  brand='廖天 | Tian Liao'
  assert s.title.text.count('Tian Liao')==1 and (s.title.text==brand if path=='/' else s.title.text.endswith(' · '+brand)),path
  if path.startswith('/read/'):
@@ -90,7 +100,12 @@ for f in root.rglob('index.html'):
  for a in prior.select('[id]'):
   if a['id'] not in ids[path] and a.name in ['section','h1','h2','h3','article','details','main']:problems.append(('lost anchor',path,a['id']))
  assert s.select_one('link[rel=canonical]')['href']==origin+path,path
- if path in allow:assert not s.select_one('meta[name=robots]'),path
+ if path in allow:
+  assert not s.select_one('meta[name=robots]'),path
+  assert s.select_one('meta[name="twitter:card"]')['content']=='summary_large_image',path
+  for key in ('title','description','image','image:alt'):
+   og=s.select_one(f'meta[property="og:{key}"]')['content']
+   assert og and [tag['content'] for tag in s.select(f'meta[name="twitter:{key}"]')]==[og],path
  else:assert set(s.select_one('[name=robots]')['content'].split(','))>={'noindex','nofollow','noarchive'},path
  assert s.select_one('[name=referrer]')['content']=='no-referrer',path
  assert s.select_one('[name=viewport]'),path

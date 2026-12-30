@@ -45,6 +45,19 @@ changes=[
  ('2026-12-22','《写给未来》首篇新增附录《那一天，世界上发生了什么》，逐项核对两张图的时间和来源。'),
  ('2026-12-22','新增中英文个人数据研究《十三年的足迹》，只公开汇总后的位置和步数。'),
  ('2026-12-22','手机上的凶杀案研究页：页内链接更容易点按，交叉矩阵增加左右滑动提示，并先显示选中的一列。'),
+ ('2026-12-26','首页新增搜索和项目目录入口。打开搜索即可使用常用工具，输入关键词后可用上下键选择结果。'),
+ ('2026-12-26','目录搜索优先匹配大小写一致的项目编号，修正直接打开详情、最近访问和分类菜单的键盘操作。'),
+ ('2026-12-26','首页精选研究、AI 作品与定价模型，工作和研究页面可直接跳到案例，工具箱新增 Tian AI Lab 公开目录。'),
+ ('2026-12-26','定价模型可在本机比较情景并导出 CSV。阅读页新增目录、大字与双图对照，研究图表补全读屏说明。'),
+ ('2026-12-26','暑期活动指南保留已失效的 PDF 出处，提供发布机构网站入口。'),
+ ('2026-12-26','首页、工作、研究和关于页共用精简的本地双语词典，减少首次加载的数据量。'),
+ ('2026-12-26','在目录详情中收藏项目，关闭后键盘焦点回到原项目。若项目已移出列表，则回到结果标题。'),
+ ('2026-12-26','手机横竖屏下，页边、菜单和目录抽屉为屏幕缺口与手势区留出空间。'),
+ ('2026-12-27','59 篇文章可中英文对读，切换选项放在目录与图表之前。英文版补全代码匹配条件，核验通过的项数按原文列出。'),
+ ('2026-12-27','首次访问沿用浏览器首选的中文或英文。商业情景会说明哪一项年度收入更高。'),
+ ('2026-12-27','手机上更容易点选图表标签，研究筛选、示例项目和农历生日选项也可完整显示。键盘可连续处理待办和报销。再次点击记录报销或填错金额时保留草稿。本机记录发生冲突时，可先导出再刷新。'),
+ ('2026-12-27','证件照规格与文字整理提示可切换中英文，词典加载失败可以重试。'),
+ ('2026-12-29','手机首页提前加载首屏的滨水插图。'),
 ]
 def notes():
  dates=list(dict.fromkeys(day for day,_ in changes))
@@ -58,12 +71,32 @@ def notes():
 large_pages={'/southbound/','/family/','/family/explore/','/tools/','/sales/','/live/','/time/','/pdf/','/photo/','/text/','/swim/','/energy/','/benefits/','/work/sample-size/','/summer/','/summer/list/','/life/','/lab/','/portfolio/'}
 
 def enhance(s,p,en,fragment):
- if p in large_pages:
+ # Keep the two local demos in step with their versioned translation modules.
+ if p in ('/lab/','/life/'):
+  s.head.find('script',src='client.mjs')['src']='client.mjs?v=2'
+  if p=='/lab/':
+   s.head.find('link',href='style.css')['href']='style.css?v=2'
+ if p in large_pages or p.startswith('/read/'):
   s.head.append(fragment('<link rel="stylesheet" href="/v3/large.css"><script defer src="/v3/large.js"></script>'))
   label='Large text' if en else '大字模式'
   s.select_one('.tl-actions').insert(0,fragment(f'<button type="button" data-tl-large aria-pressed="false" title="{label}" aria-label="大字 · {label}"><span lang="zh-CN">大字</span></button>'))
  if p=='/tools/':
   s.select_one('.sharebar>div:last-child').append(fragment('<a class="tl-poster" href="/tools/poster.png" download="工具箱.png">下载微信海报</a>'))
+
+
+def tool_metadata(doc, path, record):
+ """Fill gaps in public tool templates without changing index permissions or the release feed."""
+ if path not in ('/life/', '/lab/', '/sales/', '/portfolio/'):
+  return
+ assert record and record['url']==path and record['visibility']=='PUBLIC',path
+ existing=doc.head.find('meta',attrs={'name':'description'})
+ lang=doc.html['lang'].split('-')[0]
+ summary=existing['content'] if existing else record['description_'+lang]
+ for attr,key,value in [('name','description',summary),
+                        ('property','og:title',doc.title.string),
+                        ('property','og:description',summary)]:
+  if not doc.head.find('meta',attrs={attr:key}):
+   doc.head.append(doc.new_tag('meta',attrs={attr:key,'content':value}))
 
 
 def missing():

@@ -2,7 +2,7 @@
 html:not([data-theme=dark]){--tl:#14274a;--shade:#4c6076;--paper2:#f4f7fb;--teal:#116c60;--indigo:#304fc5;--tl-bg:#fff;--edge:#dbe3ec}
 html{--v3-blue:#3456d6;--v3-green:#16766c;--v3-paper:#fafaf8;--v3-ink:#202936}
 html[data-theme=dark]{--v3-blue:#abc0ff;--v3-green:#79dfc8;--v3-paper:#121d2d;--v3-ink:#e6edf6}
-.tl-row,.v-page,.tl-end,.ed-share,.ed-more,.ed-crumb,.ed-log{width:min(88%,1184px);margin-inline:auto}
+.tl-row,.v-page,.tl-end,.ed-share,.ed-more,.ed-crumb,.ed-log,main#tianv11portfolio{width:min(88%,1184px);margin-inline:auto}
 .tl-bar .tl-logo img{width:clamp(145px,14vw,183px);height:auto;aspect-ratio:462/100;max-width:100%}
 .tl-bar .tl-logo .brand-night,[data-theme=dark] .tl-bar .tl-logo .brand-paper{display:none}
 html[data-theme=dark] .tl-bar .tl-logo .brand-night{display:block}
@@ -44,7 +44,6 @@ body .sharebar>div:last-child{gap:8px}
 .v3-hero>div{grid-area:1/1}
 .v3-hero>div{position:relative;z-index:1}
 .v3-hero picture>img{display:block;width:100%;height:auto}
-.ed-research img{width:108%;height:auto;margin-left:-3%;display:block}
 .v3-hero h1{font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;line-height:1.1;letter-spacing:-.05em;font-size:clamp(3.4rem,5.5vw,5.25rem);margin-bottom:1.2rem}
 .v3-hero h1 span,.ed-about h1 span{display:inline-block;color:transparent;font-size:.86em;letter-spacing:0;line-height:1.2;background:url(/v3/brand/liao-tian.svg) center left/contain no-repeat;width:2.08em;white-space:nowrap}
 html[data-theme=dark] .v3-hero h1 span,html[data-theme=dark] .ed-about h1 span{background-image:url(/v3/brand/liao-tian-inverse.svg)}
@@ -77,7 +76,7 @@ html[data-theme=dark] .v3-hero h1 span,html[data-theme=dark] .ed-about h1 span{b
 .ed-item strong{font-size:1.14rem;line-height:1.34;color:var(--tl);margin:3px 0 5px;letter-spacing:-.015em}
 .ed-item span span,.ed-topic span{font-size:.97rem;color:var(--shade);line-height:1.5}
 .ed-item small,.ed-topic small{font-size:.875rem;line-height:1.4;color:var(--tone);font-weight:590}
-.ed-item:hover strong,.ed-topic:hover h2,.ed-story a{color:var(--tone)}
+.ed-item:hover strong,.ed-topic:hover h3,.ed-story a{color:var(--tone)}
 .v-page .v-directory{background:transparent;padding-inline:0;border-block:1px solid var(--edge);border-radius:0}
 .v-page button[data-open-library]{display:flex;align-items:center;gap:14px;color:var(--tl);margin-top:12px;font-weight:600;flex-wrap:wrap}
 .v-page button[data-open-library] kbd{font:500 .89rem/1.5 var(--tl-font);padding:2px 7px;border:1px solid var(--edge);border-radius:5px}
@@ -89,7 +88,7 @@ html[data-theme=dark] .v3-hero h1 span,html[data-theme=dark] .ed-about h1 span{b
 .ed-research .v-tabs,.ed-field .v-tabs{margin-top:22px}
 .ed-themes{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 .ed-topic{padding-block:32px}
-.ed-topic h2{font-size:clamp(1.6rem,2.18vw,2.07rem);letter-spacing:-.023em;margin:10px 0;font-weight:540}
+.ed-topic h3{font-size:clamp(1.6rem,2.18vw,2.07rem);letter-spacing:-.023em;margin:10px 0;font-weight:540}
 .ed-topic span{margin-top:14px;color:var(--indigo);font-size:.9rem}
 .ed-field,.ed-about{margin:44px 0 36px;max-width:970px}
 .ed-field>div{display:flex;align-items:center;gap:15px;color:var(--tone);font-weight:600}
@@ -169,7 +168,7 @@ html[data-theme=dark] body .v-gate .ed-go{background:#fff;color:#163154}
 html[data-theme=dark] body .v-gate.green .ed-go{color:#154e44}
 html[data-theme=dark] .v3-hero picture>img{filter:brightness(1.36)}
 @media(max-width:1110px){
- .tl-row,.tl-end,.v-page,.ed-crumb,.ed-share,.ed-more,.ed-log{width:92%}
+ .tl-row,.tl-end,.v-page,.ed-crumb,.ed-share,.ed-more,.ed-log,main#tianv11portfolio{width:92%}
  .tl-actions a.tl-padlock{padding-left:11px}
  .tl-actions a.tl-padlock span{display:none}
  #tl-nav{gap:1.15rem}
@@ -193,7 +192,7 @@ html[data-theme=dark] .v3-hero picture>img{filter:brightness(1.36)}
 }
 @media(max-width:760px){
  .v3-hero,.ed-research{grid-template-columns:1fr;padding:32px 0 28px}
- .v3-hero>picture,.v3-hero picture>img,.ed-research img{display:none}
+ .v3-hero>picture,.v3-hero picture>img{display:none}
  .v3-hero h1{margin-bottom:14px}
  .v3-hero p[lang]{font-size:1.08rem;letter-spacing:.006em}
  .v3-hero .v3-intro{margin-top:.75rem;font-size:1rem;line-height:1.52}
@@ -222,12 +221,12 @@ html[data-theme=dark] .v3-hero picture>img{filter:brightness(1.36)}
  .ed-share{margin-top:18px}
 }
 @media(max-width:680px){
- .tl-row,.tl-end,.v-page,.ed-crumb,.ed-share,.ed-more,.ed-log{width:calc(100% - 36px)}
+ .tl-row,.tl-end,.v-page,.ed-crumb,.ed-share,.ed-more,.ed-log,main#tianv11portfolio{width:calc(100% - 36px)}
  .tl-bar .tl-logo img{width:clamp(132px,41vw,165px)}
  .tl-actions{gap:0}
  .v3-hero h1{font-size:clamp(2.37rem,11.25vw,3.8rem)}
  .ed-topic{gap:12px;grid-template-columns:58px auto}
- .ed-topic h2{font-size:1.48rem;line-height:1.22}
+ .ed-topic h3{font-size:1.48rem;line-height:1.22}
  .ed-topic img{width:58px}
  .ed-item{gap:12px}
  .ed-item strong{font-size:1.09rem}
@@ -444,14 +443,14 @@ html[data-language=en] :is(.forecast-head,.forecast-row,.condition,.details-line
  html[data-theme=dark] #roadbook :is([data-depart],.hero .plain){background:#1c3831;border-color:#a4c7b9;color:#f0fcf5;color-scheme:dark}
  html[data-theme=dark] #roadbook .hero{background-color:#112622;background-image:linear-gradient(90deg,#102420fa 5%,#122c27f0 39%,#132a258e 63%,#12251d22 100%),var(--hero)}
  html[data-theme=dark] #roadbook .hero .paperlight{background:none}
- .ed-topic h2[lang=en]{overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;line-height:1.24}
+ .ed-topic h3[lang=en]{overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;line-height:1.24}
  .ed-topic>div{min-width:0}
 }
 @media screen and (max-width:680px){
  html[data-theme=dark] #roadbook .hero{background:#142b26}
  html[data-theme=dark] #roadbook .hero .paperlight{background:var(--hero) right 74% / 163% auto no-repeat;filter:brightness(.75)}
  .ed-topic:has(h2[lang=en]){grid-template-columns:minmax(0,1fr);align-items:start;flex-direction:column;gap:10px}
- .ed-topic h2[lang=en]{font-size:clamp(1.18rem,5.6vw,1.48rem)}
+ .ed-topic h3[lang=en]{font-size:clamp(1.18rem,5.6vw,1.48rem)}
 }
 @media screen{
  html[data-theme=dark] #roadbook :is(.weave-entry,.dayCard,.mealCard,.hstay,.datebar a,.checklist,.wday,.wthree>div,.wchoices>div,.wwarn,.wnote,.walert,.wfoods>*,.wtowns>*,.wdetail,.filters,.find,.chips button,.switch,.exportOpt,.light,.rowlinks a,.maplist a,.empty,.dialog,.meal,.journal,.pay,.tipbox,.weathers a,.wref,.wtab a,.wtr,.wbase,.wsummary,.timeline article,.dayrow){
@@ -501,7 +500,7 @@ html:lang(zh) .v-page .v-gate p{word-break:keep-all;overflow-wrap:anywhere;text-
 .v-page .v-gate .ed-go{gap:.55rem;font-weight:650;box-shadow:0 1px 2px #14274a14}
 .v-page .v-gate .ed-go:after{content:"";flex:none;width:.4em;height:.4em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s ease}
 .v-page .v-gate:hover .ed-go:after,.v-page .v-gate:focus-visible .ed-go:after{transform:translateX(3px) rotate(45deg)}
-@media(prefers-reduced-motion:reduce){.v-page .v-gate,.v-page .v-gate:hover,.v-page .v-gate:hover img{transform:none}.v-page .v-gate:hover .ed-go:after{transform:rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.v-page .v-gate,.v-page .v-gate:hover,.v-page .v-gate:hover img{transform:none}.v-page .v-gate:is(:hover,:focus-visible) .ed-go:after{transition:none;transform:rotate(45deg)}}
 /* Phone first screen: less space above and inside the hero so both entries start higher. */
 @media(max-width:760px){
  .v3-hero{padding:20px 0 18px}
@@ -546,9 +545,63 @@ html[data-theme=dark] body .v-gate.tools .ed-go{color:#6b3412}
 .v-page .v-gate.green strong{font:500 clamp(1.85rem,2.75vw,2.5rem)/1.2 var(--serif);letter-spacing:-.035em}
 @media(max-width:680px){.v-page .v-gate.green strong{font-size:1.78rem}}
 
-.study-card{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-block:1px solid #899ca855;text-decoration:none;color:inherit}
-.study-card img{width:clamp(78px,24%,180px);height:auto;border-radius:6px}
-.study-card strong,.study-card small{display:block}
-.study-card strong{font: bold 1.3rem/1.25 Georgia,serif;margin:.3em 0}
-.study-card:hover strong{text-decoration:underline}
-.study-card span{font-size:.93rem;line-height:1.5}
+.study-link{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-block:1px solid #899ca855;text-decoration:none;color:inherit}
+.study-link img{width:clamp(78px,24%,180px);height:auto;border-radius:6px}
+.study-link strong,.study-link small{display:block}
+.study-link strong{font: bold 1.3rem/1.25 Georgia,serif;margin:.3em 0}
+.study-link:hover strong{text-decoration:underline}
+.study-link span{font-size:.93rem;line-height:1.5}
+
+/* A visible way into the same search dialog as the header and Ctrl / Cmd K. */
+.tl-find{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;margin-top:1.2rem}
+.tl-find a{display:inline-flex;align-items:center;min-height:46px;font-size:1rem;font-weight:550;color:var(--indigo)}
+.tl-find a[data-open-library]{gap:10px;padding:0 14px;border:1px solid var(--edge);border-radius:9px;background:var(--paper2);color:var(--tl)}
+.tl-find .vi,.tl-search [data-shortcuts] .vi{color:var(--indigo);flex:none;width:1.25rem;height:1.25rem}
+.tl-find kbd{margin-left:8px;font:500 .875rem/1.5 var(--tl-font);color:var(--shade)}
+.tl-find a[data-open-library]:hover,.tl-search [data-shortcuts] a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tl-find a:last-child:hover{text-decoration:underline;text-underline-offset:.25em}
+.tl-search label:focus-within{border-color:var(--indigo);outline:2px solid var(--indigo);outline-offset:1px}
+.tl-search label input:focus{outline:none}
+.tl-search [data-shortcuts] strong{display:block;color:var(--shade);font-size:.94rem;margin:1.25rem 0 .5rem}
+.tl-search [data-shortcuts]>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl-search [data-shortcuts] a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--edge);background:var(--paper2);border-radius:8px}
+.tl-search [data-hits] a:focus-visible{background:var(--paper2)}
+.tl-search-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:980px),(pointer:coarse){.tl-find kbd{display:none}}
+@media(max-width:520px){
+ .tl-find{margin-top:.85rem;gap:2px 14px}
+ .tl-find a[data-open-library]{padding:0 10px;gap:7px}
+ .tl-find a{font-size:.95rem}
+ .tl-search{padding:12px 16px;margin-top:4dvh;max-height:90dvh}
+ .tl-search [data-shortcuts]>div{grid-template-columns:1fr;gap:8px}
+ .tl-search [data-shortcuts] a{padding:10px 12px}
+}
+
+/* Former PDF addresses remain legible on a phone and in print. */
+.act-source-note{display:block;margin:.55rem 0;line-height:1.6;color:var(--shade)}
+.act-source-note code{display:block;white-space:normal;overflow-wrap:anywhere;font-size:.95em;margin:.32rem 0}
+.act-source-note a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.22em}
+
+/* Some embedded browsers still report exposed edges in a fitted viewport. */
+@supports (padding:env(safe-area-inset-top)) {
+ @media screen {
+  html {
+   --tl-safe-t:env(safe-area-inset-top,0px);
+   --tl-safe-r:env(safe-area-inset-right,0px);
+   --tl-safe-b:env(safe-area-inset-bottom,0px);
+   --tl-safe-l:env(safe-area-inset-left,0px);
+   padding:var(--tl-safe-t) var(--tl-safe-r) var(--tl-safe-b) var(--tl-safe-l)
+  }
+  body .skip:focus,.v-skip:focus{top:calc(8px + var(--tl-safe-t));left:calc(8px + var(--tl-safe-l))}
+  .tl-search{
+   --dialog-top:max(8vh,var(--tl-safe-t));
+   --dialog-height:85dvh;
+   margin-top:var(--dialog-top);
+   max-height:min(var(--dialog-height),100dvh - var(--dialog-top) - var(--tl-safe-b));
+   width:min(92%,580px,100% - 2 * max(var(--tl-safe-l),var(--tl-safe-r)))
+  }
+ }
+ @media screen and (max-width:520px){
+  .tl-search{--dialog-top:max(4dvh,var(--tl-safe-t));--dialog-height:90dvh}
+ }
+}
